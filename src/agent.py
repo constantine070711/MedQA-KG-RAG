@@ -55,6 +55,7 @@ from scripts.run_graph_query import (
     _safety_dict,
 )
 from src.rag_engine import RAGEngine
+from src.retrieval_prompt import escape_prompt_text
 from src.neo4j_graph import Neo4jGraphRetriever
 from evaluation.metrics import (
     load_entity_name_map,
@@ -159,12 +160,16 @@ def _append_conversation_context(
     - base_prompt 为空（SAFE 且无证据，原本为 None=LightRAG 默认）→ 用
       _MEMORY_SAFE_BASE 打底并保留 {context_data} 占位符，保证当前轮检索
       （LightRAG 向量块）仍进入 generation prompt；记忆段仅作背景。
-    - 只用字符串拼接，不调用 .format 处理用户内容（避免花括号注入）。
+    - 历史文本先转义花括号，再追加到模板，供 LightRAG 格式化一次。
     """
     ctx = str(conversation_context or "").strip()
     if not ctx:
         return base_prompt
-    section = _CONVERSATION_CONTEXT_PREFIX + ctx + _CONVERSATION_CONTEXT_SUFFIX
+    section = (
+        _CONVERSATION_CONTEXT_PREFIX
+        + escape_prompt_text(ctx)
+        + _CONVERSATION_CONTEXT_SUFFIX
+    )
     if base_prompt:
         return base_prompt + section
     return _MEMORY_SAFE_BASE + section

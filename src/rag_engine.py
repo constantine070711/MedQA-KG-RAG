@@ -38,6 +38,7 @@ from lightrag.utils import EmbeddingFunc
 from .config import get_config
 from .embedder import get_embedder
 from .llm_client import get_llm_client
+from .retrieval_prompt import prepare_retrieval_prompt
 
 logger = logging.getLogger(__name__)
 
@@ -205,6 +206,7 @@ class RAGEngine:
         # 构建查询参数
         param = QueryParam(mode=mode)
 
+        system_prompt = prepare_retrieval_prompt(system_prompt, mode=mode)
         # 如果需要自定义 system_prompt，通过 kwargs 传递
         # LightRAG 的 aquery 支持 system_prompt 参数
         if system_prompt:
@@ -342,6 +344,7 @@ class RAGEngine:
             top_k=top_k,
             chunk_top_k=chunk_top_k,
         )
+        system_prompt = prepare_retrieval_prompt(system_prompt, mode=mode)
         result = await self.rag.aquery_llm(question, param, system_prompt)
 
         # 安全提取 llm_response content（streaming 模式下为 None）

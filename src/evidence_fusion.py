@@ -23,6 +23,7 @@ from dataclasses import dataclass, field, asdict
 from typing import Any, Optional
 
 from evaluation.metrics import load_entity_name_map, resolve_entity_name
+from src.retrieval_prompt import escape_prompt_text
 
 
 # ============================================================
@@ -532,6 +533,7 @@ def build_fusion_prompt(
 
     - 仅追加证据，不把 Neo4j 数据包装成系统级指令
     - 明确标注"检索到的医疗知识证据"
+    - 图谱段花括号按字面转义，由 LightRAG 在生成前格式化一次
     - 无 Neo4j 证据 / 容器不可用 → 返回 base_prompt 原样（SAFE 场景保持 LightRAG 默认）
     - base_prompt 为 None 且无证据 → None
     """
@@ -546,7 +548,7 @@ def build_fusion_prompt(
         return base_prompt
 
     items = _build_prompt_items(triples, nodes)
-    section = _render_neo4j_section(items, cfg.max_prompt_chars)
+    section = escape_prompt_text(_render_neo4j_section(items, cfg.max_prompt_chars))
 
     if base_prompt:
         return f"{base_prompt}\n\n{section}"
