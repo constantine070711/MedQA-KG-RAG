@@ -2,6 +2,8 @@
 
 ## Start Here
 
+- [v3 execution checklist](v3-execution-checklist.md) tracks the upgrade tasks,
+  acceptance criteria, and actual validation progress.
 - [README](../README.md): project overview, setup, runtime commands, and
   evaluation summary.
 - [Architecture](../ARCHITECTURE.md): inherited v1 core plus v2 presentation and

@@ -8,7 +8,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue) ![Next.js](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-SSE-009688) ![MCP](https://img.shields.io/badge/MCP-Tools-6f42c1) ![LightRAG](https://img.shields.io/badge/LightRAG-1.5.4-green) ![LangGraph](https://img.shields.io/badge/LangGraph-Agent-purple) ![Neo4j](https://img.shields.io/badge/Neo4j-Graph-blue)
 
-[![MedQA v2 CI](https://github.com/constantine070711/MedQA-KG-RAG/actions/workflows/v2-ci.yml/badge.svg?branch=v2)](https://github.com/constantine070711/MedQA-KG-RAG/actions/workflows/v2-ci.yml)
+[![MedQA v3 CI](https://github.com/constantine070711/MedQA-KG-RAG/actions/workflows/v2-ci.yml/badge.svg?branch=v3)](https://github.com/constantine070711/MedQA-KG-RAG/actions/workflows/v2-ci.yml?query=branch%3Av3)
 
 </div>
 
@@ -61,15 +61,17 @@
 
 | 版本 | 分支 | 技术栈 | 说明 |
 |---|---|---|---|
+| **v3（开发中）** | [v3](https://github.com/constantine070711/MedQA-KG-RAG/tree/v3) | 在 v2 架构上逐步升级 | [总执行清单](docs/v3-execution-checklist.md)、证据链和普通用户体验改进 |
 | **v2（当前版本）** | [v2](https://github.com/constantine070711/MedQA-KG-RAG/tree/v2) | Next.js + TypeScript + FastAPI SSE | 证据工作台、工具轨迹、语音和图片 OCR |
 | **v1（历史版本）** | [v1](https://github.com/constantine070711/MedQA-KG-RAG/tree/v1) | Python + Streamlit | 原始知识图谱与 RAG 问答界面 |
 
-`v1.0.0` 标签保留 v1 的不可变归档，`v2.0.0` 为当前发布标签；`v2` 为当前开发分支，`main` 为稳定分支。最新部署、限流与安全改动以 `v2` 为准，也可以通过 GitHub 页面左上角的分支选择器切换代码版本。
+`v1.0.0` 标签保留 v1 的不可变归档，`v2.0.0` 为当前发布标签，`main` 为稳定分支。`v3` 从 `v2` 开始下一阶段升级，任务与验证进度见 [v3 总执行清单](docs/v3-execution-checklist.md)。现有 v2 功能、截图与历史评测仍按各自版本记录。可通过 GitHub 页面左上角的分支选择器查看对应代码。
 
 `v2` 文档目录只展示当前 Next.js 工作台；v1 的 Streamlit 界面和图谱截图随 `v1.0.0` tag 归档，不混入 v2 的当前截图。
 
 ### 项目文档
 
+- [v3 总执行清单](docs/v3-execution-checklist.md)
 - [公开文档索引](docs/README.md)
 - [真实开发时间线](docs/development-history.md)
 

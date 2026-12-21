@@ -1,14 +1,16 @@
-name: MedQA v2 CI
+name: MedQA CI
 
 on:
   push:
     branches:
       - v2
+      - v3
       - "feat/**"
       - "fix/**"
   pull_request:
     branches:
       - v2
+      - v3
       - main
 
 permissions:
@@ -43,4 +45,4 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-ci.txt
       - run: pip install -r requirements-ci.txt
-      - run: python -m unittest tests.test_api_v2 tests.test_api_vision tests.test_v2_tools tests.test_deployment -v
+      - run: python -m unittest tests.test_api_v2 tests.test_api_vision tests.test_v2_tools tests.test_deployment tests.test_retrieval_prompt.TestPrepareRetrievalPrompt -v
