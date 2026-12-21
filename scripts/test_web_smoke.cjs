@@ -37,6 +37,9 @@ function readBaseUrl() {
 const ANSWER = "合成页面验证回答，仅用于界面回归。\n\n- 合成要点甲\n- 合成要点乙";
 const EDITED_OCR = "合成识别文字，仅用于页面校对流程";
 const QUESTION = "合成后续问题，仅用于页面回归";
+const EMERGENCY_QUESTION = "合成急症页面场景";
+const LEGACY_EMERGENCY_QUESTION = "合成旧版急症页面场景";
+const EMERGENCY_ANSWER = "请立即拨打 **120**（中国大陆）。\n\n不要等待在线回答，请按急救调度员指示行动。";
 
 function syntheticResponse(question) {
   return {
@@ -86,6 +89,35 @@ function syntheticResponse(question) {
 }
 
 function streamBody(question) {
+  if ([EMERGENCY_QUESTION, LEGACY_EMERGENCY_QUESTION].includes(question)) {
+    const legacy = question === LEGACY_EMERGENCY_QUESTION;
+    const response = {
+      question,
+      answer: EMERGENCY_ANSWER,
+      safety_level: legacy ? "safe" : "emergency",
+      llm_generation_count: 0,
+      reliability_decision: {
+        decision: "revise",
+        reason_code: "EMERGENCY_ESCALATION",
+        confidence: legacy ? 0.98 : null,
+        reliability_score: null,
+        is_final_refusal: false,
+      },
+      citations: {},
+      fused_context: {},
+      errors: [],
+    };
+    const emergencyEvents = [
+      {type: "status", stage: "emergency", label: "请立即联系急救"},
+      {
+        type: "tool", tool: "safety.emergency", label: "紧急求助分流",
+        status: "completed", summary: "已直接显示求助提示", elapsed_ms: 0,
+      },
+      {type: "answer_delta", delta: EMERGENCY_ANSWER},
+      {type: "final", request_id: "synthetic-emergency", elapsed_ms: 0, response},
+    ];
+    return emergencyEvents.map((event) => "data: " + JSON.stringify(event) + "\n\n").join("");
+  }
   const events = [
     {type: "status", stage: "generate", label: "合成工作流处理中"},
     {
@@ -257,6 +289,48 @@ async function main() {
         await page.getByText("合成页面验证回答，仅用于界面回归。", {exact: true}).waitFor();
         assert.deepEqual(calls.at(-1).history, []);
         pass(viewport.width + "px API failure feedback and recovery after reset");
+
+        for (const emergencyQuestion of [EMERGENCY_QUESTION, LEGACY_EMERGENCY_QUESTION]) {
+          await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).fill(emergencyQuestion);
+          await page.getByRole("button", {name: "发送问题", exact: true}).click();
+          const emergencyMessage = page.locator("article.message-enter").last();
+          await emergencyMessage.getByText("请立即联系急救", {exact: true}).waitFor();
+          await page.waitForFunction(() => !document.querySelector(".stream-caret"));
+          assert.match(await emergencyMessage.innerText(), /120/);
+          await emergencyMessage.getByText("紧急求助", {exact: true}).waitFor();
+          assert.equal(await emergencyMessage.getByText(/^(安全|允许回答|附安全提示回答)$/).count(), 0);
+          assert.doesNotMatch(await emergencyMessage.innerText(), /\d+%/);
+          if (viewport.width < 1280) {
+            await page.getByRole("button", {name: "打开证据检查器", exact: true}).click();
+          }
+          const emergencyPanel = page.getByRole("region", {name: "紧急求助提示", exact: true});
+          await emergencyPanel.waitFor();
+          assert.match(await emergencyPanel.innerText(), /120/);
+          const panelContainer = emergencyPanel.locator("..");
+          assert.doesNotMatch(await panelContainer.innerText(), /\d+%|允许回答|附安全提示回答|合成文档证据/);
+          await panelContainer.getByText("0 次模型生成", {exact: true}).waitFor();
+          await panelContainer.getByText("本次已直接显示紧急求助提示，无需等待资料检索或模型生成。", {exact: true}).waitFor();
+          assert.equal(await page.getByRole("tab", {name: "证据", exact: true}).count(), 0);
+          if (viewport.width < 1280) {
+            await page.getByRole("button", {name: "关闭证据检查器", exact: true}).last().click();
+          }
+          pass(viewport.width + "px " + (emergencyQuestion === EMERGENCY_QUESTION
+            ? "emergency message and panel show immediate help without probability"
+            : "legacy emergency reason overrides stale safe label and confidence"));
+        }
+
+        await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).fill(QUESTION);
+        await page.getByRole("button", {name: "发送问题", exact: true}).click();
+        const resumedMessage = page.locator("article.message-enter").last();
+        await resumedMessage.getByText("合成页面验证回答，仅用于界面回归。", {exact: true}).waitFor();
+        await page.waitForFunction(() => !document.querySelector(".stream-caret"));
+        const emergencyHistory = calls.at(-1).history.at(-1);
+        assert.equal(calls.at(-1).question, QUESTION);
+        assert.equal(emergencyHistory.question, LEGACY_EMERGENCY_QUESTION);
+        assert.equal(emergencyHistory.safety_level, "emergency");
+        assert.equal(emergencyHistory.answer, EMERGENCY_ANSWER);
+        await resumedMessage.getByText("安全", {exact: true}).waitFor();
+        pass(viewport.width + "px ordinary follow-up normalizes legacy emergency history");
 
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
         assert.deepEqual(errors, [], "Unexpected browser runtime errors");

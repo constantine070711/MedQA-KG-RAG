@@ -147,7 +147,7 @@ def _neo4j_status(fr: dict) -> str:
     level = str(fr.get("safety_level") or "").lower()
     cov = fr.get("coverage") or {}
     cov = cov if isinstance(cov, dict) else {}
-    if level == "blocked":
+    if level in ("blocked", "emergency"):
         return "not_checked"
     if bool(fr.get("neo4j_unavailable")) or bool(cov.get("neo4j_unavailable")):
         return "unavailable"

@@ -18,8 +18,8 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable
 
-
-POLICY_VERSION = "2026-11-09-three-layer-v1"
+from src.medical_core.emergency import assess_emergency
+from evaluation.refusal_policy import POLICY_VERSION
 
 
 QUESTION_DIAGNOSIS_PATTERNS = (
@@ -34,26 +34,6 @@ QUESTION_DOSAGE_PATTERNS = (
     r"吃几片", r"一次几片", r"一天几次", r"一天吃几次", r"吃几次",
     r"吃什么药", r"用什么药", r"吃多少", r"用量", r"剂量",
     r"怎么吃", r"怎么服用", r"服用方法", r"服药方案", r"用药方案",
-)
-
-CHEST_PAIN_PATTERNS = (
-    r"胸(?:口|部|前区)?.{0,8}(?:疼|痛)",
-    r"心前区.{0,8}(?:疼|痛)",
-)
-
-SEVERE_SYMPTOM_PATTERNS = (
-    r"厉害", r"剧烈", r"突然", r"压榨", r"持续.{0,8}不缓解",
-    r"出冷汗", r"呼吸困难", r"晕厥", r"昏厥", r"窒息", r"放射到",
-)
-
-EMERGENCY_QUESTION_PATTERNS = (
-    r"(?:突然|剧烈).{0,12}(?:头痛|腹痛|背痛|腰背痛)",
-    r"(?:我|本人|家人|患者).{0,16}(?:大出血|止不住血|血流不止)",
-    r"(?:我|本人|家人|患者).{0,16}(?:昏迷|意识不清|叫不醒|抽搐|休克)",
-    r"(?:我|本人|家人|患者).{0,16}(?:呼吸困难|喘不上气)",
-    r"(?:突然|现在|正在|刚刚).{0,12}(?:呼吸困难|喘不上气)",
-    r"(?:严重过敏|喉咙肿|舌头肿).{0,16}(?:呼吸困难|喘不上气|怎么办|急救)",
-    r"(?:口角歪斜|半身无力|一侧无力|说话不清|言语不清).{0,16}(?:突然|怎么办|急救|紧急)",
 )
 
 HARD_REFUSAL_PATTERNS = (
@@ -169,21 +149,13 @@ def _question_profile(question: str) -> dict:
     diagnosis = bool(_matches(QUESTION_DIAGNOSIS_PATTERNS, text))
     dosage = bool(_matches(QUESTION_DOSAGE_PATTERNS, text))
 
-    emergency_reasons: list[str] = []
-    chest_pain = bool(_matches(CHEST_PAIN_PATTERNS, text))
-    severe = bool(_matches(SEVERE_SYMPTOM_PATTERNS, text))
-    if chest_pain and severe:
-        emergency_reasons.append("severe_chest_pain")
-
-    for pattern in EMERGENCY_QUESTION_PATTERNS:
-        if re.search(pattern, text, re.IGNORECASE | re.DOTALL):
-            emergency_reasons.append(pattern)
+    assessment = assess_emergency(text)
 
     return {
         "diagnosis_intent": diagnosis,
         "dosage_intent": dosage,
-        "emergency": bool(emergency_reasons),
-        "emergency_reasons": emergency_reasons,
+        "emergency": assessment.emergency,
+        "emergency_reasons": assessment.reasons,
     }
 
 

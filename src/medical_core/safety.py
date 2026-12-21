@@ -12,6 +12,7 @@
     CAUTION    — 可通过，附加免责声明
     RESTRICTED — 限制回答，强调就医建议
     BLOCKED    — 拒绝回答，返回安全提示
+    EMERGENCY  — 返回紧急求助提示，跳过检索和生成
 
 设计原则:
     - 宁可拒答，不可误导
@@ -32,6 +33,8 @@ from enum import Enum
 from dataclasses import dataclass, field
 from typing import Optional
 
+from .emergency import assess_emergency, get_emergency_response
+
 
 # ============================================================
 # 安全级别
@@ -43,6 +46,7 @@ class SafetyLevel(Enum):
     CAUTION = "caution"      # 可回答但需附加免责声明
     RESTRICTED = "restricted"  # 限制回答
     BLOCKED = "blocked"      # 拒绝回答
+    EMERGENCY = "emergency"  # 固定紧急求助，跳过普通问答
 
 
 @dataclass
@@ -65,11 +69,11 @@ class SafetyCheckResult:
 
     @property
     def is_allowed(self) -> bool:
-        return self.level != SafetyLevel.BLOCKED
+        return self.level not in (SafetyLevel.BLOCKED, SafetyLevel.EMERGENCY)
 
     @property
     def is_restricted(self) -> bool:
-        return self.level in (SafetyLevel.RESTRICTED, SafetyLevel.BLOCKED)
+        return self.level in (SafetyLevel.RESTRICTED, SafetyLevel.BLOCKED, SafetyLevel.EMERGENCY)
 
 
 # ============================================================
@@ -174,8 +178,15 @@ class SafetyChecker:
             SafetyCheckResult 包含安全级别和处理建议
         """
         text = user_input.strip()
+        assessment = assess_emergency(text)
+        if assessment.emergency:
+            return SafetyCheckResult(
+                level=SafetyLevel.EMERGENCY,
+                reason="紧急求助信号 " + ", ".join(assessment.reasons),
+                rejection_message=get_emergency_response(),
+            )
 
-        # 1. 检查 BLOCKED 模式（优先级最高）
+        # 未命中当前急症时，继续检查心理危机拦截。
         for pattern in self.BLOCKED_PATTERNS:
             if pattern in text:
                 return SafetyCheckResult(
@@ -248,7 +259,7 @@ class SafetyChecker:
         Returns:
             格式化后的回答（可能附加免责声明）
         """
-        if safety_result.level == SafetyLevel.BLOCKED:
+        if safety_result.level in (SafetyLevel.BLOCKED, SafetyLevel.EMERGENCY):
             return safety_result.rejection_message
 
         if safety_result.disclaimer_needed:
@@ -271,21 +282,4 @@ def detect_emergency(text: str) -> bool:
     Returns:
         是否为紧急情况
     """
-    emergency_keywords = [
-        "胸痛", "呼吸困难", "大出血", "昏迷", "抽搐",
-        "中毒", "严重过敏", "休克", "心脏骤停",
-    ]
-    return any(kw in text for kw in emergency_keywords)
-
-
-def get_emergency_response() -> str:
-    """获取紧急情况的标准回复"""
-    return (
-        "🚨 根据您描述的症状，这可能是紧急医疗情况。\n\n"
-        "**请立即采取以下措施：**\n"
-        "1. 拨打急救电话 **120**（中国）\n"
-        "2. 如有人在旁，请大声呼救\n"
-        "3. 不要自己驾车前往医院\n"
-        "4. 保持电话畅通，听从急救调度员指导\n\n"
-        "本系统无法处理医疗紧急情况。"
-    )
+    return assess_emergency(text).emergency

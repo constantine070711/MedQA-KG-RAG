@@ -163,8 +163,8 @@ def resolve_question(prompt: Any, example: Any = None) -> Optional[str]:
 def _memory_turn_is_eligible(entry: Any) -> Optional[tuple]:
     """判断一条历史轮是否可进入 Memory；合格则返回 (question, answer)，否则 None。
 
-    规则：status!=error、safety_level!=blocked、is_final_refusal!=True，
-    且 question/answer 均非空。refusal/blocked/error 一律不进入。
+    规则：排除 error、blocked、emergency 和 final refusal，
+    且 question/answer 均非空。固定求助提示不进入普通生成背景。
     """
     if not isinstance(entry, dict):
         return None
@@ -173,9 +173,11 @@ def _memory_turn_is_eligible(entry: Any) -> Optional[tuple]:
         return None
     if fr.get("status") == "error":
         return None
-    if str(fr.get("safety_level") or "").lower() == "blocked":
+    if str(fr.get("safety_level") or "").lower() in ("blocked", "emergency"):
         return None
     rd = fr.get("reliability_decision") or {}
+    if isinstance(rd, dict) and rd.get("reason_code") == "EMERGENCY_ESCALATION":
+        return None
     if isinstance(rd, dict) and rd.get("is_final_refusal"):
         return None
     q = str(entry.get("question") or "").strip()
@@ -256,9 +258,11 @@ def memory_used_hint(memory: Optional[str], response: Any) -> Optional[str]:
     r = _as_dict(response)
     if r.get("status") == "error":
         return None
-    if str(r.get("safety_level") or "").lower() == "blocked":
+    if str(r.get("safety_level") or "").lower() in ("blocked", "emergency"):
         return None
     rd = _as_dict(r.get("reliability_decision"))
+    if rd.get("reason_code") == "EMERGENCY_ESCALATION":
+        return None
     if rd.get("is_final_refusal"):
         return None
     return _MEMORY_USED_HINT

@@ -40,7 +40,7 @@ import {
   type SpeechVoiceOption,
 } from "@/hooks/use-speech";
 import { API_BASE, streamChat } from "@/lib/api";
-import { decisionLabel, safetyMeta, sourceLabels } from "@/lib/format";
+import { decisionLabel, isEmergencyResponse, safetyMeta, sourceLabels } from "@/lib/format";
 import type {
   ChatMessage,
   HistoryTurn,
@@ -97,7 +97,9 @@ function buildHistory(messages: ChatMessage[]): HistoryTurn[] {
     history.push({
       question: lastQuestion,
       answer: message.response.answer,
-      safety_level: message.response.safety_level,
+      safety_level: isEmergencyResponse(message.response)
+        ? "emergency"
+        : message.response.safety_level,
       is_final_refusal:
         message.response.reliability_decision?.is_final_refusal ?? false,
     });
@@ -759,26 +761,36 @@ function AssistantMessage({
   onSpeechVoiceChange,
   onToggleSpeech,
 }: AssistantMessageProps) {
-  const safety = safetyMeta(message.response?.safety_level);
-  const sources = sourceLabels(message.response);
+  const emergency = isEmergencyResponse(message.response) ||
+    (message.streaming && stage?.stage === "emergency");
+  const safety = safetyMeta(emergency ? "emergency" : message.response?.safety_level);
+  const sources = emergency ? [] : sourceLabels(message.response);
   const decision = message.response?.reliability_decision;
   const toolCount = message.tools?.length ?? 0;
 
   return (
     <article className="message-enter flex gap-3">
-      <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--primary-soft)] text-[var(--primary)]">
-        <Bot className="size-4" aria-hidden="true" />
+      <div className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full ${
+        emergency
+          ? "bg-[var(--danger-soft)] text-[var(--danger)]"
+          : "bg-[var(--primary-soft)] text-[var(--primary)]"
+      }`}>
+        {emergency ? (
+          <CircleAlert className="size-4" aria-hidden="true" />
+        ) : (
+          <Bot className="size-4" aria-hidden="true" />
+        )}
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-xs font-semibold text-[var(--ink)]">MedQA</p>
-          {message.response ? (
+          {message.response || emergency ? (
             <>
               <span
                 className={`rounded-full px-2 py-0.5 text-[9px] font-semibold ${
                   safety.tone === "safe"
                     ? "bg-[var(--evidence-soft)] text-[var(--evidence)]"
-                    : safety.tone === "blocked"
+                    : safety.tone === "blocked" || safety.tone === "emergency"
                       ? "bg-[var(--danger-soft)] text-[var(--danger)]"
                       : "bg-[var(--caution-soft)] text-[var(--caution)]"
                 }`}
@@ -786,7 +798,7 @@ function AssistantMessage({
                 {safety.label}
               </span>
               <span className="text-[10px] text-[var(--ink-faint)]">
-                {decisionLabel(decision)}
+                {emergency ? "请立即联系急救" : decisionLabel(decision)}
               </span>
             </>
           ) : null}
@@ -794,7 +806,12 @@ function AssistantMessage({
 
         {message.content ? (
           <div
+            role={emergency ? "alert" : undefined}
             className={`prose-medical mt-2 ${
+              emergency
+                ? "rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] p-3 text-[var(--danger)] "
+                : ""
+            }${
               message.streaming ? "stream-caret" : ""
             }`}
           >
@@ -802,6 +819,10 @@ function AssistantMessage({
               {message.content}
             </ReactMarkdown>
           </div>
+        ) : emergency ? (
+          <p role="alert" className="mt-3 rounded-xl bg-[var(--danger-soft)] p-3 text-sm font-semibold leading-6 text-[var(--danger)]">
+            请立即拨打 120（中国大陆），不要等待在线回答。
+          </p>
         ) : message.streaming && stage ? (
           <WorkflowStatus
             stage={stage.stage}
@@ -838,7 +859,7 @@ function AssistantMessage({
                 {source}
               </span>
             ))}
-            {toolCount > 0 ? (
+            {toolCount > 0 && !emergency ? (
               <span className="flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface-raised)] px-2 py-1 text-[9px] font-medium text-[var(--ink-soft)]">
                 <Wrench className="size-2.5" aria-hidden="true" />
                 {toolCount} 个工具
@@ -916,7 +937,7 @@ function AssistantMessage({
           </div>
         ) : null}
 
-        {isStreaming && message.streaming && message.content && stage ? (
+        {isStreaming && message.streaming && message.content && stage && !emergency ? (
           <p className="mt-3 flex items-center gap-1.5 text-[10px] text-[var(--ink-faint)]">
             <span className="size-1.5 rounded-full bg-[var(--primary)] status-pulse" />
             {stage.label}

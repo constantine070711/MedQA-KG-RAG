@@ -27,6 +27,11 @@ export const SAFETY_META = {
     description: "未生成实质医学内容",
     tone: "blocked",
   },
+  emergency: {
+    label: "紧急求助",
+    description: "请立即拨打 120（中国大陆），按急救调度员指示行动。",
+    tone: "emergency",
+  },
   unknown: {
     label: "待确认",
     description: "状态尚未生成",
@@ -40,6 +45,9 @@ export function safetyMeta(level?: string) {
 }
 
 export function decisionLabel(decision?: ReliabilityDecision) {
+  if (decision?.reason_code === "EMERGENCY_ESCALATION") {
+    return "请立即联系急救";
+  }
   switch (decision?.decision) {
     case "allow":
       return "允许回答";
@@ -52,7 +60,12 @@ export function decisionLabel(decision?: ReliabilityDecision) {
   }
 }
 
-export function asPercent(value?: number): string {
+export function isEmergencyResponse(response?: AgentResponse): boolean {
+  return response?.safety_level === "emergency" ||
+    response?.reliability_decision?.reason_code === "EMERGENCY_ESCALATION";
+}
+
+export function asPercent(value?: number | null): string {
   if (typeof value !== "number" || Number.isNaN(value)) {
     return "—";
   }

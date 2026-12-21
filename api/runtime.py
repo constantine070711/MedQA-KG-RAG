@@ -9,6 +9,7 @@ from collections.abc import AsyncIterator
 from typing import Any
 
 from app.ui_helpers import build_conversation_context
+from src.medical_core.emergency import assess_emergency, build_emergency_response
 from src.monitoring import log_run, new_request_id
 
 from api.schemas import ChatRequest, HistoryTurn
@@ -30,6 +31,13 @@ def sse_event(payload: dict[str, Any]) -> str:
 
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     return f"data: {data}\n\n"
+
+
+def _create_agent() -> Any:
+    """Load the normal generation stack outside the streaming event loop."""
+    from src.agent import MedQAAgent
+
+    return MedQAAgent(enforce_safe_generation_prompt=True)
 
 
 def history_to_entries(history: list[HistoryTurn]) -> list[dict[str, Any]]:
@@ -58,6 +66,13 @@ def _stage_event(node: str, update: dict[str, Any]) -> dict[str, Any]:
 
     if node == "safety_check":
         level = str(update.get("safety_level") or "unknown")
+        if level == "emergency":
+            return {
+                "type": "status",
+                "stage": "emergency",
+                "label": "请立即寻求紧急医疗帮助",
+                "detail": "已优先提供紧急求助提示，无需等待普通问答",
+            }
         if level == "blocked":
             detail = "检测到安全边界，正在准备安全响应"
         else:
@@ -98,6 +113,17 @@ def _tool_events_for_node(
 
     if node == "safety_check":
         level = str(update.get("safety_level") or "unknown")
+        if level == "emergency":
+            return [
+                {
+                    "type": "tool",
+                    "tool": "safety.emergency",
+                    "label": "紧急求助提示",
+                    "status": "completed",
+                    "summary": "检测到需要紧急求助的描述，已跳过检索与模型生成",
+                    "elapsed_ms": round(elapsed_ms, 1),
+                }
+            ]
         return [
             {
                 "type": "tool",
@@ -177,10 +203,6 @@ class AgentRuntime:
         chunk_delay: float = 0.006,
         heartbeat_seconds: float = 10.0,
     ) -> None:
-        if agent is None:
-            from src.agent import MedQAAgent
-
-            agent = MedQAAgent(enforce_safe_generation_prompt=True)
         self._agent = agent
         self._lock = asyncio.Lock()
         self._chunk_size = max(1, chunk_size)
@@ -192,43 +214,59 @@ class AgentRuntime:
 
         request_id = new_request_id()
         started = time.perf_counter()
-        context = build_conversation_context(history_to_entries(request.history))
-
-        yield sse_event(
-            {
-                "type": "status",
-                "stage": "queued",
-                "label": "请求已接收",
-                "detail": "正在检查安全边界",
-                "request_id": request_id,
-            }
-        )
-
+        context = None
         final_response: dict[str, Any] | None = None
         try:
-            async with self._lock:
-                async for update in self._agent.astream_state(
-                    request.question,
-                    conversation_context=context or None,
+            assessment = assess_emergency(
+                request.question,
+                prior_question=request.history[-1].question if request.history else None,
+            )
+            if assessment.emergency:
+                final_response = build_emergency_response(request.question, assessment)
+                update = {"safety_level": "emergency"}
+                stage = _stage_event("safety_check", update)
+                stage["request_id"] = request_id
+                yield sse_event(stage)
+                for event in _tool_events_for_node(
+                    "safety_check", update, (time.perf_counter() - started) * 1000.0
                 ):
-                    if not isinstance(update, dict) or not update:
-                        continue
-                    node = next(iter(update))
-                    node_update = update.get(node) or {}
-                    if not isinstance(node_update, dict):
-                        node_update = {}
-
-                    yield sse_event(_stage_event(node, node_update))
-                    elapsed_ms = (time.perf_counter() - started) * 1000.0
-                    for tool_event in _tool_events_for_node(
-                        node, node_update, elapsed_ms
+                    yield sse_event(event)
+            else:
+                context = build_conversation_context(history_to_entries(request.history))
+                yield sse_event(
+                    {
+                        "type": "status",
+                        "stage": "queued",
+                        "label": "请求已接收",
+                        "detail": "正在检查安全边界",
+                        "request_id": request_id,
+                    }
+                )
+                async with self._lock:
+                    if self._agent is None:
+                        self._agent = await asyncio.to_thread(_create_agent)
+                    async for update in self._agent.astream_state(
+                        request.question,
+                        conversation_context=context or None,
                     ):
-                        yield sse_event(tool_event)
+                        if not isinstance(update, dict) or not update:
+                            continue
+                        node = next(iter(update))
+                        node_update = update.get(node) or {}
+                        if not isinstance(node_update, dict):
+                            node_update = {}
 
-                    if node == "finalize":
-                        candidate = node_update.get("final_response")
-                        if isinstance(candidate, dict):
-                            final_response = candidate
+                        yield sse_event(_stage_event(node, node_update))
+                        elapsed_ms = (time.perf_counter() - started) * 1000.0
+                        for tool_event in _tool_events_for_node(
+                            node, node_update, elapsed_ms
+                        ):
+                            yield sse_event(tool_event)
+
+                        if node == "finalize":
+                            candidate = node_update.get("final_response")
+                            if isinstance(candidate, dict):
+                                final_response = candidate
 
             if final_response is None:
                 raise RuntimeError("Agent workflow finished without final_response")
@@ -241,7 +279,7 @@ class AgentRuntime:
                         "delta": answer[offset : offset + self._chunk_size],
                     }
                 )
-                if self._chunk_delay:
+                if self._chunk_delay and not assessment.emergency:
                     await asyncio.sleep(self._chunk_delay)
 
             elapsed_ms = (time.perf_counter() - started) * 1000.0

@@ -8,6 +8,7 @@ import {
   Database,
   FileText,
   Network,
+  PhoneCall,
   Quote,
   ShieldCheck,
   Wrench,
@@ -24,6 +25,7 @@ import {
   evidenceItems,
   evidenceKindLabel,
   extractTriples,
+  isEmergencyResponse,
   safetyMeta,
   sourceLabels,
 } from "@/lib/format";
@@ -73,6 +75,7 @@ export function EvidencePanel({
       response?.reliability_decision?.reliability_score,
   );
   const decision = response?.reliability_decision;
+  const emergency = isEmergencyResponse(response);
 
   return (
     <div
@@ -109,6 +112,32 @@ export function EvidencePanel({
 
       {!response ? (
         <EmptyEvidence />
+      ) : emergency ? (
+        <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-4">
+          <section
+            aria-label="紧急求助提示"
+            className="rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] p-4 text-[var(--danger)]"
+          >
+            <div className="flex items-center gap-2">
+              <PhoneCall className="size-5 shrink-0" aria-hidden="true" />
+              <h2 className="text-base font-semibold">紧急求助</h2>
+            </div>
+            <p className="mt-3 text-lg font-semibold leading-7">
+              请立即拨打 120（中国大陆）
+            </p>
+            <p className="mt-2 text-sm leading-6">
+              不要等待在线回答。请向急救调度员说明情况，并按其指示行动。
+            </p>
+          </section>
+          <p className="mt-4 text-sm leading-6 text-[var(--ink-soft)]">
+            {response.llm_generation_count === 0
+              ? "本次已直接显示紧急求助提示，无需等待资料检索或模型生成。"
+              : "紧急求助优先，请勿等待资料检索或继续在线问答。"}
+          </p>
+          <p className="mt-2 text-xs text-[var(--ink-faint)]">
+            {response.llm_generation_count ?? 0} 次模型生成
+          </p>
+        </div>
       ) : (
         <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
           <div className="border-b border-[var(--line)] p-4">

@@ -8,12 +8,13 @@
 
 图结构（7 节点）:
     START → safety_check ──conditional── BLOCKED → decide
+                                      ├ 急症 → finalize
                                       └ 正常 → neo4j_retrieve → build_prompt
                                         → generate → analyze → decide → finalize → END
 
 核心约束:
-    - 非 BLOCKED 恰 1 次 LLM generation（generate 节点 query_with_context）
-    - BLOCKED 0 次 LLM generation / 0 次 Neo4j 检索
+    - 常规路径最多 1 次 LLM generation（generate 节点 query_with_context）
+    - BLOCKED 与 EMERGENCY 均跳过 LLM generation / Neo4j 检索
     - 不新增 intent / query-rewrite / reflection / retry / judge LLM；不自动重检索
     - ReliabilityDecision 只复用 evaluation/reliability_decision.py，不重写 R1-R9
     - F6 cache 风险：generate 节点在 system_prompt 非 None 时临时禁用 generation 缓存
@@ -55,6 +56,7 @@ from scripts.run_graph_query import (
     _safety_dict,
 )
 from src.rag_engine import RAGEngine
+from src.medical_core.emergency import assess_emergency, build_emergency_response
 from src.retrieval_prompt import escape_prompt_text
 from src.neo4j_graph import Neo4jGraphRetriever
 from evaluation.metrics import (
@@ -87,7 +89,8 @@ class AgentState(TypedDict, total=False):
     # safety_check 节点
     safety_result: Any            # SafetyCheckResult（对象，功能消费）
     safety_check: dict            # 序列化 audit（level/reason/disclaimer_needed/is_restricted）
-    safety_level: str             # "safe"/"caution"/"restricted"/"blocked"
+    safety_level: str             # safe/caution/restricted/blocked/emergency
+    emergency_assessment: dict
     base_safety_prompt: Optional[str]
 
     # neo4j_retrieve 节点
@@ -127,8 +130,11 @@ class AgentState(TypedDict, total=False):
 # ============================================================
 
 def route_after_safety(state: AgentState) -> str:
-    """条件边路由：BLOCKED → decide；其余 → neo4j_retrieve。"""
-    return "blocked" if state.get("safety_level") == "blocked" else "continue"
+    """Skip retrieval for blocked and emergency questions."""
+    level = state.get("safety_level")
+    if level == "emergency":
+        return "emergency"
+    return "blocked" if level == "blocked" else "continue"
 
 
 # ============================================================
@@ -357,6 +363,7 @@ class MedQAAgent:
             "safety_check": _safety_dict(safety),
             "safety_level": getattr(safety.level, "value", str(safety.level)),
             "base_safety_prompt": _base_safety_prompt(safety),
+            "emergency_assessment": assess_emergency(state["question"]).to_dict(),
         }
 
     # ----------------------------------------------------------
@@ -404,7 +411,7 @@ class MedQAAgent:
 
     async def _generate(self, state: AgentState) -> dict:
         # 防御：BLOCKED 不应进入本节点（图已路由到 decide）；直接短路保证零 LLM
-        if state.get("safety_level") == "blocked":
+        if state.get("safety_level") in ("blocked", "emergency"):
             return {"lightrag_evidence": {}, "llm_response": "", "llm_generation_count": 0}
 
         engine = await self._get_engine()
@@ -516,6 +523,15 @@ class MedQAAgent:
 
     async def _finalize(self, state: AgentState) -> dict:
         question = state.get("question", "")
+        if state.get("safety_level") == "emergency":
+            response = build_emergency_response(question, assess_emergency(question))
+            return {
+                "final_response": response,
+                "reliability_decision": response["reliability_decision"],
+                "fused_context": response["fused_context"],
+                "coverage": response["coverage"],
+                "intent": response["intent"],
+            }
         decision = state.get("reliability_decision") or {}
         safety = state.get("safety_result")
         answer = state.get("llm_response") or ""
@@ -600,7 +616,7 @@ class MedQAAgent:
         b.add_conditional_edges(
             "safety_check",
             route_after_safety,
-            {"blocked": "decide", "continue": "neo4j_retrieve"},
+            {"blocked": "decide", "emergency": "finalize", "continue": "neo4j_retrieve"},
         )
         b.add_edge("neo4j_retrieve", "build_prompt")
         b.add_edge("build_prompt", "generate")

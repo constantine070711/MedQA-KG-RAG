@@ -3,6 +3,7 @@ export type SafetyLevel =
   | "caution"
   | "restricted"
   | "blocked"
+  | "emergency"
   | "unknown";
 
 export type RetrievalMode = "naive" | "local" | "global" | "hybrid" | "mix";
@@ -28,13 +29,13 @@ export interface FusedContext {
 export interface ReliabilityDecision {
   decision?: string;
   is_final_refusal?: boolean;
-  confidence?: number;
-  reliability_score?: number;
+  confidence?: number | null;
+  reliability_score?: number | null;
   reason_code?: string;
   reason?: string;
   triggered_rules?: string[];
-  uncertainty_level?: string;
-  citation_quality?: number;
+  uncertainty_level?: string | null;
+  citation_quality?: number | null;
 }
 
 export interface CitationItem {
