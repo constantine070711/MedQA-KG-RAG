@@ -1,0 +1,278 @@
+#!/usr/bin/env node
+"use strict";
+
+/**
+ * Browser smoke checks against a running local MedQA production server.
+ *
+ * Usage
+ *   node scripts/test_web_smoke.cjs --base-url http://127.0.0.1:3000
+ *
+ * Install Playwright separately or expose it with NODE_PATH. All API responses
+ * are synthetic fixtures. External requests are blocked. No model, real OCR,
+ * microphone, screenshots, or saved user data are used by these checks.
+ */
+
+const assert = require("node:assert/strict");
+
+function readBaseUrl() {
+  const args = process.argv.slice(2);
+  if (args.length !== 0 && (args.length !== 2 || args[0] !== "--base-url")) {
+    throw new Error("Expected --base-url followed by a local HTTP URL.");
+  }
+  const index = args.indexOf("--base-url");
+  const value = index >= 0
+    ? args[index + 1]
+    : process.env.MEDQA_SMOKE_BASE_URL || "http://127.0.0.1:3000";
+  const url = new URL(value);
+  if (!(["http:", "https:"].includes(url.protocol) &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))) {
+    throw new Error("Smoke checks require a localhost HTTP server.");
+  }
+  if (url.username || url.password || url.search || url.hash || url.pathname !== "/") {
+    throw new Error("Use a local origin without credentials, query, or path.");
+  }
+  return url;
+}
+
+const ANSWER = "合成页面验证回答，仅用于界面回归。\n\n- 合成要点甲\n- 合成要点乙";
+const EDITED_OCR = "合成识别文字，仅用于页面校对流程";
+const QUESTION = "合成后续问题，仅用于页面回归";
+
+function syntheticResponse(question) {
+  return {
+    question,
+    answer: ANSWER,
+    safety_level: "safe",
+    mentions: ["合成实体甲"],
+    llm_generation_count: 1,
+    reliability_decision: {
+      decision: "allow",
+      is_final_refusal: false,
+      reason: "合成验证数据，不代表医学判断",
+    },
+    citations: {
+      citation_present: true,
+      reference_items: [{
+        entity_name: "合成引用条目",
+        raw_text: "合成资料文字，仅用于界面回归",
+        source_file: "synthetic-ui-smoke.md",
+      }],
+      grounded_ratio: 1,
+      total_references: 1,
+    },
+    fused_context: {
+      evidence_sources: { lightrag_vector: 1, neo4j_graph: 1 },
+      evidence: [
+        {
+          kind: "lightrag_chunk",
+          name: "合成文档证据",
+          payload: {content: "合成原文内容，仅用于界面回归"},
+          sources: ["synthetic-ui-smoke.md"],
+        },
+        {
+          kind: "neo4j_triple",
+          name: "合成图谱关系",
+          payload: {
+            source: "合成实体甲",
+            relation_type: "RELATED_TO",
+            target: "合成实体乙",
+          },
+          sources: ["synthetic-ui-smoke.md"],
+        },
+      ],
+    },
+    errors: [],
+  };
+}
+
+function streamBody(question) {
+  const events = [
+    {type: "status", stage: "generate", label: "合成工作流处理中"},
+    {
+      type: "tool",
+      tool: "synthetic.retrieve",
+      label: "合成检索工具",
+      status: "completed",
+      summary: "合成文档 1 条",
+      elapsed_ms: 1,
+    },
+    {type: "answer_delta", delta: ANSWER},
+    {
+      type: "final",
+      request_id: "synthetic-ui-smoke",
+      elapsed_ms: 1,
+      response: syntheticResponse(question),
+    },
+  ];
+  return events.map((event) => "data: " + JSON.stringify(event) + "\n\n").join("");
+}
+
+async function main() {
+  const base = readBaseUrl();
+  let playwright;
+  try {
+    playwright = require("playwright");
+  } catch (error) {
+    throw new Error("Playwright is required. Expose an installed package with NODE_PATH.", {cause: error});
+  }
+  const browser = await playwright.chromium.launch({
+    headless: true,
+    ...(process.env.MEDQA_SMOKE_BROWSER_CHANNEL
+      ? {channel: process.env.MEDQA_SMOKE_BROWSER_CHANNEL}
+      : {}),
+  });
+  let checks = 0;
+  const pass = (name) => {
+    checks += 1;
+    console.log("PASS " + name);
+  };
+  try {
+    for (const viewport of [
+      {width: 1440, height: 1000},
+      {width: 390, height: 844},
+      {width: 320, height: 740},
+    ]) {
+      const context = await browser.newContext({viewport, serviceWorkers: "block"});
+      const page = await context.newPage();
+      page.setDefaultTimeout(10000);
+      const errors = [];
+      const calls = [];
+      const unexpectedApi = [];
+      let failNextChat = false;
+      page.on("pageerror", (error) => errors.push(error.message));
+      await context.route("**/*", async (route) => {
+        const request = route.request();
+        const url = new URL(request.url());
+        const headers = {
+          "access-control-allow-origin": base.origin,
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "access-control-allow-headers": "content-type,accept",
+        };
+        if (url.pathname.startsWith("/api/")) {
+          if (request.method() === "OPTIONS") {
+            await route.fulfill({status: 204, headers});
+            return;
+          }
+          if (url.pathname === "/api/health") {
+            await route.fulfill({status: 200, headers, json: {status: "synthetic-smoke"}});
+            return;
+          }
+          if (url.pathname === "/api/tools/execute") {
+            const body = request.postDataJSON();
+            assert.equal(body.tool, "list_supported_entities");
+            await route.fulfill({
+              status: 200, headers,
+              json: {data: {entities: [{name: "合成实体甲", entity_type: "concept"}]}},
+            });
+            return;
+          }
+          if (url.pathname === "/api/chat/stream") {
+            const body = request.postDataJSON();
+            calls.push(body);
+            if (failNextChat) {
+              failNextChat = false;
+              await route.fulfill({status: 503, headers, json: {detail: "synthetic failure"}});
+            } else {
+              await route.fulfill({
+                status: 200,
+                headers: {...headers, "content-type": "text/event-stream; charset=utf-8"},
+                body: streamBody(body.question),
+              });
+            }
+            return;
+          }
+          unexpectedApi.push(url.pathname);
+          await route.abort("blockedbyclient");
+          return;
+        }
+        if (url.origin === base.origin) {
+          await route.continue();
+        } else {
+          await route.abort("blockedbyclient");
+        }
+      });
+      try {
+        await page.goto(base.href, {waitUntil: "networkidle"});
+        await page.getByRole("heading", {name: "输入一个医疗知识问题", exact: true}).waitFor();
+        await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).waitFor();
+        if (viewport.width >= 640) {
+          await page.getByText("服务就绪", {exact: true}).waitFor();
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+        pass(viewport.width + "px homepage and horizontal layout");
+
+        await page.locator("main > section").getByRole("button", {
+          name: /2型糖尿病有哪些常见症状/,
+        }).click();
+        await page.getByText("合成页面验证回答，仅用于界面回归。", {exact: true}).waitFor();
+        await page.getByText("合成要点甲", {exact: true}).waitFor();
+        assert.equal(calls[0].question, "2型糖尿病有哪些常见症状？");
+        assert.equal(calls[0].mode, "mix");
+        assert.deepEqual(calls[0].history, []);
+        pass(viewport.width + "px example question and synthetic SSE answer");
+
+        if (viewport.width < 1280) {
+          await page.getByRole("button", {name: "打开证据检查器", exact: true}).click();
+        }
+        const visibleTab = (name) => page.getByRole("tab", {name, exact: true});
+        await page.getByText("合成文档证据", {exact: true}).filter({visible: true}).waitFor();
+        await page.getByText("合成检索工具", {exact: true}).filter({visible: true}).waitFor();
+        await visibleTab("图谱").click();
+        await page.getByRole("img", {name: "Neo4j 知识图谱证据关系图", exact: true}).waitFor();
+        await visibleTab("引用").click();
+        await page.getByText("synthetic-ui-smoke.md", {exact: true}).filter({visible: true}).waitFor();
+        if (viewport.width < 1280) {
+          await page.getByRole("button", {name: "关闭证据检查器", exact: true}).last().click();
+        }
+        pass(viewport.width + "px evidence, graph, citations, and tool trace");
+
+        await page.getByRole("button", {name: "识别药盒或化验单图片", exact: true}).click();
+        const dialog = page.getByRole("dialog", {name: "药盒 / 报告文字识别", exact: true});
+        await dialog.waitFor();
+        await dialog.getByRole("radio", {name: "本地识别", exact: true}).click();
+        await dialog.getByText("本地识别不会上传图片，适合清晰截图", {exact: true}).waitFor();
+        await dialog.getByRole("textbox", {name: "识别文字", exact: true}).fill(EDITED_OCR);
+        await dialog.getByRole("button", {name: "放入问题输入框", exact: true}).click();
+        assert.equal(await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).inputValue(), EDITED_OCR);
+        pass(viewport.width + "px OCR dialog, local-mode notice, and editable text transfer");
+
+        await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).fill(QUESTION);
+        await page.getByRole("button", {name: "发送问题", exact: true}).click();
+        await page.waitForFunction(() => document.querySelectorAll(".prose-medical").length === 2);
+        await page.waitForFunction(() => !document.querySelector(".stream-caret"));
+        assert.equal(calls[1].question, QUESTION);
+        assert.equal(calls[1].history.length, 1);
+        assert.equal(calls[1].history[0].answer, ANSWER);
+        pass(viewport.width + "px submitted follow-up retains synthetic history");
+
+        await page.getByRole("button", {name: "新建会话", exact: true}).click();
+        await page.getByRole("heading", {name: "输入一个医疗知识问题", exact: true}).waitFor();
+        failNextChat = true;
+        await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).fill("合成失败场景");
+        await page.getByRole("button", {name: "发送问题", exact: true}).click();
+        await page.getByRole("alert").filter({hasText: "本次请求暂时无法完成"}).waitFor();
+        await page.getByRole("button", {name: "新建会话", exact: true}).click();
+        await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).fill("合成恢复场景");
+        await page.getByRole("button", {name: "发送问题", exact: true}).click();
+        await page.getByText("合成页面验证回答，仅用于界面回归。", {exact: true}).waitFor();
+        assert.deepEqual(calls.at(-1).history, []);
+        pass(viewport.width + "px API failure feedback and recovery after reset");
+
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+        assert.deepEqual(errors, [], "Unexpected browser runtime errors");
+        assert.deepEqual(unexpectedApi, [], "Unmocked API endpoint requested");
+        pass(viewport.width + "px no runtime errors or unexpected API calls");
+      } finally {
+        await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  console.log("Completed " + checks + " browser smoke checks using synthetic API fixtures.");
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
