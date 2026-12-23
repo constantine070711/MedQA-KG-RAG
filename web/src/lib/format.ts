@@ -8,8 +8,8 @@ import type {
 
 export const SAFETY_META = {
   safe: {
-    label: "安全",
-    description: "常规医学知识",
+    label: "一般知识",
+    description: "输入按一般知识处理，回答及个人适用范围仍需核对。",
     tone: "safe",
   },
   caution: {
@@ -50,13 +50,13 @@ export function decisionLabel(decision?: ReliabilityDecision) {
   }
   switch (decision?.decision) {
     case "allow":
-      return "允许回答";
+      return "已返回知识说明";
     case "revise":
-      return "附安全提示回答";
+      return "请留意回答限制";
     case "refuse":
-      return "拒绝实质回答";
+      return "未提供确定结论";
     default:
-      return "等待可靠性判断";
+      return "处理状态未确认";
   }
 }
 

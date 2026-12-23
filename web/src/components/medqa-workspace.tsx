@@ -31,6 +31,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import { EvidencePanel } from "@/components/evidence-panel";
+import { AnswerNotice } from "@/components/answer-notice";
 import { ImageOcrDialog } from "@/components/image-ocr-dialog";
 import { RetrievalModeControl } from "@/components/retrieval-mode-control";
 import { WorkflowStatus } from "@/components/workflow-status";
@@ -40,7 +41,8 @@ import {
   type SpeechVoiceOption,
 } from "@/hooks/use-speech";
 import { API_BASE, streamChat } from "@/lib/api";
-import { decisionLabel, isEmergencyResponse, safetyMeta, sourceLabels } from "@/lib/format";
+import { isEmergencyResponse, sourceLabels } from "@/lib/format";
+import { answerGuidance } from "@/lib/answer-trust";
 import type {
   ChatMessage,
   HistoryTurn,
@@ -779,9 +781,8 @@ function AssistantMessage({
 }: AssistantMessageProps) {
   const emergency = isEmergencyResponse(message.response) ||
     (message.streaming && stage?.stage === "emergency");
-  const safety = safetyMeta(emergency ? "emergency" : message.response?.safety_level);
+  const guidance = answerGuidance(message.response);
   const sources = emergency ? [] : sourceLabels(message.response);
-  const decision = message.response?.reliability_decision;
   const toolCount = message.tools?.length ?? 0;
 
   return (
@@ -804,18 +805,16 @@ function AssistantMessage({
             <>
               <span
                 className={`rounded-full px-2 py-0.5 text-[9px] font-semibold ${
-                  safety.tone === "safe"
-                    ? "bg-[var(--evidence-soft)] text-[var(--evidence)]"
-                    : safety.tone === "blocked" || safety.tone === "emergency"
+                  emergency || guidance.kind === "boundary" || guidance.kind === "error"
                       ? "bg-[var(--danger-soft)] text-[var(--danger)]"
-                      : "bg-[var(--caution-soft)] text-[var(--caution)]"
+                      : guidance.kind === "general"
+                        ? "bg-[var(--surface-muted)] text-[var(--ink-soft)]"
+                        : "bg-[var(--caution-soft)] text-[var(--caution)]"
                 }`}
               >
-                {safety.label}
+                {emergency ? "紧急求助" : guidance.title}
               </span>
-              <span className="text-[10px] text-[var(--ink-faint)]">
-                {emergency ? "请立即联系急救" : decisionLabel(decision)}
-              </span>
+              {emergency ? <span className="text-[10px] text-[var(--danger)]">请立即联系急救</span> : null}
             </>
           ) : null}
         </div>
@@ -858,6 +857,10 @@ function AssistantMessage({
             />
             <span>{message.error}</span>
           </div>
+        ) : null}
+
+        {message.response && !message.streaming ? (
+          <AnswerNotice response={message.response} />
         ) : null}
 
         {message.response && !message.streaming ? (

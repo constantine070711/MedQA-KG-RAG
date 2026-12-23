@@ -10,6 +10,8 @@
   shared safety rules, synthetic regressions, and verification limits.
 - [v3 retrieval and answer evidence](v3-retrieval-evidence.md) records request
   modes, per-answer evidence selection, and browser regression results.
+- [v3 answer reference explanations](v3-answer-reference.md) records evidence
+  availability, personal applicability, internal score meanings, and UI checks.
 - [README](../README.md): project overview, setup, runtime commands, and
   evaluation summary.
 - [Architecture](../ARCHITECTURE.md): inherited v1 core plus v2 presentation and

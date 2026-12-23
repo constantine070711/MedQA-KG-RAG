@@ -3,21 +3,18 @@
 import { useState } from "react";
 import {
   BookOpen,
-  CheckCircle2,
   CircleAlert,
   Database,
   FileText,
   Network,
   PhoneCall,
   Quote,
-  ShieldCheck,
   Wrench,
   X,
 } from "lucide-react";
 
 import { EvidenceGraph } from "@/components/evidence-graph";
 import {
-  asPercent,
   citationItems,
   decisionLabel,
   evidenceCounts,
@@ -26,9 +23,9 @@ import {
   evidenceKindLabel,
   extractTriples,
   isEmergencyResponse,
-  safetyMeta,
   sourceLabels,
 } from "@/lib/format";
+import { answerGuidance, citationSummary, evidenceSummary } from "@/lib/answer-trust";
 import type { AgentResponse, ToolTrace } from "@/lib/types";
 
 type EvidenceTab = "evidence" | "graph" | "citations";
@@ -50,7 +47,7 @@ function EmptyEvidence() {
         回答后在这里核查依据
       </p>
       <p className="mt-1 max-w-56 text-xs leading-5 text-[var(--ink-soft)]">
-        系统会展示检索来源、图谱关系、可靠性判断与引用追溯结果。
+        查看本次返回的资料、引用和适用限制，核对具体内容。
       </p>
     </div>
   );
@@ -63,17 +60,14 @@ export function EvidencePanel({
   onClose,
 }: EvidencePanelProps) {
   const [tab, setTab] = useState<EvidenceTab>("evidence");
-  const safety = safetyMeta(response?.safety_level);
   const counts = evidenceCounts(response?.fused_context);
   const triples = extractTriples(response);
   const items = evidenceItems(response);
   const citations = citationItems(response);
   const sources = sourceLabels(response);
-  const grounded = asPercent(response?.citations?.grounded_ratio);
-  const confidence = asPercent(
-    response?.reliability_decision?.confidence ??
-      response?.reliability_decision?.reliability_score,
-  );
+  const guidance = answerGuidance(response);
+  const materials = evidenceSummary(response);
+  const references = citationSummary(response);
   const decision = response?.reliability_decision;
   const emergency = isEmergencyResponse(response);
 
@@ -90,12 +84,12 @@ export function EvidencePanel({
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--line)] px-4">
         <div className="flex items-center gap-2.5">
           <span className="flex size-8 items-center justify-center rounded-lg bg-[var(--evidence-soft)] text-[var(--evidence)]">
-            <ShieldCheck className="size-4" aria-hidden="true" />
+            <BookOpen className="size-4" aria-hidden="true" />
           </span>
           <div>
             <p className="text-sm font-semibold">证据检查器</p>
             <p className="text-[11px] text-[var(--ink-faint)]">
-              安全、工具、来源与图谱
+              资料、适用范围与处理记录
             </p>
           </div>
         </div>
@@ -152,60 +146,42 @@ export function EvidencePanel({
       ) : (
         <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
           <div className="border-b border-[var(--line)] p-4">
-            <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-lg bg-[var(--surface-muted)] px-3 py-2.5">
-                <p className="text-[10px] uppercase tracking-normal text-[var(--ink-faint)]">
-                  安全等级
-                </p>
-                <p className="mt-1 text-sm font-semibold">{safety.label}</p>
+            <section aria-label="本次资料情况" className="rounded-xl border border-[var(--line)] bg-[var(--surface-muted)] p-3">
+              <div className="flex items-center gap-2">
+                <BookOpen className="size-4 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+                <h2 className="text-sm font-semibold">{materials.title}</h2>
               </div>
-              <div className="rounded-lg bg-[var(--surface-muted)] px-3 py-2.5">
-                <p className="text-[10px] text-[var(--ink-faint)]">可靠性</p>
-                <p className="mt-1 text-sm font-semibold">{confidence}</p>
-              </div>
-              <div className="rounded-lg bg-[var(--surface-muted)] px-3 py-2.5">
-                <p className="text-[10px] text-[var(--ink-faint)]">引用追溯</p>
-                <p className="mt-1 text-sm font-semibold">{grounded}</p>
-              </div>
-            </div>
-
-            <div className="mt-3 rounded-lg border border-[var(--line)] px-3 py-2.5">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-2">
-                  <CheckCircle2
-                    className="size-4 shrink-0 text-[var(--evidence)]"
-                    aria-hidden="true"
-                  />
-                  <p className="truncate text-xs font-semibold">
-                    {decisionLabel(decision)}
-                  </p>
-                </div>
-                <span className="shrink-0 text-[10px] text-[var(--ink-faint)]">
-                  {response.llm_generation_count ?? 0} 次生成
-                </span>
-              </div>
-              {decision?.reason ? (
-                <p className="mt-1.5 line-clamp-2 text-[11px] leading-5 text-[var(--ink-soft)]">
-                  {decision.reason}
+              <p className="mt-2 text-xs leading-6 text-[var(--ink-soft)]">{materials.detail}</p>
+              {materials.documents + materials.graphItems + materials.otherItems > 0 ? (
+                <p aria-label="返回资料条目数" className="mt-2 text-xs leading-6 text-[var(--ink-soft)]">
+                  {materials.documents} 段文档原文 · {materials.graphItems} 条图谱记录 · {materials.otherItems} 条其他知识记录
                 </p>
               ) : null}
+              <p className="mt-2 text-xs leading-6 text-[var(--ink)]">{materials.limitation}</p>
+            </section>
+
+            <section aria-label="个人适用范围" className="mt-3 rounded-xl border border-[var(--line)] p-3">
+              <div className="flex items-start gap-2">
+                <CircleAlert className="mt-0.5 size-4 shrink-0 text-[var(--caution)]" aria-hidden="true" />
+                <h2 className="text-sm font-semibold">{guidance.title}</h2>
+              </div>
+              <p className="mt-2 text-xs leading-6 text-[var(--ink-soft)]">{guidance.detail}</p>
+              <p className="mt-2 text-xs leading-6">{guidance.nextStep}</p>
+            </section>
+
+            <div aria-label="引用情况" className="mt-3 text-xs leading-6 text-[var(--ink-soft)]">
+              <p>{references.state === "available" ? "本次列出 " + references.count + " 条引用" : references.state === "empty" ? "本次未列出引用条目" : "本次引用情况未确认"}</p>
+              <p>{references.detail}</p>
             </div>
 
-            {safety.tone !== "safe" ? (
-              <div
-                className={`mt-3 flex items-start gap-2 rounded-lg px-3 py-2.5 text-xs leading-5 ${
-                  safety.tone === "blocked"
-                    ? "bg-[var(--danger-soft)] text-[var(--danger)]"
-                    : "bg-[var(--caution-soft)] text-[var(--caution)]"
-                }`}
-              >
-                <CircleAlert
-                  className="mt-0.5 size-4 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{safety.description}</span>
-              </div>
-            ) : null}
+            <details className="mt-3 rounded-lg border border-[var(--line)] px-3 py-2 text-xs leading-6">
+              <summary className="font-medium text-[var(--ink-soft)]">查看处理记录</summary>
+              <p className="mt-2">{decisionLabel(decision)}</p>
+              {decision?.reason_code ? <p className="mt-1 break-words text-[var(--ink-soft)]">处理代码 {decision.reason_code}</p> : null}
+              <p className="mt-2 text-[var(--ink-soft)]">
+                规则分数用于内部处理，未校准为医学答案的正确概率。来源匹配也不能确认原文支持某项结论。
+              </p>
+            </details>
 
             <div className="mt-3 flex flex-wrap gap-1.5">
               {sources.length > 0 ? (
@@ -383,6 +359,7 @@ export function EvidencePanel({
 
             {tab === "citations" ? (
               <div className="space-y-2.5">
+                <p className="text-xs leading-6 text-[var(--ink-soft)]">{references.detail}</p>
                 {citations.length > 0 ? (
                   citations.map((citation, index) => (
                     <article
@@ -417,17 +394,19 @@ export function EvidencePanel({
                   ))
                 ) : (
                   <div className="rounded-xl border border-dashed border-[var(--line-strong)] px-4 py-8 text-center text-xs text-[var(--ink-soft)]">
-                    当前回答没有生成可展示的引用条目。
+                    {references.state === "empty"
+                      ? "本次未列出引用条目。"
+                      : "引用情况尚未确认，请稍后重试或核对相关原文。"}
                   </div>
                 )}
               </div>
             ) : null}
 
-            <div className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)] p-3">
-              <div className="flex items-center gap-2 text-xs font-semibold">
+            <details className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)] p-3">
+              <summary className="text-xs font-semibold">
                 <Database className="size-4 text-[var(--primary)]" aria-hidden="true" />
-                检索覆盖
-              </div>
+                检索返回条目
+              </summary>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                 <div>
                   <p className="text-base font-semibold">{counts.vector}</p>
@@ -435,14 +414,17 @@ export function EvidencePanel({
                 </div>
                 <div>
                   <p className="text-base font-semibold">{counts.entities}</p>
-                  <p className="text-[10px] text-[var(--ink-faint)]">图证据</p>
+                  <p className="text-[10px] text-[var(--ink-faint)]">实体与关系</p>
                 </div>
                 <div>
                   <p className="text-base font-semibold">{counts.graph}</p>
                   <p className="text-[10px] text-[var(--ink-faint)]">图谱命中</p>
                 </div>
               </div>
-            </div>
+              <p className="mt-3 text-xs leading-6 text-[var(--ink-soft)]">
+                上述数量来自检索统计，不能据此判断资料完整、结论正确或是否适用于个人。
+              </p>
+            </details>
           </div>
         </div>
       )}

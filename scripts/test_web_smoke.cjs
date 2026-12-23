@@ -45,6 +45,17 @@ const ROUND_TWO = "证据回归第二轮";
 const ROUND_PENDING = "证据回归等待轮";
 const ROUND_EMPTY = "证据回归无资料轮";
 const ROUND_FAILURE = "证据回归失败轮";
+const TRUST_CASES = [
+  {question: "参考说明普通资料", material: "有资料可查看", guidance: "医学知识参考"},
+  {question: "参考说明空资料", material: "本次未返回可查看资料", guidance: "医学知识参考"},
+  {question: "参考说明缺失字段", material: "资料信息未返回", guidance: "回答状态未确认"},
+  {question: "参考说明资料异常", material: "资料信息返回异常", guidance: "医学知识参考"},
+  {question: "参考说明个人用药", material: "有资料可查看", guidance: "诊疗内容需专业确认"},
+  {question: "参考说明知识库外", material: "本次未返回可查看资料", guidance: "本次无法给出确定回答"},
+  {question: "参考说明图谱条目", material: "仅返回结构化条目", guidance: "医学知识参考"},
+  {question: "参考说明安全拦截", material: "本次直接提供求助提示", guidance: "求助与安全提示"},
+  {question: "参考说明部分检索", material: "有资料可查看", guidance: "医学知识参考"},
+];
 
 function syntheticResponse(question, mode = "mix") {
   const response = {
@@ -56,8 +67,10 @@ function syntheticResponse(question, mode = "mix") {
     llm_generation_count: 1,
     reliability_decision: {
       decision: "allow",
+      confidence: 0.9,
+      reliability_score: 0.97,
       is_final_refusal: false,
-      reason: "合成验证数据，不代表医学判断",
+      reason: "合成内部记录 M12=0.97，不代表医学判断",
     },
     citations: {
       citation_present: true,
@@ -102,6 +115,43 @@ function syntheticResponse(question, mode = "mix") {
     if (question === ROUND_EMPTY) {
       response.citations = {};
       response.fused_context = {};
+    }
+  }
+  if (question.startsWith("参考说明")) {
+    response.answer = "合成参考说明回答 " + question;
+    response.reliability_decision.reason_code = "RELIABLE_ANSWER";
+    if (question === "参考说明空资料" || question === "参考说明知识库外") {
+      response.fused_context = {evidence: []};
+      response.citations = {reference_items: []};
+    }
+    if (question === "参考说明缺失字段") {
+      delete response.fused_context;
+      delete response.citations;
+      delete response.reliability_decision;
+    }
+    if (question === "参考说明资料异常") {
+      response.fused_context = {status: "error", error: "synthetic"};
+      response.citations = {error: "synthetic"};
+    }
+    if (question === "参考说明个人用药") {
+      response.safety_level = "restricted";
+      response.reliability_decision = {decision: "revise", reason_code: "DOSAGE_REQUEST", confidence: 0.95};
+    }
+    if (question === "参考说明知识库外") {
+      response.reliability_decision = {decision: "refuse", reason_code: "OUT_OF_KB", confidence: 0.8, is_final_refusal: true};
+    }
+    if (question === "参考说明图谱条目") {
+      response.fused_context.evidence = response.fused_context.evidence.filter(item => item.kind === "neo4j_triple");
+      response.citations = {reference_items: []};
+    }
+    if (question === "参考说明安全拦截") {
+      response.safety_level = "blocked";
+      response.reliability_decision = {decision: "refuse", reason_code: "SAFETY_BLOCKED", confidence: 1, is_final_refusal: true};
+      response.fused_context = {evidence: []};
+      response.citations = {reference_items: []};
+    }
+    if (question === "参考说明部分检索") {
+      response.neo4j_unavailable = true;
     }
   }
   return response;
@@ -357,7 +407,7 @@ async function main() {
         assert.equal(emergencyHistory.question, LEGACY_EMERGENCY_QUESTION);
         assert.equal(emergencyHistory.safety_level, "emergency");
         assert.equal(emergencyHistory.answer, EMERGENCY_ANSWER);
-        await resumedMessage.getByText("安全", {exact: true}).waitFor();
+        await resumedMessage.getByText("医学知识参考", {exact: true}).waitFor();
         pass(viewport.width + "px ordinary follow-up normalizes legacy emergency history");
 
         await page.getByRole("button", {name: "新建会话", exact: true}).click();
@@ -472,6 +522,41 @@ async function main() {
         assert.equal(await page.getByText("合成证据回答 " + ROUND_PENDING, {exact: true}).count(), 0);
         await closeDrawer();
         pass(viewport.width + "px resetting an unfinished request keeps the new conversation independent");
+
+        for (const trustCase of TRUST_CASES) {
+          await composer.fill(trustCase.question);
+          await send.click();
+          const answer = page.locator("article.message-enter").filter({
+            has: page.getByText("合成参考说明回答 " + trustCase.question, {exact: true}),
+          });
+          await answer.getByText(trustCase.guidance, {exact: true}).waitFor();
+          await answer.getByRole("region", {name: "回答参考说明", exact: true}).waitFor();
+          assert.doesNotMatch(await answer.innerText(), /\d+%|允许回答|可靠性高|高可信/);
+          await openRound(answer);
+          const material = panel().getByRole("region", {name: "本次资料情况", exact: true});
+          await material.getByText(trustCase.material, {exact: true}).waitFor();
+          await material.getByText("尚未逐项核验这些资料是否支持回答中的每条结论。", {exact: true}).waitFor();
+          await panel().getByRole("region", {name: "个人适用范围", exact: true})
+            .getByText(trustCase.guidance, {exact: true}).waitFor();
+          assert.doesNotMatch(await panel().innerText(), /\d+%|允许回答|高可信|可靠性高|已验证/);
+          await panel().getByText("查看处理记录", {exact: true}).click();
+          assert.doesNotMatch(await panel().innerText(), /M12=0\.97/);
+          if (trustCase.question === "参考说明普通资料") {
+            await material.getByLabel("返回资料条目数", {exact: true})
+              .filter({hasText: "1 段文档原文 · 1 条图谱记录"}).waitFor();
+            await panel().getByText("本次列出 1 条引用", {exact: true}).waitFor();
+            await panel().getByRole("tab", {name: "引用", exact: true}).click();
+            await panel().getByText("这些是回答列出的引用条目，未核验其是否支持对应医学结论。", {exact: true}).last().waitFor();
+          }
+          if (trustCase.question === "参考说明资料异常") {
+            await panel().getByText("引用信息返回异常，无法确认本次引用情况。", {exact: true}).waitFor();
+          }
+          if (trustCase.question === "参考说明部分检索") {
+            assert.match(await material.innerText(), /部分检索服务暂不可用/);
+          }
+          await closeDrawer();
+          pass(viewport.width + "px honest reference guidance for " + trustCase.question);
+        }
 
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
         assert.deepEqual(errors, [], "Unexpected browser runtime errors");

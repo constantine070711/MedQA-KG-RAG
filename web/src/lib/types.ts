@@ -18,6 +18,7 @@ export interface EvidenceItem {
 
 export interface FusedContext {
   status?: string;
+  error?: string;
   evidence?: EvidenceItem[];
   evidence_sources?: Record<string, number | Record<string, number>>;
   coverage?: {
@@ -46,6 +47,7 @@ export interface CitationItem {
 }
 
 export interface CitationAnalysis {
+  error?: string;
   citation_present?: boolean;
   reference_items?: CitationItem[];
   grounded_entities?: string[];
