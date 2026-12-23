@@ -257,7 +257,8 @@ async function main() {
             await route.fulfill({status: 204, headers});
             return;
           }
-          if (url.pathname === "/api/health") {
+          if (url.pathname === "/api/topics") return route.fulfill({headers, json:{schema_version:"1.0",topics:[],relations:[]}});
+      if (url.pathname === "/api/health") {
             await route.fulfill({status: 200, headers, json: {status: "synthetic-smoke"}});
             return;
           }

@@ -33,6 +33,8 @@ import { ClaimEvidence } from "@/components/claim-evidence";
 import { Modal } from "@/components/modal";
 import { SourceCatalog } from "@/components/source-catalog";
 import { PrivacyNotice } from "@/components/privacy-notice";
+import { HealthClaimChecker } from "@/components/health-claim-checker";
+import { TopicReading } from "@/components/topic-reading";
 import { ConsultationChecklist } from "@/components/consultation-checklist";
 import { ImageOcrDialog } from "@/components/image-ocr-dialog";
 import { RetrievalModeControl } from "@/components/retrieval-mode-control";
@@ -159,6 +161,10 @@ export function MedQAWorkspace() {
   const [copied, setCopied] = useState(false);
   const [imageDialogOpen, setImageDialogOpen] = useState(false);
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [healthCheckOpen, setHealthCheckOpen] = useState(false);
+  const [imageForCheck, setImageForCheck] = useState(false);
+  const [healthDraft, setHealthDraft] = useState<string | null>(null);
+  const [readingSize, setReadingSize] = useState("16px");
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(
     null,
@@ -387,6 +393,9 @@ export function MedQAWorkspace() {
     setDrawerOpen(false);
     setEvidenceMessageId(null);
     setImageDialogOpen(false);
+    setHealthCheckOpen(false);
+    setHealthDraft(null);
+    setImageForCheck(false);
     window.setTimeout(() => textareaRef.current?.focus(), 0);
   }
 
@@ -403,7 +412,10 @@ export function MedQAWorkspace() {
   }
 
   return (
-    <div className="flex h-dvh min-h-0 flex-col overflow-hidden">
+    <div
+      style={{ "--reading-font-size": readingSize } as React.CSSProperties}
+      className="flex h-dvh min-h-0 flex-col overflow-hidden"
+    >
       <header className="relative z-20 flex h-16 shrink-0 items-center border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_94%,transparent)] px-3 backdrop-blur sm:px-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-white shadow-sm">
@@ -550,6 +562,16 @@ export function MedQAWorkspace() {
                     <div className="mt-4 flex flex-wrap gap-2">
                       <button
                         type="button"
+                        onClick={() => {
+                          speechOutput.stop();
+                          setHealthCheckOpen(true);
+                        }}
+                        className="min-h-11 rounded-lg border border-[var(--line-strong)] px-3 text-sm text-[var(--primary)]"
+                      >
+                        核实一段健康说法
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setImageDialogOpen(true)}
                         className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--primary-strong)]"
                       >
@@ -638,6 +660,11 @@ export function MedQAWorkspace() {
                         speechVoices={speechOutput.voices}
                         speechVoiceURI={speechOutput.voiceURI}
                         onSpeechVoiceChange={speechOutput.setVoiceURI}
+                        onStopSpeech={speechOutput.stop}
+                        onSpeakText={(text) => {
+                          speechOutput.speak(text);
+                          setSpeakingMessageId(message.id);
+                        }}
                         onToggleSpeech={() => {
                           const answer =
                             message.response?.answer || message.content;
@@ -749,6 +776,11 @@ export function MedQAWorkspace() {
                   </button>
                 )}
               </div>
+              {speechOutput.error ? (
+                <p role="status" className="mt-2 text-sm text-[var(--danger)]">
+                  {speechOutput.error}
+                </p>
+              ) : null}
               {speechInput.error ? (
                 <p
                   role="alert"
@@ -783,8 +815,46 @@ export function MedQAWorkspace() {
           />
         </Modal>
       ) : null}
+      {healthCheckOpen ? (
+        <HealthClaimChecker
+          initialText={healthDraft ?? input}
+          onClose={() => {
+            setHealthCheckOpen(false);
+            setHealthDraft(null);
+          }}
+          onImage={() => {
+            setImageForCheck(true);
+            setHealthCheckOpen(false);
+            setImageDialogOpen(true);
+          }}
+        />
+      ) : null}
       {advancedOpen ? (
         <Modal title="高级设置" onClose={() => setAdvancedOpen(false)}>
+          <label className="mb-4 block">
+            阅读字号
+            <select
+              aria-label="阅读字号"
+              value={readingSize}
+              onChange={(e) => setReadingSize(e.target.value)}
+              className="ml-3 min-h-11 rounded-lg border px-3"
+            >
+              <option value="16px">标准</option>
+              <option value="20px">大字</option>
+              <option value="24px">特大字</option>
+            </select>
+          </label>
+          <button
+            type="button"
+            onClick={() => {
+              speechOutput.stop();
+              setAdvancedOpen(false);
+              setHealthCheckOpen(true);
+            }}
+            className="mb-4 min-h-11 rounded-lg border px-3"
+          >
+            核实一段健康说法
+          </button>
           <p className="mb-4 text-sm">
             默认使用综合检索。以下设置适合需要对照检索方式的用户，普通提问可保持默认。
           </p>
@@ -811,8 +881,17 @@ export function MedQAWorkspace() {
 
       {imageDialogOpen ? (
         <ImageOcrDialog
-          onClose={() => setImageDialogOpen(false)}
+          onClose={() => {
+            setImageDialogOpen(false);
+            setImageForCheck(false);
+          }}
           onUseText={(text) => {
+            if (imageForCheck) {
+              setHealthDraft(text);
+              setImageForCheck(false);
+              setHealthCheckOpen(true);
+              return;
+            }
             setInput(text);
             window.setTimeout(() => textareaRef.current?.focus(), 0);
           }}
@@ -840,6 +919,8 @@ interface AssistantMessageProps {
   speechVoiceURI: string;
   onSpeechVoiceChange: (voiceURI: string) => void;
   onToggleSpeech: () => void;
+  onSpeakText: (text: string) => void;
+  onStopSpeech: () => void;
 }
 
 function AssistantMessage({
@@ -857,6 +938,8 @@ function AssistantMessage({
   speechVoiceURI,
   onSpeechVoiceChange,
   onToggleSpeech,
+  onSpeakText,
+  onStopSpeech,
 }: AssistantMessageProps) {
   const [checklistOpen, setChecklistOpen] = useState(false);
   const emergency =
@@ -978,6 +1061,20 @@ function AssistantMessage({
           >
             整理就医或药师沟通清单
           </button>
+        ) : null}
+        {message.response &&
+        !message.streaming &&
+        !emergency &&
+        guidance.kind !== "boundary" &&
+        guidance.kind !== "error" &&
+        message.response.question ? (
+          <TopicReading
+            question={message.response.question}
+            onSpeak={onSpeakText}
+            onStop={onStopSpeech}
+            speechSupported={speechSupported}
+            speaking={speechPlaying}
+          />
         ) : null}
         {checklistOpen ? (
           <ConsultationChecklist

@@ -224,3 +224,60 @@ export interface Triple {
   relation: string;
   target: string;
 }
+
+export interface TopicReadingData {
+  schema_version: "1.0";
+  topics: {
+    id: string;
+    title: string;
+    scope: string;
+    review_status: string;
+    source: {
+      title: string;
+      institution: string;
+      url: string;
+      version: string;
+      published_at: string;
+    };
+    facts: {
+      id: string;
+      section: string;
+      quote: string;
+      explanation: string;
+    }[];
+  }[];
+  relations: {
+    subject: string;
+    relation: string;
+    object: string;
+    fact_id: string;
+    meaning: string;
+    quote: string;
+    section: string;
+    source: {
+      title: string;
+      institution: string;
+      url: string;
+      version: string;
+      published_at: string;
+    };
+  }[];
+}
+export interface HealthCheckResult {
+  schema_version: "1.0";
+  state: string;
+  message?: string;
+  notice: string;
+  scope?: string;
+  model_calls: number;
+  items: {
+    id: string;
+    statement: string;
+    status: string;
+    reason: string;
+    comparisons: {
+      source: AnswerEvidenceSource;
+      verification: ClaimVerification;
+    }[];
+  }[];
+}

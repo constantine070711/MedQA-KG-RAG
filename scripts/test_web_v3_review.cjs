@@ -40,7 +40,8 @@ async function main() {
       const url = new URL(route.request().url());
       const headers = {"access-control-allow-origin": origin.origin, "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type,accept"};
       if (route.request().method() === "OPTIONS") return route.fulfill({status:204,headers});
-      if (url.pathname === "/api/health") return route.fulfill({headers,json:{status:"synthetic"}});
+      if(url.pathname==="/api/topics")return route.fulfill({headers,json:{schema_version:"1.0",topics:[],relations:[]}});
+    if (url.pathname === "/api/health") return route.fulfill({headers,json:{status:"synthetic"}});
       if (url.pathname === "/api/sources" && failCatalog) return route.fulfill({status:503,headers,json:{detail:"synthetic"}});
       if (url.pathname === "/api/sources") return route.fulfill({headers,json:{sources:[{id:"synthetic.md",title:"合成清单资料",institution:null,version:null,published_at:null,url:null,curated_updated_at:"2026-01-01",usage_conditions:"合成声明",applicability:"知识学习",review_status:"not_professionally_reviewed"}], limitations:["合成目录，不表示临床资料。"]}});
       if (url.pathname === "/api/tools/execute") return route.fulfill({headers,json:{data:{entities:[]}}});

@@ -104,7 +104,7 @@ summary { cursor: pointer; padding-block: 8px; }
 
 .prose-medical {
   color: var(--ink);
-  font-size: 16px;
+  font-size: var(--reading-font-size, 16px);
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -231,3 +231,5 @@ summary { cursor: pointer; padding-block: 8px; }
     transition-duration: 0.01ms !important;
   }
 }
+
+.reading-content { font-size: var(--reading-font-size, 16px); line-height: 1.8; overflow-wrap: anywhere; }

@@ -76,9 +76,7 @@ function getRecognitionSupport() {
 }
 
 function getSynthesisSupport() {
-  return (
-    "speechSynthesis" in window && "SpeechSynthesisUtterance" in window
-  );
+  return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 }
 
 function isChineseVoice(voice: SpeechSynthesisVoice) {
@@ -99,7 +97,11 @@ function voiceQualityScore(voice: SpeechSynthesisVoice) {
   if (/online/i.test(voice.name)) {
     score += 40;
   }
-  if (/xiaoxiao|xiaoyi|yunxi|yunjian|xiaohan|晓晓|晓伊|云希|云健/i.test(voice.name)) {
+  if (
+    /xiaoxiao|xiaoyi|yunxi|yunjian|xiaohan|晓晓|晓伊|云希|云健/i.test(
+      voice.name,
+    )
+  ) {
     score += 50;
   }
   if (/google/i.test(voice.name)) {
@@ -139,11 +141,13 @@ function chineseVoiceOptions(): SpeechVoiceOption[] {
 }
 
 function preferredChineseVoice(voices: SpeechSynthesisVoice[]) {
-  return voices.filter(isChineseVoice).sort(
-    (left, right) =>
-      voiceQualityScore(right) - voiceQualityScore(left) ||
-      left.name.localeCompare(right.name, "zh-CN"),
-  )[0];
+  return voices
+    .filter(isChineseVoice)
+    .sort(
+      (left, right) =>
+        voiceQualityScore(right) - voiceQualityScore(left) ||
+        left.name.localeCompare(right.name, "zh-CN"),
+    )[0];
 }
 
 export function useSpeechInput(
@@ -191,7 +195,11 @@ export function useSpeechInput(
     recognition.onresult = (event) => {
       let finalText = "";
       let interimText = "";
-      for (let index = event.resultIndex; index < event.results.length; index += 1) {
+      for (
+        let index = event.resultIndex;
+        index < event.results.length;
+        index += 1
+      ) {
         const result = event.results[index];
         const transcript = result[0]?.transcript ?? "";
         if (result.isFinal) {
@@ -248,6 +256,8 @@ function textForSpeech(text: string): string {
 
 export function useSpeechOutput(onEnd?: () => void) {
   const [speaking, setSpeaking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const [voices, setVoices] = useState<SpeechVoiceOption[]>([]);
   const [voiceURI, setVoiceURI] = useState("");
   const onEndRef = useRef(onEnd);
@@ -312,49 +322,73 @@ export function useSpeechOutput(onEnd?: () => void) {
   }, []);
 
   const stop = useCallback(() => {
+    const active = utteranceRef.current;
+    utteranceRef.current = null;
+    if (active) {
+      active.onend = null;
+      active.onerror = null;
+    }
     window.speechSynthesis?.cancel();
     setSpeaking(false);
     onEndRef.current?.();
   }, []);
 
-  const speak = useCallback((text: string) => {
-    if (!("speechSynthesis" in window)) {
-      return;
-    }
-    const cleaned = textForSpeech(text);
-    if (!cleaned) {
-      return;
-    }
+  const speak = useCallback(
+    (text: string) => {
+      if (!("speechSynthesis" in window)) {
+        return;
+      }
+      const cleaned = textForSpeech(text);
+      if (!cleaned) {
+        return;
+      }
 
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(cleaned);
-    utterance.lang = "zh-CN";
-    utterance.rate = 0.98;
-    utterance.pitch = 1;
-    const availableVoices = window.speechSynthesis.getVoices();
-    const selectedVoice = voiceURI
-      ? availableVoices.find((voice) => voice.voiceURI === voiceURI)
-      : undefined;
-    const outputVoice = selectedVoice ?? preferredChineseVoice(availableVoices);
-    if (outputVoice) {
-      utterance.voice = outputVoice;
-      utterance.lang = outputVoice.lang;
-    }
-    utterance.onend = () => {
-      setSpeaking(false);
-      onEndRef.current?.();
-    };
-    utterance.onerror = () => {
-      setSpeaking(false);
-      onEndRef.current?.();
-    };
-    setSpeaking(true);
-    window.speechSynthesis.speak(utterance);
-  }, [voiceURI]);
+      const previous = utteranceRef.current;
+      utteranceRef.current = null;
+      if (previous) {
+        previous.onend = null;
+        previous.onerror = null;
+      }
+      window.speechSynthesis.cancel();
+      setError(null);
+      const utterance = new SpeechSynthesisUtterance(cleaned);
+      utterance.lang = "zh-CN";
+      utterance.rate = 0.98;
+      utterance.pitch = 1;
+      const availableVoices = window.speechSynthesis.getVoices();
+      const selectedVoice = voiceURI
+        ? availableVoices.find((voice) => voice.voiceURI === voiceURI)
+        : undefined;
+      const outputVoice =
+        selectedVoice ?? preferredChineseVoice(availableVoices);
+      if (outputVoice) {
+        utterance.voice = outputVoice;
+        utterance.lang = outputVoice.lang;
+      }
+      utteranceRef.current = utterance;
+      utterance.onend = () => {
+        if (utteranceRef.current !== utterance) return;
+        utteranceRef.current = null;
+        setSpeaking(false);
+        onEndRef.current?.();
+      };
+      utterance.onerror = () => {
+        if (utteranceRef.current !== utterance) return;
+        utteranceRef.current = null;
+        setError("朗读未完成，请重试或继续阅读文字。");
+        setSpeaking(false);
+        onEndRef.current?.();
+      };
+      setSpeaking(true);
+      window.speechSynthesis.speak(utterance);
+    },
+    [voiceURI],
+  );
 
   return {
     supported,
     speaking,
+    error,
     voices,
     voiceURI,
     setVoiceURI: selectVoice,

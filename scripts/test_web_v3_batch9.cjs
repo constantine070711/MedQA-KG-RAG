@@ -20,6 +20,7 @@ async function main() {
     const req=route.request(), url=new URL(req.url());
     const headers={"access-control-allow-origin":origin,"access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type,accept"};
     if(req.method()==="OPTIONS")return route.fulfill({status:204,headers});
+    if(url.pathname==="/api/topics")return route.fulfill({headers,json:{schema_version:"1.0",topics:[],relations:[]}});
     if(url.pathname==="/api/health")return route.fulfill({headers,json:{status:"synthetic"}});
     if(url.pathname==="/api/tools/execute")return route.fulfill({headers,json:{data:{entities:[]}}});
     if(url.pathname==="/api/chat/stream") {
