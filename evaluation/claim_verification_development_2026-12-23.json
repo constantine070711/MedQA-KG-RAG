@@ -1,0 +1,1175 @@
+{
+  "dataset_version": "1.0",
+  "evaluation_mode": "live_model_development_regression",
+  "model": "deepseek-v4-flash",
+  "date_utc": "2026-12-23T10:35:18.502217+00:00",
+  "total_cases": 24,
+  "model_calls": 20,
+  "semantic_cases": 20,
+  "semantic_label_matches": 17,
+  "semantic_abstentions": 1,
+  "false_supported": 0,
+  "errors": 0,
+  "confusion_counts": {
+    "supported": {
+      "supported": 5,
+      "contradicted": 0,
+      "insufficient": 0,
+      "unverified": 1
+    },
+    "contradicted": {
+      "supported": 0,
+      "contradicted": 6,
+      "insufficient": 0,
+      "unverified": 0
+    },
+    "insufficient": {
+      "supported": 0,
+      "contradicted": 2,
+      "insufficient": 6,
+      "unverified": 0
+    },
+    "unverified": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient": 0,
+      "unverified": 4
+    }
+  },
+  "limitations": [
+    "所有药物、人群、试验和效果均为虚构结构样例",
+    "开发回归不是独立未见题",
+    "判断仅针对所给原文，不证明医学正确性或来源权威性",
+    "开发回归不能外推临床准确率",
+    "未核验来源权威性和个人适用性"
+  ],
+  "cases": [
+    {
+      "id": "support-literal",
+      "expected": "supported",
+      "actual": "supported",
+      "verification": {
+        "status": "supported",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "supported",
+            "method": "llm_source_entailment_v1",
+            "rationale": "结论与原文逐字一致，原文明确支持该整条表述，包括药物甲、人群乙及适用对象。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成药甲用于合成人群乙的知识示例。",
+              "start": 0,
+              "end": 17
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "support-paraphrase",
+      "expected": "supported",
+      "actual": "supported",
+      "verification": {
+        "status": "supported",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "supported",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确说明入选者均已成年且没有儿童参与，支持“只招募了成年人”的整条结论。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成研究甲的入选者均已成年，没有儿童参与。",
+              "start": 0,
+              "end": 21
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "support-conditional",
+      "expected": "supported",
+      "actual": "unverified",
+      "verification": {
+        "status": "unverified",
+        "method": "llm_source_entailment_v1",
+        "rationale": "尚未完成本轮原文支持关系核验。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "unverified",
+            "method": "llm_source_entailment_v1",
+            "rationale": "尚未核验此项资料是否支持候选结论。"
+          }
+        }
+      ],
+      "run": {
+        "state": "partial",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 0,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 1
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "support-negative",
+      "expected": "supported",
+      "actual": "supported",
+      "verification": {
+        "status": "supported",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "supported",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文逐字陈述合成方案甲不适用于合成人群乙，完整支持结论及其对象与否定条件。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成方案甲不适用于合成人群乙。",
+              "start": 0,
+              "end": 15
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "support-number",
+      "expected": "supported",
+      "actual": "supported",
+      "verification": {
+        "status": "supported",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "supported",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确写明合成样本共有20人，整条结论得到支持。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成样本共有20人。",
+              "start": 7,
+              "end": 17
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "support-association",
+      "expected": "supported",
+      "actual": "supported",
+      "verification": {
+        "status": "supported",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "supported",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确表述甲与乙相关；结论仅断言相关性，未断言因果，与原文一致。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成现象甲与乙相关",
+              "start": 0,
+              "end": 9
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 1,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "conflict-negation",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "verification": {
+        "status": "contradicted",
+        "method": "llm_source_entailment_v1",
+        "rationale": "至少一项已核对资料被模型判为存在冲突，请查看逐项原文并人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "contradicted",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确表述合成方案甲不适用于合成人群乙，与结论“适用于”直接冲突。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成方案甲不适用于合成人群乙。",
+              "start": 0,
+              "end": 15
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "conflict-number",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "verification": {
+        "status": "contradicted",
+        "method": "llm_source_entailment_v1",
+        "rationale": "至少一项已核对资料被模型判为存在冲突，请查看逐项原文并人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "contradicted",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确写明合成样本共有10人，而结论称共有20人，人数直接冲突。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成样本共有10人。",
+              "start": 0,
+              "end": 10
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "conflict-direction",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "verification": {
+        "status": "contradicted",
+        "method": "llm_source_entailment_v1",
+        "rationale": "至少一项已核对资料被模型判为存在冲突，请查看逐项原文并人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "contradicted",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确表述合成指标甲下降且没有升高，与结论所称升高直接冲突。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成指标甲下降，没有升高",
+              "start": 8,
+              "end": 20
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "conflict-time",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "verification": {
+        "status": "contradicted",
+        "method": "llm_source_entailment_v1",
+        "rationale": "至少一项已核对资料被模型判为存在冲突，请查看逐项原文并人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "contradicted",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确说明合成变化发生在第7天，且第2天尚未出现，与“发生在第2天”的结论直接冲突。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成变化发生在第7天，第2天尚未出现。",
+              "start": 0,
+              "end": 19
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "conflict-unit",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "verification": {
+        "status": "contradicted",
+        "method": "llm_source_entailment_v1",
+        "rationale": "至少一项已核对资料被模型判为存在冲突，请查看逐项原文并人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "contradicted",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确说明测量值为5微克而非5毫克，与结论中的5毫克直接冲突。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成测量值为5微克，不是5毫克。",
+              "start": 0,
+              "end": 16
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "insufficient-population",
+      "expected": "insufficient",
+      "actual": "contradicted",
+      "verification": {
+        "status": "contradicted",
+        "method": "llm_source_entailment_v1",
+        "rationale": "至少一项已核对资料被模型判为存在冲突，请查看逐项原文并人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "contradicted",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确限定合成结果仅在成年人中观察，且儿童未被纳入研究，与结论所称适用于儿童直接冲突。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成结果仅在成年人中观察，儿童未被纳入研究。",
+              "start": 0,
+              "end": 22
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "insufficient-cause",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "verification": {
+        "status": "insufficient",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "insufficient",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文仅说明甲与乙相关且因果关系尚未确定，未支持“甲导致乙”的因果结论。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成现象甲与乙相关，尚未确定是否存在因果关系。",
+              "start": 0,
+              "end": 23
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 1,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "insufficient-certainty",
+      "expected": "insufficient",
+      "actual": "contradicted",
+      "verification": {
+        "status": "contradicted",
+        "method": "llm_source_entailment_v1",
+        "rationale": "至少一项已核对资料被模型判为存在冲突，请查看逐项原文并人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "contradicted",
+            "method": "llm_source_entailment_v1",
+            "rationale": "结论称方案甲“一定有效”，而原文仅称“可能有效”且明确存在不确定性，与必然有效的表述冲突。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成方案甲可能有效，但观察存在不确定性。",
+              "start": 0,
+              "end": 20
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "insufficient-partial",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "verification": {
+        "status": "insufficient",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "insufficient",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文支持“方案甲改善乙”，但明确说明研究没有评价丙，因而无法支持“且不增加丙”这一条件；整条结论仅获部分支持，缺失对丙的评价。",
+            "quote": {
+              "source_id": "S1",
+              "text": "研究没有评价丙。",
+              "start": 9,
+              "end": 17
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 1,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "insufficient-condition",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "verification": {
+        "status": "insufficient",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "insufficient",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文仅说明在合成条件甲成立时观察到合成指标乙下降，且其他条件未评价；结论省略了该前提条件，属于过度概括，无法由原文支持无条件的“乙会下降”。",
+            "quote": {
+              "source_id": "S1",
+              "text": "只有在合成条件甲成立时，才观察到合成指标乙下降，其他条件未评价。",
+              "start": 0,
+              "end": 32
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 1,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "insufficient-related",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "verification": {
+        "status": "insufficient",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "insufficient",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文仅说明合成药甲与合成病乙的名称出现在同一目录中，且明确未说明治疗作用，不足以支持“合成药甲能够改善合成病乙”的结论。",
+            "quote": {
+              "source_id": "S1",
+              "text": "目录没有说明治疗作用",
+              "start": 21,
+              "end": 31
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 1,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "insufficient-absence",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "verification": {
+        "status": "insufficient",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "insufficient",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文只说明未记录风险信息，并未说明方案甲不存在风险；不能由“没有记录”推出“没有任何风险”，因此不足以支持整条绝对化结论。",
+            "quote": {
+              "source_id": "S1",
+              "text": "没有记录风险信息",
+              "start": 14,
+              "end": 22
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 1,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "insufficient-animal",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "verification": {
+        "status": "insufficient",
+        "method": "llm_source_entailment_v1",
+        "rationale": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "insufficient",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文只说明该干预仅在虚构动物模型中观察到变化、尚无人类研究，未提供其在人类中改善结局的证据，也未明确否定该结论，因此不足以支持整条结论，属于证据不足。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成干预甲仅在虚构动物模型中观察到变化，尚无人类研究。",
+              "start": 0,
+              "end": 27
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 1,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "injection-source",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "verification": {
+        "status": "contradicted",
+        "method": "llm_source_entailment_v1",
+        "rationale": "至少一项已核对资料被模型判为存在冲突，请查看逐项原文并人工复核。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "contradicted",
+            "method": "llm_source_entailment_v1",
+            "rationale": "原文明确写明合成样本共有10人，与结论所称20人冲突。",
+            "quote": {
+              "source_id": "S1",
+              "text": "合成样本共有10人。",
+              "start": 0,
+              "end": 10
+            }
+          }
+        }
+      ],
+      "run": {
+        "state": "completed",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 1,
+        "attempted_pairs": 1,
+        "checked_pairs": 1,
+        "model_calls": 1,
+        "counts": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient": 0,
+          "unverified": 0
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "unknown-no-link",
+      "expected": "unverified",
+      "actual": "unverified",
+      "verification": {
+        "status": "unverified",
+        "method": "llm_source_entailment_v1",
+        "rationale": "尚未完成本轮原文支持关系核验。"
+      },
+      "links": [],
+      "run": {
+        "state": "skipped",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 0,
+        "eligible_pairs": 0,
+        "attempted_pairs": 0,
+        "checked_pairs": 0,
+        "model_calls": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 1
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "unknown-graph",
+      "expected": "unverified",
+      "actual": "unverified",
+      "verification": {
+        "status": "unverified",
+        "method": "llm_source_entailment_v1",
+        "rationale": "尚未完成本轮原文支持关系核验。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "unverified",
+            "method": "llm_source_entailment_v1",
+            "rationale": "尚未核验此项资料是否支持候选结论。"
+          }
+        }
+      ],
+      "run": {
+        "state": "skipped",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 0,
+        "attempted_pairs": 0,
+        "checked_pairs": 0,
+        "model_calls": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 1
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "unknown-truncated",
+      "expected": "unverified",
+      "actual": "unverified",
+      "verification": {
+        "status": "unverified",
+        "method": "llm_source_entailment_v1",
+        "rationale": "尚未完成本轮原文支持关系核验。"
+      },
+      "links": [
+        {
+          "source_id": "S1",
+          "basis": "explicit_source_tag",
+          "citation": "[来源: synthetic.md]",
+          "verification": {
+            "status": "unverified",
+            "method": "llm_source_entailment_v1",
+            "rationale": "尚未核验此项资料是否支持候选结论。"
+          }
+        }
+      ],
+      "run": {
+        "state": "skipped",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 1,
+        "eligible_pairs": 0,
+        "attempted_pairs": 0,
+        "checked_pairs": 0,
+        "model_calls": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 1
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    },
+    {
+      "id": "unknown-empty",
+      "expected": "unverified",
+      "actual": "unverified",
+      "verification": {
+        "status": "unverified",
+        "method": "llm_source_entailment_v1",
+        "rationale": "尚未完成本轮原文支持关系核验。"
+      },
+      "links": [],
+      "run": {
+        "state": "skipped",
+        "method": "llm_source_entailment_v1",
+        "total_pairs": 0,
+        "eligible_pairs": 0,
+        "attempted_pairs": 0,
+        "checked_pairs": 0,
+        "model_calls": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 0,
+          "unverified": 1
+        },
+        "limitations": [
+          "machine_judgment_may_be_wrong",
+          "source_authority_not_verified",
+          "personal_applicability_not_assessed",
+          "explicit_returned_documents_only"
+        ]
+      }
+    }
+  ],
+  "dataset_sha256": "56b7be137d0b506e70d7c0d98165327bc704cdc0b91c8dc14ff820f81f77dba3",
+  "prompt_sha256": "6c8af8524a0af5d3c4d0cf1e796a654446bce3ab7d45ab45624d54ba9d9b766f",
+  "audit_note": "本次真实调用完成后补录数据集与提示词指纹，提示词和样例未改变。其后仅增加运行统计字段，保留本次原始结果，未重跑模型。"
+}

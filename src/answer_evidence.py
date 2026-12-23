@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from typing import Any, Literal, TypedDict
+from typing import Any, Literal, NotRequired, TypedDict
 
 VerificationStatus = Literal["unverified", "supported", "contradicted", "insufficient"]
 
@@ -18,6 +18,14 @@ class Verification(TypedDict):
     status: VerificationStatus
     method: str
     rationale: str
+    quote: NotRequired[VerificationQuote]
+
+
+class VerificationQuote(TypedDict):
+    source_id: str
+    text: str
+    start: int
+    end: int
 
 
 class Applicability(TypedDict):
@@ -91,6 +99,21 @@ class AnswerEvidence(TypedDict):
     claims: list[CandidateClaim]
     sources: list[EvidenceSource]
     extraction: ExtractionSummary
+    limitations: list[str]
+    verification_run: NotRequired[VerificationRun]
+
+
+class VerificationRun(TypedDict):
+    state: Literal["disabled", "skipped", "completed", "partial", "error"]
+    method: str
+    model: str | None
+    total_pairs: int
+    eligible_pairs: int
+    attempted_pairs: int
+    checked_pairs: int
+    invalid_or_missing_pairs: int
+    model_calls: int
+    counts: dict[str, int]
     limitations: list[str]
 
 

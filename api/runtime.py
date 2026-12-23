@@ -36,8 +36,12 @@ def sse_event(payload: dict[str, Any]) -> str:
 def _create_agent() -> Any:
     """Load the normal generation stack outside the streaming event loop."""
     from src.agent import MedQAAgent
+    from src.claim_verification import configured_claim_reviewer
 
-    return MedQAAgent(enforce_safe_generation_prompt=True)
+    reviewer = configured_claim_reviewer()
+    if reviewer is None:
+        return MedQAAgent(enforce_safe_generation_prompt=True)
+    return MedQAAgent(enforce_safe_generation_prompt=True, claim_reviewer=reviewer)
 
 
 def history_to_entries(history: list[HistoryTurn]) -> list[dict[str, Any]]:

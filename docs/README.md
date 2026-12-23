@@ -14,6 +14,8 @@
   availability, personal applicability, internal score meanings, and UI checks.
 - [v3 claim and evidence contract](v3-claim-evidence-contract.md) defines candidate
   claims, exact source locations, unverified links, and streaming API checks.
+- [v3 source entailment verification](v3-claim-verification.md) records optional
+  machine review, quote validation, actual model results, and known mistakes.
 - [README](../README.md): project overview, setup, runtime commands, and
   evaluation summary.
 - [Architecture](../ARCHITECTURE.md): inherited v1 core plus v2 presentation and

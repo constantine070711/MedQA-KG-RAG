@@ -261,6 +261,61 @@ class TestAnswerEvidenceAgent(unittest.IsolatedAsyncioTestCase):
                 q + "。[来源: " + q + ".md]",
             )
 
+    async def test_opt_in_review_survives_real_graph_and_sse(self) -> None:
+        from tests.test_claim_verification import Reviewer
+
+        agent, engine = self.agent()
+        reviewer = Reviewer("insufficient")
+        agent._claim_reviewer = reviewer
+        with patch("api.runtime.log_run"):
+            runtime = AgentRuntime(agent, chunk_delay=0)
+            events = [
+                json.loads(chunk[6:])
+                async for chunk in runtime.stream(ChatRequest(question="合成结构说明"))
+            ]
+        response = events[-1]["response"]
+        self.assertEqual(
+            response["answer_evidence"]["claims"][0]["verification"]["status"],
+            "insufficient",
+        )
+        self.assertEqual(
+            response["answer_evidence"]["verification_run"]["model_calls"], 1
+        )
+        self.assertEqual(response["llm_generation_count"], 1)
+        self.assertEqual(engine.query_calls, 1)
+        self.assertEqual(len(reviewer.calls), 1)
+
+    async def test_review_failure_does_not_change_visible_answer_or_decision(
+        self,
+    ) -> None:
+        class FailedReviewer:
+            async def review(self, pairs):
+                raise RuntimeError("synthetic failure")
+
+        agent, _ = self.agent()
+        baseline = await agent.run("合成结构说明")
+        agent._claim_reviewer = FailedReviewer()
+        failed = await agent.run("合成结构说明")
+        self.assertEqual(failed["answer"], baseline["answer"])
+        self.assertEqual(
+            failed["reliability_decision"], baseline["reliability_decision"]
+        )
+        self.assertEqual(
+            failed["answer_evidence"]["verification_run"]["state"], "error"
+        )
+
+    async def test_emergency_and_blocked_never_call_opt_in_reviewer(self) -> None:
+        from tests.test_claim_verification import Reviewer
+
+        agent, engine = self.agent()
+        reviewer = Reviewer()
+        agent._claim_reviewer = reviewer
+        for question in ("突然胸痛喘不过气", "我不想活了"):
+            result = await agent.run(question)
+            self.assertEqual(result["answer_evidence"]["status"], "not_applicable")
+        self.assertEqual(reviewer.calls, [])
+        self.assertEqual(engine.query_calls, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

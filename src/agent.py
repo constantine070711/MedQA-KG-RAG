@@ -15,7 +15,7 @@
 核心约束:
     - 常规路径最多 1 次 LLM generation（generate 节点 query_with_context）
     - BLOCKED 与 EMERGENCY 均跳过 LLM generation / Neo4j 检索
-    - 不新增 intent / query-rewrite / reflection / retry / judge LLM；不自动重检索
+    - 不自动重检索或重写回答；v3 可选一次原文核验调用，默认关闭
     - ReliabilityDecision 只复用 evaluation/reliability_decision.py，不重写 R1-R9
     - F6 cache 风险：generate 节点在 system_prompt 非 None 时临时禁用 generation 缓存
     - 不修改 rag_engine.py / 任何既有文件
@@ -59,6 +59,7 @@ from src.rag_engine import RAGEngine
 from src.medical_core.emergency import assess_emergency, build_emergency_response
 from src.retrieval_prompt import escape_prompt_text
 from src.answer_evidence import build_answer_evidence
+from src.claim_verification import ClaimReviewer, verify_answer_evidence
 from src.neo4j_graph import Neo4jGraphRetriever
 from evaluation.metrics import (
     load_entity_name_map,
@@ -296,6 +297,7 @@ class MedQAAgent:
         safety_checker: SafetyChecker 或 mock
         name_map:     D4 load_entity_name_map() 输出（默认自动加载）
         config:       FusionConfig
+        claim_reviewer: v3 可选的原文支持核验器，默认 None，最多额外一次调用
         mode:         LightRAG 检索模式（默认 "mix"）
         disable_generation_cache: 生成期缓存开关（默认 True，见 cache 风险设计）
     """
@@ -310,6 +312,7 @@ class MedQAAgent:
         mode: str = "mix",
         disable_generation_cache: bool = True,
         enforce_safe_generation_prompt: bool = False,
+        claim_reviewer: Optional[ClaimReviewer] = None,
     ):
         self._engine = engine
         self._retriever = retriever
@@ -319,6 +322,7 @@ class MedQAAgent:
         self.mode = mode
         self.disable_generation_cache = disable_generation_cache
         self.enforce_safe_generation_prompt = enforce_safe_generation_prompt
+        self._claim_reviewer = claim_reviewer
         self._compiled_graph = None
 
     # ----------------------------------------------------------
@@ -589,10 +593,13 @@ class MedQAAgent:
             "reliability_decision": decision,
             "citations": state.get("citation_analysis"),
             "fused_context": fused,
-            "answer_evidence": build_answer_evidence(
-                answer=final_answer, fused_context=fused,
-                citations=state.get("citation_analysis"),
-                safety_level=level, decision=decision,
+            "answer_evidence": await verify_answer_evidence(
+                build_answer_evidence(
+                    answer=final_answer, fused_context=fused,
+                    citations=state.get("citation_analysis"),
+                    safety_level=level, decision=decision,
+                ),
+                answer=final_answer, reviewer=self._claim_reviewer,
             ),
             "coverage": coverage,
             "errors": errors,

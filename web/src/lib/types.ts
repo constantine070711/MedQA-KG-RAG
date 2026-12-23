@@ -74,6 +74,7 @@ export interface ClaimVerification {
   status: ClaimVerificationStatus;
   method: string;
   rationale: string;
+  quote?: {source_id: string; text: string; start: number; end: number};
 }
 
 export interface AnswerEvidenceSource {
@@ -136,6 +137,19 @@ export interface AnswerEvidence {
     sources_truncated: boolean;
   };
   limitations: string[];
+  verification_run?: {
+    state: "disabled" | "skipped" | "completed" | "partial" | "error";
+    method: string;
+    model: string | null;
+    total_pairs: number;
+    eligible_pairs: number;
+    attempted_pairs: number;
+    checked_pairs: number;
+    invalid_or_missing_pairs: number;
+    model_calls: number;
+    counts: Record<ClaimVerificationStatus, number>;
+    limitations: string[];
+  };
 }
 
 export interface AgentResponse {
