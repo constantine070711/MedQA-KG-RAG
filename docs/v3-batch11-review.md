@@ -60,3 +60,6 @@
 
 
 本批产品提交：后端ddb25f9、前端a4d671b；验证与文档提交在其后记录。远端CI以当前推送的实际运行结果为准。
+
+
+远端核对：88751e3已推送origin/v3，对应[CI51392557684](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51392557684)的API contract tests和Web lint and build均已完成且success。本段之后如有纯文档提交，其CI应另行核对；不继承本次结果。

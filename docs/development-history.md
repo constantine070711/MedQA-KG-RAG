@@ -198,6 +198,8 @@ historical evidence.
 - Updated local records, ADR061–063 and public documentation. Product-first scope;
   competition material deferred. [Batch 11 review](v3-batch11-review.md).
 
+Latest product baseline: 88751e3 on v3; API/Web [CI 51392557684](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51392557684) both succeeded. Internal and public records were synchronized. Later documentation-only commits require their own CI result.
+
 ## Historical Public Baselines
 
 - Git tags: `v1.0.0`, `v2.0.0`

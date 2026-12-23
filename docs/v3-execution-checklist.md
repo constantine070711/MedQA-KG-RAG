@@ -236,3 +236,6 @@ V3-SEC-01 已完成，详情见 [前端依赖安全更新记录](v3-dependency-s
 
 
 本批产品提交：后端ddb25f9、前端a4d671b；验证与文档提交在其后记录。远端CI以当前推送的实际运行结果为准。
+
+
+第十一批验收版本88751e3已推送，API/Web两项[CI51392557684](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51392557684)均success。
