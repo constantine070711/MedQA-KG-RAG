@@ -9,6 +9,7 @@ export type SafetyLevel =
 export type RetrievalMode = "naive" | "local" | "global" | "hybrid" | "mix";
 
 export interface EvidenceItem {
+  id?: string;
   kind?: string;
   name?: string;
   sources?: string[];
@@ -40,6 +41,7 @@ export interface ReliabilityDecision {
 }
 
 export interface CitationItem {
+  index?: number;
   raw_text?: string;
   entity_name?: string;
   source_file?: string;
@@ -62,6 +64,80 @@ export interface AgentError {
   message?: string;
 }
 
+export type ClaimVerificationStatus =
+  | "unverified"
+  | "supported"
+  | "contradicted"
+  | "insufficient";
+
+export interface ClaimVerification {
+  status: ClaimVerificationStatus;
+  method: string;
+  rationale: string;
+}
+
+export interface AnswerEvidenceSource {
+  id: string;
+  evidence_id: string | null;
+  kind: string;
+  text_kind: "document_excerpt" | "structured_record";
+  excerpt: string | null;
+  excerpt_truncated: boolean;
+  source_file: string | null;
+  provenance: string[];
+  location: {
+    chunk_id: string | null;
+    page: string | number | null;
+    section: string | null;
+    start: number | null;
+    end: number | null;
+    offset_basis: "returned_chunk" | null;
+  };
+  metadata: {
+    title: string | null;
+    institution: string | null;
+    version: string | null;
+    published_at: string | null;
+    url: string | null;
+  };
+}
+
+export interface CandidateClaim {
+  id: string;
+  text: string;
+  // Half-open Unicode code point offsets, not JavaScript UTF-16 indices.
+  start: number;
+  end: number;
+  evidence_links: {
+    source_id: string;
+    basis: "explicit_citation_file" | "explicit_source_tag";
+    citation: string;
+    verification: ClaimVerification;
+  }[];
+  unresolved_citations: string[];
+  verification: ClaimVerification;
+  applicability: {status: "not_assessed"; limitations: string[]};
+}
+
+export interface AnswerEvidence {
+  schema_version: "1.0";
+  status: "ready" | "empty" | "not_applicable";
+  offset_unit: "unicode_code_point";
+  answer_sha256: string;
+  retrieval_state: "available" | "empty" | "missing" | "error" | "not_run";
+  claims: CandidateClaim[];
+  sources: AnswerEvidenceSource[];
+  extraction: {
+    method: "sentence_candidates_v1";
+    candidate_count: number;
+    returned_count: number;
+    truncated: boolean;
+    source_count: number;
+    sources_truncated: boolean;
+  };
+  limitations: string[];
+}
+
 export interface AgentResponse {
   question?: string;
   retrieval_mode?: RetrievalMode;
@@ -75,6 +151,7 @@ export interface AgentResponse {
   reliability_decision?: ReliabilityDecision;
   citations?: CitationAnalysis;
   fused_context?: FusedContext;
+  answer_evidence?: AnswerEvidence;
   coverage?: Record<string, unknown>;
   errors?: AgentError[];
 }

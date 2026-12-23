@@ -218,8 +218,12 @@ def build_emergency_response(
         "neo4j_has_evidence": False, "neo4j_unavailable": False,
         "notes": ["急症分流未执行医学资料检索或模型生成"],
     }
+    from src.answer_evidence import build_answer_evidence
+
+    answer = get_emergency_response()
     return {
-        "question": question, "answer": get_emergency_response(),
+        "question": question, "answer": answer,
+        "answer_evidence": build_answer_evidence(answer=answer, safety_level="emergency"),
         "safety_level": "emergency", "intent": "emergency_help",
         "emergency_assessment": audit, "mentions": [],
         "neo4j_unavailable": False, "llm_generation_count": 0,

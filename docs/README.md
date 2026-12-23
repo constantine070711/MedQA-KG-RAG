@@ -12,6 +12,8 @@
   modes, per-answer evidence selection, and browser regression results.
 - [v3 answer reference explanations](v3-answer-reference.md) records evidence
   availability, personal applicability, internal score meanings, and UI checks.
+- [v3 claim and evidence contract](v3-claim-evidence-contract.md) defines candidate
+  claims, exact source locations, unverified links, and streaming API checks.
 - [README](../README.md): project overview, setup, runtime commands, and
   evaluation summary.
 - [Architecture](../ARCHITECTURE.md): inherited v1 core plus v2 presentation and

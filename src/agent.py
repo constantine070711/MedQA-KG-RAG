@@ -58,6 +58,7 @@ from scripts.run_graph_query import (
 from src.rag_engine import RAGEngine
 from src.medical_core.emergency import assess_emergency, build_emergency_response
 from src.retrieval_prompt import escape_prompt_text
+from src.answer_evidence import build_answer_evidence
 from src.neo4j_graph import Neo4jGraphRetriever
 from evaluation.metrics import (
     load_entity_name_map,
@@ -588,6 +589,11 @@ class MedQAAgent:
             "reliability_decision": decision,
             "citations": state.get("citation_analysis"),
             "fused_context": fused,
+            "answer_evidence": build_answer_evidence(
+                answer=final_answer, fused_context=fused,
+                citations=state.get("citation_analysis"),
+                safety_level=level, decision=decision,
+            ),
             "coverage": coverage,
             "errors": errors,
         }
