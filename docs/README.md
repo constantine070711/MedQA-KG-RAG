@@ -16,6 +16,8 @@
   claims, exact source locations, unverified links, and streaming API checks.
 - [v3 source entailment verification](v3-claim-verification.md) records optional
   machine review, quote validation, actual model results, and known mistakes.
+- [v3 product review](v3-user-experience-review.md) records the source inventory,
+  clickable excerpts, homepage, data flow notices, screenshots and review steps.
 - [README](../README.md): project overview, setup, runtime commands, and
   evaluation summary.
 - [Architecture](../ARCHITECTURE.md): inherited v1 core plus v2 presentation and
