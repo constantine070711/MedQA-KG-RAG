@@ -153,6 +153,16 @@ class FormattingRAG:
 
 
 class TestEngineRetrievalPrompt(unittest.IsolatedAsyncioTestCase):
+    async def test_dependency_failure_is_retryable_but_empty_retrieval_is_not(self) -> None:
+        from unittest.mock import AsyncMock
+        engine, rag = self.make_engine()
+        rag.aquery_llm = AsyncMock(return_value={"status": "failure", "metadata": {}, "llm_response": {"content": None}})
+        with self.assertRaisesRegex(RuntimeError, "暂时不可用"):
+            await engine.query_with_context("合成问题")
+        rag.aquery_llm.return_value = {"status": "failure", "metadata": {"failure_reason": "no_results"}, "llm_response": {"content": "No data"}}
+        result = await engine.query_with_context("合成问题")
+        self.assertEqual(result["llm_response"], "No data")
+
     @classmethod
     def setUpClass(cls) -> None:
         dependencies = ("lightrag", "langgraph", "neo4j", "sentence_transformers")

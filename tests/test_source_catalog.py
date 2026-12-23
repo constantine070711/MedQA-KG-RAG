@@ -22,9 +22,9 @@ class TestSourceCatalog(unittest.TestCase):
 
     def test_real_inventory_marks_unknown_metadata_and_review(self) -> None:
         result = catalog_response()
-        self.assertEqual(len(result["sources"]), 14)
-        self.assertEqual(len({row["id"] for row in result["sources"]}), 14)
-        for row in result["sources"]:
+        self.assertEqual(len(result["sources"]), 16)
+        self.assertEqual(len({row["id"] for row in result["sources"]}), 16)
+        for row in [r for r in result["sources"] if r["entity_type"] != "topic"]:
             self.assertIsNone(row["institution"])
             self.assertIsNone(row["published_at"])
             self.assertEqual(row["review_status"], "not_professionally_reviewed")

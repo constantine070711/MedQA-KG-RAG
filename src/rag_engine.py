@@ -346,6 +346,11 @@ class RAGEngine:
         )
         system_prompt = prepare_retrieval_prompt(system_prompt, mode=mode)
         result = await self.rag.aquery_llm(question, param, system_prompt)
+        if (result.get("status") == "failure"
+                and (result.get("metadata") or {}).get("failure_reason") != "no_results"):
+            # LightRAG converts provider/dependency exceptions into failure payloads.
+            # Surface those as retryable stream errors instead of a completed empty answer.
+            raise RuntimeError("资料检索或回答服务暂时不可用，请稍后重试。")
 
         # 安全提取 llm_response content（streaming 模式下为 None）
         llm_resp = result.get("llm_response", {}) or {}
@@ -361,6 +366,18 @@ class RAGEngine:
     # ----------------------------------------------------------
     # 缓存管理
     # ----------------------------------------------------------
+
+    async def generate_from_context(
+        self, question: str, *, system_prompt: str, mode: str = "mix"
+    ) -> str:
+        """Generate once from attributed topic input after an explicit no-results lookup."""
+        template = prepare_retrieval_prompt(system_prompt, mode=mode)
+        rendered = template.format(
+            context_data="未检索到其他资料；只使用上述已提供的专题摘录。",
+            content_data="未检索到其他资料；只使用上述已提供的专题摘录。",
+            response_type="一般知识说明，保留范围与引用", user_prompt="",
+        )
+        return await self.rag.llm_model_func(question, system_prompt=rendered)
 
     def clear_cache(self) -> None:
         """

@@ -52,17 +52,19 @@ def scan_sources(root: Path = _ROOT) -> list[dict[str, Any]]:
 @lru_cache(maxsize=1)
 def source_catalog() -> tuple[dict[str, Any], ...]:
     """Cache the installed file inventory until API restart."""
-    return tuple(scan_sources())
+    from src.knowledge_topics import topic_catalog_rows
+
+    return tuple(scan_sources() + topic_catalog_rows())
 
 
 def catalog_response() -> dict[str, Any]:
     """Return source facts with explicit scope; this is not a live DB inventory."""
     return {
         "schema_version": "1.0",
-        "scope": "curated_repository_files",
+        "scope": "curated_files_and_attributed_topics",
         "sources": copy.deepcopy(list(source_catalog())),
         "limitations": [
-            "仅盘点当前发布目录的人工整理文档，不代表实时数据库已索引范围。",
+            "盘点当前发布目录的人工整理文档及官方出处专题，不代表实时数据库已索引范围。",
             "整理日期不是医学原始资料的发布日期。来源与使用条件沿用文件声明，未完成权威性或授权复核。",
             "扩展实验库未接入默认运行，不列为已核实的医学原文。",
         ],

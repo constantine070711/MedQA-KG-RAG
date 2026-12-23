@@ -263,8 +263,9 @@ class TestNeo4j(unittest.TestCase):
         agent = make_agent(retriever=FakeRetriever(mode="error"))
         state = run_state(agent, "高血压怎么治")
         self.assertTrue(state["neo4j_unavailable"])
-        # 降级：system_prompt = base（SYSTEM_PROMPT_SAFE），无证据段
-        self.assertEqual(state["system_prompt"], SYSTEM_PROMPT_SAFE)
+        # 图谱降级仍保留安全指令及独立官方专题，不伪造图谱证据。
+        self.assertTrue(state["system_prompt"].startswith(SYSTEM_PROMPT_SAFE))
+        self.assertIn("topic/HTN-01.md", state["system_prompt"])
         self.assertFalse(state["fused_context"]["coverage"]["neo4j_has_evidence"])
         # 不崩溃，决策仍产出
         self.assertIn("reliability_decision", state)

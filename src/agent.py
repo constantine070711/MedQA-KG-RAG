@@ -61,6 +61,7 @@ from src.retrieval_prompt import escape_prompt_text
 from src.answer_evidence import build_answer_evidence
 from src.claim_verification import ClaimReviewer, verify_answer_evidence
 from src.source_catalog import enrich_source_provenance
+from src.knowledge_topics import topic_prompt
 from src.neo4j_graph import Neo4jGraphRetriever
 from evaluation.metrics import (
     load_entity_name_map,
@@ -103,6 +104,7 @@ class AgentState(TypedDict, total=False):
 
     # build_prompt 节点
     system_prompt: Optional[str]
+    topic_chunks: list[dict]
 
     # generate 节点（唯一一次 LLM generation）
     lightrag_evidence: dict
@@ -409,7 +411,10 @@ class MedQAAgent:
             ctx = (config.get("configurable") or {}).get("conversation_context")
         if ctx:
             system_prompt = _append_conversation_context(system_prompt, ctx)
-        return {"system_prompt": system_prompt}
+        topic_section, chunks = topic_prompt(state["question"])
+        if topic_section:
+            system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + topic_section
+        return {"system_prompt": system_prompt, "topic_chunks": chunks}
 
     # ----------------------------------------------------------
     # 节点 4: generate（唯一一次 LLM generation + 缓存开关）
@@ -433,12 +438,21 @@ class MedQAAgent:
                 mode=state.get("mode", self.mode),
                 system_prompt=system_prompt,
             )
+            # LightRAG skips generation when its existing index is empty. The
+            # separately retrieved attributed topics are still valid prompt input.
+            if (state.get("topic_chunks") and (qresult or {}).get("status") == "failure"
+                    and ((qresult or {}).get("metadata") or {}).get("failure_reason") == "no_results"):
+                qresult["llm_response"] = await engine.generate_from_context(
+                    state["question"], system_prompt=system_prompt, mode=state.get("mode", self.mode)
+                )
         finally:
             if cache_off:
                 self._set_llm_cache(True)
 
+        evidence = dict((qresult or {}).get("data") or {})
+        evidence["chunks"] = list(evidence.get("chunks") or []) + state.get("topic_chunks", [])
         return {
-            "lightrag_evidence": (qresult or {}).get("data") or {},
+            "lightrag_evidence": evidence,
             "llm_response": (qresult or {}).get("llm_response") or "",
             "llm_generation_count": 1,
             "mode": state.get("mode", self.mode),

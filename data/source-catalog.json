@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "scope": "curated_repository_files",
+  "scope": "curated_files_and_attributed_topics",
   "sources": [
     {
       "id": "data/raw/diseases/bronchial-asthma.md",
@@ -309,10 +309,46 @@
         "published_at",
         "url"
       ]
+    },
+    {
+      "id": "topic/hypertension",
+      "title": "About High Blood Pressure",
+      "institution": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+      "published_at": "2026-10-13",
+      "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+      "accessed_at": "2026-12-23",
+      "link_status": "checked_200_on_2026-12-23",
+      "entity_type": "topic",
+      "source_description": "Source: CDC; unchanged short excerpts with project explanations",
+      "curated_updated_at": "2026-12-23",
+      "usage_conditions": "Source: CDC. Short unchanged text excerpts with attribution and direct links. Materials are freely available on CDC.gov. No CDC, HHS or US Government endorsement is implied. Third-party material and marks are excluded. International reuse and future commercial use require separate review.",
+      "applicability": "一般知识：无症状、重复测量和脑卒中风险。不提供个人诊断、阈值选择或治疗方案。美国页面背景不可直接替代中国诊疗规范。",
+      "review_status": "source_checked_not_clinically_reviewed",
+      "content_sha256": "e4dc4d7bcbd7b693dbdeff0fe13c1b78ab4a7b3b6d26d9ee777068737ccf3221",
+      "missing_fields": []
+    },
+    {
+      "id": "topic/type2-diabetes",
+      "title": "Type 2 Diabetes",
+      "institution": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+      "published_at": "2024-05-15",
+      "version": "页面显示日期 2024-05-15，访问快照 2026-12-23",
+      "accessed_at": "2026-12-23",
+      "link_status": "checked_200_on_2026-12-23",
+      "entity_type": "topic",
+      "source_description": "Source: CDC; unchanged short excerpts with project explanations",
+      "curated_updated_at": "2026-12-23",
+      "usage_conditions": "Source: CDC. Short unchanged text excerpts with attribution and direct links. Materials are freely available on CDC.gov. No CDC, HHS or US Government endorsement is implied. Third-party material and marks are excluded. International reuse and future commercial use require separate review.",
+      "applicability": "一般知识：症状可能不明显、胰岛素抵抗及复核检测。不包含糖化血红蛋白阈值、个人诊断或用药方案，未覆盖知识应说明。",
+      "review_status": "source_checked_not_clinically_reviewed",
+      "content_sha256": "277f478322e564b0de49dd1e1244f4b3649a13660ed93a55e0ec6d97855e3c74",
+      "missing_fields": []
     }
   ],
   "limitations": [
-    "仅盘点当前发布目录的人工整理文档，不代表实时数据库已索引范围。",
+    "盘点当前发布目录的人工整理文档及官方出处专题，不代表实时数据库已索引范围。",
     "整理日期不是医学原始资料的发布日期。来源与使用条件沿用文件声明，未完成权威性或授权复核。",
     "扩展实验库未接入默认运行，不列为已核实的医学原文。"
   ]
