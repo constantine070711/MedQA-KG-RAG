@@ -361,7 +361,7 @@ async function main() {
         failNextChat = true;
         await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).fill("合成失败场景");
         await page.getByRole("button", {name: "发送问题", exact: true}).click();
-        await page.getByRole("alert").filter({hasText: "本次请求暂时无法完成"}).waitFor();
+        await page.getByRole("alert").filter({hasText: "本次请求未完成"}).waitFor();
         await page.getByRole("button", {name: "新建会话", exact: true}).click();
         await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).fill("合成恢复场景");
         await page.getByRole("button", {name: "发送问题", exact: true}).click();

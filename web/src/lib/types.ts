@@ -1,10 +1,5 @@
 export type SafetyLevel =
-  | "safe"
-  | "caution"
-  | "restricted"
-  | "blocked"
-  | "emergency"
-  | "unknown";
+  "safe" | "caution" | "restricted" | "blocked" | "emergency" | "unknown";
 
 export type RetrievalMode = "naive" | "local" | "global" | "hybrid" | "mix";
 
@@ -65,16 +60,13 @@ export interface AgentError {
 }
 
 export type ClaimVerificationStatus =
-  | "unverified"
-  | "supported"
-  | "contradicted"
-  | "insufficient";
+  "unverified" | "supported" | "contradicted" | "insufficient";
 
 export interface ClaimVerification {
   status: ClaimVerificationStatus;
   method: string;
   rationale: string;
-  quote?: {source_id: string; text: string; start: number; end: number};
+  quote?: { source_id: string; text: string; start: number; end: number };
 }
 
 export interface AnswerEvidenceSource {
@@ -120,7 +112,7 @@ export interface CandidateClaim {
   }[];
   unresolved_citations: string[];
   verification: ClaimVerification;
-  applicability: {status: "not_assessed"; limitations: string[]};
+  applicability: { status: "not_assessed"; limitations: string[] };
 }
 
 export interface AnswerEvidence {
@@ -196,6 +188,7 @@ export interface ChatMessage {
   tools?: ToolTrace[];
   streaming?: boolean;
   error?: string;
+  retry?: { question: string; mode: RetrievalMode; history: HistoryTurn[] };
 }
 
 export type StreamEvent =

@@ -11,18 +11,13 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ChangeEvent,
-} from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 
 import { API_BASE } from "@/lib/api";
+import { ImageRedactor } from "@/components/image-redactor";
 
 type OcrWorker = Awaited<
-  ReturnType<typeof import("tesseract.js")["createWorker"]>
+  ReturnType<(typeof import("tesseract.js"))["createWorker"]>
 >;
 
 interface SupportedEntity {
@@ -67,6 +62,8 @@ export function ImageOcrDialog({
   onAskEntity,
 }: ImageOcrDialogProps) {
   const [file, setFile] = useState<File | null>(null);
+  const [redacting, setRedacting] = useState(false);
+  const [redacted, setRedacted] = useState(false);
   const [previewUrl, setPreviewUrl] = useState("");
   const [text, setText] = useState("");
   const [confidence, setConfidence] = useState<number | null>(null);
@@ -75,12 +72,36 @@ export function ImageOcrDialog({
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [fallbackNotice, setFallbackNotice] = useState("");
-  const [recognitionMode, setRecognitionMode] =
-    useState<RecognitionMode>("ai");
+  const [recognitionMode, setRecognitionMode] = useState<RecognitionMode>("ai");
   const [entities, setEntities] = useState<SupportedEntity[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const workerRef = useRef<OcrWorker | null>(null);
+  const recognitionRef = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      recognitionRef.current?.abort();
+    },
+    [],
+  );
+
+  function clearImage() {
+    recognitionRef.current?.abort();
+    recognitionRef.current = null;
+    void workerRef.current?.terminate();
+    workerRef.current = null;
+    setProcessing(false);
+    setFile(null);
+    setPreviewUrl("");
+    setText("");
+    setConfidence(null);
+    setRedacting(false);
+    setRedacted(false);
+    setStatus("");
+    setError("");
+    setProgress(0);
+    setFallbackNotice("");
+  }
   const modalRef = useRef<HTMLDialogElement | null>(null);
   const dialogRef = useRef<HTMLElement | null>(null);
 
@@ -91,19 +112,34 @@ export function ImageOcrDialog({
     closeButtonRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        recognitionRef.current?.abort();
         void workerRef.current?.terminate();
         workerRef.current = null;
         onClose();
       }
       if (event.key === "Tab") {
-        const items = [...(dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), textarea, input, select, a[href]') ?? [])].filter(item => item.getClientRects().length > 0);
-        const first = items[0], last = items.at(-1);
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        const items = [
+          ...(dialogRef.current?.querySelectorAll<HTMLElement>(
+            "button:not(:disabled), textarea, input, select, a[href]",
+          ) ?? []),
+        ].filter((item) => item.getClientRects().length > 0);
+        const first = items[0],
+          last = items.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => { window.removeEventListener("keydown", handleKeyDown); modal?.close(); previous?.focus(); };
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      modal?.close();
+      previous?.focus();
+    };
   }, [onClose]);
 
   useEffect(() => {
@@ -180,6 +216,8 @@ export function ImageOcrDialog({
     }
 
     setFile(selected);
+    setRedacting(false);
+    setRedacted(false);
     setPreviewUrl(URL.createObjectURL(selected));
     setText("");
     setConfidence(null);
@@ -189,13 +227,17 @@ export function ImageOcrDialog({
     setFallbackNotice("");
   }
 
-  async function runAiOcr(selectedFile: File): Promise<string> {
+  async function runAiOcr(
+    selectedFile: File,
+    signal: AbortSignal,
+  ): Promise<string> {
     setStatus("正在上传图片并进行 AI 识图");
     const formData = new FormData();
     formData.append("file", selectedFile);
     const response = await fetch(`${API_BASE}/api/vision/extract`, {
       method: "POST",
       body: formData,
+      signal,
     });
 
     if (!response.ok) {
@@ -227,25 +269,34 @@ export function ImageOcrDialog({
 
   async function runLocalOcr(
     selectedFile: File,
+    signal: AbortSignal,
   ): Promise<{ text: string; confidence: number | null }> {
     setStatus("加载本地 OCR 引擎");
     let worker: OcrWorker | null = null;
     try {
       const tesseract = await import("tesseract.js");
+      signal.throwIfAborted();
       worker = await tesseract.createWorker(["chi_sim", "eng"], 1, {
         logger: (message) => {
+          if (signal.aborted) return;
           setStatus(ocrStatusLabel(message.status));
           if (typeof message.progress === "number") {
             setProgress(Math.round(message.progress * 100));
           }
         },
       });
+      if (signal.aborted) {
+        await worker.terminate();
+        worker = null;
+        throw new DOMException("Recognition cancelled", "AbortError");
+      }
       workerRef.current = worker;
       await worker.setParameters({
         tessedit_pageseg_mode: tesseract.PSM.SPARSE_TEXT,
         preserve_interword_spaces: "1",
       });
       const result = await worker.recognize(selectedFile);
+      signal.throwIfAborted();
       const recognized = result.data.text.trim().slice(0, MAX_TEXT_LENGTH);
       setStatus(recognized ? "本地识别完成，请校对文字" : "未识别到清晰文字");
       setProgress(100);
@@ -268,6 +319,9 @@ export function ImageOcrDialog({
       return;
     }
 
+    const controller = new AbortController();
+    recognitionRef.current = controller;
+    const { signal } = controller;
     setProcessing(true);
     setError("");
     setFallbackNotice("");
@@ -276,25 +330,27 @@ export function ImageOcrDialog({
     try {
       if (recognitionMode === "ai") {
         try {
-          const recognized = await runAiOcr(file);
+          const recognized = await runAiOcr(file, signal);
+          signal.throwIfAborted();
           setText(recognized);
           setConfidence(null);
           setProgress(100);
           setStatus("AI 识图完成，请校对文字");
         } catch (aiError) {
+          signal.throwIfAborted();
           const reason =
             aiError instanceof Error
               ? aiError.message
               : "AI 识图服务暂时不可用";
-          setFallbackNotice(
-            `AI 识图失败：${reason}。已自动切换到本地 OCR。`,
-          );
+          setFallbackNotice(`AI 识图失败：${reason}。已自动切换到本地 OCR。`);
           setRecognitionMode("local");
           try {
-            const localResult = await runLocalOcr(file);
+            const localResult = await runLocalOcr(file, signal);
+            signal.throwIfAborted();
             setText(localResult.text);
             setConfidence(localResult.confidence);
           } catch {
+            signal.throwIfAborted();
             setError(
               "AI 识图和本地识别都没有完成。请换一张更清晰的图片，或手动输入文字。",
             );
@@ -302,25 +358,39 @@ export function ImageOcrDialog({
           }
         }
       } else {
-        const localResult = await runLocalOcr(file);
+        const localResult = await runLocalOcr(file, signal);
+        signal.throwIfAborted();
         setText(localResult.text);
         setConfidence(localResult.confidence);
       }
+    } catch {
+      if (!signal.aborted) {
+        setError("识别未完成，请重试或手动输入文字。");
+        setStatus("");
+      }
     } finally {
-      setProcessing(false);
+      if (recognitionRef.current === controller) {
+        recognitionRef.current = null;
+        setProcessing(false);
+      }
     }
   }
 
   function closeDialog() {
+    recognitionRef.current?.abort();
     void workerRef.current?.terminate();
     workerRef.current = null;
     onClose();
   }
 
   return (
-    <dialog ref={modalRef}
+    <dialog
+      ref={modalRef}
       aria-labelledby="image-ocr-title"
-      onCancel={(event) => {event.preventDefault(); closeDialog();}}
+      onCancel={(event) => {
+        event.preventDefault();
+        closeDialog();
+      }}
       className="app-modal m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-3xl rounded-xl border-0 bg-transparent p-0 text-[var(--ink)]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
@@ -408,16 +478,73 @@ export function ImageOcrDialog({
                   ) : null}
                 </div>
               ) : null}
+              {file ? (
+                <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                  <button
+                    type="button"
+                    disabled={processing}
+                    onClick={() => setRedacting(true)}
+                    className="rounded-lg border border-[var(--line-strong)] px-3"
+                  >
+                    手动遮挡敏感信息
+                  </button>
+                  <button
+                    type="button"
+                    onClick={clearImage}
+                    className="rounded-lg border border-[var(--line-strong)] px-3"
+                  >
+                    清除图片和识别文字
+                  </button>
+                </div>
+              ) : null}
+              {redacting && file ? (
+                <ImageRedactor
+                  file={file}
+                  onCancel={() => setRedacting(false)}
+                  onApply={(processed) => {
+                    setFile(processed);
+                    setPreviewUrl(URL.createObjectURL(processed));
+                    setText("");
+                    setConfidence(null);
+                    setStatus("");
+                    setError("");
+                    setFallbackNotice("");
+                    setProgress(0);
+                    setRedacting(false);
+                    setRedacted(true);
+                  }}
+                />
+              ) : null}
+              {redacted ? (
+                <p className="mt-2 text-xs">
+                  当前预览为处理后图片，后续识别使用此图片。此前上传的原图无法通过本次操作撤回。
+                </p>
+              ) : null}
 
               <div
                 role="radiogroup"
                 aria-label="识别方式"
                 onKeyDown={(event) => {
-                  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key) || processing) return;
+                  if (
+                    !["ArrowLeft", "ArrowRight", "Home", "End"].includes(
+                      event.key,
+                    ) ||
+                    processing
+                  )
+                    return;
                   event.preventDefault();
-                  const next = event.key === "Home" ? "ai" : event.key === "End" ? "local" : recognitionMode === "ai" ? "local" : "ai";
+                  const next =
+                    event.key === "Home"
+                      ? "ai"
+                      : event.key === "End"
+                        ? "local"
+                        : recognitionMode === "ai"
+                          ? "local"
+                          : "ai";
                   setRecognitionMode(next);
-                  event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next === "ai" ? 0 : 1]?.focus();
+                  event.currentTarget
+                    .querySelectorAll<HTMLButtonElement>('[role="radio"]')
+                    [next === "ai" ? 0 : 1]?.focus();
                 }}
                 className="mt-3 grid grid-cols-2 gap-2"
               >
@@ -466,13 +593,15 @@ export function ImageOcrDialog({
                 </button>
               </div>
               <p className="mt-3 rounded-lg bg-[var(--surface-muted)] p-3 text-xs leading-6 text-[var(--ink-soft)]">
-                {recognitionMode === "ai" ? "点击识别会将图片传到后端和模型服务。此接口代码不主动保存原图，服务商保留策略取决于部署配置。请先遮去姓名、证件号等信息。" : "本地模式在浏览器识别，图片不上传；首次可能下载识别组件和语言包。若此前已使用云端识别，切换模式不会撤回已上传的图片。"}
+                {recognitionMode === "ai"
+                  ? "点击识别会将图片传到后端和模型服务。此接口代码不主动保存原图，服务商保留策略取决于部署配置。请先遮去姓名、证件号等信息。"
+                  : "本地模式在浏览器识别，图片不上传；首次可能下载识别组件和语言包。若此前已使用云端识别，切换模式不会撤回已上传的图片。"}
               </p>
 
               <button
                 type="button"
                 onClick={() => void runRecognition()}
-                disabled={!file || processing}
+                disabled={!file || processing || redacting}
                 className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-3 text-xs font-semibold text-white transition hover:bg-[var(--primary-strong)] disabled:bg-[var(--line)] disabled:text-[var(--ink-faint)]"
               >
                 {processing ? (

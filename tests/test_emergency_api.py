@@ -206,7 +206,10 @@ class TestEmergencyRuntime(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(self.agent.questions, [])
         finally:
             self.runtime._lock.release()
-        await asyncio.wait_for(pending, timeout=1)
+        started = parse_event(await asyncio.wait_for(pending, timeout=1))
+        self.assertEqual(started["stage"], "safety")
+        self.assertEqual(self.agent.questions, [])
+        await anext(stream)
         await stream.aclose()
         self.assertEqual(self.agent.questions, ["什么是普通感冒"])
 

@@ -44,7 +44,9 @@ export function SourceCatalog({ onClose }: { onClose: () => void }) {
   return (
     <Modal title="资料来源清单" onClose={onClose}>
       <p>
-        这里列出当前发布目录的人工整理资料。它们用于一般知识学习，不能替代诊疗。
+        这里列出当前发布目录的整理文档与官方出处专题。它们用于一般知识学习，不能替代诊疗；Source:
+        CDC，原文可在 CDC.gov 免费查阅，引用不代表 CDC、HHS
+        或美国政府认可本产品。
       </p>
       {error ? (
         <p role="alert" className="mt-3">
@@ -55,7 +57,7 @@ export function SourceCatalog({ onClose }: { onClose: () => void }) {
       ) : (
         <>
           <p className="mt-3 font-semibold">
-            共 {data.sources.length} 份整理文档
+            共 {data.sources.length} 条资料来源记录
           </p>
           {data.limitations.map((text) => (
             <p key={text} className="text-xs leading-6 text-[var(--ink-soft)]">

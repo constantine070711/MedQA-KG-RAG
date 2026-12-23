@@ -16,10 +16,10 @@ from api.schemas import ChatRequest, HistoryTurn
 
 
 _STAGE_LABELS = {
-    "safety_check": ("safety", "安全检查完成"),
-    "neo4j_retrieve": ("retrieval", "知识图谱检索完成"),
-    "build_prompt": ("fusion", "证据上下文已构建"),
-    "generate": ("generation", "回答生成完成"),
+    "safety_check": ("retrieval", "安全检查完成"),
+    "neo4j_retrieve": ("fusion", "知识图谱检索完成"),
+    "build_prompt": ("generation", "证据上下文已构建"),
+    "generate": ("analysis", "回答生成完成"),
     "analyze": ("analysis", "可靠性与引用分析完成"),
     "decide": ("decision", "安全与可靠性判定完成"),
     "finalize": ("finalize", "回答与证据已封装"),
@@ -90,11 +90,11 @@ def _stage_event(node: str, update: dict[str, Any]) -> dict[str, Any]:
         else:
             detail = "未命中结构化实体，继续执行混合检索"
     elif node == "build_prompt":
-        detail = "正在融合安全指令、图谱证据与检索上下文"
+        detail = "提示词已构建，正在执行资料检索与回答生成"
     elif node == "generate":
         detail = "回答已生成，正在校验引用与可靠性"
     elif node == "analyze":
-        detail = "正在执行确定性安全与引用信号分析"
+        detail = "引用与信号分析完成，正在执行回答策略判定"
     elif node == "decide":
         detail = "正在确认最终回答策略"
     elif node == "finalize":
@@ -247,11 +247,12 @@ class AgentRuntime:
                         "type": "status",
                         "stage": "queued",
                         "label": "请求已接收",
-                        "detail": "正在检查安全边界",
+                        "detail": "请求等待处理，轮到后检查安全边界",
                         "request_id": request_id,
                     }
                 )
                 async with self._lock:
+                    yield sse_event({"type": "status", "stage": "safety", "label": "开始处理本轮问题", "detail": "正在准备服务并检查问题范围"})
                     if self._agent is None:
                         self._agent = await asyncio.to_thread(_create_agent)
                     async for update in self._agent.astream_state(

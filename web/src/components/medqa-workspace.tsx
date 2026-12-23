@@ -33,6 +33,7 @@ import { ClaimEvidence } from "@/components/claim-evidence";
 import { Modal } from "@/components/modal";
 import { SourceCatalog } from "@/components/source-catalog";
 import { PrivacyNotice } from "@/components/privacy-notice";
+import { ConsultationChecklist } from "@/components/consultation-checklist";
 import { ImageOcrDialog } from "@/components/image-ocr-dialog";
 import { RetrievalModeControl } from "@/components/retrieval-mode-control";
 import { WorkflowStatus } from "@/components/workflow-status";
@@ -135,7 +136,10 @@ function ApiStatusBadge({ status }: { status: ApiStatus }) {
     <span
       className={`hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium sm:flex ${meta.className}`}
     >
-      <span className={`size-1.5 rounded-full ${meta.dot}`} aria-hidden="true" />
+      <span
+        className={`size-1.5 rounded-full ${meta.dot}`}
+        aria-hidden="true"
+      />
       {meta.label}
     </span>
   );
@@ -149,12 +153,16 @@ export function MedQAWorkspace() {
   const [apiStatus, setApiStatus] = useState<ApiStatus>("checking");
   const [mode, setMode] = useState<RetrievalMode>("mix");
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [evidenceMessageId, setEvidenceMessageId] = useState<string | null>(null);
+  const [evidenceMessageId, setEvidenceMessageId] = useState<string | null>(
+    null,
+  );
   const [copied, setCopied] = useState(false);
   const [imageDialogOpen, setImageDialogOpen] = useState(false);
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
-  const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(null);
+  const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(
+    null,
+  );
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -228,13 +236,17 @@ export function MedQAWorkspace() {
     );
   }
 
-  async function handleSubmit(questionOverride?: string) {
+  async function handleSubmit(
+    questionOverride?: string,
+    retry?: ChatMessage["retry"],
+  ) {
     const question = (questionOverride ?? input).trim();
     if (!question || isStreaming) {
       return;
     }
 
-    const history = buildHistory(messages);
+    const history = retry?.history ?? buildHistory(messages);
+    const requestMode = retry?.mode ?? mode;
     speechInput.stop();
     speechOutput.stop();
     const userMessage: ChatMessage = {
@@ -248,6 +260,7 @@ export function MedQAWorkspace() {
       role: "assistant",
       content: "",
       streaming: true,
+      retry: { question, mode: requestMode, history },
     };
 
     setMessages((current) => [...current, userMessage, assistantMessage]);
@@ -265,7 +278,7 @@ export function MedQAWorkspace() {
 
     try {
       await streamChat(
-        { question, mode, history },
+        { question, mode: requestMode, history },
         (event: StreamEvent) => {
           if (abortRef.current !== controller) {
             return;
@@ -311,6 +324,7 @@ export function MedQAWorkspace() {
               content: event.response.answer ?? message.content,
               response: event.response,
               streaming: false,
+              retry: undefined,
             }));
             setStage(null);
             return;
@@ -322,6 +336,7 @@ export function MedQAWorkspace() {
             error: event.message,
           }));
           setStage(null);
+          setInput((current) => current || question);
         },
         controller.signal,
       );
@@ -334,15 +349,18 @@ export function MedQAWorkspace() {
           ...message,
           streaming: false,
           content: message.content || "本次生成已停止。",
+          error: "本次已停止，尚未获得完整回答。",
         }));
       } else {
         setApiStatus("offline");
         updateAssistant(assistantId, (message) => ({
           ...message,
           streaming: false,
-          error: "本次请求暂时无法完成，请确认 API 服务已启动。",
+          error:
+            "本次请求未完成，可能是网络或服务暂时不可用。可以重试，或稍后再问。",
         }));
       }
+      setInput((current) => current || question);
     } finally {
       if (abortRef.current === controller) {
         abortRef.current = null;
@@ -411,7 +429,14 @@ export function MedQAWorkspace() {
         </div>
 
         <div className="ml-auto flex items-center gap-1.5">
-          <button type="button" onClick={() => setAdvancedOpen(true)} aria-label="高级设置" className="flex size-11 items-center justify-center rounded-lg text-[var(--ink-soft)] hover:bg-[var(--surface-muted)]"><Settings2 className="size-5" aria-hidden="true" /></button>
+          <button
+            type="button"
+            onClick={() => setAdvancedOpen(true)}
+            aria-label="高级设置"
+            className="flex size-11 items-center justify-center rounded-lg text-[var(--ink-soft)] hover:bg-[var(--surface-muted)]"
+          >
+            <Settings2 className="size-5" aria-hidden="true" />
+          </button>
           <button
             type="button"
             onClick={resetConversation}
@@ -508,7 +533,9 @@ export function MedQAWorkspace() {
                       <span className="flex size-8 items-center justify-center rounded-lg bg-[var(--primary-soft)]">
                         <Activity className="size-4" aria-hidden="true" />
                       </span>
-                      <span className="text-xs font-semibold">MedQA 健康知识助手</span>
+                      <span className="text-xs font-semibold">
+                        MedQA 健康知识助手
+                      </span>
                     </div>
                     <h1 className="mt-5 max-w-xl text-2xl font-[780] leading-tight tracking-normal text-[var(--ink)] sm:text-3xl">
                       看懂健康知识，查到回答依据
@@ -516,10 +543,26 @@ export function MedQAWorkspace() {
                     <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--ink-soft)]">
                       了解疾病常识、药物用途和医学名词。回答后可展开具体结论，查阅关联资料及尚未确认的内容。
                     </p>
-                    <p className="mt-3 text-sm leading-6 text-[var(--ink-soft)]">用于知识学习，不能诊断病情或决定个人用药。出现急症请立即拨打 120（中国大陆）。</p>
+                    <p className="mt-3 text-sm leading-6 text-[var(--ink-soft)]">
+                      用于知识学习，不能诊断病情或决定个人用药。出现急症请立即拨打
+                      120（中国大陆）。
+                    </p>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <button type="button" onClick={() => setImageDialogOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--primary-strong)]"><ImagePlus className="size-4" aria-hidden="true" />从药盒或报告识别文字</button>
-                      <button type="button" onClick={() => setCatalogOpen(true)} className="min-h-11 rounded-lg border border-[var(--line-strong)] px-3 text-sm text-[var(--primary)] hover:bg-[var(--primary-soft)]">查看资料来源与范围</button>
+                      <button
+                        type="button"
+                        onClick={() => setImageDialogOpen(true)}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--primary-strong)]"
+                      >
+                        <ImagePlus className="size-4" aria-hidden="true" />
+                        从药盒或报告识别文字
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCatalogOpen(true)}
+                        className="min-h-11 rounded-lg border border-[var(--line-strong)] px-3 text-sm text-[var(--primary)] hover:bg-[var(--primary-soft)]"
+                      >
+                        查看资料来源与范围
+                      </button>
                     </div>
                   </div>
 
@@ -552,7 +595,10 @@ export function MedQAWorkspace() {
                   </div>
                 </div>
               ) : (
-                <div className="flex-1 space-y-8 py-6 sm:py-8" aria-live="polite">
+                <div
+                  className="flex-1 space-y-8 py-6 sm:py-8"
+                  aria-live="polite"
+                >
                   {messages.map((message) =>
                     message.role === "user" ? (
                       <article
@@ -579,6 +625,13 @@ export function MedQAWorkspace() {
                         }
                         copied={copied}
                         onOpenEvidence={() => openEvidence(message.id)}
+                        onRetry={() => {
+                          if (message.retry)
+                            void handleSubmit(
+                              message.retry.question,
+                              message.retry,
+                            );
+                        }}
                         evidenceSelected={evidenceMessage?.id === message.id}
                         speechSupported={speechOutput.supported}
                         speechPlaying={speakingMessageId === message.id}
@@ -679,7 +732,10 @@ export function MedQAWorkspace() {
                     aria-label="停止生成"
                     className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-muted)] text-[var(--ink)] transition hover:bg-[var(--line)]"
                   >
-                    <Square className="size-4 fill-current" aria-hidden="true" />
+                    <Square
+                      className="size-4 fill-current"
+                      aria-hidden="true"
+                    />
                   </button>
                 ) : (
                   <button
@@ -727,8 +783,31 @@ export function MedQAWorkspace() {
           />
         </Modal>
       ) : null}
-      {advancedOpen ? <Modal title="高级设置" onClose={() => setAdvancedOpen(false)}><p className="mb-4 text-sm">默认使用综合检索。以下设置适合需要对照检索方式的用户，普通提问可保持默认。</p><RetrievalModeControl value={mode} onChange={setMode} disabled={isStreaming} /><button type="button" className="mt-6 min-h-11 text-sm text-[var(--primary)] underline" onClick={() => {setAdvancedOpen(false); setCatalogOpen(true);}}>查看资料来源清单</button></Modal> : null}
-      {catalogOpen ? <SourceCatalog onClose={() => setCatalogOpen(false)} /> : null}
+      {advancedOpen ? (
+        <Modal title="高级设置" onClose={() => setAdvancedOpen(false)}>
+          <p className="mb-4 text-sm">
+            默认使用综合检索。以下设置适合需要对照检索方式的用户，普通提问可保持默认。
+          </p>
+          <RetrievalModeControl
+            value={mode}
+            onChange={setMode}
+            disabled={isStreaming}
+          />
+          <button
+            type="button"
+            className="mt-6 min-h-11 text-sm text-[var(--primary)] underline"
+            onClick={() => {
+              setAdvancedOpen(false);
+              setCatalogOpen(true);
+            }}
+          >
+            查看资料来源清单
+          </button>
+        </Modal>
+      ) : null}
+      {catalogOpen ? (
+        <SourceCatalog onClose={() => setCatalogOpen(false)} />
+      ) : null}
 
       {imageDialogOpen ? (
         <ImageOcrDialog
@@ -753,6 +832,7 @@ interface AssistantMessageProps {
   copied: boolean;
   onCopy: () => void;
   onOpenEvidence: () => void;
+  onRetry: () => void;
   evidenceSelected: boolean;
   speechSupported: boolean;
   speechPlaying: boolean;
@@ -769,6 +849,7 @@ function AssistantMessage({
   copied,
   onCopy,
   onOpenEvidence,
+  onRetry,
   evidenceSelected,
   speechSupported,
   speechPlaying,
@@ -777,17 +858,21 @@ function AssistantMessage({
   onSpeechVoiceChange,
   onToggleSpeech,
 }: AssistantMessageProps) {
-  const emergency = isEmergencyResponse(message.response) ||
+  const [checklistOpen, setChecklistOpen] = useState(false);
+  const emergency =
+    isEmergencyResponse(message.response) ||
     (message.streaming && stage?.stage === "emergency");
   const guidance = answerGuidance(message.response);
 
   return (
     <article className="message-enter flex gap-3">
-      <div className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full ${
-        emergency
-          ? "bg-[var(--danger-soft)] text-[var(--danger)]"
-          : "bg-[var(--primary-soft)] text-[var(--primary)]"
-      }`}>
+      <div
+        className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full ${
+          emergency
+            ? "bg-[var(--danger-soft)] text-[var(--danger)]"
+            : "bg-[var(--primary-soft)] text-[var(--primary)]"
+        }`}
+      >
         {emergency ? (
           <CircleAlert className="size-4" aria-hidden="true" />
         ) : (
@@ -801,40 +886,49 @@ function AssistantMessage({
             <>
               <span
                 className={`rounded-full px-2 py-0.5 text-[9px] font-semibold ${
-                  emergency || guidance.kind === "boundary" || guidance.kind === "error"
-                      ? "bg-[var(--danger-soft)] text-[var(--danger)]"
-                      : guidance.kind === "general"
-                        ? "bg-[var(--surface-muted)] text-[var(--ink-soft)]"
-                        : "bg-[var(--caution-soft)] text-[var(--caution)]"
+                  emergency ||
+                  guidance.kind === "boundary" ||
+                  guidance.kind === "error"
+                    ? "bg-[var(--danger-soft)] text-[var(--danger)]"
+                    : guidance.kind === "general"
+                      ? "bg-[var(--surface-muted)] text-[var(--ink-soft)]"
+                      : "bg-[var(--caution-soft)] text-[var(--caution)]"
                 }`}
               >
                 {emergency ? "紧急求助" : guidance.title}
               </span>
-              {emergency ? <span className="text-[10px] text-[var(--danger)]">请立即联系急救</span> : null}
+              {emergency ? (
+                <span className="text-[10px] text-[var(--danger)]">
+                  请立即联系急救
+                </span>
+              ) : null}
             </>
           ) : null}
         </div>
 
         {message.content ? (
           <>
-          {!emergency ? <h2 className="mt-3 text-sm font-semibold">回答要点</h2> : null}
-          <div
-            role={emergency ? "alert" : undefined}
-            className={`prose-medical mt-2 ${
-              emergency
-                ? "rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] p-3 text-[var(--danger)] "
-                : ""
-            }${
-              message.streaming ? "stream-caret" : ""
-            }`}
-          >
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-              {message.content}
-            </ReactMarkdown>
-          </div>
+            {!emergency ? (
+              <h2 className="mt-3 text-sm font-semibold">回答要点</h2>
+            ) : null}
+            <div
+              role={emergency ? "alert" : undefined}
+              className={`prose-medical mt-2 ${
+                emergency
+                  ? "rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] p-3 text-[var(--danger)] "
+                  : ""
+              }${message.streaming ? "stream-caret" : ""}`}
+            >
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {message.content}
+              </ReactMarkdown>
+            </div>
           </>
         ) : emergency ? (
-          <p role="alert" className="mt-3 rounded-xl bg-[var(--danger-soft)] p-3 text-sm font-semibold leading-6 text-[var(--danger)]">
+          <p
+            role="alert"
+            className="mt-3 rounded-xl bg-[var(--danger-soft)] p-3 text-sm font-semibold leading-6 text-[var(--danger)]"
+          >
             请立即拨打 120（中国大陆），不要等待在线回答。
           </p>
         ) : message.streaming && stage ? (
@@ -854,14 +948,43 @@ function AssistantMessage({
               className="mt-0.5 size-4 shrink-0"
               aria-hidden="true"
             />
-            <span>{message.error}</span>
+            <div>
+              <p>{message.error}</p>
+              {message.retry ? (
+                <button
+                  type="button"
+                  disabled={isStreaming}
+                  onClick={onRetry}
+                  className="mt-2 rounded-lg border border-current px-3 text-sm disabled:opacity-40"
+                >
+                  重试本次问题
+                </button>
+              ) : null}
+            </div>
           </div>
         ) : null}
 
         {message.response && !message.streaming ? (
           <AnswerNotice response={message.response} />
         ) : null}
-        {message.response && !message.streaming && !emergency ? <ClaimEvidence response={message.response} /> : null}
+        {message.response && !message.streaming && !emergency ? (
+          <ClaimEvidence response={message.response} />
+        ) : null}
+        {message.response && !message.streaming && !emergency ? (
+          <button
+            type="button"
+            onClick={() => setChecklistOpen(true)}
+            className="mt-3 rounded-lg border border-[var(--line-strong)] px-3 text-sm text-[var(--primary)]"
+          >
+            整理就医或药师沟通清单
+          </button>
+        ) : null}
+        {checklistOpen ? (
+          <ConsultationChecklist
+            question={message.response?.question ?? ""}
+            onClose={() => setChecklistOpen(false)}
+          />
+        ) : null}
 
         {message.response && !message.streaming ? (
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -874,9 +997,7 @@ function AssistantMessage({
                 <span className="sr-only">选择朗读声音</span>
                 <select
                   value={speechVoiceURI}
-                  onChange={(event) =>
-                    onSpeechVoiceChange(event.target.value)
-                  }
+                  onChange={(event) => onSpeechVoiceChange(event.target.value)}
                   aria-label="选择朗读声音"
                   className="min-w-0 max-w-48 bg-transparent text-[10px] text-[var(--ink-soft)] outline-none"
                 >
@@ -940,7 +1061,11 @@ function AssistantMessage({
           </div>
         ) : null}
 
-        {isStreaming && message.streaming && message.content && stage && !emergency ? (
+        {isStreaming &&
+        message.streaming &&
+        message.content &&
+        stage &&
+        !emergency ? (
           <p className="mt-3 flex items-center gap-1.5 text-[10px] text-[var(--ink-faint)]">
             <span className="size-1.5 rounded-full bg-[var(--primary)] status-pulse" />
             {stage.label}

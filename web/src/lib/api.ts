@@ -1,4 +1,4 @@
-import type { HistoryTurn, RetrievalMode, StreamEvent } from "@/lib/types";
+import type { HistoryTurn, RetrievalMode, StreamEvent } from "./types.ts";
 
 export const API_BASE =
   process.env.NEXT_PUBLIC_MEDQA_API_URL ?? "http://localhost:8000";
@@ -34,34 +34,45 @@ export async function streamChat(
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let terminal = false;
 
-  while (true) {
-    const { value, done } = await reader.read();
-    buffer += decoder.decode(value, { stream: !done });
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      buffer += decoder.decode(value, { stream: !done });
 
-    const blocks = buffer.split(/\r?\n\r?\n/);
-    buffer = blocks.pop() ?? "";
+      const blocks = buffer.split(/\r?\n\r?\n/);
+      buffer = blocks.pop() ?? "";
 
-    for (const block of blocks) {
-      const data = block
-        .split(/\r?\n/)
-        .filter((line) => line.startsWith("data:"))
-        .map((line) => line.slice(5).trimStart())
-        .join("\n");
+      for (const block of blocks) {
+        const data = block
+          .split(/\r?\n/)
+          .filter((line) => line.startsWith("data:"))
+          .map((line) => line.slice(5).trimStart())
+          .join("\n");
 
-      if (!data) {
-        continue;
+        if (!data) {
+          continue;
+        }
+
+        let event: StreamEvent;
+        try {
+          event = JSON.parse(data) as StreamEvent;
+        } catch {
+          continue;
+        }
+        if (event.type === "final" || event.type === "error") terminal = true;
+        onEvent(event);
       }
 
-      try {
-        onEvent(JSON.parse(data) as StreamEvent);
-      } catch {
-        // Ignore malformed SSE frames and keep the stream alive.
+      if (done) {
+        break;
       }
     }
-
-    if (done) {
-      break;
-    }
+  } finally {
+    await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
   }
+  if (!terminal)
+    throw new Error("回答连接中断，尚未收到完整结果。可重试本次问题。");
 }
