@@ -303,7 +303,7 @@ async function main() {
       });
       try {
         await page.goto(base.href, {waitUntil: "networkidle"});
-        await page.getByRole("heading", {name: "输入一个医疗知识问题", exact: true}).waitFor();
+        await page.getByRole("heading", {name: "看懂健康知识，查到回答依据", exact: true}).waitFor();
         await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).waitFor();
         if (viewport.width >= 640) {
           await page.getByText("服务就绪", {exact: true}).waitFor();
@@ -326,13 +326,14 @@ async function main() {
         }
         const visibleTab = (name) => page.getByRole("tab", {name, exact: true});
         await page.getByText("合成文档证据", {exact: true}).filter({visible: true}).waitFor();
+        await page.getByText("高级记录与工具轨迹", {exact: true}).filter({visible: true}).click();
         await page.getByText("合成检索工具", {exact: true}).filter({visible: true}).waitFor();
         await visibleTab("图谱").click();
         await page.getByRole("img", {name: "Neo4j 知识图谱证据关系图", exact: true}).waitFor();
         await visibleTab("引用").click();
         await page.getByText("synthetic-ui-smoke.md", {exact: true}).filter({visible: true}).waitFor();
         if (viewport.width < 1280) {
-          await page.getByRole("button", {name: "关闭证据检查器", exact: true}).last().click();
+          await page.getByRole("button", {name: "关闭回答证据", exact: true}).last().click();
         }
         pass(viewport.width + "px evidence, graph, citations, and tool trace");
 
@@ -356,7 +357,7 @@ async function main() {
         pass(viewport.width + "px submitted follow-up retains synthetic history");
 
         await page.getByRole("button", {name: "新建会话", exact: true}).click();
-        await page.getByRole("heading", {name: "输入一个医疗知识问题", exact: true}).waitFor();
+        await page.getByRole("heading", {name: "看懂健康知识，查到回答依据", exact: true}).waitFor();
         failNextChat = true;
         await page.getByRole("textbox", {name: "医疗知识问题", exact: true}).fill("合成失败场景");
         await page.getByRole("button", {name: "发送问题", exact: true}).click();
@@ -390,7 +391,7 @@ async function main() {
           await panelContainer.getByText("本次已直接显示紧急求助提示，无需等待资料检索或模型生成。", {exact: true}).waitFor();
           assert.equal(await page.getByRole("tab", {name: "证据", exact: true}).count(), 0);
           if (viewport.width < 1280) {
-            await page.getByRole("button", {name: "关闭证据检查器", exact: true}).last().click();
+            await page.getByRole("button", {name: "关闭回答证据", exact: true}).last().click();
           }
           pass(viewport.width + "px " + (emergencyQuestion === EMERGENCY_QUESTION
             ? "emergency message and panel show immediate help without probability"
@@ -415,9 +416,11 @@ async function main() {
         const send = page.getByRole("button", {name: "发送问题", exact: true});
         const panel = () => page.getByRole("region", {name: "回答证据", exact: true}).filter({visible: true});
         async function chooseMode(label) {
+          await page.getByRole("button", {name: "高级设置", exact: true}).click();
           await page.getByRole("button", {name: /^检索模式：.*查看说明$/}).click();
           await page.getByRole("dialog", {name: "检索模式", exact: true})
             .getByRole("button", {name: new RegExp("^" + label)}).click();
+          await page.getByRole("button", {name: "关闭高级设置", exact: true}).click();
         }
         async function submitRound(question) {
           await composer.fill(question);
@@ -434,7 +437,7 @@ async function main() {
         }
         async function closeDrawer() {
           if (viewport.width < 1280) {
-            await page.getByRole("button", {name: "关闭证据检查器", exact: true}).last().click();
+            await page.getByRole("button", {name: "关闭回答证据", exact: true}).last().click();
           }
         }
         await chooseMode("局部");
@@ -448,6 +451,7 @@ async function main() {
         await openRound(firstRound);
         await panel().getByLabel("当前证据对应问题", {exact: true}).filter({hasText: ROUND_ONE}).waitFor();
         await panel().getByText(ROUND_ONE + "文档", {exact: true}).waitFor();
+        if (!(await panel().getByText(ROUND_ONE + "工具", {exact: true}).isVisible())) await panel().getByText("高级记录与工具轨迹", {exact: true}).click();
         await panel().getByText(ROUND_ONE + "工具", {exact: true}).waitFor();
         assert.equal(await panel().getByText(ROUND_TWO + "文档", {exact: true}).count(), 0);
         await panel().getByRole("tab", {name: "图谱", exact: true}).click();
@@ -458,6 +462,7 @@ async function main() {
         await closeDrawer();
         await openRound(secondRound);
         await panel().getByText(ROUND_TWO + "文档", {exact: true}).waitFor();
+        if (!(await panel().getByText(ROUND_TWO + "工具", {exact: true}).isVisible())) await panel().getByText("高级记录与工具轨迹", {exact: true}).click();
         await panel().getByText(ROUND_TWO + "工具", {exact: true}).waitFor();
         assert.equal(await panel().getByText(ROUND_ONE + ".md", {exact: true}).count(), 0);
         await closeDrawer();

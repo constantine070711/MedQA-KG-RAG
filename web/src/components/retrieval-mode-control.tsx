@@ -147,7 +147,7 @@ export function RetrievalModeControl({
             id="retrieval-mode-help"
             role="dialog"
             aria-labelledby="retrieval-mode-help-title"
-            className="absolute left-1/2 top-[calc(100%+0.55rem)] z-30 w-[min(21rem,calc(100vw-1.5rem))] -translate-x-1/2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface-raised)] p-3 text-left shadow-xl md:left-auto md:right-0 md:translate-x-0"
+            className="fixed inset-x-3 top-28 z-30 max-h-[65dvh] overflow-y-auto rounded-xl border border-[var(--line-strong)] bg-[var(--surface-raised)] p-3 text-left shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.55rem)] sm:w-80"
           >
             <div className="mb-2.5 flex items-start justify-between gap-3">
               <div>

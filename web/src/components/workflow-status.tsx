@@ -5,9 +5,9 @@ import { Activity, Check, LoaderCircle } from "lucide-react";
 const STEPS = [
   { key: "safety", label: "安全" },
   { key: "retrieval", label: "检索" },
-  { key: "fusion", label: "融合" },
-  { key: "generation", label: "生成" },
-  { key: "analysis", label: "校验" },
+  { key: "fusion", label: "整理资料" },
+  { key: "generation", label: "组织回答" },
+  { key: "analysis", label: "整理说明" },
 ] as const;
 
 const STAGE_INDEX: Record<string, number> = {
@@ -45,11 +45,9 @@ export function WorkflowStatus({
           <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-[var(--ink)]">{label}</p>
+          <p className="text-sm font-semibold text-[var(--ink)]">{["正在检查问题范围", "正在查找相关资料", "正在整理本轮资料", "正在组织回答", "正在整理回答与依据说明"][activeIndex]}</p>
           {detail ? (
-            <p className="mt-0.5 text-xs leading-5 text-[var(--ink-soft)]">
-              {detail}
-            </p>
+            <details className="mt-1 text-xs leading-5 text-[var(--ink-soft)]"><summary>查看处理详情</summary><p>{label} · {detail}</p></details>
           ) : null}
           <div className="mt-3 grid grid-cols-5 gap-1.5" aria-hidden="true">
             {STEPS.map((step, index) => {

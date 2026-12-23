@@ -7,13 +7,13 @@
   --surface-muted: #edf4f2;
   --ink: #152422;
   --ink-soft: #526663;
-  --ink-faint: #7b8d8a;
+  --ink-faint: #526663;
   --line: #d8e3e0;
   --line-strong: #bccdc9;
   --primary: #0b726b;
   --primary-strong: #075a55;
   --primary-soft: #dff3ef;
-  --evidence: #0f8a68;
+  --evidence: #087352;
   --evidence-soft: #e1f5ed;
   --caution: #9a6509;
   --caution-soft: #fff4d8;
@@ -63,13 +63,25 @@ button:disabled {
   cursor: not-allowed;
 }
 
+button, summary, select { min-height: 44px; }
+button { min-width: 44px; }
+summary { cursor: pointer; padding-block: 8px; }
+.app-modal::backdrop { background: rgb(12 28 25 / 48%); }
+.app-modal { width: calc(100% - 1.5rem); }
+.app-modal .thin-scrollbar { overscroll-behavior: contain; }
+@media (max-width: 639px) {
+  form textarea { width: 100%; flex-basis: 100%; }
+  form > div:first-child { flex-wrap: wrap; }
+  form > div:first-child > button:first-of-type { margin-left: auto; }
+}
+
 ::selection {
   background: #bfe9e1;
   color: #073f3b;
 }
 
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--focus) 38%, transparent);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -92,7 +104,7 @@ button:disabled {
 
 .prose-medical {
   color: var(--ink);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }

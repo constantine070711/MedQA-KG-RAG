@@ -8,11 +8,9 @@ import {
   CircleAlert,
   Copy,
   Database,
-  FileText,
   ImagePlus,
   Mic,
   MicOff,
-  Network,
   PanelRightOpen,
   Plus,
   Search,
@@ -24,7 +22,6 @@ import {
   UserRound,
   Volume2,
   VolumeX,
-  Wrench,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
@@ -32,6 +29,10 @@ import remarkGfm from "remark-gfm";
 
 import { EvidencePanel } from "@/components/evidence-panel";
 import { AnswerNotice } from "@/components/answer-notice";
+import { ClaimEvidence } from "@/components/claim-evidence";
+import { Modal } from "@/components/modal";
+import { SourceCatalog } from "@/components/source-catalog";
+import { PrivacyNotice } from "@/components/privacy-notice";
 import { ImageOcrDialog } from "@/components/image-ocr-dialog";
 import { RetrievalModeControl } from "@/components/retrieval-mode-control";
 import { WorkflowStatus } from "@/components/workflow-status";
@@ -41,7 +42,7 @@ import {
   type SpeechVoiceOption,
 } from "@/hooks/use-speech";
 import { API_BASE, streamChat } from "@/lib/api";
-import { isEmergencyResponse, sourceLabels } from "@/lib/format";
+import { isEmergencyResponse } from "@/lib/format";
 import { answerGuidance } from "@/lib/answer-trust";
 import type {
   ChatMessage,
@@ -53,19 +54,19 @@ import type {
 const EXAMPLES = [
   {
     question: "2型糖尿病有哪些常见症状？",
-    keyPoint: "基础事实",
+    keyPoint: "疾病知识 · 了解常见表现",
   },
   {
     question: "二甲双胍用于治疗什么疾病？",
-    keyPoint: "药物与适应证",
+    keyPoint: "药物用途 · 看懂一般用途与限制",
   },
   {
-    question: "高血压有哪些常见并发症？",
-    keyPoint: "疾病关系",
+    question: "什么是糖化血红蛋白？",
+    keyPoint: "医学名词 · 理解检查中的术语",
   },
   {
     question: "高血压和脑卒中有什么关系？",
-    keyPoint: "图谱关联",
+    keyPoint: "疾病关系 · 了解相关知识",
   },
 ] as const;
 
@@ -124,7 +125,7 @@ function ApiStatusBadge({ status }: { status: ApiStatus }) {
       dot: "bg-[var(--evidence)]",
     },
     offline: {
-      label: "API 未连接",
+      label: "服务暂未连接",
       className: "bg-[var(--danger-soft)] text-[var(--danger)]",
       dot: "bg-[var(--danger)]",
     },
@@ -151,6 +152,8 @@ export function MedQAWorkspace() {
   const [evidenceMessageId, setEvidenceMessageId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [imageDialogOpen, setImageDialogOpen] = useState(false);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [catalogOpen, setCatalogOpen] = useState(false);
   const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
@@ -172,7 +175,7 @@ export function MedQAWorkspace() {
 
   function openEvidence(messageId: string) {
     setEvidenceMessageId(messageId);
-    setDrawerOpen(true);
+    if (window.innerWidth < 1280) setDrawerOpen(true);
   }
 
   useEffect(() => {
@@ -394,25 +397,21 @@ export function MedQAWorkspace() {
                 MedQA
               </p>
               <span className="rounded bg-[var(--primary-soft)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--primary-strong)]">
-                V2
+                开发预览
               </span>
             </div>
             <p className="hidden text-[10px] text-[var(--ink-faint)] sm:block">
-              医疗知识证据工作台
+              看懂健康知识，查阅回答依据
             </p>
           </div>
         </div>
 
         <div className="ml-2 flex min-w-0 items-center gap-2 md:ml-4">
-          <RetrievalModeControl
-            value={mode}
-            onChange={setMode}
-            disabled={isStreaming}
-          />
           <ApiStatusBadge status={apiStatus} />
         </div>
 
         <div className="ml-auto flex items-center gap-1.5">
+          <button type="button" onClick={() => setAdvancedOpen(true)} aria-label="高级设置" className="flex size-11 items-center justify-center rounded-lg text-[var(--ink-soft)] hover:bg-[var(--surface-muted)]"><Settings2 className="size-5" aria-hidden="true" /></button>
           <button
             type="button"
             onClick={resetConversation}
@@ -491,7 +490,7 @@ export function MedQAWorkspace() {
                 <div className="flex items-center justify-between text-[10px] text-[var(--ink-faint)]">
                   <span>当前版本</span>
                   <span className="font-semibold text-[var(--primary)]">
-                    v2.0.0
+                    v3 开发预览
                   </span>
                 </div>
               </div>
@@ -509,18 +508,23 @@ export function MedQAWorkspace() {
                       <span className="flex size-8 items-center justify-center rounded-lg bg-[var(--primary-soft)]">
                         <Activity className="size-4" aria-hidden="true" />
                       </span>
-                      <span className="text-xs font-semibold">MedQA v2</span>
+                      <span className="text-xs font-semibold">MedQA 健康知识助手</span>
                     </div>
                     <h1 className="mt-5 max-w-xl text-2xl font-[780] leading-tight tracking-normal text-[var(--ink)] sm:text-3xl">
-                      输入一个医疗知识问题
+                      看懂健康知识，查到回答依据
                     </h1>
                     <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--ink-soft)]">
-                      系统将结合文档检索与结构化图谱证据生成回答。
+                      了解疾病常识、药物用途和医学名词。回答后可展开具体结论，查阅关联资料及尚未确认的内容。
                     </p>
+                    <p className="mt-3 text-sm leading-6 text-[var(--ink-soft)]">用于知识学习，不能诊断病情或决定个人用药。出现急症请立即拨打 120（中国大陆）。</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <button type="button" onClick={() => setImageDialogOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--primary-strong)]"><ImagePlus className="size-4" aria-hidden="true" />从药盒或报告识别文字</button>
+                      <button type="button" onClick={() => setCatalogOpen(true)} className="min-h-11 rounded-lg border border-[var(--line-strong)] px-3 text-sm text-[var(--primary)] hover:bg-[var(--primary-soft)]">查看资料来源与范围</button>
+                    </div>
                   </div>
 
                   <div className="mt-8 grid gap-2 sm:grid-cols-2">
-                    {EXAMPLES.map((example, index) => (
+                    {EXAMPLES.map((example) => (
                       <button
                         key={example.question}
                         type="button"
@@ -529,8 +533,8 @@ export function MedQAWorkspace() {
                         className="group min-h-20 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:shadow-sm disabled:opacity-50"
                       >
                         <div className="flex items-center justify-between gap-3">
-                          <span className="text-[10px] font-semibold text-[var(--primary)]">
-                            0{index + 1}
+                          <span className="text-xs font-semibold text-[var(--primary)]">
+                            {example.keyPoint.split(" · ")[0]}
                           </span>
                           <ChevronRight
                             className="size-4 text-[var(--ink-faint)] transition group-hover:translate-x-0.5 group-hover:text-[var(--primary)]"
@@ -624,7 +628,7 @@ export function MedQAWorkspace() {
                       void handleSubmit();
                     }
                   }}
-                  rows={1}
+                  rows={2}
                   maxLength={2000}
                   placeholder="请输入医疗知识问题…"
                   aria-label="医疗知识问题"
@@ -697,9 +701,10 @@ export function MedQAWorkspace() {
                   {speechInput.error}
                 </p>
               ) : null}
-              <p className="mt-2 text-center text-[10px] leading-4 text-[var(--ink-faint)]">
+              <p className="mt-2 text-center text-xs leading-5 text-[var(--ink-soft)]">
                 医疗知识辅助，不替代医生诊断或处方。
               </p>
+              <PrivacyNotice />
             </form>
           </div>
         </section>
@@ -714,23 +719,16 @@ export function MedQAWorkspace() {
       </main>
 
       {drawerOpen ? (
-        <div className="xl:hidden">
-          <button
-            type="button"
-            aria-label="关闭证据检查器"
-            title="关闭证据检查器"
-            className="fixed inset-0 z-40 bg-[rgba(15,34,31,0.28)]"
-            onClick={() => setDrawerOpen(false)}
-          />
+        <Modal title="回答证据" onClose={() => setDrawerOpen(false)}>
           <EvidencePanel
             key={evidenceMessage?.id ?? "empty"}
             response={evidenceMessage?.response}
             tools={evidenceMessage?.response ? evidenceMessage.tools : []}
-            drawer
-            onClose={() => setDrawerOpen(false)}
           />
-        </div>
+        </Modal>
       ) : null}
+      {advancedOpen ? <Modal title="高级设置" onClose={() => setAdvancedOpen(false)}><p className="mb-4 text-sm">默认使用综合检索。以下设置适合需要对照检索方式的用户，普通提问可保持默认。</p><RetrievalModeControl value={mode} onChange={setMode} disabled={isStreaming} /><button type="button" className="mt-6 min-h-11 text-sm text-[var(--primary)] underline" onClick={() => {setAdvancedOpen(false); setCatalogOpen(true);}}>查看资料来源清单</button></Modal> : null}
+      {catalogOpen ? <SourceCatalog onClose={() => setCatalogOpen(false)} /> : null}
 
       {imageDialogOpen ? (
         <ImageOcrDialog
@@ -782,8 +780,6 @@ function AssistantMessage({
   const emergency = isEmergencyResponse(message.response) ||
     (message.streaming && stage?.stage === "emergency");
   const guidance = answerGuidance(message.response);
-  const sources = emergency ? [] : sourceLabels(message.response);
-  const toolCount = message.tools?.length ?? 0;
 
   return (
     <article className="message-enter flex gap-3">
@@ -820,6 +816,8 @@ function AssistantMessage({
         </div>
 
         {message.content ? (
+          <>
+          {!emergency ? <h2 className="mt-3 text-sm font-semibold">回答要点</h2> : null}
           <div
             role={emergency ? "alert" : undefined}
             className={`prose-medical mt-2 ${
@@ -834,6 +832,7 @@ function AssistantMessage({
               {message.content}
             </ReactMarkdown>
           </div>
+          </>
         ) : emergency ? (
           <p role="alert" className="mt-3 rounded-xl bg-[var(--danger-soft)] p-3 text-sm font-semibold leading-6 text-[var(--danger)]">
             请立即拨打 120（中国大陆），不要等待在线回答。
@@ -862,28 +861,10 @@ function AssistantMessage({
         {message.response && !message.streaming ? (
           <AnswerNotice response={message.response} />
         ) : null}
+        {message.response && !message.streaming && !emergency ? <ClaimEvidence response={message.response} /> : null}
 
         {message.response && !message.streaming ? (
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            {sources.map((source) => (
-              <span
-                key={source}
-                className="flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface-raised)] px-2 py-1 text-[9px] font-medium text-[var(--ink-soft)]"
-              >
-                {source === "Neo4j" ? (
-                  <Network className="size-2.5" aria-hidden="true" />
-                ) : (
-                  <FileText className="size-2.5" aria-hidden="true" />
-                )}
-                {source}
-              </span>
-            ))}
-            {toolCount > 0 && !emergency ? (
-              <span className="flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface-raised)] px-2 py-1 text-[9px] font-medium text-[var(--ink-soft)]">
-                <Wrench className="size-2.5" aria-hidden="true" />
-                {toolCount} 个工具
-              </span>
-            ) : null}
             {speechSupported && speechVoices.length > 0 ? (
               <label
                 className="flex min-h-8 max-w-56 items-center gap-1 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2 text-[10px] text-[var(--ink-faint)]"

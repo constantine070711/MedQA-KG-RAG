@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   BookOpen,
   CircleAlert,
@@ -27,6 +27,7 @@ import {
 } from "@/lib/format";
 import { answerGuidance, citationSummary, evidenceSummary } from "@/lib/answer-trust";
 import type { AgentResponse, ToolTrace } from "@/lib/types";
+import { claimCoverage } from "@/lib/claim-display";
 
 type EvidenceTab = "evidence" | "graph" | "citations";
 
@@ -60,6 +61,7 @@ export function EvidencePanel({
   onClose,
 }: EvidencePanelProps) {
   const [tab, setTab] = useState<EvidenceTab>("evidence");
+  const tabId = useId();
   const counts = evidenceCounts(response?.fused_context);
   const triples = extractTriples(response);
   const items = evidenceItems(response);
@@ -70,6 +72,7 @@ export function EvidencePanel({
   const references = citationSummary(response);
   const decision = response?.reliability_decision;
   const emergency = isEmergencyResponse(response);
+  const checked = response ? claimCoverage(response).checked : 0;
 
   return (
     <div
@@ -157,7 +160,7 @@ export function EvidencePanel({
                   {materials.documents} 段文档原文 · {materials.graphItems} 条图谱记录 · {materials.otherItems} 条其他知识记录
                 </p>
               ) : null}
-              <p className="mt-2 text-xs leading-6 text-[var(--ink)]">{materials.limitation}</p>
+              <p className="mt-2 text-xs leading-6 text-[var(--ink)]">{checked ? "部分关联已有机器核验记录，请在回答下方逐条查看；机器判断可能出错。" : materials.limitation}</p>
             </section>
 
             <section aria-label="个人适用范围" className="mt-3 rounded-xl border border-[var(--line)] p-3">
@@ -183,6 +186,7 @@ export function EvidencePanel({
               </p>
             </details>
 
+            <details className="mt-3"><summary className="text-xs">高级记录与工具轨迹</summary>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {sources.length > 0 ? (
                 sources.map((source) => (
@@ -244,6 +248,7 @@ export function EvidencePanel({
                 </div>
               </div>
             ) : null}
+            </details>
           </div>
 
           <div className="sticky top-0 z-10 border-b border-[var(--line)] bg-[var(--surface)] px-3 py-2">
@@ -251,10 +256,23 @@ export function EvidencePanel({
               className="grid grid-cols-3 gap-1 rounded-lg bg-[var(--surface-muted)] p-1"
               role="tablist"
               aria-label="证据检查器视图"
+              onKeyDown={(event) => {
+                const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+                if (!keys.includes(event.key)) return;
+                event.preventDefault();
+                const tabs: EvidenceTab[] = ["evidence", "graph", "citations"];
+                const index = tabs.indexOf(tab);
+                const next = event.key === "Home" ? 0 : event.key === "End" ? 2 : (index + (event.key === "ArrowRight" ? 1 : 2)) % 3;
+                setTab(tabs[next]);
+                event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+              }}
             >
               <button
                 type="button"
                 role="tab"
+                id={tabId + "-evidence"}
+                aria-controls={tabId + "-content"}
+                tabIndex={tab === "evidence" ? 0 : -1}
                 onClick={() => setTab("evidence")}
                 className={`flex min-h-9 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition ${
                   tab === "evidence"
@@ -269,6 +287,9 @@ export function EvidencePanel({
               <button
                 type="button"
                 role="tab"
+                id={tabId + "-graph"}
+                aria-controls={tabId + "-content"}
+                tabIndex={tab === "graph" ? 0 : -1}
                 onClick={() => setTab("graph")}
                 className={`flex min-h-9 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition ${
                   tab === "graph"
@@ -283,6 +304,9 @@ export function EvidencePanel({
               <button
                 type="button"
                 role="tab"
+                id={tabId + "-citations"}
+                aria-controls={tabId + "-content"}
+                tabIndex={tab === "citations" ? 0 : -1}
                 onClick={() => setTab("citations")}
                 className={`flex min-h-9 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition ${
                   tab === "citations"
@@ -297,11 +321,11 @@ export function EvidencePanel({
             </div>
           </div>
 
-          <div className="p-4">
+          <div className="p-4" role="tabpanel" id={tabId + "-content"} aria-labelledby={tabId + "-" + tab}>
             {tab === "evidence" ? (
               <div className="space-y-2.5">
                 {items.length > 0 ? (
-                  items.slice(0, 8).map((item, index) => (
+                  items.map((item, index) => (
                     <article
                       key={`${item.kind}-${item.name}-${index}`}
                       className="rounded-xl border border-[var(--line)] bg-[var(--surface-raised)] p-3"
@@ -325,6 +349,12 @@ export function EvidencePanel({
                           来源：{item.sources.join(" · ")}
                         </p>
                       ) : null}
+                      {item.kind === "lightrag_chunk" && typeof item.payload?.content === "string" ? <details className="mt-2 text-xs leading-6"><summary>展开本条文档片段</summary>
+                        <p className="mt-2 max-h-96 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--surface-muted)] p-3 text-sm leading-7">{item.payload.content}</p>
+                        <p className="mt-2 break-all">来源文件 · {typeof item.payload.file_path === "string" && !["unknown", "unknown_source"].includes(item.payload.file_path) ? item.payload.file_path : "未提供"}</p>
+                        <p>机构 · {typeof item.payload.institution === "string" ? item.payload.institution : "未提供"} / 版本 · {typeof item.payload.version === "string" ? item.payload.version : "未提供"}</p>
+                        <p>这是本轮返回的文档片段，尚未确认来源权威性、完整上下文和个人适用性。</p>
+                      </details> : null}
                     </article>
                   ))
                 ) : (

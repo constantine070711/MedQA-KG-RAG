@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MedQA v2 · 可溯源医疗知识工作台",
+  title: "MedQA · 看懂健康知识，查阅回答依据",
   description:
-    "融合知识图谱、混合检索与可靠性决策的中文医疗知识辅助问答系统。",
-  applicationName: "MedQA v2",
+    "了解疾病知识、药物用途和医学名词，查看回答关联资料及适用限制。",
+  applicationName: "MedQA",
 };
 
 export const viewport: Viewport = {

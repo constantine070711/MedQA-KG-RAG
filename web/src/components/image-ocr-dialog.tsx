@@ -81,8 +81,13 @@ export function ImageOcrDialog({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const workerRef = useRef<OcrWorker | null>(null);
+  const modalRef = useRef<HTMLDialogElement | null>(null);
+  const dialogRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    const modal = modalRef.current;
+    modal?.showModal();
     closeButtonRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -90,9 +95,15 @@ export function ImageOcrDialog({
         workerRef.current = null;
         onClose();
       }
+      if (event.key === "Tab") {
+        const items = [...(dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), textarea, input, select, a[href]') ?? [])].filter(item => item.getClientRects().length > 0);
+        const first = items[0], last = items.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => { window.removeEventListener("keydown", handleKeyDown); modal?.close(); previous?.focus(); };
   }, [onClose]);
 
   useEffect(() => {
@@ -307,9 +318,10 @@ export function ImageOcrDialog({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(12,28,25,0.46)] p-3 sm:p-6"
-      role="presentation"
+    <dialog ref={modalRef}
+      aria-labelledby="image-ocr-title"
+      onCancel={(event) => {event.preventDefault(); closeDialog();}}
+      className="app-modal m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-3xl rounded-xl border-0 bg-transparent p-0 text-[var(--ink)]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           closeDialog();
@@ -317,9 +329,7 @@ export function ImageOcrDialog({
       }}
     >
       <section
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="image-ocr-title"
+        ref={dialogRef}
         className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-2xl"
       >
         <header className="flex shrink-0 items-center gap-3 border-b border-[var(--line)] px-4 py-3 sm:px-5">
@@ -332,7 +342,7 @@ export function ImageOcrDialog({
             </h2>
             <p className="text-[10px] text-[var(--ink-faint)]">
               {recognitionMode === "ai"
-                ? "AI 识图会将当前图片发送到后端模型识别"
+                ? "AI 识图会上传图片，由后端转交配置的模型服务"
                 : "本地识别不会上传图片，适合清晰截图"}
             </p>
           </div>
@@ -402,12 +412,20 @@ export function ImageOcrDialog({
               <div
                 role="radiogroup"
                 aria-label="识别方式"
+                onKeyDown={(event) => {
+                  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key) || processing) return;
+                  event.preventDefault();
+                  const next = event.key === "Home" ? "ai" : event.key === "End" ? "local" : recognitionMode === "ai" ? "local" : "ai";
+                  setRecognitionMode(next);
+                  event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next === "ai" ? 0 : 1]?.focus();
+                }}
                 className="mt-3 grid grid-cols-2 gap-2"
               >
                 <button
                   type="button"
                   role="radio"
                   aria-checked={recognitionMode === "ai"}
+                  tabIndex={recognitionMode === "ai" ? 0 : -1}
                   onClick={() => {
                     setRecognitionMode("ai");
                     setFallbackNotice("");
@@ -430,6 +448,7 @@ export function ImageOcrDialog({
                   type="button"
                   role="radio"
                   aria-checked={recognitionMode === "local"}
+                  tabIndex={recognitionMode === "local" ? 0 : -1}
                   onClick={() => {
                     setRecognitionMode("local");
                     setFallbackNotice("");
@@ -446,6 +465,9 @@ export function ImageOcrDialog({
                   本地识别
                 </button>
               </div>
+              <p className="mt-3 rounded-lg bg-[var(--surface-muted)] p-3 text-xs leading-6 text-[var(--ink-soft)]">
+                {recognitionMode === "ai" ? "点击识别会将图片传到后端和模型服务。此接口代码不主动保存原图，服务商保留策略取决于部署配置。请先遮去姓名、证件号等信息。" : "本地模式在浏览器识别，图片不上传；首次可能下载识别组件和语言包。若此前已使用云端识别，切换模式不会撤回已上传的图片。"}
+              </p>
 
               <button
                 type="button"
@@ -569,8 +591,8 @@ export function ImageOcrDialog({
                   aria-hidden="true"
                 />
                 {recognitionMode === "ai"
-                  ? "AI 识图会把当前图片发送到后端多模态模型；服务端不保存原图，识别结果需要人工校对。"
-                  : "图片只在当前浏览器中识别，不会上传。继续提问时，只会发送你校对后的文字。"}
+                  ? "识别结果需要人工校对。放入输入框不会自动发送；点击已收录名称会直接发送该名称的问题。"
+                  : "图片在浏览器识别。放入输入框后，点击发送会提交文字与最近对话；点击已收录名称会直接提问。"}
                 系统不会根据图片自动诊断或解释个人检查结果。
               </div>
             </div>
@@ -603,6 +625,6 @@ export function ImageOcrDialog({
           </button>
         </footer>
       </section>
-    </div>
+    </dialog>
   );
 }

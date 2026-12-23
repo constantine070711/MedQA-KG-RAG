@@ -100,6 +100,9 @@ export interface AnswerEvidenceSource {
     version: string | null;
     published_at: string | null;
     url: string | null;
+    review_status?: string | null;
+    link_status?: string | null;
+    provenance_method?: string | null;
   };
 }
 
