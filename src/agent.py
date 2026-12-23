@@ -60,6 +60,7 @@ from src.medical_core.emergency import assess_emergency, build_emergency_respons
 from src.retrieval_prompt import escape_prompt_text
 from src.answer_evidence import build_answer_evidence
 from src.claim_verification import ClaimReviewer, verify_answer_evidence
+from src.source_catalog import enrich_source_provenance
 from src.neo4j_graph import Neo4jGraphRetriever
 from evaluation.metrics import (
     load_entity_name_map,
@@ -558,6 +559,8 @@ class MedQAAgent:
                 "error": type(exc).__name__,
                 "message": str(exc)[:200],
             }
+
+        fused = enrich_source_provenance(fused)
 
         # ---- 展示层映射（不改决策语义）----
         d = decision.get("decision")

@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "scope": "curated_repository_files",
+  "sources": [
+    {
+      "id": "data/raw/diseases/bronchial-asthma.md",
+      "title": "支气管哮喘",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "25e011741424379ea0541962f666d198d4947dd2d7b72a595b15451f4b424a1a",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/diseases/chronic-gastritis.md",
+      "title": "慢性胃炎",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "22def1920e4a10f3975bec69e5f179b8c68b68867e22cc2616095041e76dcead",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/diseases/common-cold.md",
+      "title": "感冒",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "ae8a1693b4cda44365f64070b3a0a7620496695f06f7f4627e2f2f8eb4a99cb7",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/diseases/copd.md",
+      "title": "慢性阻塞性肺疾病",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "9c05b530af7d311df5a087212ace6b573e6c91cf1683cf9684f991cba9c795bc",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/diseases/coronary-heart-disease.md",
+      "title": "冠心病",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "e54eb163d711eae24e27d4665e1c028e75cd07f8ee9de0170493aa65433295a8",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/diseases/diabetes-type2.md",
+      "title": "2型糖尿病",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "04bf65256fc743f96ac41741a1f62e56efcf307c765f9ed2da49bf96f8789785",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/diseases/hyperlipidemia.md",
+      "title": "高脂血症",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "9104df69ecf37267a25200849be4366fae312d7c171470c58fabd9f17c23dd78",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/diseases/hypertension.md",
+      "title": "高血压",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "c3f93cf499714a61d4a8cb5c0da16f8a29dfd917a8554dd555ee99cae6d85777",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/diseases/stroke.md",
+      "title": "脑卒中",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "disease",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "3f50e0ccf96b8bc59936a6b36a80e30ac2cf28f1136e495d3388e5f6547259df",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/drugs/amoxicillin.md",
+      "title": "阿莫西林",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "drug",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "b05d5e2f3a1739bcee84479875d2db5a2659953c10658ec4a1754c9f25f4ac7e",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/drugs/aspirin.md",
+      "title": "阿司匹林",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "drug",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "6700051fd2731dde5d14b6be8f1467829315203cc68358e98a53b6d7fd6fae11",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/drugs/metformin.md",
+      "title": "二甲双胍",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "drug",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "9586c95852f47cfd54c049108394d9156bc0c949aaefca305244641ea55668cd",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/drugs/nifedipine.md",
+      "title": "硝苯地平",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "drug",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "d90f140eb0e9b86d83a9587eeb0e3a23d7023f14f26d925fd364b962e52d05a5",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    },
+    {
+      "id": "data/raw/drugs/omeprazole.md",
+      "title": "奥美拉唑",
+      "institution": null,
+      "version": null,
+      "published_at": null,
+      "url": null,
+      "source_description": "Public medical textbook knowledge — human-curated",
+      "entity_type": "drug",
+      "curated_updated_at": "2026-07-25",
+      "usage_conditions": "Public Domain — factual medical knowledge, independently written",
+      "applicability": "一般医学知识学习，未判断个人诊疗适用性",
+      "review_status": "not_professionally_reviewed",
+      "link_status": "missing",
+      "content_sha256": "bc62ae2c710658ac49f0d16e2db44ba5b4614a9beecb4af9ef1eafba0cc2319e",
+      "missing_fields": [
+        "institution",
+        "version",
+        "published_at",
+        "url"
+      ]
+    }
+  ],
+  "limitations": [
+    "仅盘点当前发布目录的人工整理文档，不代表实时数据库已索引范围。",
+    "整理日期不是医学原始资料的发布日期。来源与使用条件沿用文件声明，未完成权威性或授权复核。",
+    "扩展实验库未接入默认运行，不列为已核实的医学原文。"
+  ]
+}

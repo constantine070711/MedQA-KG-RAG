@@ -14,6 +14,7 @@ from api.runtime import AgentRuntime
 from api.schemas import ChatRequest, ToolCallRequest, VisionExtractResponse
 from api.toolbox import get_toolbox
 from src.config import get_config
+from src.source_catalog import catalog_response
 from src.tools.medical_tools import TOOL_DEFINITIONS, ToolExecutionError
 from src.vision_client import (
     VisionClient,
@@ -120,6 +121,12 @@ async def tools() -> dict:
         "version": API_VERSION,
         "tools": TOOL_DEFINITIONS,
     }
+
+
+@app.get("/api/sources")
+async def sources() -> dict:
+    """List installed curated documents with missing provenance explicitly marked."""
+    return catalog_response()
 
 
 @app.post("/api/tools/execute")

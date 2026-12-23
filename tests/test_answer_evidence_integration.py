@@ -183,6 +183,42 @@ class TestAnswerEvidenceAgent(unittest.IsolatedAsyncioTestCase):
             [c["text"] for c in response["answer_evidence"]["claims"]], ["🧪合成结论。"]
         )
 
+    async def test_final_response_restores_only_exact_local_document_provenance(
+        self,
+    ) -> None:
+        from pathlib import Path
+
+        from src.source_catalog import catalog_response
+
+        row = catalog_response()["sources"][0]
+        content = (Path(__file__).resolve().parents[1] / row["id"]).read_text(
+            encoding="utf-8"
+        )
+        agent, _ = self.agent()
+        result = await agent._finalize(
+            {
+                "question": "合成来源检查",
+                "llm_response": "合成结论。",
+                "safety_level": "safe",
+                "reliability_decision": {"decision": "allow"},
+                "lightrag_evidence": {
+                    "chunks": [
+                        {
+                            "chunk_id": "exact",
+                            "content": content.strip(),
+                            "file_path": "unknown_source",
+                        }
+                    ]
+                },
+            }
+        )
+        source = result["final_response"]["answer_evidence"]["sources"][0]
+        self.assertEqual(source["source_file"], row["id"])
+        self.assertEqual(
+            source["metadata"]["provenance_method"], "exact_full_document_sha256"
+        )
+        self.assertIsNone(source["metadata"]["institution"])
+
     async def test_graph_entrypoints_share_contract_without_extra_generation(
         self,
     ) -> None:

@@ -46,5 +46,6 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-ci.txt
       - run: pip install -r requirements-ci.txt
+      - run: python -m unittest tests.test_source_catalog -v
       - run: python -m unittest tests.test_claim_verification.TestClaimVerification tests.test_claim_verification.TestVerificationDataset -v
       - run: python -m unittest tests.test_api_v2 tests.test_api_vision tests.test_v2_tools tests.test_deployment tests.test_retrieval_prompt.TestPrepareRetrievalPrompt tests.test_emergency tests.test_emergency_api tests.test_retrieval_modes.TestRetrievalModeAPI tests.test_retrieval_modes.TestRetrievalModeEndpoint tests.test_answer_evidence tests.test_answer_evidence_integration.TestAnswerEvidenceEmergency tests.test_answer_evidence_integration.TestAnswerEvidenceAPI -v

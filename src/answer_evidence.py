@@ -48,6 +48,9 @@ class SourceMetadata(TypedDict):
     version: str | None
     published_at: str | None
     url: str | None
+    review_status: NotRequired[str | None]
+    link_status: NotRequired[str | None]
+    provenance_method: NotRequired[str | None]
 
 
 class EvidenceSource(TypedDict):
@@ -263,6 +266,9 @@ def _sources(context: dict[str, Any]) -> tuple[list[EvidenceSource], int]:
                     "version": _text(payload.get("version")),
                     "published_at": _text(payload.get("published_at")),
                     "url": _text(payload.get("url")),
+                    "review_status": _text(payload.get("review_status")),
+                    "link_status": _text(payload.get("link_status")),
+                    "provenance_method": _text(payload.get("provenance_method")),
                 },
             }
         )
