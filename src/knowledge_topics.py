@@ -159,3 +159,37 @@ def source_change_impact(previous: dict[str, Any]) -> list[dict[str, Any]]:
                 }
             )
     return impact
+
+
+def topic_reading(question: str) -> dict[str, Any]:
+    """Return curated reading, not a paraphrase of a generated/personal answer."""
+    from src.medical_core.safety import SafetyChecker
+
+    if SafetyChecker().check(question).level.value in {
+        "blocked",
+        "emergency",
+        "restricted",
+    }:
+        return {"schema_version": "1.0", "topics": [], "relations": []}
+    paths = {c["file_path"] for c in topic_chunks(question)}
+    topics = []
+    for topic in topic_data()["topics"]:
+        if not any("topic/" + f["id"] + ".md" in paths for f in topic["facts"]):
+            continue
+        topics.append(
+            {
+                "id": topic["id"],
+                "title": topic["title"],
+                "scope": topic["scope"],
+                "source": copy.deepcopy(topic["source"]),
+                "facts": copy.deepcopy(topic["facts"]),
+                "review_status": topic_data()["review_status"],
+            }
+        )
+    return {
+        "schema_version": "1.0",
+        "topics": topics,
+        "relations": [
+            r for r in topic_relations() if "topic/" + r["fact_id"] + ".md" in paths
+        ],
+    }

@@ -40,6 +40,19 @@ class ToolCallRequest(BaseModel):
     arguments: dict = Field(default_factory=dict)
 
 
+class HealthClaimsRequest(BaseModel):
+    """User-confirmed statements for an explicit, bounded source comparison."""
+
+    statements: list[str] = Field(min_length=1, max_length=3)
+
+    @field_validator("statements")
+    @classmethod
+    def bounded_statements(cls, values: list[str]) -> list[str]:
+        if any(not s.strip() or len(s) > 600 for s in values):
+            raise ValueError("Each statement must be nonblank and at most 600 characters")
+        return [s.strip() for s in values]
+
+
 class VisionExtractResponse(BaseModel):
     """Text extracted from an uploaded image."""
 

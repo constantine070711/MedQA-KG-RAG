@@ -11,10 +11,13 @@ from fastapi.responses import StreamingResponse
 
 from api.ratelimit import RateLimitMiddleware
 from api.runtime import AgentRuntime
-from api.schemas import ChatRequest, ToolCallRequest, VisionExtractResponse
+from api.schemas import ChatRequest, HealthClaimsRequest, ToolCallRequest, VisionExtractResponse
 from api.toolbox import get_toolbox
 from src.config import get_config
 from src.source_catalog import catalog_response
+from src.claim_verification import ClaimReviewer
+from src.health_claims import check_health_claims
+from src.knowledge_topics import topic_reading
 from src.tools.medical_tools import TOOL_DEFINITIONS, ToolExecutionError
 from src.vision_client import (
     VisionClient,
@@ -81,6 +84,19 @@ def get_runtime() -> AgentRuntime:
     return _runtime
 
 
+def get_health_reviewer() -> ClaimReviewer | None:
+    """Only used by the separate user-triggered source-check endpoint."""
+    from src.claim_verification import OpenAIClaimReviewer
+
+    config = get_config()
+    if not config.deepseek_api_key or "your" in config.deepseek_api_key.lower():
+        return None
+    return OpenAIClaimReviewer(
+        model=config.deepseek_model, api_key=config.deepseek_api_key,
+        base_url=config.deepseek_base_url, timeout_seconds=25.0,
+    )
+
+
 def detect_image_mime(data: bytes) -> str | None:
     """Detect supported image formats from their file signatures."""
 
@@ -127,6 +143,21 @@ async def tools() -> dict:
 async def sources() -> dict:
     """List installed curated documents with missing provenance explicitly marked."""
     return catalog_response()
+
+
+@app.post("/api/topics")
+async def topics(request: ChatRequest) -> dict:
+    """Curated, non-generative reading limited to the supplied topic question."""
+    return topic_reading(request.question)
+
+
+@app.post("/api/health-claims/check")
+async def health_claims(
+    request: HealthClaimsRequest,
+    reviewer: ClaimReviewer | None = Depends(get_health_reviewer),
+) -> dict:
+    """Explicitly requested comparison; ordinary chat opt-in remains unchanged."""
+    return await check_health_claims(request.statements, reviewer=reviewer)
 
 
 @app.post("/api/tools/execute")

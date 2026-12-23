@@ -46,10 +46,18 @@ VERIFICATION_PROMPT_SHA256 = hashlib.sha256(_SYSTEM.encode("utf-8")).hexdigest()
 class OpenAIClaimReviewer:
     """One batch call using the existing configured provider, with SDK retries off."""
 
-    def __init__(self, *, model: str, api_key: str, base_url: str) -> None:
+    def __init__(
+        self,
+        *,
+        model: str,
+        api_key: str,
+        base_url: str,
+        timeout_seconds: float = _TIMEOUT_SECONDS,
+    ) -> None:
         self.model = model
         self._api_key = api_key
         self._base_url = base_url
+        self._timeout_seconds = timeout_seconds
 
     async def review(self, pairs: list[ReviewPair]) -> object:
         from openai import AsyncOpenAI
@@ -57,7 +65,7 @@ class OpenAIClaimReviewer:
         async with AsyncOpenAI(
             api_key=self._api_key,
             base_url=self._base_url,
-            timeout=_TIMEOUT_SECONDS,
+            timeout=self._timeout_seconds,
             max_retries=0,
         ) as client:
             response = await client.chat.completions.create(
@@ -90,6 +98,11 @@ def configured_claim_reviewer() -> ClaimReviewer | None:
         "on",
     }:
         return None
+    return on_demand_claim_reviewer()
+
+
+def on_demand_claim_reviewer() -> ClaimReviewer | None:
+    """Resolve the provider only for an explicitly requested review operation."""
     from src.config import get_config
 
     config = get_config()

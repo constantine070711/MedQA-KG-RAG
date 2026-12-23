@@ -163,7 +163,7 @@ class SafetyChecker:
         "注意什么", "怎么预防", "怎么办",
     ]
 
-    def __init__(self):
+    def __init__(self) -> None:
         """初始化安全检查器"""
         pass
 

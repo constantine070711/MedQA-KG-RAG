@@ -21,6 +21,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 PATH_BUCKETS = {
     "/api/chat/stream": "chat",
+    "/api/health-claims/check": "chat",
     "/api/vision/extract": "vision",
     "/api/tools/execute": "tool",
 }
