@@ -18,6 +18,10 @@
   machine review, quote validation, actual model results, and known mistakes.
 - [v3 product review](v3-user-experience-review.md) records the source inventory,
   clickable excerpts, homepage, data flow notices, screenshots and review steps.
+- [v3 batch 9 review](v3-batch9-review.md) records attributed topics, live synthetic
+  chain checks, retry, consultation checklists and image redaction.
+- [v3 evaluation plan](v3-evaluation-plan.md) separates development contracts,
+  reserved validation tasks and missing clinical labels.
 - [README](../README.md): project overview, setup, runtime commands, and
   evaluation summary.
 - [Architecture](../ARCHITECTURE.md): inherited v1 core plus v2 presentation and

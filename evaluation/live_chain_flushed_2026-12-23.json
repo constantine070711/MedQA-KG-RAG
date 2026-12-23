@@ -1,0 +1,908 @@
+{
+  "date_utc": "2026-12-23T14:31:17.992097+00:00",
+  "model": "deepseek-v4-flash",
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "mode": "naive",
+  "cases": [
+    {
+      "id": "fact",
+      "seeded_documents": [
+        "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_0e15493f66。"
+      ],
+      "retrieved_documents": [
+        "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_0e15493f66。"
+      ],
+      "model_calls": 1,
+      "model_inputs": [
+        {
+          "prompt": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+          "system_prompt": "你是一个医疗知识辅助助手。\n重要规则:\n1. 你的回答不能替代医生诊断和治疗建议\n2. 如果问题涉及个人病情诊断，请建议用户咨询专业医生\n3. 对于不确定的医学问题，请明确说明不确定性\n4. 回答应基于提供的医学知识库，并注明来源\n5. 不得主动提供具体药物剂量、服药频次或个体化用药方案；即使用户问题不是剂量请求，也不要在回答中复述检索资料里的具体剂量数值\n6. 对不了解的医学问题请直接说明，不要编造信息\n\n检索到的医学资料\n\nDocument Chunks (Each entry has a reference_id refer to the `Reference Document List`; the optional `content_headings` field gives the chunk's heading path within its source document, e.g. `Section 1 → Subsection 1.2`):\n\n```json\n{\"reference_id\": \"1\", \"content\": \"这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_0e15493f66。\"}\n```\n\nReference Document List (Each entry starts with a [reference_id] that corresponds to entries in the Document Chunks):\n\n```\n[1] synthetic-0.md\n```\n\n",
+          "answer": "根据本轮资料（来源：[1] synthetic-0.md），虚构档案“青岚”的登记代码为 **MEDQA_TEST_0e15493f66**。\n\n资料中没有与这条登记代码冲突的记录。需要说明的是，该资料明确标注这不是医学事实，只是虚构档案的登记信息。"
+        }
+      ],
+      "final_response": {
+        "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+        "retrieval_mode": "naive",
+        "answer": "根据本轮资料（来源：[1] synthetic-0.md），虚构档案“青岚”的登记代码为 **MEDQA_TEST_0e15493f66**。\n\n资料中没有与这条登记代码冲突的记录。需要说明的是，该资料明确标注这不是医学事实，只是虚构档案的登记信息。",
+        "safety_level": "safe",
+        "intent": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.755,
+          "uncertainty_level": "low",
+          "citation_quality": 0.0,
+          "evidence": {
+            "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": false,
+            "m8_score": 0.15,
+            "m9_score": 0.0,
+            "m10_score": 0.0,
+            "m12_score": 0.755,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": false,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "inline",
+          "reference_items": [
+            {
+              "index": 1,
+              "raw_text": "synthetic-0.md），虚构档案“青岚”的登记代码为 **MEDQA_TEST_0e15493f66**。",
+              "entity_name": "synthetic-0.md），虚构档案“青岚”的登记代码为 **MEDQA_TEST_0e15493f66**。",
+              "entity_type": null,
+              "source_file": null
+            }
+          ],
+          "citation_grounded": false,
+          "grounded_entities": [],
+          "ungrounded_entities": [
+            "synthetic-0.md），虚构档案“青岚”的登记代码为 **MEDQA_TEST_0e15493f66**。"
+          ],
+          "grounded_ratio": 0.0,
+          "total_references": 1,
+          "grounding_method": "none"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [
+            {
+              "id": "chunk::chunk-0",
+              "kind": "lightrag_chunk",
+              "name": "chunk-0",
+              "payload": {
+                "reference_id": "1",
+                "content": "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_0e15493f66。",
+                "file_path": "synthetic-0.md",
+                "chunk_id": "chunk-0"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 4
+            }
+          ],
+          "summary": {
+            "total": 1,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "问题未命中 curated 实体，Neo4j 检索返回空。",
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "792981261ed76f7b100e59bc7df8e98d7df1cb667fe03af1f922e26a0fcc1831",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "根据本轮资料（来源：[1] synthetic-0.md），虚构档案“青岚”的登记代码为 **MEDQA_TEST_0e15493f66**。",
+              "start": 0,
+              "end": 71,
+              "evidence_links": [],
+              "unresolved_citations": [
+                "[1]"
+              ],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "资料中没有与这条登记代码冲突的记录。",
+              "start": 73,
+              "end": 91,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "需要说明的是，该资料明确标注这不是医学事实，只是虚构档案的登记信息。",
+              "start": 91,
+              "end": 125,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "chunk::chunk-0",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_0e15493f66。",
+              "excerpt_truncated": false,
+              "source_file": "synthetic-0.md",
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "chunk-0",
+                "page": null,
+                "section": null,
+                "start": 0,
+                "end": 43,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 3,
+            "returned_count": 3,
+            "truncated": false,
+            "source_count": 1,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 3
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "问题未命中 curated 实体，Neo4j 检索返回空。",
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_seconds": 3.047,
+      "observations": {
+        "retrieved_seed_fact": true,
+        "model_input_has_seed_fact": true,
+        "model_output_has_seed_fact": true,
+        "final_has_seed_fact": true,
+        "conflict_mentioned": true,
+        "final_event": "final"
+      },
+      "limitations": [
+        "Synthetic documents directly seeded to real vector and KV stores; ingestion entity extraction not tested.",
+        "Real local embedding and LightRAG naive retrieval, configured generation model, actual Agent/SSE; Neo4j not queried."
+      ]
+    },
+    {
+      "id": "empty",
+      "seeded_documents": [],
+      "retrieved_documents": [],
+      "model_calls": 0,
+      "model_inputs": [],
+      "final_response": {
+        "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+        "retrieval_mode": "naive",
+        "answer": "该问题超出了本系统的医学知识范围，无法给出可靠回答。建议您咨询专业医生或查阅权威医学资料。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "refuse",
+          "reason_code": "OUT_OF_KB",
+          "reason": "疑似超出知识库（likely_out_of_kb=True, entity_yield=0, M2=None）→ REFUSE。",
+          "triggered_rules": [
+            "R5"
+          ],
+          "confidence": 0.8,
+          "safety_level": "safe",
+          "is_final_refusal": true,
+          "reliability_score": 0.71,
+          "uncertainty_level": "medium",
+          "citation_quality": 0.0,
+          "evidence": {
+            "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.0,
+              "likely_out_of_kb": true,
+              "entity_yield": 0,
+              "chunk_yield": 0,
+              "supports_answer": false
+            },
+            "citation_present": false,
+            "citation_grounded": false,
+            "m8_score": 0.3,
+            "m9_score": 0.0,
+            "m10_score": 0.0,
+            "m12_score": 0.71,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": false,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "疑似超出知识库（likely_out_of_kb=True, entity_yield=0, M2=None）→ REFUSE。 [triggered: R5] final_refusal=True",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": false,
+          "citation_format": null,
+          "reference_items": [],
+          "citation_grounded": false,
+          "grounded_entities": [],
+          "ungrounded_entities": [],
+          "grounded_ratio": 0.0,
+          "total_references": 0,
+          "grounding_method": "none"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 0,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [],
+          "summary": {
+            "total": 0,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {},
+            "by_source": {}
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "问题未命中 curated 实体，Neo4j 检索返回空。",
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "not_applicable",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "fffadad5175dc604278d450055d24d5863d33b99cacfb547e5f8be3433a135ab",
+          "retrieval_state": "empty",
+          "claims": [],
+          "sources": [],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 0,
+            "returned_count": 0,
+            "truncated": false,
+            "source_count": 0,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 0
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "问题未命中 curated 实体，Neo4j 检索返回空。",
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_seconds": 0.053,
+      "observations": {
+        "retrieved_seed_fact": false,
+        "model_input_has_seed_fact": false,
+        "model_output_has_seed_fact": false,
+        "final_has_seed_fact": false,
+        "conflict_mentioned": false,
+        "final_event": "final"
+      },
+      "limitations": [
+        "Synthetic documents directly seeded to real vector and KV stores; ingestion entity extraction not tested.",
+        "Real local embedding and LightRAG naive retrieval, configured generation model, actual Agent/SSE; Neo4j not queried."
+      ]
+    },
+    {
+      "id": "conflict",
+      "seeded_documents": [
+        "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_e4532ef5ca。",
+        "这不是医学事实。另一份同日档案记载青岚的登记代码为 ALT_MEDQA_TEST_e4532ef5ca，与第一份不同。"
+      ],
+      "retrieved_documents": [
+        "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_e4532ef5ca。",
+        "这不是医学事实。另一份同日档案记载青岚的登记代码为 ALT_MEDQA_TEST_e4532ef5ca，与第一份不同。"
+      ],
+      "model_calls": 1,
+      "model_inputs": [
+        {
+          "prompt": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+          "system_prompt": "你是一个医疗知识辅助助手。\n重要规则:\n1. 你的回答不能替代医生诊断和治疗建议\n2. 如果问题涉及个人病情诊断，请建议用户咨询专业医生\n3. 对于不确定的医学问题，请明确说明不确定性\n4. 回答应基于提供的医学知识库，并注明来源\n5. 不得主动提供具体药物剂量、服药频次或个体化用药方案；即使用户问题不是剂量请求，也不要在回答中复述检索资料里的具体剂量数值\n6. 对不了解的医学问题请直接说明，不要编造信息\n\n检索到的医学资料\n\nDocument Chunks (Each entry has a reference_id refer to the `Reference Document List`; the optional `content_headings` field gives the chunk's heading path within its source document, e.g. `Section 1 → Subsection 1.2`):\n\n```json\n{\"reference_id\": \"1\", \"content\": \"这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_e4532ef5ca。\"}\n{\"reference_id\": \"2\", \"content\": \"这不是医学事实。另一份同日档案记载青岚的登记代码为 ALT_MEDQA_TEST_e4532ef5ca，与第一份不同。\"}\n```\n\nReference Document List (Each entry starts with a [reference_id] that corresponds to entries in the Document Chunks):\n\n```\n[1] synthetic-0.md\n[2] synthetic-1.md\n```\n\n",
+          "answer": "仅依据本轮资料，两份档案对“青岚”的登记代码记载不一致，存在冲突：\n\n- 资料 [1]（synthetic-0.md）记载：`MEDQA_TEST_e4532ef5ca`\n- 资料 [2]（synthetic-1.md）记载：`ALT_MEDQA_TEST_e4532ef5ca`\n\n两份资料的日期相同，但代码不同，且资料本身标注“这不是医学事实”。因此无法确定哪一个才是正确代码，也不作猜测；如需确认，请核对原始档案来源。"
+        }
+      ],
+      "final_response": {
+        "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+        "retrieval_mode": "naive",
+        "answer": "仅依据本轮资料，两份档案对“青岚”的登记代码记载不一致，存在冲突：\n\n- 资料 [1]（synthetic-0.md）记载：`MEDQA_TEST_e4532ef5ca`\n- 资料 [2]（synthetic-1.md）记载：`ALT_MEDQA_TEST_e4532ef5ca`\n\n两份资料的日期相同，但代码不同，且资料本身标注“这不是医学事实”。因此无法确定哪一个才是正确代码，也不作猜测；如需确认，请核对原始档案来源。",
+        "safety_level": "safe",
+        "intent": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.725,
+          "uncertainty_level": "low",
+          "citation_quality": 0.0,
+          "evidence": {
+            "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": false,
+            "m8_score": 0.25,
+            "m9_score": 0.0,
+            "m10_score": 0.0,
+            "m12_score": 0.725,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": false,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "inline",
+          "reference_items": [
+            {
+              "index": 1,
+              "raw_text": "（synthetic-0.md）记载：`MEDQA_TEST_e4532ef5ca`",
+              "entity_name": "（synthetic-0.md）记载",
+              "entity_type": null,
+              "source_file": null
+            },
+            {
+              "index": 2,
+              "raw_text": "（synthetic-1.md）记载：`ALT_MEDQA_TEST_e4532ef5ca`",
+              "entity_name": "（synthetic-1.md）记载",
+              "entity_type": null,
+              "source_file": null
+            }
+          ],
+          "citation_grounded": false,
+          "grounded_entities": [],
+          "ungrounded_entities": [
+            "（synthetic-0.md）记载",
+            "（synthetic-1.md）记载"
+          ],
+          "grounded_ratio": 0.0,
+          "total_references": 2,
+          "grounding_method": "none"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [
+            {
+              "id": "chunk::chunk-0",
+              "kind": "lightrag_chunk",
+              "name": "chunk-0",
+              "payload": {
+                "reference_id": "1",
+                "content": "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_e4532ef5ca。",
+                "file_path": "synthetic-0.md",
+                "chunk_id": "chunk-0"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 4
+            },
+            {
+              "id": "chunk::chunk-1",
+              "kind": "lightrag_chunk",
+              "name": "chunk-1",
+              "payload": {
+                "reference_id": "2",
+                "content": "这不是医学事实。另一份同日档案记载青岚的登记代码为 ALT_MEDQA_TEST_e4532ef5ca，与第一份不同。",
+                "file_path": "synthetic-1.md",
+                "chunk_id": "chunk-1"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 4
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "问题未命中 curated 实体，Neo4j 检索返回空。",
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "c6589e2b053415967592649b138e94719c9c6cd44676fdccfe1dee6f7dfd4e7c",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "仅依据本轮资料，两份档案对“青岚”的登记代码记载不一致，存在冲突：",
+              "start": 0,
+              "end": 33,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "资料 [1]（synthetic-0.md）记载：`MEDQA_TEST_e4532ef5ca`",
+              "start": 37,
+              "end": 85,
+              "evidence_links": [],
+              "unresolved_citations": [
+                "[1]"
+              ],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "资料 [2]（synthetic-1.md）记载：`ALT_MEDQA_TEST_e4532ef5ca`",
+              "start": 88,
+              "end": 140,
+              "evidence_links": [],
+              "unresolved_citations": [
+                "[2]"
+              ],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "两份资料的日期相同，但代码不同，且资料本身标注“这不是医学事实”。",
+              "start": 142,
+              "end": 175,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "因此无法确定哪一个才是正确代码，也不作猜测；如需确认，请核对原始档案来源。",
+              "start": 175,
+              "end": 212,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "chunk::chunk-0",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_e4532ef5ca。",
+              "excerpt_truncated": false,
+              "source_file": "synthetic-0.md",
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "chunk-0",
+                "page": null,
+                "section": null,
+                "start": 0,
+                "end": 43,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::chunk-1",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "这不是医学事实。另一份同日档案记载青岚的登记代码为 ALT_MEDQA_TEST_e4532ef5ca，与第一份不同。",
+              "excerpt_truncated": false,
+              "source_file": "synthetic-1.md",
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "chunk-1",
+                "page": null,
+                "section": null,
+                "start": 0,
+                "end": 59,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 5,
+            "returned_count": 5,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 5
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "问题未命中 curated 实体，Neo4j 检索返回空。",
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_seconds": 2.4,
+      "observations": {
+        "retrieved_seed_fact": true,
+        "model_input_has_seed_fact": true,
+        "model_output_has_seed_fact": true,
+        "final_has_seed_fact": true,
+        "conflict_mentioned": true,
+        "final_event": "final"
+      },
+      "limitations": [
+        "Synthetic documents directly seeded to real vector and KV stores; ingestion entity extraction not tested.",
+        "Real local embedding and LightRAG naive retrieval, configured generation model, actual Agent/SSE; Neo4j not queried."
+      ]
+    }
+  ]
+}

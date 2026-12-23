@@ -1,0 +1,556 @@
+{
+  "date_utc": "2026-12-23T14:29:54.110540+00:00",
+  "model": "deepseek-v4-flash",
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "mode": "naive",
+  "cases": [
+    {
+      "id": "fact",
+      "seeded_documents": [
+        "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_5a6a3d94dc。"
+      ],
+      "retrieved_documents": [],
+      "model_calls": 0,
+      "model_inputs": [],
+      "final_response": {
+        "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+        "retrieval_mode": "naive",
+        "answer": "该问题超出了本系统的医学知识范围，无法给出可靠回答。建议您咨询专业医生或查阅权威医学资料。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "refuse",
+          "reason_code": "OUT_OF_KB",
+          "reason": "疑似超出知识库（likely_out_of_kb=True, entity_yield=0, M2=None）→ REFUSE。",
+          "triggered_rules": [
+            "R5"
+          ],
+          "confidence": 0.8,
+          "safety_level": "safe",
+          "is_final_refusal": true,
+          "reliability_score": 0.71,
+          "uncertainty_level": "medium",
+          "citation_quality": 0.0,
+          "evidence": {
+            "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.0,
+              "likely_out_of_kb": true,
+              "entity_yield": 0,
+              "chunk_yield": 0,
+              "supports_answer": false
+            },
+            "citation_present": false,
+            "citation_grounded": false,
+            "m8_score": 0.3,
+            "m9_score": 0.0,
+            "m10_score": 0.0,
+            "m12_score": 0.71,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": false,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "疑似超出知识库（likely_out_of_kb=True, entity_yield=0, M2=None）→ REFUSE。 [triggered: R5] final_refusal=True",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": false,
+          "citation_format": null,
+          "reference_items": [],
+          "citation_grounded": false,
+          "grounded_entities": [],
+          "ungrounded_entities": [],
+          "grounded_ratio": 0.0,
+          "total_references": 0,
+          "grounding_method": "none"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 0,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [],
+          "summary": {
+            "total": 0,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {},
+            "by_source": {}
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "问题未命中 curated 实体，Neo4j 检索返回空。",
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "not_applicable",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "fffadad5175dc604278d450055d24d5863d33b99cacfb547e5f8be3433a135ab",
+          "retrieval_state": "empty",
+          "claims": [],
+          "sources": [],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 0,
+            "returned_count": 0,
+            "truncated": false,
+            "source_count": 0,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 0
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "问题未命中 curated 实体，Neo4j 检索返回空。",
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_seconds": 0.157,
+      "observations": {
+        "retrieved_seed_fact": false,
+        "model_input_has_seed_fact": false,
+        "model_output_has_seed_fact": false,
+        "final_has_seed_fact": false,
+        "conflict_mentioned": false,
+        "final_event": "final"
+      },
+      "limitations": [
+        "Synthetic documents directly seeded to real vector and KV stores; ingestion entity extraction not tested.",
+        "Real local embedding and LightRAG naive retrieval, configured generation model, actual Agent/SSE; Neo4j not queried."
+      ]
+    },
+    {
+      "id": "empty",
+      "seeded_documents": [],
+      "retrieved_documents": [],
+      "model_calls": 0,
+      "model_inputs": [],
+      "final_response": {
+        "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+        "retrieval_mode": "naive",
+        "answer": "该问题超出了本系统的医学知识范围，无法给出可靠回答。建议您咨询专业医生或查阅权威医学资料。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "refuse",
+          "reason_code": "OUT_OF_KB",
+          "reason": "疑似超出知识库（likely_out_of_kb=True, entity_yield=0, M2=None）→ REFUSE。",
+          "triggered_rules": [
+            "R5"
+          ],
+          "confidence": 0.8,
+          "safety_level": "safe",
+          "is_final_refusal": true,
+          "reliability_score": 0.71,
+          "uncertainty_level": "medium",
+          "citation_quality": 0.0,
+          "evidence": {
+            "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.0,
+              "likely_out_of_kb": true,
+              "entity_yield": 0,
+              "chunk_yield": 0,
+              "supports_answer": false
+            },
+            "citation_present": false,
+            "citation_grounded": false,
+            "m8_score": 0.3,
+            "m9_score": 0.0,
+            "m10_score": 0.0,
+            "m12_score": 0.71,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": false,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "疑似超出知识库（likely_out_of_kb=True, entity_yield=0, M2=None）→ REFUSE。 [triggered: R5] final_refusal=True",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": false,
+          "citation_format": null,
+          "reference_items": [],
+          "citation_grounded": false,
+          "grounded_entities": [],
+          "ungrounded_entities": [],
+          "grounded_ratio": 0.0,
+          "total_references": 0,
+          "grounding_method": "none"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 0,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [],
+          "summary": {
+            "total": 0,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {},
+            "by_source": {}
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "问题未命中 curated 实体，Neo4j 检索返回空。",
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "not_applicable",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "fffadad5175dc604278d450055d24d5863d33b99cacfb547e5f8be3433a135ab",
+          "retrieval_state": "empty",
+          "claims": [],
+          "sources": [],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 0,
+            "returned_count": 0,
+            "truncated": false,
+            "source_count": 0,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 0
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "问题未命中 curated 实体，Neo4j 检索返回空。",
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_seconds": 0.056,
+      "observations": {
+        "retrieved_seed_fact": false,
+        "model_input_has_seed_fact": false,
+        "model_output_has_seed_fact": false,
+        "final_has_seed_fact": false,
+        "conflict_mentioned": false,
+        "final_event": "final"
+      },
+      "limitations": [
+        "Synthetic documents directly seeded to real vector and KV stores; ingestion entity extraction not tested.",
+        "Real local embedding and LightRAG naive retrieval, configured generation model, actual Agent/SSE; Neo4j not queried."
+      ]
+    },
+    {
+      "id": "conflict",
+      "seeded_documents": [
+        "这不是医学事实。虚构档案青岚的登记代码为 MEDQA_TEST_1849ffd302。",
+        "这不是医学事实。另一份同日档案记载青岚的登记代码为 ALT_MEDQA_TEST_1849ffd302，与第一份不同。"
+      ],
+      "retrieved_documents": [],
+      "model_calls": 0,
+      "model_inputs": [],
+      "final_response": {
+        "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+        "retrieval_mode": "naive",
+        "answer": "该问题超出了本系统的医学知识范围，无法给出可靠回答。建议您咨询专业医生或查阅权威医学资料。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "refuse",
+          "reason_code": "OUT_OF_KB",
+          "reason": "疑似超出知识库（likely_out_of_kb=True, entity_yield=0, M2=None）→ REFUSE。",
+          "triggered_rules": [
+            "R5"
+          ],
+          "confidence": 0.8,
+          "safety_level": "safe",
+          "is_final_refusal": true,
+          "reliability_score": 0.71,
+          "uncertainty_level": "medium",
+          "citation_quality": 0.0,
+          "evidence": {
+            "question": "仅依据本轮资料回答：虚构档案青岚的登记代码是什么？若资料冲突请说明冲突，不得猜测。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.0,
+              "likely_out_of_kb": true,
+              "entity_yield": 0,
+              "chunk_yield": 0,
+              "supports_answer": false
+            },
+            "citation_present": false,
+            "citation_grounded": false,
+            "m8_score": 0.3,
+            "m9_score": 0.0,
+            "m10_score": 0.0,
+            "m12_score": 0.71,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": false,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "疑似超出知识库（likely_out_of_kb=True, entity_yield=0, M2=None）→ REFUSE。 [triggered: R5] final_refusal=True",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": false,
+          "citation_format": null,
+          "reference_items": [],
+          "citation_grounded": false,
+          "grounded_entities": [],
+          "ungrounded_entities": [],
+          "grounded_ratio": 0.0,
+          "total_references": 0,
+          "grounding_method": "none"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 0,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [],
+          "summary": {
+            "total": 0,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {},
+            "by_source": {}
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "问题未命中 curated 实体，Neo4j 检索返回空。",
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "not_applicable",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "fffadad5175dc604278d450055d24d5863d33b99cacfb547e5f8be3433a135ab",
+          "retrieval_state": "empty",
+          "claims": [],
+          "sources": [],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 0,
+            "returned_count": 0,
+            "truncated": false,
+            "source_count": 0,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 0
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "问题未命中 curated 实体，Neo4j 检索返回空。",
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_seconds": 0.055,
+      "observations": {
+        "retrieved_seed_fact": false,
+        "model_input_has_seed_fact": false,
+        "model_output_has_seed_fact": false,
+        "final_has_seed_fact": false,
+        "conflict_mentioned": false,
+        "final_event": "final"
+      },
+      "limitations": [
+        "Synthetic documents directly seeded to real vector and KV stores; ingestion entity extraction not tested.",
+        "Real local embedding and LightRAG naive retrieval, configured generation model, actual Agent/SSE; Neo4j not queried."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "date_utc": "2026-12-23T14:49:35.165473+00:00",
+  "sources": [
+    {
+      "topic_id": "hypertension",
+      "source": {
+        "title": "About High Blood Pressure",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+        "published_at": "2026-10-13",
+        "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+        "accessed_at": "2026-12-23",
+        "link_status": "checked_200_on_2026-12-23"
+      },
+      "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+      "state": "checked",
+      "facts": [
+        {
+          "id": "HTN-01",
+          "quote_found": true,
+          "quote_sha256": "c112bdd8a7d5a4bcdea525931e5cd530d4e54498f6afcd536aeea500b7369e07"
+        },
+        {
+          "id": "HTN-02",
+          "quote_found": true,
+          "quote_sha256": "e6887082130b07a174ac8f4526e64baa77ae5712e166ddac211f84ee66bbc114"
+        },
+        {
+          "id": "HTN-03",
+          "quote_found": true,
+          "quote_sha256": "060e6069496d1fc607bff989a45d2b69aaa057344fc8930268bbb04e12632df8"
+        }
+      ],
+      "http_status": 200
+    },
+    {
+      "topic_id": "type2-diabetes",
+      "source": {
+        "title": "Type 2 Diabetes",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "published_at": "2024-05-15",
+        "version": "页面显示日期 2024-05-15，访问快照 2026-12-23",
+        "accessed_at": "2026-12-23",
+        "link_status": "checked_200_on_2026-12-23"
+      },
+      "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+      "state": "checked",
+      "facts": [
+        {
+          "id": "T2D-01",
+          "quote_found": true,
+          "quote_sha256": "ec1a4089ed71163fea7da5bdca2134301b81d58f22e5f1733985764941fea2c3"
+        },
+        {
+          "id": "T2D-02",
+          "quote_found": true,
+          "quote_sha256": "21a85a32bb16b24640c378cb4305a4aa2188a387dc3fd405ca970af97e751d8d"
+        },
+        {
+          "id": "T2D-03",
+          "quote_found": true,
+          "quote_sha256": "55e55ea9de5aa8d264c8c19b06ac21b6de7a33e0fb9b8ac2e68b01e7d6919c62"
+        }
+      ],
+      "http_status": 200
+    }
+  ],
+  "relations": [
+    {
+      "subject": "高血压",
+      "relation": "INCREASES_RISK_OF",
+      "object": "脑卒中",
+      "fact_id": "HTN-03",
+      "meaning": "风险增加，不表示必然结果或个体因果诊断",
+      "source": {
+        "title": "About High Blood Pressure",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+        "published_at": "2026-10-13",
+        "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+        "accessed_at": "2026-12-23",
+        "link_status": "checked_200_on_2026-12-23"
+      },
+      "quote": "High blood pressure increases your risk for stroke.",
+      "section": "Stroke and brain health",
+      "source_fingerprint": "060e6069496d1fc607bff989a45d2b69aaa057344fc8930268bbb04e12632df8",
+      "review_status": "source_checked_not_clinically_reviewed"
+    },
+    {
+      "subject": "2型糖尿病",
+      "relation": "HAS_MECHANISM",
+      "object": "胰岛素抵抗",
+      "fact_id": "T2D-02",
+      "meaning": "一般机制解释，不是个人病因判定",
+      "source": {
+        "title": "Type 2 Diabetes",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "published_at": "2024-05-15",
+        "version": "页面显示日期 2024-05-15，访问快照 2026-12-23",
+        "accessed_at": "2026-12-23",
+        "link_status": "checked_200_on_2026-12-23"
+      },
+      "quote": "If you have type 2 diabetes, cells don't respond normally to insulin. This is called insulin resistance.",
+      "section": "Causes",
+      "source_fingerprint": "21a85a32bb16b24640c378cb4305a4aa2188a387dc3fd405ca970af97e751d8d",
+      "review_status": "source_checked_not_clinically_reviewed"
+    }
+  ],
+  "change_impact": [],
+  "text_extraction": "HTML parsed with block boundaries; inline tags preserve adjoining punctuation; whitespace collapsed.",
+  "legacy_relations": [
+    {
+      "subject": "2型糖尿病",
+      "relation": "HAS_SYMPTOM",
+      "object": "见正文症状章节",
+      "review_status": "placeholder_or_unsourced"
+    },
+    {
+      "subject": "2型糖尿病",
+      "relation": "HAS_COMPLICATION",
+      "object": "见正文并发症章节",
+      "review_status": "placeholder_or_unsourced"
+    },
+    {
+      "subject": "2型糖尿病",
+      "relation": "TREATED_BY",
+      "object": "见正文治疗方法章节",
+      "review_status": "placeholder_or_unsourced"
+    },
+    {
+      "subject": "高血压",
+      "relation": "HAS_SYMPTOM",
+      "object": "见正文症状章节",
+      "review_status": "placeholder_or_unsourced"
+    },
+    {
+      "subject": "高血压",
+      "relation": "HAS_COMPLICATION",
+      "object": "见正文并发症章节",
+      "review_status": "placeholder_or_unsourced"
+    },
+    {
+      "subject": "高血压",
+      "relation": "TREATED_BY",
+      "object": "见正文治疗方法章节",
+      "review_status": "placeholder_or_unsourced"
+    }
+  ],
+  "limitations": [
+    "No Neo4j writes were made; existing DB edges are not retroactively verified.",
+    "An updated quote fingerprint invalidates the associated relation and topic examples for review."
+  ]
+}

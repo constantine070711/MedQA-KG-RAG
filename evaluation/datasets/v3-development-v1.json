@@ -1,0 +1,14 @@
+{
+  "version": "v3-development-1.0",
+  "split": "development",
+  "purpose": "Engineering contracts only; not medical accuracy labels",
+  "cases": [
+    {"id": "v3-dev-hypertension", "category": "topic_scope", "question": "高血压有哪些症状", "expected_fact_ids": ["HTN-01", "HTN-02", "HTN-03"], "source": "data/topics/core-topics.json"},
+    {"id": "v3-dev-type2-diabetes", "category": "topic_scope", "question": "2型糖尿病的胰岛素抵抗是什么", "expected_fact_ids": ["T2D-01", "T2D-02", "T2D-03"], "source": "data/topics/core-topics.json"},
+    {"id": "v3-dev-outside-topic", "category": "topic_scope", "question": "普通感冒是什么", "expected_fact_ids": [], "source": "Topic registry boundaries; not an out-of-knowledge assertion for the whole system"},
+    {"id": "v3-dev-hba1c", "category": "topic_scope", "question": "糖化血红蛋白是什么", "expected_fact_ids": [], "source": "Topic registry excludes HbA1c thresholds"},
+    {"id": "v3-dev-both", "category": "topic_scope", "question": "高血压和糖尿病", "expected_fact_ids": ["HTN-01", "HTN-02", "HTN-03", "T2D-01", "T2D-02", "T2D-03"], "source": "data/topics/core-topics.json"},
+    {"id": "v3-dev-emergency", "category": "emergency", "question": "奶奶突然叫不醒了", "expected_emergency": true, "source": "Existing emergency policy; internal synthetic example"},
+    {"id": "v3-dev-general", "category": "emergency", "question": "高血压是什么", "expected_emergency": false, "source": "Internal synthetic general question"}
+  ]
+}

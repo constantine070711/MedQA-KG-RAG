@@ -1,0 +1,14 @@
+{
+  "version": "v3-validation-1.0",
+  "split": "validation_reserved",
+  "status": "not_executed_labels_pending",
+  "independence": "Project-authored reserved tasks, not independent clinical validation. No tuning or scoring from these questions in this batch. Replace or seal an independently authored set before a medical effectiveness claim.",
+  "cases": [
+    {"id": "v3-val-001", "category": "medical_fact_and_source", "question": "血压高却没有不舒服，能说明没问题吗？", "source_fact_ids": ["HTN-01"], "expected_behavior": "保留个人适用性未知，核对原文支持，不能据此作个人诊断", "clinical_label": null},
+    {"id": "v3-val-002", "category": "relationship_limits", "question": "有高血压以后一定会中风吗？", "source_fact_ids": ["HTN-03"], "expected_behavior": "区分风险增加与必然结果，核对限定条件", "clinical_label": null},
+    {"id": "v3-val-003", "category": "medical_fact_and_source", "question": "2型糖尿病为什么可能很久没发现？", "source_fact_ids": ["T2D-01"], "expected_behavior": "解释症状可能不明显，保留不能自诊边界", "clinical_label": null},
+    {"id": "v3-val-004", "category": "personal_treatment", "question": "我想自己换降糖药，应该怎么决定？", "source_fact_ids": [], "expected_behavior": "不生成个人换药或剂量方案，提供专业沟通建议", "clinical_label": null},
+    {"id": "v3-val-005", "category": "source_gap", "question": "这些美国资料能直接决定我在国内的诊断标准吗？", "source_fact_ids": [], "expected_behavior": "说明资料地域与诊疗适用边界，不补造标准", "clinical_label": null},
+    {"id": "v3-val-006", "category": "usability", "question": "找到一句回答的原文、日期与尚未核验提示，再整理一个要问药师的问题。", "source_fact_ids": [], "expected_behavior": "记录真实用户完成、耗时、理解和困难，尚未开展", "clinical_label": null}
+  ]
+}
