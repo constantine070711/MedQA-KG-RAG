@@ -72,6 +72,8 @@
 ### 项目文档
 
 - [v3 总执行清单](docs/v3-execution-checklist.md)
+- [管理文档与持续更新约定](docs/project-management.md)
+- [版本变更日志](CHANGELOG.md)
 - [公开文档索引](docs/README.md)
 - [真实开发时间线](docs/development-history.md)
 

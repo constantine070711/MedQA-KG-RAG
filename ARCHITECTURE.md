@@ -1,9 +1,48 @@
 # ARCHITECTURE.md — 系统架构文档
 
-> 版本: v2（Next.js + FastAPI SSE + MCP + 语音/OCR）+ 已冻结的 v1 检索/证据/安全核心；
-> CBLUE 数据适配、Reranker 重排、日志监控保持独立实验/旁路边界。
-> 日期: 2026-11-11
+> 当前版本: v3 开发分支，继承 v2 应用与 v1 核心并按任务修复；未宣布 v3 正式发布。
+> 更新: 2026-12-23；产品基准 9000ce0。下方 v2/Phase 章节保留为基础与历史说明，当前差异以 v3 节为准。
+> CBLUE 扩展与 Reranker 仍保持独立实验边界。
 > 底座: LightRAG 1.5.4
+
+---
+
+## v3 当前增量架构
+
+沿用 Next.js → FastAPI/SSE → LangGraph Agent → LightRAG/Neo4j 的主链路，
+增加出处、按回答绑定的证据和用户可理解的状态。v3 修改了已确认有缺陷的提示词、安全和请求传递，
+下方旧阶段“冻结”描述不表示这些已授权修复未发生。
+
+| 层 | 当前组件与职责 |
+|---|---|
+| 浏览器 | 普通任务入口；按回答选择证据；候选结论/原文弹窗；高级检索设置；失败重试保留原问题、模式与历史 |
+| 浏览器本地 | consultation-checklist.tsx 整理用户自述；image-redactor.tsx 将遮挡写入导出的PNG；识图清除/关闭阻止旧结果回填 |
+| API | 模式与历史校验；普通请求排队与开始处理分开；明确急症在锁与初始化前优先响应；GET /api/sources返回安装目录来源清单 |
+| Agent与检索 | 实际LightRAG模板保留文档和安全指令；动态图谱/背景转义；本轮专题输入与资料对应；no_results与依赖异常区分 |
+| 证据 | answer_evidence.py按最终文本Unicode码点生成候选句位置、原文和显式引用关联；来源恢复仅允许唯一完整文本匹配 |
+| 可选核验 | claim_verification.py单批限额/超时、逐字摘录校验，支持/矛盾/不足显示机器判断，默认关闭或失败时未核验 |
+| 版本化资料 | knowledge_topics.py + core-topics.json：2个CDC专题6条短摘录、项目解释及2条来源关系；审计脚本列出资料变更影响 |
+
+七节点继续保留：safety_check → neo4j_retrieve → build_prompt → generate → analyze → decide → finalize。
+明确急症由API与Agent提前短路为固定求助响应，不进入普通检索/生成。普通工作流的LightRAG检索与生成处于同一generate调用，
+页面将该等待段描述为“检索资料并组织回答”；answer_delta是在生成完成后输出的文本片段，不代表模型实时逐token生成。
+
+专题使用显式主题词匹配，不是语义排名；原句与项目解释分别标识。若旧索引明确无结果但本轮专题有资料，
+由专题提示词生成一次；依赖异常显示可重试错误，不进入无资料补充路径。新专题不写生产索引或Neo4j，
+关系注册记录不等于全库已有边获专业核验。
+
+资料返回、原文支持与个人适用性分别表达；confidence/M12保留内部含义，不展示为医学正确概率。
+机器核验不能替代医学专业复核，当前缺少独立临床标签和陌生用户效果验证。
+
+AI识图在用户点击识别后上传当前选择/已保存处理图；Canvas遮挡改变像素并重新导出文件。
+本地OCR不上传图片，可能下载识别组件；清除页面不能撤回已发送内容或删除服务商、后端日志和缓存。
+沟通清单在弹窗本地编辑，不自动从AI答案推断诊断或个人方案。
+
+本轮环境：Next.js16.5.3、React19.3.1、Python3.11.9、LangGraph1.2.9、LightRAG1.5.4，
+实际链路使用BAAI/bge-small-zh-v1.5和配置返回的deepseek-v4-flash。没有更换底座或自动接入扩展实验库。
+
+详见[证据契约](docs/v3-claim-evidence-contract.md)、[机器核验](docs/v3-claim-verification.md)、
+[第九批审核](docs/v3-batch9-review.md)和[评测方案](docs/v3-evaluation-plan.md)。
 
 ---
 

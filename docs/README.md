@@ -2,6 +2,9 @@
 
 ## Start Here
 
+- [Project management](project-management.md) explains development logs, local
+  records, public reports and the update workflow required for every batch.
+- [Changelog](../CHANGELOG.md) summarizes v3 behavior changes and known limits.
 - [v3 execution checklist](v3-execution-checklist.md) tracks the upgrade tasks,
   acceptance criteria, and actual validation progress.
 - [v3 dependency security update](v3-dependency-security.md) records the framework
@@ -24,10 +27,10 @@
   reserved validation tasks and missing clinical labels.
 - [README](../README.md): project overview, setup, runtime commands, and
   evaluation summary.
-- [Architecture](../ARCHITECTURE.md): inherited v1 core plus v2 presentation and
-  tool layers.
+- [Architecture](../ARCHITECTURE.md): current v3 evidence, safety and privacy
+  additions over the v1/v2 application and tool layers.
 - [Development history](development-history.md): implementation timeline from
-  v1 through the current v2 application.
+  v1 through the current v3 development batches.
 - [v2 Architecture](v2-architecture.md): FastAPI, SSE, MCP, voice, and AI/local image recognition
   details.
 
@@ -42,7 +45,7 @@
 ## Data and Evaluation
 
 - [Data sources](../data/SOURCES.md)
-- Evaluation outputs: `data/eval/`
+- Historical evaluation outputs: `data/eval/`; versioned v3 reports: `evaluation/`
 - API contract tests: `tests/test_api_v2.py`
 - Vision endpoint tests: `tests/test_api_vision.py`
 - Tool and MCP tests: `tests/test_v2_tools.py`

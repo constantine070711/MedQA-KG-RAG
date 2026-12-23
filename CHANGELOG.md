@@ -2,6 +2,71 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3] - 2026-12-23
+
+v3 remains a development branch. This entry consolidates batches 1–9 from their
+existing reports; it does not declare a release, deployment, or clinical validation.
+The earlier v2 unreleased section is retained as historical context.
+
+### Added
+
+- Versioned task checklist, batch acceptance reports, evaluation plan and
+  public collaboration/document-maintenance rules in AGENTS.md.
+- Early emergency routing before normal generation queue/initialization and
+  versioned synthetic safety regressions shared by API and Agent.
+- Candidate claims, returned source excerpts, Unicode locations, clickable
+  original text, and explicit unverified/unsupported/conflicting states.
+- Optional source-entailment review with exact-quote validation, timeout, limits
+  and coverage counts. It remains disabled by default.
+- Source inventory for 14 curated documents plus two attributed CDC topics;
+  six short excerpts and two source/version-backed relationships with update
+  impact audit. Existing source gaps remain visible.
+- Editable consultation checklists, browser-side opaque image redaction,
+  processed-image preview/upload, local clearing and stale OCR response isolation.
+- Isolated real retrieval/model/Agent/SSE synthetic checks, retained initial
+  failure reports, seven development contracts and six unexecuted reserved tasks.
+
+### Fixed and Changed
+
+- Custom generation prompts preserve retrieved documents and literal braces in
+  graph/conversation input at the actual LightRAG formatting boundary.
+- Request retrieval mode reaches the Agent/engine; old answers retain their own
+  evidence. Failures, new questions and reset do not reuse stale evidence.
+- Replaced uncalibrated confidence percentages with separate material, citation
+  and personal-applicability explanations.
+- Refined homepage tasks, answer order, advanced settings, privacy notices,
+  keyboard/modal behavior and responsive layouts.
+- Queue and processing stages reflect actual events. Truncated streams,
+  dependency failure and cancellation show incomplete state with retained input;
+  retry preserves the original mode/history after current settings change.
+- Explicit no-results retrieval can use this turn's attributed topic input for
+  one generation; dependency failures remain retryable errors.
+- Updated Next.js and matching ESLint tooling to 16.5.3. The audit at the update
+  date reported zero known vulnerabilities; this is not a future guarantee.
+
+### Verified and Remaining
+
+- Batch 9 recorded 483 application-related checks plus 129 evaluation-module
+  checks (612 total), 24 frontend tests, lint/TypeScript/production build, and
+  206 synthetic-API browser checks. These are cited historical results, not
+  rerun by this documentation consolidation.
+- Final real-provider synthetic checks covered facts, empty retrieval and conflict:
+  one model call per nonempty case, none in the empty case. They exclude ingestion
+  entity extraction, live Neo4j and clinical effectiveness.
+- Product baseline 9000ce0 passed both jobs in
+  [CI 51362146652](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51362146652).
+- Independent clinical labels, unfamiliar-user testing, controlled architecture
+  comparisons and mainstream-AI comparisons remain pending. No medical accuracy
+  percentage or superiority claim is established.
+- Internal management records were brought up to v3 and remain local under the
+  existing visibility policy. Ongoing duties are documented in
+  [project management](docs/project-management.md).
+
+See the [checklist](docs/v3-execution-checklist.md),
+[batch 9 review](docs/v3-batch9-review.md),
+[evaluation plan](docs/v3-evaluation-plan.md), and
+[development history](docs/development-history.md) for scope and evidence.
+
 ## [Unreleased] - 2026-11-11
 
 ### Added
