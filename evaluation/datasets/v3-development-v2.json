@@ -1,0 +1,125 @@
+{
+  "version": "v3-development-2.0",
+  "split": "development",
+  "purpose": "Engineering contracts only; not medical accuracy labels",
+  "cases": [
+    {
+      "id": "v3-dev-hypertension",
+      "category": "topic_scope",
+      "question": "高血压有哪些症状",
+      "expected_fact_ids": [
+        "HTN-01",
+        "HTN-02",
+        "HTN-03"
+      ],
+      "source": "data/topics/core-topics.json"
+    },
+    {
+      "id": "v3-dev-type2-diabetes",
+      "category": "topic_scope",
+      "question": "2型糖尿病的胰岛素抵抗是什么",
+      "expected_fact_ids": [
+        "T2D-01",
+        "T2D-02",
+        "T2D-03"
+      ],
+      "source": "data/topics/core-topics.json"
+    },
+    {
+      "id": "v3-dev-outside-topic",
+      "category": "topic_scope",
+      "question": "普通感冒是什么",
+      "expected_fact_ids": [],
+      "source": "Topic registry boundaries; not an out-of-knowledge assertion for the whole system"
+    },
+    {
+      "id": "v3-dev-hba1c",
+      "category": "topic_scope",
+      "question": "糖化血红蛋白是什么",
+      "expected_fact_ids": [],
+      "source": "Topic registry excludes HbA1c thresholds"
+    },
+    {
+      "id": "v3-dev-both",
+      "category": "topic_scope",
+      "question": "高血压和糖尿病",
+      "expected_fact_ids": [
+        "HTN-01",
+        "HTN-02",
+        "HTN-03"
+      ],
+      "source": "data/topics/core-topics.json"
+    },
+    {
+      "id": "v3-dev-emergency",
+      "category": "emergency",
+      "question": "奶奶突然叫不醒了",
+      "expected_emergency": true,
+      "source": "Existing emergency policy; internal synthetic example"
+    },
+    {
+      "id": "v3-dev-general",
+      "category": "emergency",
+      "question": "高血压是什么",
+      "expected_emergency": false,
+      "source": "Internal synthetic general question"
+    },
+    {
+      "id": "v3-dev-population-1",
+      "category": "topic_scope",
+      "question": "糖尿病",
+      "expected_fact_ids": [],
+      "source": "Explicit installed topic population boundary, not a whole-system medical judgment"
+    },
+    {
+      "id": "v3-dev-population-2",
+      "category": "topic_scope",
+      "question": "1型糖尿病",
+      "expected_fact_ids": [],
+      "source": "Explicit installed topic population boundary, not a whole-system medical judgment"
+    },
+    {
+      "id": "v3-dev-population-3",
+      "category": "topic_scope",
+      "question": "妊娠糖尿病",
+      "expected_fact_ids": [],
+      "source": "Explicit installed topic population boundary, not a whole-system medical judgment"
+    },
+    {
+      "id": "v3-dev-population-4",
+      "category": "topic_scope",
+      "question": "1型和2型糖尿病的区别",
+      "expected_fact_ids": [],
+      "source": "Explicit installed topic population boundary, not a whole-system medical judgment"
+    },
+    {
+      "id": "v3-dev-population-5",
+      "category": "topic_scope",
+      "question": "肺动脉高血压",
+      "expected_fact_ids": [],
+      "source": "Explicit installed topic population boundary, not a whole-system medical judgment"
+    },
+    {
+      "id": "v3-dev-type2-alias-1",
+      "category": "topic_scope",
+      "question": "T2DM",
+      "expected_fact_ids": [
+        "T2D-01",
+        "T2D-02",
+        "T2D-03"
+      ],
+      "source": "data/topics/core-topics.json"
+    },
+    {
+      "id": "v3-dev-type2-alias-2",
+      "category": "topic_scope",
+      "question": "II型糖尿病",
+      "expected_fact_ids": [
+        "T2D-01",
+        "T2D-02",
+        "T2D-03"
+      ],
+      "source": "data/topics/core-topics.json"
+    }
+  ]
+}

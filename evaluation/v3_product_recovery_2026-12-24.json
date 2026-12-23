@@ -1,0 +1,822 @@
+{
+  "scope": "Real isolated HTTP API and configured providers; no clinical evaluation",
+  "concurrent_emergency": {
+    "events": [
+      {
+        "ms": 9.1,
+        "type": "status",
+        "stage": "emergency"
+      },
+      {
+        "ms": 9.5,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 9.7,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 9.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 10.0,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 10.2,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 10.4,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 10.6,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 10.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 11.0,
+        "type": "final",
+        "stage": null
+      }
+    ],
+    "answer": "🚨 **请立即拨打 120（中国大陆）**\n\n您描述的情况可能需要紧急医疗救助。请不要等待在线回答。在其他地区，请拨打当地急救电话。\n\n如有人在旁，请向其求助。请向急救调度员说明发生的情况、所在位置和症状开始时间，听从调度员指示。不要自己驾车。\n\n即使刚才的危险表现有所好转，也需要及时获得紧急医疗评估。本系统无法进行诊断或替代现场急救。",
+    "neo4j_unavailable": false,
+    "elapsed_ms": 11.1
+  },
+  "ordinary": {
+    "events": [
+      {
+        "ms": 32.1,
+        "type": "status",
+        "stage": "queued"
+      },
+      {
+        "ms": 35.3,
+        "type": "status",
+        "stage": "safety"
+      },
+      {
+        "ms": 20336.3,
+        "type": "status",
+        "stage": "retrieval"
+      },
+      {
+        "ms": 20336.5,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 24358.1,
+        "type": "status",
+        "stage": "fusion"
+      },
+      {
+        "ms": 24358.9,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 26180.3,
+        "type": "status",
+        "stage": "generation"
+      },
+      {
+        "ms": 45066.0,
+        "type": "status",
+        "stage": "analysis"
+      },
+      {
+        "ms": 45067.6,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 45067.8,
+        "type": "status",
+        "stage": "analysis"
+      },
+      {
+        "ms": 45080.7,
+        "type": "status",
+        "stage": "decision"
+      },
+      {
+        "ms": 45081.0,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 45081.2,
+        "type": "status",
+        "stage": "finalize"
+      },
+      {
+        "ms": 45081.3,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45081.5,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45081.7,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45082.0,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45082.1,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45082.3,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45082.6,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45082.7,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45082.9,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45083.2,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45083.5,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45083.7,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45083.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.0,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.2,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.4,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.5,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.6,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.7,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.7,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45084.9,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45088.1,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45088.4,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45088.6,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45088.7,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45088.9,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45089.0,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45089.1,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45089.2,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45089.3,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45089.4,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45089.5,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45089.5,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 45091.3,
+        "type": "final",
+        "stage": null
+      }
+    ],
+    "answer": "## 为什么高血压需要多次测量\n\n**核心原因：血压本身是动态变化的，单次读数只能反映测量当时的状态。**\n\n**1. 血压会随日常活动自然波动**\n血压在一天中会随身体活动、情绪、体位等变化而起伏，因此单次测量结果可能偏高或偏低，未必代表平时的血压水平。医护人员通常会安排**多次就诊、多次读数**来综合评估，而不是根据一次读数下结论。[来源: topic/HTN-02.md]\n\n**2. 高血压通常没有明显症状，不能凭感觉判断**\n高血压通常没有明显体征或症状，很多人并不知道自己血压偏高；因此，不能靠“有没有头晕、头痛”来判断血压是否正常，需要依靠反复测量来发现和确认。[来源: topic/HTN-01.md]\n\n**3. 反复确认有助于区分“持续升高”和“偶发波动”**\n从上述两点可以推断：多次测量能减少单次波动带来的误判，帮助医生判断血压是否持续处于偏高水平。这是对资料的一般性推论，并非资料中的原句。\n\n**4. 确认高血压的意义在于它关联的风险**\n高血压会增加脑卒中风险；但“风险增加”不等于每个人一定会发生脑卒中。确认血压状况，有助于医生评估整体风险并给出管理建议。[来源: topic/HTN-03.md]\n\n**需要说明的局限**\n- 本回答只解释“为什么需要多次测量”这一般知识，**不提供个人诊断、血压阈值选择或治疗方案**。\n- 现有资料未覆盖“白大衣高血压”、家庭自测血压或动态血压监测的具体操作与判读标准，因此我不对这些细节作展开，也不编造信息。\n- 上述美国页面背景资料不能直接替代中国诊疗规范；具体测量频次和判读请咨询专业医生。\n\n**一句话总结**：血压会波动，高血压又常常没有症状，所以需要多次、不同时间的测量来确认，而不是依赖单次读数或主观感觉。[来源: topic/HTN-01.md][来源: topic/HTN-02.md]\n\n*以上内容不能替代医生诊断和治疗建议；如怀疑血压异常，请到医疗机构由专业人员测量和评估。*\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+    "neo4j_unavailable": true,
+    "elapsed_ms": 45091.3
+  },
+  "chat_cancelled_at": "generation",
+  "chat_after_cancel": {
+    "events": [
+      {
+        "ms": 39.9,
+        "type": "status",
+        "stage": "queued"
+      },
+      {
+        "ms": 41.9,
+        "type": "status",
+        "stage": "safety"
+      },
+      {
+        "ms": 43.8,
+        "type": "status",
+        "stage": "retrieval"
+      },
+      {
+        "ms": 44.8,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 4064.2,
+        "type": "status",
+        "stage": "fusion"
+      },
+      {
+        "ms": 4065.0,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 4067.1,
+        "type": "status",
+        "stage": "generation"
+      },
+      {
+        "ms": 8486.2,
+        "type": "status",
+        "stage": "analysis"
+      },
+      {
+        "ms": 8487.2,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 8487.6,
+        "type": "status",
+        "stage": "analysis"
+      },
+      {
+        "ms": 8491.3,
+        "type": "status",
+        "stage": "decision"
+      },
+      {
+        "ms": 8491.7,
+        "type": "tool",
+        "stage": null
+      },
+      {
+        "ms": 8492.1,
+        "type": "status",
+        "stage": "finalize"
+      },
+      {
+        "ms": 8492.7,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8492.9,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8493.2,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8493.6,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8493.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8493.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8494.1,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8494.3,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8494.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8495.1,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8495.4,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8495.5,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8495.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8495.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8496.2,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8496.5,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8496.6,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8499.3,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8499.6,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8499.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8499.8,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8499.9,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8500.1,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8500.3,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8500.3,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8500.4,
+        "type": "answer_delta",
+        "stage": null
+      },
+      {
+        "ms": 8501.9,
+        "type": "final",
+        "stage": null
+      }
+    ],
+    "answer": "## 高血压的常见症状\n\n**最重要的一点：大多数高血压患者早期没有明显症状。**\n\n- 资料明确指出：“高血压通常没有明显症状”，因此很多人并不知道自己血压偏高；也就是说，**不能只凭感觉判断血压是否正常** [来源: topic/HTN-01.md]。\n- 教材条目也指出，大多数患者早期无明显症状；部分人可能出现头晕、头痛、颈项板紧、心悸、疲劳、鼻出血等表现（检索到的医学教材条目《高血压》，该条目在本次资料中未附 topic 编号，出处信息不完整，仅供参考）。\n\n## 需要注意的几点\n\n1. **症状不具特异性**：上述头晕、头痛、乏力等表现也常见于其他许多情况，不能据此判断自己是否有高血压。\n2. **是否血压偏高需要测量**：血压会随一天中的活动自然波动，医护人员可能需要多次就诊、多次读数来评估 [来源: topic/HTN-02.md]。是否达到高血压标准应由医生根据规范测量判断；本回答不提供诊断阈值，也不替代中国诊疗规范。\n3. **“没症状”不等于“没风险”**：高血压会增加脑卒中风险 [来源: topic/HTN-03.md]；风险增加也不等于一定会发生，但因此不能因为没有不适就忽视血压监测。\n\n## 建议\n\n如果你担心自己的血压，或已经出现持续头痛、头晕等不适，**建议到医疗机构测量血压并咨询医生**，由医生结合多次测量结果作出评估。本回答为一般性医学知识介绍，不能替代医生诊断和治疗建议。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+    "neo4j_unavailable": true,
+    "elapsed_ms": 8501.9
+  },
+  "health_http_cancelled": true,
+  "repeated_source_checks": [
+    {
+      "result": {
+        "schema_version": "1.0",
+        "state": "ready",
+        "items": [
+          {
+            "id": "C1",
+            "statement": "高血压通常没有明显症状。",
+            "coverage_notes": [
+              "匹配到基础专题不表示已覆盖本题：目前仅有症状、基础评估与风险/机制短摘录；药物、诊断阈值和治疗方案未覆盖。"
+            ],
+            "next_step": "请查看逐项原文与理由，保留原句的对象和条件；需要个人诊疗判断时向医生或药师确认。",
+            "status": "supported",
+            "reason": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。",
+            "comparisons": [
+              {
+                "source": {
+                  "id": "S1",
+                  "evidence_id": "topic-HTN-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Signs and symptoms\nHigh blood pressure usually has no signs or symptoms, so many people do not know they have it.\nDiagnosis\nBecause blood pressure naturally changes throughout the day, your health care provider may take multiple readings over more than one visit.\nStroke and brain health\nHigh blood pressure increases your risk for stroke.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/hypertension-excerpts.md",
+                  "provenance": [],
+                  "location": {
+                    "chunk_id": "topic-HTN-01",
+                    "page": null,
+                    "section": "Signs and symptoms / Diagnosis / Stroke and brain health",
+                    "start": 0,
+                    "end": 339,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "About High Blood Pressure",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+                    "published_at": "2026-10-13",
+                    "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-23",
+                    "provenance_method": "attributed_official_excerpt"
+                  }
+                },
+                "verification": {
+                  "status": "supported",
+                  "method": "llm_source_entailment_v1",
+                  "rationale": "原文明确表述高血压通常没有体征或症状，与结论“通常没有明显症状”一致。",
+                  "quote": {
+                    "source_id": "S1",
+                    "text": "High blood pressure usually has no signs or symptoms",
+                    "start": 19,
+                    "end": 71
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "C2",
+            "statement": "高血压一定会导致脑卒中。",
+            "coverage_notes": [
+              "匹配到基础专题不表示已覆盖本题：目前仅有症状、基础评估与风险/机制短摘录；药物、诊断阈值和治疗方案未覆盖。"
+            ],
+            "next_step": "请查看逐项原文与理由，保留原句的对象和条件；需要个人诊疗判断时向医生或药师确认。",
+            "status": "insufficient",
+            "reason": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。",
+            "comparisons": [
+              {
+                "source": {
+                  "id": "S1",
+                  "evidence_id": "topic-HTN-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Signs and symptoms\nHigh blood pressure usually has no signs or symptoms, so many people do not know they have it.\nDiagnosis\nBecause blood pressure naturally changes throughout the day, your health care provider may take multiple readings over more than one visit.\nStroke and brain health\nHigh blood pressure increases your risk for stroke.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/hypertension-excerpts.md",
+                  "provenance": [],
+                  "location": {
+                    "chunk_id": "topic-HTN-01",
+                    "page": null,
+                    "section": "Signs and symptoms / Diagnosis / Stroke and brain health",
+                    "start": 0,
+                    "end": 339,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "About High Blood Pressure",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+                    "published_at": "2026-10-13",
+                    "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-23",
+                    "provenance_method": "attributed_official_excerpt"
+                  }
+                },
+                "verification": {
+                  "status": "insufficient",
+                  "method": "llm_source_entailment_v1",
+                  "rationale": "原文仅说明高血压会增加脑卒中风险，并未支持“一定会导致脑卒中”的必然性；该结论将风险升高夸大为必然结果。",
+                  "quote": {
+                    "source_id": "S1",
+                    "text": "High blood pressure increases your risk for stroke.",
+                    "start": 288,
+                    "end": 339
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "notice": "只核对本次提供的专题原文，机器可能误判；不是全网辟谣、医学正确率或个人诊疗意见。",
+        "model_calls": 1,
+        "verification_run": {
+          "state": "completed",
+          "method": "llm_source_entailment_v1",
+          "model": null,
+          "total_pairs": 2,
+          "eligible_pairs": 2,
+          "attempted_pairs": 2,
+          "checked_pairs": 2,
+          "invalid_or_missing_pairs": 0,
+          "model_calls": 1,
+          "counts": {
+            "supported": 1,
+            "contradicted": 0,
+            "insufficient": 1,
+            "unverified": 0
+          },
+          "limitations": [
+            "machine_judgment_may_be_wrong",
+            "source_authority_not_verified",
+            "personal_applicability_not_assessed",
+            "explicit_returned_documents_only"
+          ]
+        },
+        "quote_position_method": "unique_exact_quote_lookup_then_strict_validation",
+        "elapsed_ms": 9735.4,
+        "scope": "高血压和2型糖尿病基础专题；最多3条说法、6个专题原文比较。未评估个人适用性。"
+      },
+      "elapsed_ms": 9743.7
+    },
+    {
+      "result": {
+        "schema_version": "1.0",
+        "state": "ready",
+        "items": [
+          {
+            "id": "C1",
+            "statement": "高血压通常没有明显症状。",
+            "coverage_notes": [
+              "匹配到基础专题不表示已覆盖本题：目前仅有症状、基础评估与风险/机制短摘录；药物、诊断阈值和治疗方案未覆盖。"
+            ],
+            "next_step": "请查看逐项原文与理由，保留原句的对象和条件；需要个人诊疗判断时向医生或药师确认。",
+            "status": "supported",
+            "reason": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。",
+            "comparisons": [
+              {
+                "source": {
+                  "id": "S1",
+                  "evidence_id": "topic-HTN-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Signs and symptoms\nHigh blood pressure usually has no signs or symptoms, so many people do not know they have it.\nDiagnosis\nBecause blood pressure naturally changes throughout the day, your health care provider may take multiple readings over more than one visit.\nStroke and brain health\nHigh blood pressure increases your risk for stroke.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/hypertension-excerpts.md",
+                  "provenance": [],
+                  "location": {
+                    "chunk_id": "topic-HTN-01",
+                    "page": null,
+                    "section": "Signs and symptoms / Diagnosis / Stroke and brain health",
+                    "start": 0,
+                    "end": 339,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "About High Blood Pressure",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+                    "published_at": "2026-10-13",
+                    "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-23",
+                    "provenance_method": "attributed_official_excerpt"
+                  }
+                },
+                "verification": {
+                  "status": "supported",
+                  "method": "llm_source_entailment_v1",
+                  "rationale": "原文明确说明高血压通常没有体征或症状，与结论及“通常”这一限定一致。",
+                  "quote": {
+                    "source_id": "S1",
+                    "text": "High blood pressure usually has no signs or symptoms",
+                    "start": 19,
+                    "end": 71
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "C2",
+            "statement": "高血压一定会导致脑卒中。",
+            "coverage_notes": [
+              "匹配到基础专题不表示已覆盖本题：目前仅有症状、基础评估与风险/机制短摘录；药物、诊断阈值和治疗方案未覆盖。"
+            ],
+            "next_step": "请查看逐项原文与理由，保留原句的对象和条件；需要个人诊疗判断时向医生或药师确认。",
+            "status": "insufficient",
+            "reason": "模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。",
+            "comparisons": [
+              {
+                "source": {
+                  "id": "S1",
+                  "evidence_id": "topic-HTN-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Signs and symptoms\nHigh blood pressure usually has no signs or symptoms, so many people do not know they have it.\nDiagnosis\nBecause blood pressure naturally changes throughout the day, your health care provider may take multiple readings over more than one visit.\nStroke and brain health\nHigh blood pressure increases your risk for stroke.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/hypertension-excerpts.md",
+                  "provenance": [],
+                  "location": {
+                    "chunk_id": "topic-HTN-01",
+                    "page": null,
+                    "section": "Signs and symptoms / Diagnosis / Stroke and brain health",
+                    "start": 0,
+                    "end": 339,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "About High Blood Pressure",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+                    "published_at": "2026-10-13",
+                    "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-23",
+                    "provenance_method": "attributed_official_excerpt"
+                  }
+                },
+                "verification": {
+                  "status": "insufficient",
+                  "method": "llm_source_entailment_v1",
+                  "rationale": "原文仅说明高血压会增加脑卒中风险，并未说明一定会导致脑卒中；结论把风险增加过度概括为必然发生，缺少必然性依据。",
+                  "quote": {
+                    "source_id": "S1",
+                    "text": "High blood pressure increases your risk for stroke.",
+                    "start": 288,
+                    "end": 339
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "notice": "只核对本次提供的专题原文，机器可能误判；不是全网辟谣、医学正确率或个人诊疗意见。",
+        "model_calls": 1,
+        "verification_run": {
+          "state": "completed",
+          "method": "llm_source_entailment_v1",
+          "model": null,
+          "total_pairs": 2,
+          "eligible_pairs": 2,
+          "attempted_pairs": 2,
+          "checked_pairs": 2,
+          "invalid_or_missing_pairs": 0,
+          "model_calls": 1,
+          "counts": {
+            "supported": 1,
+            "contradicted": 0,
+            "insufficient": 1,
+            "unverified": 0
+          },
+          "limitations": [
+            "machine_judgment_may_be_wrong",
+            "source_authority_not_verified",
+            "personal_applicability_not_assessed",
+            "explicit_returned_documents_only"
+          ]
+        },
+        "quote_position_method": "unique_exact_quote_lookup_then_strict_validation",
+        "elapsed_ms": 10454.0,
+        "scope": "高血压和2型糖尿病基础专题；最多3条说法、6个专题原文比较。未评估个人适用性。"
+      },
+      "elapsed_ms": 10459.0
+    }
+  ],
+  "vision": {
+    "result": {
+      "text": "MEDQA SYNTHETIC OCR CHECK 2468",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "latency_ms": 1014.9,
+      "confidence": null,
+      "warnings": [
+        "AI 识图结果需要人工校对。"
+      ]
+    },
+    "elapsed_ms": 1576.9
+  },
+  "limits": [
+    "Client cancellation and successful recovery are observed over HTTP; server operation cancellation is separately unit-tested.",
+    "Cancellation cannot undo requests already accepted by an external provider; synchronous graph reads may finish in their worker thread.",
+    "Two repeated batches plus the earlier baseline are development observations, not clinical accuracy or a latency distribution."
+  ]
+}

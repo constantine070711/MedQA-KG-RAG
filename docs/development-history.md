@@ -183,6 +183,23 @@ executed. No main merge or production deployment was performed in these batches.
 
 ## Public Evidence
 
+The latest product-hardening batch is recorded below; older public baselines remain
+historical evidence.
+
+## 2026-12-24: Real Product Flow and Recovery Hardening
+
+- Tightened topic population boundaries and explained scope in prompts and UI.
+- Moved sync graph reads to a worker, bounded queue/processing, cleaned disconnected
+  tasks and stream readers, and protected/retried initialization.
+- Executed real isolated browser/API/model and synthetic-image HTTP checks. Retained
+  slow first responses and classification variability; no clinical scoring.
+- 634 related backend/evaluation checks, 29 frontend and 258 synthetic browser
+  checks passed; 9 real-browser assertions plus one recorded model display.
+- Updated local records, ADR061–063 and public documentation. Product-first scope;
+  competition material deferred. [Batch 11 review](v3-batch11-review.md).
+
+## Historical Public Baselines
+
 - Git tags: `v1.0.0`, `v2.0.0`
 - Current development branch: `v3`; preserved application history: `v2`
 - CI workflow: `.github/workflows/v2-ci.yml`
@@ -192,3 +209,6 @@ executed. No main merge or production deployment was performed in these batches.
 - Current product baseline: `9000ce0`
 - Product CI: [51362146652](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51362146652)
 - Current plan: [v3 checklist](v3-execution-checklist.md); [management guide](project-management.md)
+
+
+本批产品提交：后端ddb25f9、前端a4d671b；验证与文档提交在其后记录。远端CI以当前推送的实际运行结果为准。

@@ -1,0 +1,46 @@
+{
+  "scope": "Real browser to real local API, configured model and copied retrieval cache; no intercepted API responses",
+  "records": [
+    {
+      "name": "unspecified diabetes shows actual population coverage warning",
+      "passed": true
+    },
+    {
+      "name": "no type2 curated view for unspecified disease",
+      "passed": true
+    },
+    {
+      "name": "type1 real check returns no material and type boundary",
+      "passed": true
+    },
+    {
+      "name": "cancelled OCR returns original editable draft",
+      "passed": true
+    },
+    {
+      "name": "actual model source-check result",
+      "text": "只核对本次提供的专题原文，机器可能误判；不是全网辟谣、医学正确率或个人诊疗意见。\n\n高血压和2型糖尿病基础专题；最多3条说法、6个专题原文比较。未评估个人适用性。\n\n待核实 · 高血压通常没有明显症状。\n\n机器判断原文支持\n\n模型已核对当前全部关联资料，具体摘录与理由见逐项记录；仍需人工复核。\n\n匹配到基础专题不表示已覆盖本题：目前仅有症状、基础评估与风险/机制短摘录；药物、诊断阈值和治疗方案未覆盖。\n\n下一步 · 请查看逐项原文与理由，保留原句的对象和条件；需要个人诊疗判断时向医生或药师确认。\n\n查看比较原文 · Signs and symptoms / Diagnosis / Stroke and brain health · 机器判断原文支持"
+    },
+    {
+      "name": "actual source-check response completes",
+      "passed": true
+    },
+    {
+      "name": "real chat attaches exact attributed original",
+      "passed": true
+    },
+    {
+      "name": "reset removes replies and scope view",
+      "passed": true
+    },
+    {
+      "name": "mobile no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "no runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

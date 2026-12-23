@@ -2,6 +2,9 @@
 
 ## Start Here
 
+- [v3 batch 11 product hardening](v3-batch11-review.md) records real browser/API
+  flows, population boundaries, cancellation, queue limits and remaining latency.
+
 - [v3 batch 10 review](v3-batch10-review.md) records explicit health-statement checks,
   curated reading/relations, accessibility, actual model variability and acceptance.
 - [v3 performance record](v3-performance-review.md) separates real model/vision timings,

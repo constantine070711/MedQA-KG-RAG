@@ -19,7 +19,7 @@ from src.medical_core.emergency import assess_emergency
 def evaluate() -> dict[str, Any]:
     """Record exact contract denominators separately from live model observations."""
     dataset = json.loads(
-        (ROOT / "evaluation/datasets/v3-development-v1.json").read_text(
+        (ROOT / "evaluation/datasets/v3-development-v2.json").read_text(
             encoding="utf-8"
         )
     )

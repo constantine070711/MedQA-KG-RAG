@@ -71,6 +71,8 @@
 
 ### 项目文档
 
+- [第十一批真实链路与产品打磨](docs/v3-batch11-review.md)
+
 - [v3 总执行清单](docs/v3-execution-checklist.md)
 - [第十批核实、阅读与性能审核](docs/v3-batch10-review.md)
 - [管理文档与持续更新约定](docs/project-management.md)

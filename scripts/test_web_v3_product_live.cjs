@@ -1,0 +1,19 @@
+"use strict";
+const {chromium}=require("playwright"),fs=require("node:fs"),assert=require("node:assert/strict");
+const base=process.argv[2]||"http://127.0.0.1:3319",out=process.argv[3];
+assert.ok(out&&!fs.existsSync(out));assert.equal(new URL(base).hostname,"127.0.0.1");
+async function main(){const browser=await chromium.launch({headless:true,channel:"msedge"});const context=await browser.newContext({viewport:{width:390,height:900},reducedMotion:"reduce"});const page=await context.newPage();page.setDefaultTimeout(90000);const records=[],errors=[];page.on("pageerror",e=>errors.push(e.message));
+ const report={scope:"Real browser to real local API, configured model and copied retrieval cache; no intercepted API responses",records,errors};
+ const check=(name,value=true)=>{assert.ok(value,name);records.push({name,passed:true});};
+ try{await page.goto(base,{waitUntil:"networkidle"});const input=page.getByRole("textbox",{name:"医疗知识问题",exact:true});
+  await input.fill("糖尿病是什么？");await page.getByRole("button",{name:"发送问题",exact:true}).click();await page.getByRole("complementary",{name:"专题覆盖提醒"}).waitFor();check("unspecified diabetes shows actual population coverage warning");
+  check("no type2 curated view for unspecified disease",await page.getByRole("region",{name:"专题通俗说明与关系"}).count()===0);
+  await page.getByRole("button",{name:"高级设置",exact:true}).click();await page.getByRole("button",{name:"核实一段健康说法",exact:true}).click();let dialog=page.getByRole("dialog",{name:"核实一段健康说法",exact:true});
+  await dialog.getByRole("textbox",{name:"待核实文字",exact:true}).fill("1型糖尿病症状不明显。");await dialog.getByRole("button",{name:"拆分并编辑待核实说法"}).click();await dialog.getByRole("button",{name:"确认说法并核实"}).click();await dialog.getByText("当前专题无匹配资料",{exact:true}).waitFor();check("type1 real check returns no material and type boundary");
+  await dialog.getByRole("textbox",{name:"待核实文字",exact:true}).fill("暂存草稿：高血压通常无症状。");await dialog.getByRole("button",{name:"先从图片识别文字"}).click();await page.getByRole("button",{name:"关闭图片识别",exact:true}).click();dialog=page.getByRole("dialog",{name:"核实一段健康说法",exact:true});check("cancelled OCR returns original editable draft",(await dialog.getByRole("textbox",{name:"待核实文字",exact:true}).inputValue()).includes("暂存草稿"));
+  await dialog.getByRole("textbox",{name:"待核实文字",exact:true}).fill("高血压通常没有明显症状。");await dialog.getByRole("button",{name:"拆分并编辑待核实说法"}).click();await dialog.getByRole("button",{name:"确认说法并核实"}).click();await dialog.getByRole("region",{name:"健康说法核实结果"}).waitFor();records.push({name:"actual model source-check result",text:await dialog.getByRole("region",{name:"健康说法核实结果"}).innerText()});check("actual source-check response completes");
+  await page.screenshot({path:"docs/images/v3-product-live-390.png",fullPage:true});await page.keyboard.press("Escape");
+  await input.fill("高血压为什么需要多次测量？");await page.getByRole("button",{name:"发送问题",exact:true}).click();const topic=page.getByRole("region",{name:"专题通俗说明与关系"});await topic.waitFor();await topic.getByRole("button",{name:"详细资料与原文",exact:true}).click();check("real chat attaches exact attributed original",(await topic.innerText()).includes("Because blood pressure naturally changes"));
+  await page.getByRole("button",{name:"新建会话",exact:true}).click();check("reset removes replies and scope view",await page.locator("article.message-enter").count()===0);check("mobile no horizontal overflow",await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));check("no runtime errors",errors.length===0);
+ }catch(error){report.failure=String(error);throw error;}finally{fs.writeFileSync(out,JSON.stringify(report,null,2));await context.close();await browser.close();}console.log("Completed real browser/API product checks: "+records.length);}
+main().catch(e=>{console.error(e);process.exitCode=1;});

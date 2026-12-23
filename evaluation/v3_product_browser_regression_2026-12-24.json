@@ -1,0 +1,80 @@
+{
+  "scope": "Synthetic HTTP boundary/recovery UI, Edge",
+  "checks": [
+    {
+      "width": 1440,
+      "name": "ambiguous population has coverage note and no wrong topic",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "cancelled image handoff restores draft",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "timeout explains incomplete result and preserves editable input",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "reset removes coverage notes",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "no horizontal overflow or runtime errors",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "ambiguous population has coverage note and no wrong topic",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "cancelled image handoff restores draft",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "timeout explains incomplete result and preserves editable input",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "reset removes coverage notes",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "no horizontal overflow or runtime errors",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "ambiguous population has coverage note and no wrong topic",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "cancelled image handoff restores draft",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "timeout explains incomplete result and preserves editable input",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "reset removes coverage notes",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "no horizontal overflow or runtime errors",
+      "passed": true
+    }
+  ]
+}

@@ -2,6 +2,22 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3 batch 11] - 2026-12-24
+
+- Tightened topic population selection: unspecified diabetes no longer silently
+  receives type-2 excerpts; special hypertension and cross-type queries show scope.
+- Moved synchronous graph reads off the event loop; bounded queue/processing,
+  cleaned disconnected tasks, retried initialization and closed terminal streams.
+- Preserved check drafts across cancelled image handoff; added elapsed/timeout
+  feedback and next steps without claiming medical correctness.
+- Recorded real isolated browser/API/model/embedding and synthetic-image runs.
+  Cold ordinary answers remain slow; no production latency or accuracy claim.
+- Passed 505 related application +129 evaluation tests, 29 frontend tests, lint/build,
+  258 synthetic browser checks and 9 real-browser assertions. Development dataset
+  2.0 passed 14/14; reserved validation remains unused. Updated public/local records
+  and ADR061–063. Overall 34/47 complete; competition material deferred.
+  [Review](docs/v3-batch11-review.md).
+
 ## [Unreleased: v3 batch 10] - 2026-12-24
 
 ### Added
