@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "topics": [
+    {
+      "id": "hypertension",
+      "title": "高血压基础知识",
+      "scope": "一般知识：无症状、重复测量和脑卒中风险。不提供个人诊断、阈值选择或治疗方案。美国页面背景不可直接替代中国诊疗规范。",
+      "source": {
+        "title": "About High Blood Pressure",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+        "published_at": "2026-10-13",
+        "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+        "accessed_at": "2026-12-23",
+        "link_status": "checked_200_on_2026-12-23"
+      },
+      "facts": [
+        {
+          "id": "HTN-01",
+          "section": "Signs and symptoms",
+          "quote": "High blood pressure usually has no signs or symptoms, so many people do not know they have it.",
+          "explanation": "高血压通常没有明显症状，不能只凭感觉判断血压是否正常。"
+        },
+        {
+          "id": "HTN-02",
+          "section": "Diagnosis",
+          "quote": "Because blood pressure naturally changes throughout the day, your health care provider may take multiple readings over more than one visit.",
+          "explanation": "血压会随一天中的活动变化，医护人员可能需要多次就诊中的多次读数来评估。"
+        },
+        {
+          "id": "HTN-03",
+          "section": "Stroke and brain health",
+          "quote": "High blood pressure increases your risk for stroke.",
+          "explanation": "高血压增加脑卒中风险；风险增加不等于每个人一定会发生脑卒中。"
+        }
+      ],
+      "review_status": "source_checked_not_clinically_reviewed"
+    },
+    {
+      "id": "type2-diabetes",
+      "title": "2 型糖尿病基础知识",
+      "scope": "一般知识：症状可能不明显、胰岛素抵抗及复核检测。不包含糖化血红蛋白阈值、个人诊断或用药方案，未覆盖知识应说明。",
+      "source": {
+        "title": "Type 2 Diabetes",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "published_at": "2024-05-15",
+        "version": "页面显示日期 2024-05-15，访问快照 2026-12-23",
+        "accessed_at": "2026-12-23",
+        "link_status": "checked_200_on_2026-12-23"
+      },
+      "facts": [
+        {
+          "id": "T2D-01",
+          "section": "Symptoms",
+          "quote": "Type 2 diabetes symptoms often develop over several years and can go on for a long time without being noticed.",
+          "explanation": "2 型糖尿病症状可能多年逐渐出现，并且长时间未被察觉。"
+        },
+        {
+          "id": "T2D-02",
+          "section": "Causes",
+          "quote": "If you have type 2 diabetes, cells don't respond normally to insulin. This is called insulin resistance.",
+          "explanation": "2 型糖尿病中细胞对胰岛素反应异常称为胰岛素抵抗，不能据此对个人作诊断。"
+        },
+        {
+          "id": "T2D-03",
+          "section": "Testing",
+          "quote": "If you've gotten your blood sugar tested at a health fair or pharmacy, follow up at a clinic or doctor's office to make sure the results are accurate.",
+          "explanation": "在健康活动或药房测得血糖后，应到诊所或医生处进一步确认结果。"
+        }
+      ],
+      "review_status": "source_checked_not_clinically_reviewed"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "高血压",
+      "relation": "INCREASES_RISK_OF",
+      "object": "脑卒中",
+      "fact_id": "HTN-03",
+      "meaning": "风险增加，不表示必然结果或个体因果诊断",
+      "source": {
+        "title": "About High Blood Pressure",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+        "published_at": "2026-10-13",
+        "version": "页面更新日期 2026-10-13，访问快照 2026-12-23",
+        "accessed_at": "2026-12-23",
+        "link_status": "checked_200_on_2026-12-23"
+      },
+      "quote": "High blood pressure increases your risk for stroke.",
+      "section": "Stroke and brain health",
+      "source_fingerprint": "060e6069496d1fc607bff989a45d2b69aaa057344fc8930268bbb04e12632df8",
+      "review_status": "source_checked_not_clinically_reviewed"
+    },
+    {
+      "subject": "2型糖尿病",
+      "relation": "HAS_MECHANISM",
+      "object": "胰岛素抵抗",
+      "fact_id": "T2D-02",
+      "meaning": "一般机制解释，不是个人病因判定",
+      "source": {
+        "title": "Type 2 Diabetes",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "published_at": "2024-05-15",
+        "version": "页面显示日期 2024-05-15，访问快照 2026-12-23",
+        "accessed_at": "2026-12-23",
+        "link_status": "checked_200_on_2026-12-23"
+      },
+      "quote": "If you have type 2 diabetes, cells don't respond normally to insulin. This is called insulin resistance.",
+      "section": "Causes",
+      "source_fingerprint": "21a85a32bb16b24640c378cb4305a4aa2188a387dc3fd405ca970af97e751d8d",
+      "review_status": "source_checked_not_clinically_reviewed"
+    }
+  ]
+}

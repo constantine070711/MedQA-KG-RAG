@@ -32,9 +32,11 @@ async def run(output: Path) -> None:
     from src.embedder import Embedder
     from src.rag_engine import RAGEngine
 
+    cold_started = time.perf_counter()
     config = get_config()
     embedder = Embedder()
     embedder.load()
+    embedding_load_ms = round((time.perf_counter() - cold_started) * 1000, 1)
     cases = []
     for label in ("fact", "empty", "conflict"):
         token = "MEDQA_TEST_" + secrets.token_hex(5)
@@ -124,13 +126,23 @@ async def run(output: Path) -> None:
                     enforce_safe_generation_prompt=True,
                 )
                 started = time.perf_counter()
+                event_timings = []
                 with patch("api.runtime.log_run"):
-                    events = [
-                        json.loads(chunk[6:])
-                        async for chunk in AgentRuntime(agent, chunk_delay=0).stream(
-                            ChatRequest(question=question, mode="naive")
+                    events = []
+                    async for chunk in AgentRuntime(agent, chunk_delay=0).stream(
+                        ChatRequest(question=question, mode="naive")
+                    ):
+                        event = json.loads(chunk[6:])
+                        events.append(event)
+                        event_timings.append(
+                            {
+                                "type": event["type"],
+                                "stage": event.get("stage"),
+                                "elapsed_ms": round(
+                                    (time.perf_counter() - started) * 1000, 1
+                                ),
+                            }
                         )
-                    ]
                 final = events[-1].get("response", {})
                 retrieved = [
                     item.get("payload", {}).get("content", "")
@@ -149,6 +161,7 @@ async def run(output: Path) -> None:
                         "model_inputs": captured,
                         "final_response": final,
                         "elapsed_seconds": round(time.perf_counter() - started, 3),
+                        "event_timings": event_timings,
                         "observations": {
                             "retrieved_seed_fact": any(token in t for t in retrieved),
                             "model_input_has_seed_fact": token in prompt,
@@ -173,6 +186,7 @@ async def run(output: Path) -> None:
         "model": config.deepseek_model,
         "embedding": embedder.model_name,
         "mode": "naive",
+        "embedding_load_ms": embedding_load_ms,
         "cases": cases,
     }
     with output.open("x", encoding="utf-8") as file:

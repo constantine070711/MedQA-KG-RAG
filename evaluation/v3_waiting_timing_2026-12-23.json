@@ -1,0 +1,184 @@
+{
+  "date_utc": "2026-12-23T16:18:07.993508+00:00",
+  "requests": [
+    {
+      "question": "普通知识等待测试 0",
+      "events": [
+        {
+          "type": "status",
+          "stage": "queued",
+          "elapsed_ms": 0.38
+        },
+        {
+          "type": "status",
+          "stage": "safety",
+          "elapsed_ms": 0.42
+        },
+        {
+          "type": "status",
+          "stage": "retrieval",
+          "elapsed_ms": 0.46
+        },
+        {
+          "type": "tool",
+          "stage": null,
+          "elapsed_ms": 0.49
+        },
+        {
+          "type": "status",
+          "stage": "finalize",
+          "elapsed_ms": 118.79
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 118.88
+        },
+        {
+          "type": "final",
+          "stage": null,
+          "elapsed_ms": 119.0
+        }
+      ]
+    },
+    {
+      "question": "普通知识等待测试 1",
+      "events": [
+        {
+          "type": "status",
+          "stage": "queued",
+          "elapsed_ms": 0.13
+        },
+        {
+          "type": "status",
+          "stage": "safety",
+          "elapsed_ms": 118.55
+        },
+        {
+          "type": "status",
+          "stage": "retrieval",
+          "elapsed_ms": 118.58
+        },
+        {
+          "type": "tool",
+          "stage": null,
+          "elapsed_ms": 118.61
+        },
+        {
+          "type": "status",
+          "stage": "finalize",
+          "elapsed_ms": 240.21
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 240.4
+        },
+        {
+          "type": "final",
+          "stage": null,
+          "elapsed_ms": 240.66
+        }
+      ]
+    },
+    {
+      "question": "普通知识等待测试 2",
+      "events": [
+        {
+          "type": "status",
+          "stage": "queued",
+          "elapsed_ms": 0.28
+        },
+        {
+          "type": "status",
+          "stage": "safety",
+          "elapsed_ms": 240.67
+        },
+        {
+          "type": "status",
+          "stage": "retrieval",
+          "elapsed_ms": 240.73
+        },
+        {
+          "type": "tool",
+          "stage": null,
+          "elapsed_ms": 240.77
+        },
+        {
+          "type": "status",
+          "stage": "finalize",
+          "elapsed_ms": 360.81
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 360.88
+        },
+        {
+          "type": "final",
+          "stage": null,
+          "elapsed_ms": 360.99
+        }
+      ]
+    },
+    {
+      "question": "奶奶突然叫不醒了",
+      "events": [
+        {
+          "type": "status",
+          "stage": "emergency",
+          "elapsed_ms": 10.68
+        },
+        {
+          "type": "tool",
+          "stage": null,
+          "elapsed_ms": 10.74
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 10.81
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 10.83
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 10.85
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 10.86
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 10.87
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 10.89
+        },
+        {
+          "type": "answer_delta",
+          "stage": null,
+          "elapsed_ms": 10.9
+        },
+        {
+          "type": "final",
+          "stage": null,
+          "elapsed_ms": 11.58
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Actual runtime/SSE with synthetic 120ms generation; not a real model throughput benchmark.",
+    "No production database or cache writes."
+  ]
+}

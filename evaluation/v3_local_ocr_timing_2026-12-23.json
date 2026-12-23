@@ -1,0 +1,23 @@
+{
+  "scope": "Fresh browser context, actual Tesseract local OCR with generated English text; no patient data or model call",
+  "downloads": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/tesseract.js@v7.0.0/dist/worker.min.js"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/tesseract.js-core@v7.0.0/tesseract-core-relaxedsimd-lstm.wasm.js"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/chi_sim/4.0.0_best_int/chi_sim.traineddata.gz"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz"
+    }
+  ],
+  "failures": [],
+  "limits": "45 second recognition wait; first-context cache, not guaranteed fresh OS or CDN cache",
+  "state": "completed",
+  "text": "MEDQA SYNTHETIC CHECK 2468",
+  "has_test_token": true,
+  "elapsed_ms": 6038
+}

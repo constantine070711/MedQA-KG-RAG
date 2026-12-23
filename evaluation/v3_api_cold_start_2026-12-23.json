@@ -1,0 +1,6 @@
+{
+  "scope": "Fresh local API process through /api/health only; Agent/model/Neo4j lazy initialization not triggered",
+  "state": "ready",
+  "max_seconds": 25,
+  "elapsed_ms": 2438.0
+}

@@ -72,6 +72,7 @@
 ### 项目文档
 
 - [v3 总执行清单](docs/v3-execution-checklist.md)
+- [第十批核实、阅读与性能审核](docs/v3-batch10-review.md)
 - [管理文档与持续更新约定](docs/project-management.md)
 - [版本变更日志](CHANGELOG.md)
 - [公开文档索引](docs/README.md)

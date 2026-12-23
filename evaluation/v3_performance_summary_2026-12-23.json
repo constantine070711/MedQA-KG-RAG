@@ -1,0 +1,141 @@
+{
+  "version": "v3-performance-development-1.0",
+  "source_reports": [
+    "v3_public_features_initial_2026-12-23.json",
+    "v3_public_features_accepted_2026-12-23.json",
+    "v3_chain_timing_2026-12-23.json",
+    "v3_waiting_timing_2026-12-23.json",
+    "v3_vision_timing_2026-12-23.json",
+    "v3_api_cold_start_2026-12-23.json",
+    "v3_local_ocr_timing_2026-12-23.json"
+  ],
+  "explicit_check": {
+    "sample_count": 3,
+    "elapsed_ms": [
+      15484.2,
+      6385.8,
+      5171.1
+    ],
+    "median_ms": 6385.8,
+    "slowest_ms": 15484.2,
+    "before_first_batch": {
+      "pairs": 9,
+      "timeout_seconds": 12,
+      "state": "unverified_at_timeout"
+    },
+    "after_first_batch": {
+      "pairs": 3,
+      "timeout_seconds": 25,
+      "elapsed_ms": 15484.2
+    },
+    "interpretation": "Fewer duplicated comparisons and bounded completion observed, not a controlled proof of latency improvement."
+  },
+  "chat_isolated": {
+    "embedding_load_ms": 480.5,
+    "embedding_load_scope": "Existing interpreter after imports; not full process/cold deployment startup.",
+    "cases": [
+      {
+        "id": "fact",
+        "first_status_ms": 2.9,
+        "first_answer_text_ms": 3846.8,
+        "final_ms": 3848.0
+      },
+      {
+        "id": "empty",
+        "first_status_ms": 0.7,
+        "first_answer_text_ms": 63.5,
+        "final_ms": 64.0
+      },
+      {
+        "id": "conflict",
+        "first_status_ms": 0.7,
+        "first_answer_text_ms": 2947.6,
+        "final_ms": 2949.0
+      }
+    ]
+  },
+  "queue": {
+    "generation_dependency": "synthetic 120ms per request",
+    "requests": [
+      {
+        "question": "普通知识等待测试 0",
+        "first_status_ms": 0.38,
+        "processing_started_ms": 0.42,
+        "final_ms": 119.0
+      },
+      {
+        "question": "普通知识等待测试 1",
+        "first_status_ms": 0.13,
+        "processing_started_ms": 118.55,
+        "final_ms": 240.66
+      },
+      {
+        "question": "普通知识等待测试 2",
+        "first_status_ms": 0.28,
+        "processing_started_ms": 240.67,
+        "final_ms": 360.99
+      },
+      {
+        "question": "奶奶突然叫不醒了",
+        "first_status_ms": 10.68,
+        "processing_started_ms": null,
+        "final_ms": 11.58
+      }
+    ]
+  },
+  "cloud_vision": {
+    "date_utc": "2026-12-23T16:22:46.366969+00:00",
+    "image_content": "MEDQA SYNTHETIC OCR CHECK 2468",
+    "model": "deepseek-v4-flash",
+    "patient_data": false,
+    "limitations": [
+      "One generated English image; not medical OCR accuracy or latency distribution.",
+      "No local OCR language download timing in this script."
+    ],
+    "state": "completed",
+    "returned_text": "MEDQA SYNTHETIC OCR CHECK 2468",
+    "exact_test_token": true,
+    "elapsed_ms": 2923.7
+  },
+  "not_measured": [
+    "Full process/application/production cold start",
+    "Actual shared model load under concurrent production users",
+    "Production transport/proxy latency",
+    "Medical-image OCR distribution and repeated browser cache conditions"
+  ],
+  "clinical_accuracy": "not_scored",
+  "limitations": [
+    "Development runs, small different workload samples; no p95 or throughput claims.",
+    "Real synthetic vector chain excludes live Neo4j and ingestion extraction.",
+    "Timed model data and synthetic browser tests are separate scopes."
+  ],
+  "api_process_start": {
+    "scope": "Fresh local API process through /api/health only; Agent/model/Neo4j lazy initialization not triggered",
+    "state": "ready",
+    "max_seconds": 25,
+    "elapsed_ms": 2438.0
+  },
+  "browser_local_ocr": {
+    "scope": "Fresh browser context, actual Tesseract local OCR with generated English text; no patient data or model call",
+    "downloads": [
+      {
+        "url": "https://cdn.jsdelivr.net/npm/tesseract.js@v7.0.0/dist/worker.min.js"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/tesseract.js-core@v7.0.0/tesseract-core-relaxedsimd-lstm.wasm.js"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/chi_sim/4.0.0_best_int/chi_sim.traineddata.gz"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz"
+      }
+    ],
+    "failures": [],
+    "limits": "45 second recognition wait; first-context cache, not guaranteed fresh OS or CDN cache",
+    "state": "completed",
+    "text": "MEDQA SYNTHETIC CHECK 2468",
+    "has_test_token": true,
+    "elapsed_ms": 6038
+  }
+}

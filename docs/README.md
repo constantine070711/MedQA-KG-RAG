@@ -2,6 +2,11 @@
 
 ## Start Here
 
+- [v3 batch 10 review](v3-batch10-review.md) records explicit health-statement checks,
+  curated reading/relations, accessibility, actual model variability and acceptance.
+- [v3 performance record](v3-performance-review.md) separates real model/vision timings,
+  API readiness, browser OCR, controlled queue tests and unmeasured deployment scope.
+
 - [Project management](project-management.md) explains development logs, local
   records, public reports and the update workflow required for every batch.
 - [Changelog](../CHANGELOG.md) summarizes v3 behavior changes and known limits.

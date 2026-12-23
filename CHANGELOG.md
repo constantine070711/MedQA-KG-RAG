@@ -2,6 +2,35 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3 batch 10] - 2026-12-24
+
+### Added
+
+- User-triggered health-statement checking, limited to two attributed topics,
+  with editable sentence drafts, reviewed OCR handoff, one bounded model call,
+  exact-quote validation and explicit insufficient/unverified/no-material states.
+- Curated simple/detailed topic reading with unchanged explanations and scope,
+  two source-backed relation cards, reading size controls and current-view speech.
+- Actual API readiness, browser-local OCR, cloud vision, synthetic real-chain
+  timing and queue observations. Full deployment cold start and production
+  concurrency remain unmeasured; reduced comparison count is not proven speedup.
+
+### Fixed and Verified
+
+- Dialog keyboard focus cycling; speech object callbacks and stop/error states;
+  edited/cancelled checks reject stale results. Browser validates source quote
+  integrity before displaying machine labels.
+- On-demand grouped excerpts reduce repeated pairs; unique exact quote lookup
+  resolves incorrect model offsets. Ordinary chat verification stays default-off
+  with its existing 12s limit; explicit checks have a separate 25s bound.
+- 495 related application checks plus 129 evaluation tests (624), 27 frontend
+  tests, lint/production build and 243 browser checks passed locally.
+- Actual development model runs show variability between conflict and insufficient
+  on the same overstatement. Raw attempts retained; no clinical accuracy claim.
+- Four limited-scope feature tasks completed (34/47 overall); performance and
+  comprehensive release acceptance remain in progress. Internal/public management
+  records synchronized. See [batch review](docs/v3-batch10-review.md).
+
 ## [Unreleased: v3] - 2026-12-23
 
 v3 remains a development branch. This entry consolidates batches 1–9 from their

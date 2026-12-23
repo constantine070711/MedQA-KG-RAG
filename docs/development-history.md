@@ -167,6 +167,20 @@ executed. No main merge or production deployment was performed in these batches.
 - This batch changes documentation only. Link/consistency/diff checks apply;
   previous application/model results are cited, not rerun or relabeled.
 
+## 2026-12-24: Explicit Source Checks and Curated Reading
+
+- Added user-confirmed health-statement checking for two existing attributed
+  topics, reviewed OCR handoff, exact-quote validation and bounded provider calls.
+- Added independent curated reading/relations, 16/20/24px controls and current-view
+  speech with cancellation, stale-callback handling and unsupported/error fallback.
+- Measured real synthetic chain, API readiness, local OCR, cloud vision and
+  controlled queue behavior. Retained timeouts and changing model judgments;
+  no evidence of a controlled end-to-end speedup or clinical correctness rate.
+- Local acceptance: 624 related backend/evaluation checks, 27 frontend tests and
+  243 browser checks. Four feature tasks completed (34/47); full performance and
+  release acceptance remain in progress. [Review](v3-batch10-review.md).
+- Updated local log/status/handoff and ADR058–060 alongside public records.
+
 ## Public Evidence
 
 - Git tags: `v1.0.0`, `v2.0.0`

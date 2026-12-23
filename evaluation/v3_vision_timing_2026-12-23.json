@@ -1,0 +1,14 @@
+{
+  "date_utc": "2026-12-23T16:22:46.366969+00:00",
+  "image_content": "MEDQA SYNTHETIC OCR CHECK 2468",
+  "model": "deepseek-v4-flash",
+  "patient_data": false,
+  "limitations": [
+    "One generated English image; not medical OCR accuracy or latency distribution.",
+    "No local OCR language download timing in this script."
+  ],
+  "state": "completed",
+  "returned_text": "MEDQA SYNTHETIC OCR CHECK 2468",
+  "exact_test_token": true,
+  "elapsed_ms": 2923.7
+}
