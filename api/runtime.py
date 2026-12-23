@@ -8,12 +8,10 @@ import time
 from collections.abc import AsyncIterator
 from typing import Any
 
+from api.schemas import ChatRequest, HistoryTurn
 from app.ui_helpers import build_conversation_context
 from src.medical_core.emergency import assess_emergency, build_emergency_response
 from src.monitoring import log_run, new_request_id
-
-from api.schemas import ChatRequest, HistoryTurn
-
 
 _STAGE_LABELS = {
     "safety_check": ("retrieval", "安全检查完成"),
@@ -162,8 +160,11 @@ def _tool_events_for_node(
     if node == "generate":
         mode = str(update.get("mode") or "mix")
         labels = {
-            "mix": "混合", "hybrid": "局部与全局",
-            "local": "局部", "global": "全局", "naive": "向量",
+            "mix": "混合",
+            "hybrid": "局部与全局",
+            "local": "局部",
+            "global": "全局",
+            "naive": "向量",
         }
         evidence = update.get("lightrag_evidence") or {}
         entities = evidence.get("entities") or []
@@ -211,12 +212,31 @@ class AgentRuntime:
         chunk_size: int = 28,
         chunk_delay: float = 0.006,
         heartbeat_seconds: float = 10.0,
+        queue_timeout_seconds: float = 45.0,
+        processing_timeout_seconds: float = 120.0,
     ) -> None:
         self._agent = agent
         self._lock = asyncio.Lock()
         self._chunk_size = max(1, chunk_size)
         self._chunk_delay = max(0.0, chunk_delay)
         self._heartbeat_seconds = max(1.0, heartbeat_seconds)
+        self._initialization_task: asyncio.Task[Any] | None = None
+        self._queue_timeout_seconds = max(0.01, queue_timeout_seconds)
+        self._processing_timeout_seconds = max(0.01, processing_timeout_seconds)
+
+    async def _ready_agent(self) -> Any:
+        """Keep one initializer even if its first waiting HTTP request is cancelled."""
+        if self._agent is None:
+            if self._initialization_task is None:
+                self._initialization_task = asyncio.create_task(
+                    asyncio.to_thread(_create_agent)
+                )
+            try:
+                self._agent = await asyncio.shield(self._initialization_task)
+            finally:
+                if self._initialization_task.done():
+                    self._initialization_task = None
+        return self._agent
 
     async def stream(self, request: ChatRequest) -> AsyncIterator[str]:
         """Yield SSE status, answer delta, and final response events."""
@@ -228,7 +248,9 @@ class AgentRuntime:
         try:
             assessment = assess_emergency(
                 request.question,
-                prior_question=request.history[-1].question if request.history else None,
+                prior_question=request.history[-1].question
+                if request.history
+                else None,
             )
             if assessment.emergency:
                 final_response = build_emergency_response(request.question, assessment)
@@ -241,7 +263,9 @@ class AgentRuntime:
                 ):
                     yield sse_event(event)
             else:
-                context = build_conversation_context(history_to_entries(request.history))
+                context = build_conversation_context(
+                    history_to_entries(request.history)
+                )
                 yield sse_event(
                     {
                         "type": "status",
@@ -251,33 +275,54 @@ class AgentRuntime:
                         "request_id": request_id,
                     }
                 )
-                async with self._lock:
-                    yield sse_event({"type": "status", "stage": "safety", "label": "开始处理本轮问题", "detail": "正在准备服务并检查问题范围"})
-                    if self._agent is None:
-                        self._agent = await asyncio.to_thread(_create_agent)
-                    async for update in self._agent.astream_state(
-                        request.question,
-                        conversation_context=context or None,
-                        mode=request.mode,
-                    ):
-                        if not isinstance(update, dict) or not update:
-                            continue
-                        node = next(iter(update))
-                        node_update = update.get(node) or {}
-                        if not isinstance(node_update, dict):
-                            node_update = {}
-
-                        yield sse_event(_stage_event(node, node_update))
-                        elapsed_ms = (time.perf_counter() - started) * 1000.0
-                        for tool_event in _tool_events_for_node(
-                            node, node_update, elapsed_ms
+                try:
+                    await asyncio.wait_for(
+                        self._lock.acquire(), timeout=self._queue_timeout_seconds
+                    )
+                except TimeoutError:
+                    yield sse_event(
+                        {
+                            "type": "error",
+                            "message": "当前等待人数较多，本次未开始处理，请稍后重试。",
+                        }
+                    )
+                    return
+                try:
+                    yield sse_event(
+                        {
+                            "type": "status",
+                            "stage": "safety",
+                            "label": "开始处理本轮问题",
+                            "detail": "正在准备服务并检查问题范围",
+                        }
+                    )
+                    async with asyncio.timeout(self._processing_timeout_seconds):
+                        agent = await self._ready_agent()
+                        async for update in agent.astream_state(
+                            request.question,
+                            conversation_context=context or None,
+                            mode=request.mode,
                         ):
-                            yield sse_event(tool_event)
+                            if not isinstance(update, dict) or not update:
+                                continue
+                            node = next(iter(update))
+                            node_update = update.get(node) or {}
+                            if not isinstance(node_update, dict):
+                                node_update = {}
 
-                        if node == "finalize":
-                            candidate = node_update.get("final_response")
-                            if isinstance(candidate, dict):
-                                final_response = candidate
+                            yield sse_event(_stage_event(node, node_update))
+                            elapsed_ms = (time.perf_counter() - started) * 1000.0
+                            for tool_event in _tool_events_for_node(
+                                node, node_update, elapsed_ms
+                            ):
+                                yield sse_event(tool_event)
+
+                            if node == "finalize":
+                                candidate = node_update.get("final_response")
+                                if isinstance(candidate, dict):
+                                    final_response = candidate
+                finally:
+                    self._lock.release()
 
             if final_response is None:
                 raise RuntimeError("Agent workflow finished without final_response")
@@ -315,6 +360,14 @@ class AgentRuntime:
             )
         except asyncio.CancelledError:
             raise
+        except TimeoutError:
+            yield sse_event(
+                {
+                    "type": "error",
+                    "request_id": request_id,
+                    "message": "本次处理等待过久，尚未获得完整结果。可以重试，或缩短问题。",
+                }
+            )
         except Exception as exc:
             yield sse_event(
                 {

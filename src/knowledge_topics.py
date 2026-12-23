@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -21,12 +22,57 @@ def topic_data() -> dict[str, Any]:
     return value
 
 
+def topic_selection(question: str) -> tuple[set[str], list[str]]:
+    """Match explicit populations; a disease keyword is not coverage of all questions."""
+    text = re.sub(r"\s+", "", question.lower())
+    selected: set[str] = set()
+    notes = []
+    if "高血压" in text or re.search(r"\bhypertension\b", question, re.IGNORECASE):
+        if re.search(
+            r"肺动脉高血压|肺高血压|颅内高血压|妊娠.{0,4}高血压|高血压.{0,4}妊娠|pulmonary|intracranial|pregnan",
+            text,
+        ):
+            notes.append(
+                "当前高血压基础专题未覆盖肺动脉、颅内或妊娠相关高血压，不能直接套用。"
+            )
+        else:
+            selected.add("hypertension")
+    if "糖尿病" in text or re.search(
+        r"\b(?:diabetes|t[12]dm)\b", question, re.IGNORECASE
+    ):
+        excluded = re.search(
+            r"(?<![a-z0-9])(?:1|一|i)型|糖尿病(?:1|一|i)型|妊娠.{0,4}糖尿病|糖尿病.{0,4}妊娠|gestational",
+            text,
+        ) or re.search(r"\b(?:type\s*(?:1|i)\b|t1dm\b)", question, re.IGNORECASE)
+        explicit = re.search(
+            r"(?<![a-z0-9])(?:2|二|ii)型糖尿病|糖尿病(?:2|二|ii)型", text
+        ) or re.search(
+            r"\b(?:type\s*(?:2|ii)\s+diabetes|t2dm)\b", question, re.IGNORECASE
+        )
+        if excluded:
+            notes.append(
+                "当前资料仅为2型糖尿病基础专题，未覆盖1型、妊娠糖尿病或不同类型的对比。"
+            )
+        elif explicit:
+            selected.add("type2-diabetes")
+        else:
+            notes.append(
+                "“糖尿病”有不同类型。当前官方专题仅覆盖2型，请明确类型后查看；不会自动当作2型。"
+            )
+    if selected:
+        notes.append(
+            "匹配到基础专题不表示已覆盖本题：目前仅有症状、基础评估与风险/机制短摘录；药物、诊断阈值和治疗方案未覆盖。"
+        )
+    return selected, notes
+
+
 def topic_chunks(question: str) -> list[dict[str, Any]]:
     """Retrieve only explicit topic aliases, preserving original source quotes."""
     data = topic_data()
     chunks: list[dict[str, Any]] = []
+    selected, _ = topic_selection(question)
     for topic in data["topics"]:
-        if not any(alias.lower() in question.lower() for alias in topic["aliases"]):
+        if topic["id"] not in selected:
             continue
         for fact in topic["facts"]:
             chunks.append(
@@ -52,12 +98,14 @@ def topic_chunks(question: str) -> list[dict[str, Any]]:
 def topic_prompt(question: str) -> tuple[str, list[dict[str, Any]]]:
     """Render separate attributed excerpts; a source presence is not verification."""
     chunks = topic_chunks(question)
+    _, notes = topic_selection(question)
     if not chunks:
-        return "", []
+        return escape_prompt_text(chr(10).join(notes)), []
     lines = [
         "已核对出处的专题短摘录（未完成医学专业复核）：",
         "仅回答资料覆盖内容，保留条件；资料冲突时说明出处差异，不按优先级决定医学真伪。引用使用精确 [来源: topic/条目ID.md]。",
     ]
+    lines.extend(notes)
     for chunk in chunks:
         lines.extend(
             [
@@ -170,7 +218,12 @@ def topic_reading(question: str) -> dict[str, Any]:
         "emergency",
         "restricted",
     }:
-        return {"schema_version": "1.0", "topics": [], "relations": []}
+        return {
+            "schema_version": "1.0",
+            "topics": [],
+            "relations": [],
+            "coverage_notes": [],
+        }
     paths = {c["file_path"] for c in topic_chunks(question)}
     topics = []
     for topic in topic_data()["topics"]:
@@ -188,6 +241,7 @@ def topic_reading(question: str) -> dict[str, Any]:
         )
     return {
         "schema_version": "1.0",
+        "coverage_notes": topic_selection(question)[1],
         "topics": topics,
         "relations": [
             r for r in topic_relations() if "topic/" + r["fact_id"] + ".md" in paths

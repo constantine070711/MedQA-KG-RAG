@@ -180,10 +180,10 @@ class TestTopicReading(unittest.TestCase):
     def test_unmatched_personal_and_emergency_have_no_curated_view(self) -> None:
         for question in ("普通感冒", "高血压我吃几片", "高血压患者突然叫不醒了"):
             self.assertEqual(topic_reading(question)["topics"], [])
-        data = topic_reading("糖尿病")
+        data = topic_reading("2型糖尿病")
         data["topics"][0]["facts"][0]["quote"] = "changed"
         self.assertNotEqual(
-            topic_reading("糖尿病")["topics"][0]["facts"][0]["quote"], "changed"
+            topic_reading("2型糖尿病")["topics"][0]["facts"][0]["quote"], "changed"
         )
 
 

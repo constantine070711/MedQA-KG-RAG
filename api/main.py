@@ -5,19 +5,25 @@ from __future__ import annotations
 import logging
 import os
 
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
 from api.ratelimit import RateLimitMiddleware
+from api.request_tasks import RequestDisconnected, run_request_task
 from api.runtime import AgentRuntime
-from api.schemas import ChatRequest, HealthClaimsRequest, ToolCallRequest, VisionExtractResponse
+from api.schemas import (
+    ChatRequest,
+    HealthClaimsRequest,
+    ToolCallRequest,
+    VisionExtractResponse,
+)
 from api.toolbox import get_toolbox
-from src.config import get_config
-from src.source_catalog import catalog_response
 from src.claim_verification import ClaimReviewer
+from src.config import get_config
 from src.health_claims import check_health_claims
 from src.knowledge_topics import topic_reading
+from src.source_catalog import catalog_response
 from src.tools.medical_tools import TOOL_DEFINITIONS, ToolExecutionError
 from src.vision_client import (
     VisionClient,
@@ -27,7 +33,6 @@ from src.vision_client import (
     VisionResponseError,
     get_vision_client,
 )
-
 
 API_VERSION = "2.0.0"
 logger = logging.getLogger(__name__)
@@ -92,8 +97,10 @@ def get_health_reviewer() -> ClaimReviewer | None:
     if not config.deepseek_api_key or "your" in config.deepseek_api_key.lower():
         return None
     return OpenAIClaimReviewer(
-        model=config.deepseek_model, api_key=config.deepseek_api_key,
-        base_url=config.deepseek_base_url, timeout_seconds=25.0,
+        model=config.deepseek_model,
+        api_key=config.deepseek_api_key,
+        base_url=config.deepseek_base_url,
+        timeout_seconds=25.0,
     )
 
 
@@ -154,10 +161,22 @@ async def topics(request: ChatRequest) -> dict:
 @app.post("/api/health-claims/check")
 async def health_claims(
     request: HealthClaimsRequest,
+    connection: Request,
     reviewer: ClaimReviewer | None = Depends(get_health_reviewer),
 ) -> dict:
     """Explicitly requested comparison; ordinary chat opt-in remains unchanged."""
-    return await check_health_claims(request.statements, reviewer=reviewer)
+    try:
+        return await run_request_task(
+            check_health_claims(request.statements, reviewer=reviewer),
+            connection.is_disconnected,
+            timeout_seconds=28.0,
+        )
+    except TimeoutError as exc:
+        raise HTTPException(
+            status_code=504, detail="本次核实等待过久，请稍后重试。"
+        ) from exc
+    except RequestDisconnected as exc:
+        raise HTTPException(status_code=499, detail="本次连接已关闭。") from exc
 
 
 @app.post("/api/tools/execute")
@@ -178,6 +197,7 @@ async def execute_tool(
 
 @app.post("/api/vision/extract", response_model=VisionExtractResponse)
 async def extract_image_text(
+    connection: Request,
     file: UploadFile = File(...),
     client: VisionClient = Depends(get_vision_client),
 ) -> VisionExtractResponse:
@@ -210,7 +230,17 @@ async def extract_image_text(
         )
 
     try:
-        extraction = await client.extract_text(image_bytes, mime_type)
+        extraction = await run_request_task(
+            client.extract_text(image_bytes, mime_type),
+            connection.is_disconnected,
+            timeout_seconds=float(get_config().vision_timeout_seconds) + 2,
+        )
+    except TimeoutError as exc:
+        raise HTTPException(
+            status_code=504, detail="图片识别等待过久，请重试或使用本地识别。"
+        ) from exc
+    except RequestDisconnected as exc:
+        raise HTTPException(status_code=499, detail="本次连接已关闭。") from exc
     except VisionNotConfiguredError as exc:
         raise HTTPException(
             status_code=503,

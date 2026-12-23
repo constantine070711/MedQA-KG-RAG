@@ -25,6 +25,7 @@
     便于单测注入 mock（零真实 LLM / 零真实 DB）。
 """
 
+import asyncio
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -339,8 +340,9 @@ class MedQAAgent:
 
     async def _get_engine(self):
         if self._engine is None:
-            self._engine = RAGEngine()
-            await self._engine.initialize()
+            candidate = RAGEngine()
+            await candidate.initialize()
+            self._engine = candidate
         return self._engine
 
     def _get_retriever(self):
@@ -380,7 +382,10 @@ class MedQAAgent:
 
     async def _neo4j_retrieve(self, state: AgentState) -> dict:
         mentions = extract_curated_mentions(state["question"], self._get_name_map())
-        neo4j_result = _retrieve_neo4j(mentions, retriever=self._get_retriever())
+        # The synchronous driver must not block SSE, disconnects or emergency replies.
+        neo4j_result = await asyncio.to_thread(
+            _retrieve_neo4j, mentions, retriever=self._get_retriever()
+        )
         return {
             "mentions": mentions,
             "neo4j_evidence": neo4j_result,

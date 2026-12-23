@@ -79,7 +79,7 @@ class TestKnowledgeTopics(unittest.TestCase):
         self.assertNotEqual(topic_chunks("高血压")[0]["content"], "changed")
 
     def test_prompt_preserves_literal_quotes_and_scope(self) -> None:
-        prompt, chunks = topic_prompt("糖尿病")
+        prompt, chunks = topic_prompt("2型糖尿病")
         rendered = prepare_retrieval_prompt(prompt).format(
             context_data="synthetic retrieval", response_type="text", user_prompt=""
         )

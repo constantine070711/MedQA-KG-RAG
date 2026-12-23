@@ -15,7 +15,7 @@ from evaluation.refusal_detection_v2 import (
 )
 from src.answer_evidence import build_answer_evidence
 from src.claim_verification import ClaimReviewer, verify_answer_evidence
-from src.knowledge_topics import topic_chunks
+from src.knowledge_topics import topic_chunks, topic_selection
 from src.medical_core.emergency import get_emergency_response
 from src.medical_core.safety import SafetyChecker
 
@@ -180,6 +180,12 @@ async def check_health_claims(
             {
                 "id": claim["id"],
                 "statement": statements[i],
+                "coverage_notes": topic_selection(statements[i])[1],
+                "next_step": "请把原问题、症状或用药情况带给医生或药师确认；不要据此自行诊断或调整用药。"
+                if restricted[i]
+                else "请查看逐项原文与理由，保留原句的对象和条件；需要个人诊疗判断时向医生或药师确认。"
+                if links
+                else "请明确疾病类型或换一个本专题覆盖的问题；没有资料不表示该说法正确或错误。",
                 "status": "outside_scope"
                 if restricted[i]
                 else claim["verification"]["status"]
