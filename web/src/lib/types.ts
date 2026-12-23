@@ -227,6 +227,7 @@ export interface Triple {
 
 export interface TopicReadingData {
   schema_version: "1.0";
+  coverage_notes?: string[];
   topics: {
     id: string;
     title: string;
@@ -275,6 +276,8 @@ export interface HealthCheckResult {
     statement: string;
     status: string;
     reason: string;
+    coverage_notes?: string[];
+    next_step?: string;
     comparisons: {
       source: AnswerEvidenceSource;
       verification: ClaimVerification;

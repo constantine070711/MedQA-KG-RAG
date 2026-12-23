@@ -19,13 +19,23 @@ export function HealthClaimChecker({
 }: {
   initialText: string;
   onClose: () => void;
-  onImage: () => void;
+  onImage: (draft: string) => void;
 }) {
   const [text, setText] = useState(initialText);
   const [statements, setStatements] = useState<string[]>([]);
   const [result, setResult] = useState<HealthCheckResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    if (!busy) return;
+    const start = Date.now();
+    const timer = setInterval(
+      () => setElapsed(Math.floor((Date.now() - start) / 1000)),
+      1000,
+    );
+    return () => clearInterval(timer);
+  }, [busy]);
   const pending = useRef<AbortController | null>(null);
   useEffect(
     () => () => {
@@ -52,6 +62,8 @@ export function HealthClaimChecker({
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
+    setElapsed(0);
+    const deadline = setTimeout(() => controller.abort("timeout"), 30000);
     try {
       const response = await fetch(API_BASE + "/api/health-claims/check", {
         method: "POST",
@@ -59,19 +71,30 @@ export function HealthClaimChecker({
         body: JSON.stringify({ statements }),
         signal: controller.signal,
       });
-      if (!response.ok) throw Error();
+      if (!response.ok)
+        throw Error(
+          response.status === 429
+            ? "当前请求较多，请稍后重试。"
+            : response.status === 504
+              ? "本次等待过久，请重试或减少说法数量。"
+              : "核实服务暂时不可用，请稍后重试。",
+        );
       const value = await response.json();
       if (value.schema_version !== "1.0" || !Array.isArray(value.items))
         throw Error();
       if (pending.current === controller) {
         setResult(checkedHealthResult(value));
       }
-    } catch {
-      if (!controller.signal.aborted)
+    } catch (failure) {
+      if (controller.signal.reason === "timeout")
+        setError("本次等待过久，尚未获得核实结果。内容已保留，可以重试。");
+      else if (!controller.signal.aborted)
         setError(
-          "本次核实未完成，内容已保留，可以重试。没有完成核验的说法不能视为正确。",
+          (failure instanceof Error ? failure.message : "本次核实未完成") +
+            " 内容已保留，可以重试。未完成不表示说法正确。",
         );
     } finally {
+      clearTimeout(deadline);
       if (pending.current === controller) {
         pending.current = null;
         setBusy(false);
@@ -109,7 +132,7 @@ export function HealthClaimChecker({
         </button>
         <button
           type="button"
-          onClick={onImage}
+          onClick={() => onImage(text)}
           className="min-h-11 rounded-lg border px-3"
         >
           先从图片识别文字
@@ -179,6 +202,12 @@ export function HealthClaimChecker({
           停止核实
         </button>
       ) : null}
+      {busy ? (
+        <p role="status" className="mt-2">
+          已等待 {elapsed}{" "}
+          秒，正在比较本次专题原文；通常需要数秒至约25秒，可以停止。
+        </p>
+      ) : null}
       {error ? (
         <p role="alert" className="mt-3 text-[var(--danger)]">
           {error}
@@ -209,6 +238,14 @@ export function HealthClaimChecker({
                 {HEALTH_LABELS[item.status] || HEALTH_LABELS.unverified}
               </p>
               <p>{item.reason}</p>
+              {item.coverage_notes?.map((note) => (
+                <p key={note} className="mt-2 text-sm">
+                  {note}
+                </p>
+              ))}
+              {item.next_step ? (
+                <p className="mt-2 text-sm">下一步 · {item.next_step}</p>
+              ) : null}
               {item.comparisons.map(({ source, verification }) => (
                 <details
                   key={source.id}

@@ -822,7 +822,8 @@ export function MedQAWorkspace() {
             setHealthCheckOpen(false);
             setHealthDraft(null);
           }}
-          onImage={() => {
+          onImage={(draft) => {
+            setHealthDraft(draft);
             setImageForCheck(true);
             setHealthCheckOpen(false);
             setImageDialogOpen(true);
@@ -883,6 +884,7 @@ export function MedQAWorkspace() {
         <ImageOcrDialog
           onClose={() => {
             setImageDialogOpen(false);
+            if (imageForCheck) setHealthCheckOpen(true);
             setImageForCheck(false);
           }}
           onUseText={(text) => {

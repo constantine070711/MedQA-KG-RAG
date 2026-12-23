@@ -35,3 +35,33 @@ test("bad frame can be skipped but callbacks are not swallowed", async () => {
     /callback failure/,
   );
 });
+
+test("terminal event cancels an open socket and ignores trailing frames", async () => {
+  for (const type of ["final", "error"]) {
+    let cancelled = false;
+    const seen = [];
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(
+          `data: ${JSON.stringify({ type })}\n\ndata: {"type":"answer_delta","delta":"stale"}\n\n`,
+        ));
+      },
+      cancel() { cancelled = true; },
+    });
+    await run(body, (event) => seen.push(event.type));
+    assert.equal(cancelled, true);
+    assert.deepEqual(seen, [type]);
+  }
+});
+
+test("idle watchdog closes the reader and returns an actionable error", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let cancelled = false;
+  const pending = run(new ReadableStream({ cancel() { cancelled = true; } }));
+  const assertion = assert.rejects(pending, /长时间无响应/);
+  await Promise.resolve();
+  await Promise.resolve();
+  t.mock.timers.tick(90001);
+  await assertion;
+  assert.equal(cancelled, true);
+});

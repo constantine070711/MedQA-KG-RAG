@@ -32,6 +32,16 @@ export async function streamChat(
   }
 
   const reader = response.body.getReader();
+  const idleController = new AbortController();
+  let idleTimer: ReturnType<typeof setTimeout>;
+  const resetIdle = () => {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      idleController.abort();
+      void reader.cancel();
+    }, 90000);
+  };
+  resetIdle();
   const decoder = new TextDecoder();
   let buffer = "";
   let terminal = false;
@@ -39,6 +49,9 @@ export async function streamChat(
   try {
     while (true) {
       const { value, done } = await reader.read();
+      if (idleController.signal.aborted)
+        throw new Error("回答连接长时间无响应，可以重试。");
+      resetIdle();
       buffer += decoder.decode(value, { stream: !done });
 
       const blocks = buffer.split(/\r?\n\r?\n/);
@@ -63,6 +76,7 @@ export async function streamChat(
         }
         if (event.type === "final" || event.type === "error") terminal = true;
         onEvent(event);
+        if (terminal) return;
       }
 
       if (done) {
@@ -70,6 +84,7 @@ export async function streamChat(
       }
     }
   } finally {
+    clearTimeout(idleTimer!);
     await reader.cancel().catch(() => undefined);
     reader.releaseLock();
   }

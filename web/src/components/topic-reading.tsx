@@ -64,7 +64,18 @@ export function TopicReading({
         </button>
       </p>
     );
-  if (!data || !data.topics.length) return null;
+  if (!data) return null;
+  if (!data.topics.length)
+    return data.coverage_notes?.length ? (
+      <aside
+        aria-label="专题覆盖提醒"
+        className="mt-3 rounded-lg bg-[var(--caution-soft)] p-3 text-sm"
+      >
+        {data.coverage_notes.map((note) => (
+          <p key={note}>{note}</p>
+        ))}
+      </aside>
+    ) : null;
   const text = data.topics
     .map((topic) =>
       [
@@ -81,6 +92,11 @@ export function TopicReading({
       className="reading-content mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface-raised)] p-4"
     >
       <h3 className="font-semibold">配套专题 · 通俗说明与原文</h3>
+      {data.coverage_notes?.map((note) => (
+        <p key={note} className="my-2 text-sm">
+          {note}
+        </p>
+      ))}
       <p className="my-2 text-sm text-[var(--ink-soft)]">
         以下是专题资料说明，独立于上方AI回答；不表示AI回答已经核实，也不判断个人病情。
       </p>
