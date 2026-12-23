@@ -146,6 +146,7 @@ export function MedQAWorkspace() {
   const [apiStatus, setApiStatus] = useState<ApiStatus>("checking");
   const [mode, setMode] = useState<RetrievalMode>("mix");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [evidenceMessageId, setEvidenceMessageId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [imageDialogOpen, setImageDialogOpen] = useState(false);
   const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(null);
@@ -155,24 +156,22 @@ export function MedQAWorkspace() {
   const speechInput = useSpeechInput((text) => setInput(text));
   const speechOutput = useSpeechOutput(() => setSpeakingMessageId(null));
 
-  const latestResponse = useMemo(() => {
+  const evidenceMessage = useMemo(() => {
+    if (evidenceMessageId !== null) {
+      return messages.find((message) => message.id === evidenceMessageId);
+    }
     for (let index = messages.length - 1; index >= 0; index -= 1) {
       if (messages[index].role === "assistant" && messages[index].response) {
-        return messages[index].response;
+        return messages[index];
       }
     }
     return undefined;
-  }, [messages]);
+  }, [messages, evidenceMessageId]);
 
-  const latestTools = useMemo(() => {
-    for (let index = messages.length - 1; index >= 0; index -= 1) {
-      const message = messages[index];
-      if (message.role === "assistant" && message.response) {
-        return message.tools ?? [];
-      }
-    }
-    return [];
-  }, [messages]);
+  function openEvidence(messageId: string) {
+    setEvidenceMessageId(messageId);
+    setDrawerOpen(true);
+  }
 
   useEffect(() => {
     let active = true;
@@ -247,6 +246,7 @@ export function MedQAWorkspace() {
     };
 
     setMessages((current) => [...current, userMessage, assistantMessage]);
+    setEvidenceMessageId(assistantId);
     setInput("");
     setIsStreaming(true);
     setStage({
@@ -262,6 +262,9 @@ export function MedQAWorkspace() {
       await streamChat(
         { question, mode, history },
         (event: StreamEvent) => {
+          if (abortRef.current !== controller) {
+            return;
+          }
           if (event.type === "status") {
             setStage({
               stage: event.stage,
@@ -318,6 +321,9 @@ export function MedQAWorkspace() {
         controller.signal,
       );
     } catch (error) {
+      if (abortRef.current !== controller) {
+        return;
+      }
       if (error instanceof DOMException && error.name === "AbortError") {
         updateAssistant(assistantId, (message) => ({
           ...message,
@@ -335,10 +341,10 @@ export function MedQAWorkspace() {
     } finally {
       if (abortRef.current === controller) {
         abortRef.current = null;
+        setIsStreaming(false);
+        setStage(null);
+        window.setTimeout(() => textareaRef.current?.focus(), 0);
       }
-      setIsStreaming(false);
-      setStage(null);
-      window.setTimeout(() => textareaRef.current?.focus(), 0);
     }
   }
 
@@ -348,6 +354,7 @@ export function MedQAWorkspace() {
 
   function resetConversation() {
     abortRef.current?.abort();
+    abortRef.current = null;
     speechInput.stop();
     speechOutput.stop();
     setMessages([]);
@@ -355,6 +362,7 @@ export function MedQAWorkspace() {
     setIsStreaming(false);
     setInput("");
     setDrawerOpen(false);
+    setEvidenceMessageId(null);
     setImageDialogOpen(false);
     window.setTimeout(() => textareaRef.current?.focus(), 0);
   }
@@ -415,7 +423,7 @@ export function MedQAWorkspace() {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            disabled={!latestResponse}
+            disabled={!evidenceMessage?.response}
             title="打开证据检查器"
             aria-label="打开证据检查器"
             className="flex size-10 items-center justify-center rounded-lg text-[var(--ink-soft)] transition hover:bg-[var(--surface-muted)] hover:text-[var(--ink)] disabled:opacity-35 xl:hidden"
@@ -564,7 +572,8 @@ export function MedQAWorkspace() {
                           )
                         }
                         copied={copied}
-                        onOpenEvidence={() => setDrawerOpen(true)}
+                        onOpenEvidence={() => openEvidence(message.id)}
+                        evidenceSelected={evidenceMessage?.id === message.id}
                         speechSupported={speechOutput.supported}
                         speechPlaying={speakingMessageId === message.id}
                         speechVoices={speechOutput.voices}
@@ -694,7 +703,11 @@ export function MedQAWorkspace() {
         </section>
 
         <aside className="hidden min-h-0 border-l border-[var(--line)] xl:block">
-          <EvidencePanel response={latestResponse} tools={latestTools} />
+          <EvidencePanel
+            key={evidenceMessage?.id ?? "empty"}
+            response={evidenceMessage?.response}
+            tools={evidenceMessage?.response ? evidenceMessage.tools : []}
+          />
         </aside>
       </main>
 
@@ -708,8 +721,9 @@ export function MedQAWorkspace() {
             onClick={() => setDrawerOpen(false)}
           />
           <EvidencePanel
-            response={latestResponse}
-            tools={latestTools}
+            key={evidenceMessage?.id ?? "empty"}
+            response={evidenceMessage?.response}
+            tools={evidenceMessage?.response ? evidenceMessage.tools : []}
             drawer
             onClose={() => setDrawerOpen(false)}
           />
@@ -739,6 +753,7 @@ interface AssistantMessageProps {
   copied: boolean;
   onCopy: () => void;
   onOpenEvidence: () => void;
+  evidenceSelected: boolean;
   speechSupported: boolean;
   speechPlaying: boolean;
   speechVoices: SpeechVoiceOption[];
@@ -754,6 +769,7 @@ function AssistantMessage({
   copied,
   onCopy,
   onOpenEvidence,
+  evidenceSelected,
   speechSupported,
   speechPlaying,
   speechVoices,
@@ -929,7 +945,10 @@ function AssistantMessage({
             <button
               type="button"
               onClick={onOpenEvidence}
-              className="flex min-h-8 items-center gap-1 rounded-md px-2 text-[10px] text-[var(--primary)] transition hover:bg-[var(--primary-soft)] xl:hidden"
+              aria-pressed={evidenceSelected}
+              className={`flex min-h-8 items-center gap-1 rounded-md px-2 text-[10px] text-[var(--primary)] transition hover:bg-[var(--primary-soft)] ${
+                evidenceSelected ? "bg-[var(--primary-soft)]" : ""
+              }`}
             >
               <Database className="size-3" aria-hidden="true" />
               查看证据

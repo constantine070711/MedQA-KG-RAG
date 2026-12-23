@@ -62,6 +62,7 @@ export interface AgentError {
 
 export interface AgentResponse {
   question?: string;
+  retrieval_mode?: RetrievalMode;
   answer?: string;
   status?: string;
   safety_level?: SafetyLevel | string;

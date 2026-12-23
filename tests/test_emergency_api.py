@@ -27,7 +27,7 @@ class SyntheticAgent:
         self.contexts: list[str | None] = []
 
     async def astream_state(
-        self, question: str, conversation_context: str | None = None
+        self, question: str, conversation_context: str | None = None, *, mode: str = "mix"
     ) -> AsyncIterator[dict[str, Any]]:
         self.questions.append(question)
         self.contexts.append(conversation_context)

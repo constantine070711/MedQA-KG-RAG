@@ -79,6 +79,8 @@ export function EvidencePanel({
 
   return (
     <div
+      role="region"
+      aria-label="回答证据"
       className={
         drawer
           ? "fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-[var(--line)] bg-[var(--surface)] shadow-2xl"
@@ -109,6 +111,15 @@ export function EvidencePanel({
           </button>
         ) : null}
       </div>
+
+      {response?.question ? (
+        <div className="shrink-0 border-b border-[var(--line)] px-4 py-3">
+          <p className="text-[11px] text-[var(--ink-faint)]">对应问题</p>
+          <p aria-label="当前证据对应问题" className="mt-1 break-words text-xs leading-5 text-[var(--ink-soft)]">
+            {response.question}
+          </p>
+        </div>
+      ) : null}
 
       {!response ? (
         <EmptyEvidence />

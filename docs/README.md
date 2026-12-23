@@ -8,6 +8,8 @@
   upgrade, advisory sources, and production browser validation.
 - [v3 emergency routing](v3-emergency-routing.md) records urgent-help routing,
   shared safety rules, synthetic regressions, and verification limits.
+- [v3 retrieval and answer evidence](v3-retrieval-evidence.md) records request
+  modes, per-answer evidence selection, and browser regression results.
 - [README](../README.md): project overview, setup, runtime commands, and
   evaluation summary.
 - [Architecture](../ARCHITECTURE.md): inherited v1 core plus v2 presentation and

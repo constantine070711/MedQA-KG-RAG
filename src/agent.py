@@ -435,6 +435,7 @@ class MedQAAgent:
             "lightrag_evidence": (qresult or {}).get("data") or {},
             "llm_response": (qresult or {}).get("llm_response") or "",
             "llm_generation_count": 1,
+            "mode": state.get("mode", self.mode),
         }
 
     # ----------------------------------------------------------
@@ -577,6 +578,7 @@ class MedQAAgent:
 
         final_response = {
             "question": question,
+            "retrieval_mode": state.get("mode", self.mode),
             "answer": final_answer,
             "safety_level": level,
             "intent": state.get("intent"),
@@ -632,34 +634,40 @@ class MedQAAgent:
             self._compiled_graph = self.build_graph().compile()
         return self._compiled_graph
 
-    def _init_state(self, question: str) -> dict:
+    def _init_state(self, question: str, *, mode: Optional[str] = None) -> dict:
+        query_mode = self.mode if mode is None else mode
+        if query_mode not in ("naive", "local", "global", "hybrid", "mix"):
+            raise ValueError("Unsupported retrieval mode")
         return {
             "question": question,
-            "mode": self.mode,
+            "mode": query_mode,
             "llm_generation_count": 0,
             "errors": [],
         }
 
     async def run_state(
-        self, question: str, conversation_context: Optional[str] = None
+        self, question: str, conversation_context: Optional[str] = None,
+        *, mode: Optional[str] = None,
     ) -> dict:
         """执行 Agent，返回完整最终 State（测试 / 调试用）。
 
         conversation_context: 多轮对话背景（Memory，仅追加到 generation prompt）。
             经 invoke config 传入，不进 AgentState；None/空 → 行为与单轮完全一致。
+        mode: 当前请求的检索模式，省略时使用 Agent 默认值，不修改共享默认值。
         """
-        input_state = self._init_state(question)
+        input_state = self._init_state(question, mode=mode)
         config = None
         if conversation_context:
             config = {"configurable": {"conversation_context": conversation_context}}
         return await self._compiled().ainvoke(input_state, config=config)
 
     async def astream_state(
-        self, question: str, conversation_context: Optional[str] = None
+        self, question: str, conversation_context: Optional[str] = None,
+        *, mode: Optional[str] = None,
     ) -> AsyncIterator[dict]:
-        """Yield LangGraph node updates for browser status streaming."""
+        """Yield node updates using a request-scoped retrieval mode override."""
 
-        input_state = self._init_state(question)
+        input_state = self._init_state(question, mode=mode)
         config = None
         if conversation_context:
             config = {"configurable": {"conversation_context": conversation_context}}
@@ -672,7 +680,8 @@ class MedQAAgent:
                 yield update
 
     async def run(
-        self, question: str, conversation_context: Optional[str] = None
+        self, question: str, conversation_context: Optional[str] = None,
+        *, mode: Optional[str] = None,
     ) -> dict:
         """执行 Agent，返回对外输出信封 final_response（或错误信封）。
 
@@ -680,7 +689,9 @@ class MedQAAgent:
             不影响 SafetyChecker/检索/证据/决策；None/空 → 与单轮行为一致。
         """
         try:
-            state = await self.run_state(question, conversation_context=conversation_context)
+            state = await self.run_state(
+                question, conversation_context=conversation_context, mode=mode
+            )
             fr = state.get("final_response")
             if fr is None:
                 return {

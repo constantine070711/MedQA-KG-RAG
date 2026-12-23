@@ -156,6 +156,11 @@ def _tool_events_for_node(
         ]
 
     if node == "generate":
+        mode = str(update.get("mode") or "mix")
+        labels = {
+            "mix": "混合", "hybrid": "局部与全局",
+            "local": "局部", "global": "全局", "naive": "向量",
+        }
         evidence = update.get("lightrag_evidence") or {}
         entities = evidence.get("entities") or []
         relationships = evidence.get("relationships") or []
@@ -163,8 +168,8 @@ def _tool_events_for_node(
         return [
             {
                 "type": "tool",
-                "tool": "lightrag.hybrid_retrieval",
-                "label": "LightRAG 混合检索",
+                "tool": f"lightrag.{mode}_retrieval",
+                "label": f"LightRAG {labels.get(mode, mode)}检索",
                 "status": "completed",
                 "summary": (
                     f"实体 {len(entities)} · 关系 {len(relationships)} · "
@@ -248,6 +253,7 @@ class AgentRuntime:
                     async for update in self._agent.astream_state(
                         request.question,
                         conversation_context=context or None,
+                        mode=request.mode,
                     ):
                         if not isinstance(update, dict) or not update:
                             continue

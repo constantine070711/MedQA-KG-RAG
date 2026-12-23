@@ -22,7 +22,7 @@ class FakeAgent:
         self.questions: list[str] = []
         self.contexts: list[str | None] = []
 
-    async def astream_state(self, question: str, conversation_context=None):
+    async def astream_state(self, question: str, conversation_context=None, *, mode="mix"):
         self.questions.append(question)
         self.contexts.append(conversation_context)
         yield {
@@ -62,7 +62,7 @@ class FakeAgent:
 
 
 class BlockedAgent(FakeAgent):
-    async def astream_state(self, question: str, conversation_context=None):
+    async def astream_state(self, question: str, conversation_context=None, *, mode="mix"):
         yield {"safety_check": {"safety_level": "blocked"}}
         yield {
             "decide": {

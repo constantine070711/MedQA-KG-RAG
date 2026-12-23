@@ -40,10 +40,16 @@ const QUESTION = "合成后续问题，仅用于页面回归";
 const EMERGENCY_QUESTION = "合成急症页面场景";
 const LEGACY_EMERGENCY_QUESTION = "合成旧版急症页面场景";
 const EMERGENCY_ANSWER = "请立即拨打 **120**（中国大陆）。\n\n不要等待在线回答，请按急救调度员指示行动。";
+const ROUND_ONE = "证据回归第一轮";
+const ROUND_TWO = "证据回归第二轮";
+const ROUND_PENDING = "证据回归等待轮";
+const ROUND_EMPTY = "证据回归无资料轮";
+const ROUND_FAILURE = "证据回归失败轮";
 
-function syntheticResponse(question) {
-  return {
+function syntheticResponse(question, mode = "mix") {
+  const response = {
     question,
+    retrieval_mode: mode,
     answer: ANSWER,
     safety_level: "safe",
     mentions: ["合成实体甲"],
@@ -86,9 +92,22 @@ function syntheticResponse(question) {
     },
     errors: [],
   };
+  if (question.startsWith("证据回归")) {
+    response.answer = "合成证据回答 " + question;
+    response.fused_context.evidence[0].name = question + "文档";
+    response.fused_context.evidence[0].payload.content = question + "原文";
+    response.fused_context.evidence[1].payload.source = question + "实体甲";
+    response.fused_context.evidence[1].payload.target = question + "实体乙";
+    response.citations.reference_items[0].source_file = question + ".md";
+    if (question === ROUND_EMPTY) {
+      response.citations = {};
+      response.fused_context = {};
+    }
+  }
+  return response;
 }
 
-function streamBody(question) {
+function streamBody(question, mode = "mix") {
   if ([EMERGENCY_QUESTION, LEGACY_EMERGENCY_QUESTION].includes(question)) {
     const legacy = question === LEGACY_EMERGENCY_QUESTION;
     const response = {
@@ -118,22 +137,23 @@ function streamBody(question) {
     ];
     return emergencyEvents.map((event) => "data: " + JSON.stringify(event) + "\n\n").join("");
   }
+  const response = syntheticResponse(question, mode);
   const events = [
     {type: "status", stage: "generate", label: "合成工作流处理中"},
     {
       type: "tool",
       tool: "synthetic.retrieve",
-      label: "合成检索工具",
+      label: question.startsWith("证据回归") ? question + "工具" : "合成检索工具",
       status: "completed",
       summary: "合成文档 1 条",
       elapsed_ms: 1,
     },
-    {type: "answer_delta", delta: ANSWER},
+    {type: "answer_delta", delta: response.answer},
     {
       type: "final",
       request_id: "synthetic-ui-smoke",
       elapsed_ms: 1,
-      response: syntheticResponse(question),
+      response,
     },
   ];
   return events.map((event) => "data: " + JSON.stringify(event) + "\n\n").join("");
@@ -171,6 +191,8 @@ async function main() {
       const calls = [];
       const unexpectedApi = [];
       let failNextChat = false;
+      let releasePending;
+      let pendingReceived;
       page.on("pageerror", (error) => errors.push(error.message));
       await context.route("**/*", async (route) => {
         const request = route.request();
@@ -201,14 +223,20 @@ async function main() {
           if (url.pathname === "/api/chat/stream") {
             const body = request.postDataJSON();
             calls.push(body);
-            if (failNextChat) {
+            if (body.question === ROUND_PENDING) {
+              await new Promise((resolve) => {
+                releasePending = resolve;
+                pendingReceived?.();
+              });
+            }
+            if (failNextChat || body.question === ROUND_FAILURE) {
               failNextChat = false;
               await route.fulfill({status: 503, headers, json: {detail: "synthetic failure"}});
             } else {
               await route.fulfill({
                 status: 200,
                 headers: {...headers, "content-type": "text/event-stream; charset=utf-8"},
-                body: streamBody(body.question),
+                body: streamBody(body.question, body.mode),
               });
             }
             return;
@@ -331,6 +359,119 @@ async function main() {
         assert.equal(emergencyHistory.answer, EMERGENCY_ANSWER);
         await resumedMessage.getByText("安全", {exact: true}).waitFor();
         pass(viewport.width + "px ordinary follow-up normalizes legacy emergency history");
+
+        await page.getByRole("button", {name: "新建会话", exact: true}).click();
+        const composer = page.getByRole("textbox", {name: "医疗知识问题", exact: true});
+        const send = page.getByRole("button", {name: "发送问题", exact: true});
+        const panel = () => page.getByRole("region", {name: "回答证据", exact: true}).filter({visible: true});
+        async function chooseMode(label) {
+          await page.getByRole("button", {name: /^检索模式：.*查看说明$/}).click();
+          await page.getByRole("dialog", {name: "检索模式", exact: true})
+            .getByRole("button", {name: new RegExp("^" + label)}).click();
+        }
+        async function submitRound(question) {
+          await composer.fill(question);
+          await send.click();
+          await page.getByText("合成证据回答 " + question, {exact: true}).waitFor();
+          await page.waitForFunction(() => !document.querySelector(".stream-caret"));
+          return page.locator("article.message-enter").filter({
+            has: page.getByText("合成证据回答 " + question, {exact: true}),
+          });
+        }
+        async function openRound(message) {
+          await message.getByRole("button", {name: "查看证据", exact: true}).click();
+          await panel().waitFor();
+        }
+        async function closeDrawer() {
+          if (viewport.width < 1280) {
+            await page.getByRole("button", {name: "关闭证据检查器", exact: true}).last().click();
+          }
+        }
+        await chooseMode("局部");
+        const firstRound = await submitRound(ROUND_ONE);
+        assert.equal(calls.at(-1).mode, "local");
+        await chooseMode("全局");
+        const secondRound = await submitRound(ROUND_TWO);
+        assert.equal(calls.at(-1).mode, "global");
+        pass(viewport.width + "px mode selection reaches each request");
+
+        await openRound(firstRound);
+        await panel().getByLabel("当前证据对应问题", {exact: true}).filter({hasText: ROUND_ONE}).waitFor();
+        await panel().getByText(ROUND_ONE + "文档", {exact: true}).waitFor();
+        await panel().getByText(ROUND_ONE + "工具", {exact: true}).waitFor();
+        assert.equal(await panel().getByText(ROUND_TWO + "文档", {exact: true}).count(), 0);
+        await panel().getByRole("tab", {name: "图谱", exact: true}).click();
+        assert.match(await panel().getByRole("img").getAttribute("aria-label"), /知识图谱/);
+        assert.match(await panel().innerText(), new RegExp(ROUND_ONE + "实体甲"));
+        await panel().getByRole("tab", {name: "引用", exact: true}).click();
+        await panel().getByText(ROUND_ONE + ".md", {exact: true}).waitFor();
+        await closeDrawer();
+        await openRound(secondRound);
+        await panel().getByText(ROUND_TWO + "文档", {exact: true}).waitFor();
+        await panel().getByText(ROUND_TWO + "工具", {exact: true}).waitFor();
+        assert.equal(await panel().getByText(ROUND_ONE + ".md", {exact: true}).count(), 0);
+        await closeDrawer();
+        pass(viewport.width + "px old and new answer evidence, graph, citations, and tools stay bound");
+
+        await chooseMode("混合");
+        await composer.fill(ROUND_PENDING);
+        await send.click();
+        await page.getByRole("button", {name: "停止生成", exact: true}).waitFor();
+        if (viewport.width < 1280) {
+          assert.equal(await page.getByRole("button", {name: "打开证据检查器", exact: true}).isDisabled(), true);
+        } else {
+          await panel().getByText("回答后在这里核查依据", {exact: true}).waitFor();
+        }
+        await openRound(firstRound);
+        await panel().getByText(ROUND_ONE + "文档", {exact: true}).waitFor();
+        assert.equal(typeof releasePending, "function");
+        releasePending();
+        await page.getByText("合成证据回答 " + ROUND_PENDING, {exact: true}).waitFor();
+        await panel().getByLabel("当前证据对应问题", {exact: true}).filter({hasText: ROUND_ONE}).waitFor();
+        assert.equal(await panel().getByText(ROUND_PENDING + "文档", {exact: true}).count(), 0);
+        await closeDrawer();
+        pass(viewport.width + "px reviewing old evidence survives a later answer finishing");
+
+        await composer.fill(ROUND_FAILURE);
+        await send.click();
+        await page.locator("article.message-enter").last().getByRole("alert").waitFor();
+        if (viewport.width < 1280) {
+          assert.equal(await page.getByRole("button", {name: "打开证据检查器", exact: true}).isDisabled(), true);
+        } else {
+          await panel().getByText("回答后在这里核查依据", {exact: true}).waitFor();
+          assert.equal(await panel().getByText(ROUND_ONE + "文档", {exact: true}).count(), 0);
+        }
+        const emptyRound = await submitRound(ROUND_EMPTY);
+        await openRound(emptyRound);
+        await panel().getByLabel("当前证据对应问题", {exact: true}).filter({hasText: ROUND_EMPTY}).waitFor();
+        await panel().getByText("当前回答未产生可展示的结构化证据。", {exact: true}).waitFor();
+        assert.equal(await panel().getByText(ROUND_ONE + "文档", {exact: true}).count(), 0);
+        await closeDrawer();
+        await page.getByRole("button", {name: "新建会话", exact: true}).click();
+        if (viewport.width < 1280) {
+          assert.equal(await page.getByRole("button", {name: "打开证据检查器", exact: true}).isDisabled(), true);
+        } else {
+          await panel().getByText("回答后在这里核查依据", {exact: true}).waitFor();
+        }
+        pass(viewport.width + "px failed, empty, and reset conversations do not reuse earlier evidence");
+
+        releasePending = undefined;
+        const pendingReady = new Promise((resolve) => { pendingReceived = resolve; });
+        await composer.fill(ROUND_PENDING);
+        await send.click();
+        await page.getByRole("button", {name: "停止生成", exact: true}).waitFor();
+        await pendingReady;
+        assert.equal(typeof releasePending, "function");
+        await page.getByRole("button", {name: "新建会话", exact: true}).click();
+        await submitRound(ROUND_TWO);
+        releasePending();
+        await openRound(page.locator("article.message-enter").filter({
+          has: page.getByText("合成证据回答 " + ROUND_TWO, {exact: true}),
+        }));
+        await panel().getByLabel("当前证据对应问题", {exact: true}).filter({hasText: ROUND_TWO}).waitFor();
+        assert.equal(await page.getByText("合成证据回答 " + ROUND_PENDING, {exact: true}).count(), 0);
+        await closeDrawer();
+        pass(viewport.width + "px resetting an unfinished request keeps the new conversation independent");
 
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
         assert.deepEqual(errors, [], "Unexpected browser runtime errors");
