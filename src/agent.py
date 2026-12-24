@@ -348,6 +348,7 @@ class MedQAAgent:
         domain_routing: bool = True,
     ):
         self._engine = engine
+        self._engine_initialization: asyncio.Task[Any] | None = None
         self._retriever = retriever
         self._safety_checker = safety_checker or SafetyChecker()
         self._name_map = name_map
@@ -373,9 +374,25 @@ class MedQAAgent:
 
     async def _get_engine(self):
         if self._engine is None:
-            candidate = _new_engine()
-            await candidate.initialize()
-            self._engine = candidate
+            if self._engine_initialization is None:
+                async def initialize():
+                    # Importing LightRAG/PyTorch and loading local weights can
+                    # take seconds; keep emergency/SSE processing responsive.
+                    candidate = await asyncio.to_thread(_new_engine)
+                    await candidate.initialize()
+                    self._engine = candidate
+                    return candidate
+
+                self._engine_initialization = asyncio.create_task(initialize())
+            task = self._engine_initialization
+            try:
+                await asyncio.shield(task)
+            finally:
+                if task.done():
+                    # Retrieve a failure even if the original waiter was cancelled.
+                    if not task.cancelled():
+                        task.exception()
+                    self._engine_initialization = None
         return self._engine
 
     def _get_retriever(self):

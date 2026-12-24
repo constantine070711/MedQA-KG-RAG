@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "MedQA · 看懂健康知识，查阅回答依据",
   description:
-    "了解疾病知识、药物用途和医学名词，查看回答关联资料及适用限制。",
+    "了解饮食营养、食品安全和医疗健康知识，查看关联原文与适用条件，也支持学习和日常操作问答。",
   applicationName: "MedQA",
 };
 

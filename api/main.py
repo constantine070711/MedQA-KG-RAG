@@ -37,9 +37,9 @@ from src.vision_client import (
 API_VERSION = "2.0.0"
 logger = logging.getLogger(__name__)
 EXAMPLES = [
-    "2型糖尿病的常见症状有哪些？",
-    "二甲双胍用于治疗什么疾病？",
-    "高血压有哪些常见并发症？",
+    "家庭冰箱冷藏和冷冻温度有什么建议？",
+    "盐和钠的质量怎么换算？",
+    "如何在手机上设置重复闹钟？",
     "高血压和脑卒中有什么关系？",
 ]
 

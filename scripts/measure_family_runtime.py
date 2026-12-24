@@ -41,6 +41,7 @@ async def request(client: httpx.AsyncClient, question: str, name: str) -> dict[s
                     row["tools"].append(event)
                 if event["type"] == "final":
                     row["response"] = event["response"]
+                    row["timings"] = event.get("timings", {})
                     break
                 if event["type"] == "error":
                     row["error"] = event

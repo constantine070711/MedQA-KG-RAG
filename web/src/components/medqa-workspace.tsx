@@ -56,16 +56,16 @@ import type {
 
 const EXAMPLES = [
   {
-    question: "2型糖尿病有哪些常见症状？",
-    keyPoint: "疾病知识 · 了解常见表现",
+    question: "家庭冰箱冷藏和冷冻温度有什么建议？",
+    keyPoint: "食品安全 · 看清储存条件",
   },
   {
-    question: "二甲双胍用于治疗什么疾病？",
-    keyPoint: "药物用途 · 看懂一般用途与限制",
+    question: "盐和钠的质量怎么换算？",
+    keyPoint: "饮食营养 · 读懂日常标签",
   },
   {
-    question: "什么是糖化血红蛋白？",
-    keyPoint: "医学名词 · 理解检查中的术语",
+    question: "如何在手机上设置重复闹钟？",
+    keyPoint: "日常辅助 · 解释常见操作",
   },
   {
     question: "高血压和脑卒中有什么关系？",
@@ -553,7 +553,7 @@ export function MedQAWorkspace() {
                       看懂健康知识，查到回答依据
                     </h1>
                     <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--ink-soft)]">
-                      了解疾病常识、药物用途和医学名词。回答后可展开具体结论，查阅关联资料及尚未确认的内容。
+                      了解饮食营养、食品安全、疾病常识和药物用途，也可以问学习与日常操作。健康回答可查看关联原文和适用条件；普通知识回答会说明资料限制。
                     </p>
                     <p className="mt-3 text-sm leading-6 text-[var(--ink-soft)]">
                       用于知识学习，不能诊断病情或决定个人用药。出现急症请立即拨打

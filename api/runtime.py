@@ -259,6 +259,8 @@ class AgentRuntime:
 
         request_id = new_request_id()
         started = time.perf_counter()
+        stage_started = started
+        stage_timings: dict[str, float] = {}
         context = None
         final_response: dict[str, Any] | None = None
         try:
@@ -292,9 +294,11 @@ class AgentRuntime:
                     }
                 )
                 try:
+                    queue_started = time.perf_counter()
                     await asyncio.wait_for(
                         self._lock.acquire(), timeout=self._queue_timeout_seconds
                     )
+                    stage_timings["queue_ms"] = round((time.perf_counter() - queue_started) * 1000, 1)
                 except TimeoutError:
                     yield sse_event(
                         {
@@ -313,7 +317,10 @@ class AgentRuntime:
                         }
                     )
                     async with asyncio.timeout(self._processing_timeout_seconds):
+                        stage_started = time.perf_counter()
                         agent = await self._ready_agent()
+                        stage_timings["agent_ready_ms"] = round((time.perf_counter() - stage_started) * 1000, 1)
+                        stage_started = time.perf_counter()
                         async for update in agent.astream_state(
                             request.question,
                             conversation_context=context or None,
@@ -325,6 +332,9 @@ class AgentRuntime:
                             node_update = update.get(node) or {}
                             if not isinstance(node_update, dict):
                                 node_update = {}
+                            now = time.perf_counter()
+                            stage_timings[node + "_ms"] = round((now - stage_started) * 1000, 1)
+                            stage_started = now
 
                             yield sse_event(_stage_event(node, node_update))
                             elapsed_ms = (time.perf_counter() - started) * 1000.0
@@ -371,6 +381,7 @@ class AgentRuntime:
                     "type": "final",
                     "request_id": request_id,
                     "elapsed_ms": round(elapsed_ms, 1),
+                    "timings": stage_timings,
                     "response": final_response,
                 }
             )

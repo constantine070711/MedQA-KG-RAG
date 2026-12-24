@@ -18,7 +18,9 @@ LightRAG 要求:
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import threading
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
@@ -59,6 +61,12 @@ class Embedder:
         self.dim = cfg.embedding_dim
 
         self._model: Optional[SentenceTransformer] = None
+        self._encode_lock = threading.Lock()
+
+    def __deepcopy__(self, memo):
+        """LightRAG snapshots callbacks; the model/worker lock are shared resources."""
+        memo[id(self)] = self
+        return self
 
     # ----------------------------------------------------------
     # 模型加载
@@ -114,15 +122,17 @@ class Embedder:
             必须返回 numpy array（有 .size 属性），
             LightRAG 源码依赖此属性。不要调用 .tolist()。
         """
-        if self._model is None:
-            self.load()
-
-        embeddings = self._model.encode(
-            texts,
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
+        embeddings = await asyncio.to_thread(self._encode, texts)
         return embeddings  # numpy array，不要 .tolist()
+
+    def _encode(self, texts: list[str]):
+        """Serialize access to the shared CPU model outside the event loop."""
+        with self._encode_lock:
+            if self._model is None:
+                self.load()
+            return self._model.encode(
+                texts, normalize_embeddings=True, show_progress_bar=False,
+            )
 
     # ----------------------------------------------------------
     # 信息查询
