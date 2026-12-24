@@ -5,6 +5,11 @@
 # ============================================================
 
 # ---------- 敏感配置 ----------
+.env.v3-knowledge.local
+
+# Local knowledge image inputs
+deploy/graph-v3/seed/
+
 .env
 *.env
 !.env.example

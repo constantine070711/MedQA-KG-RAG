@@ -2,6 +2,8 @@
 
 ## Start Here
 
+- [v3 combined graph Docker](v3-docker-knowledge.md) describes the separate image, volumes, local credentials and start/stop commands.
+
 - [v3 family health and general questions](v3-knowledge-expansion.md) covers the architecture audit, source review, isolated import and evaluation.
 
 - [v3 batch 11 product hardening](v3-batch11-review.md) records real browser/API

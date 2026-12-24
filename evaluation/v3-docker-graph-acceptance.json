@@ -1,0 +1,71 @@
+{
+  "package": {
+    "family_version": "80fd2f41b3a9e08f08043b6cac276da24f8bad4c92f5c4a04a09fba104bf0f52",
+    "medical_relationships": 422,
+    "family_facts": 6,
+    "curated_entities": 14,
+    "medical_entities": 380,
+    "curated_relationships": 9,
+    "fingerprint": "7517ae8f8af40e472d74dbd86b62845e6be762b0000ffb4ef250abb4f3c32848",
+    "id": "medqa-v3-combined"
+  },
+  "counts": {
+    "Entity": 380,
+    "Disease": 9,
+    "Drug": 5,
+    "Fact": 6,
+    "Quote": 6,
+    "Passage": 5,
+    "SourceDocument": 2
+  },
+  "totals": {
+    "nodes": 424,
+    "relationships": 467
+  },
+  "family_fact_ids": [
+    "SLP-01",
+    "SLP-02",
+    "SLP-03",
+    "ACT-01",
+    "ACT-02",
+    "ACT-03"
+  ],
+  "agent": {
+    "family_fact_ids": [
+      "SLP-02"
+    ],
+    "quote_in_generation_input": true,
+    "decision": "SAFE_ANSWER_WITH_DISCLAIMER"
+  },
+  "container": {
+    "name": "medqa-v3-neo4j",
+    "image": "medqa/neo4j-v3-knowledge:2026-12-24",
+    "image_id": "sha256:e209faca6e41292c8a7dd564d02167253cd261588306d1a0f90b615c59a82c35",
+    "health": "healthy",
+    "volumes": {
+      "/data": "medqa-v3-knowledge_graph-data",
+      "/logs": "medqa-v3-knowledge_graph-logs"
+    },
+    "ports": {
+      "7474/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "17474"
+        }
+      ],
+      "7687/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "17687"
+        }
+      ]
+    }
+  },
+  "recreate_preserved_counts": true,
+  "old_graph": {
+    "nodes": 394,
+    "relationships": 431,
+    "volume": "rag_medqa-neo4j-data",
+    "scope": "read-only observed before and after recreation"
+  }
+}

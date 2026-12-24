@@ -1,0 +1,69 @@
+# V3 综合知识图谱 Docker
+
+旧医学图谱与 V3 综合图谱可以同时运行。新图谱保存当前项目的医疗索引图、人工整理实体关系和家庭健康事实。通用问题通过模型回答，后续经过审核的新知识可继续加入版本包。
+
+| 项目 | 原医学环境 | V3 综合环境 |
+| --- | --- | --- |
+| Docker 项目 | 现有原项目 | medqa-v3-knowledge |
+| 镜像 | neo4j:5.26-community | medqa/neo4j-v3-knowledge:2026-12-24 |
+| 容器 | medqa-neo4j | medqa-v3-neo4j |
+| 网页 | 7474 | 17474，仅本机 |
+| Bolt | 7687 | 17687，仅本机 |
+| 数据卷 | 现有原项目数据卷 | medqa-v3-knowledge_graph-data |
+| 日志卷 | 现有环境 | medqa-v3-knowledge_graph-logs |
+
+新镜像带有可重建的 Cypher 知识包。每次启动按指纹校验，应用幂等导入，并把完整导入事务提交后才标记健康。停止和重建容器时，专属数据卷继续保存数据。图谱更新需重新生成知识包并重建镜像。知识包内旧版本事实会保留归档，活动版本决定当前供证范围。
+
+## 本机已配置
+
+开发工作树为 D:/Coding/MedQA-v3-knowledge-expansion，分支 codex/v3-knowledge-expansion。本地 .env 已连接 bolt://127.0.0.1:17687，LightRAG 使用该工作树的隔离缓存。凭据保存在被忽略的 .env.v3-knowledge.local 和该工作树的 .env，Neo4j 用户为 neo4j。模型密钥沿用已有本地配置。
+
+打开 [新图谱 Browser](http://localhost:17474)，Bolt 地址使用 bolt://localhost:17687。扩容版 MedQA 使用此工作树运行，原工作区继续使用自己的配置。
+
+启动图谱。
+
+~~~powershell
+docker compose --env-file .env.v3-knowledge.local -f docker-compose.v3-knowledge.yml up -d --wait
+~~~
+
+停止图谱。
+
+~~~powershell
+docker compose --env-file .env.v3-knowledge.local -f docker-compose.v3-knowledge.yml stop
+~~~
+
+查看状态。
+
+~~~powershell
+docker compose --env-file .env.v3-knowledge.local -f docker-compose.v3-knowledge.yml ps
+~~~
+
+## 首次准备或更新
+
+在项目 Python 环境运行以下命令。graphml 指向已经建立的项目医疗索引。编译仅读取现有文件，导入过程无需调用模型。
+
+~~~powershell
+python -m scripts.prepare_v3_graph_image --graphml D:/Coding/MedQA-GitHub/lightrag_cache/graph_chunk_entity_relation.graphml
+~~~
+
+首次使用时创建私有 .env.v3-knowledge.local，设置 MEDQA_V3_GRAPH_PASSWORD 为独立密码，可选 MEDQA_V3_HTTP_PORT=17474 和 MEDQA_V3_BOLT_PORT=17687。然后构建启动。
+
+~~~powershell
+docker compose --env-file .env.v3-knowledge.local -f docker-compose.v3-knowledge.yml up -d --build --wait
+~~~
+
+编译输入、种子和清单保存在 deploy/graph-v3/seed，沿用本地知识索引的非公开范围。镜像已包含这些知识，运行时使用镜像和专属卷。镜像推送或公开分发需按项目来源条款逐项审核。研究数据集与其它工作区不参与构建。
+
+## 本轮验收
+
+2026-12-24 本机已实际构建并启动。知识包包含原索引 380 个 Entity/422 条 RELATED_TO、9 个 Disease/5 个 Drug/9 条临床关系，以及家庭健康 6 个 Fact、6 个 Quote、5 个 Passage、2 个 SourceDocument。全库共 424 个节点、467 条关系（包括来源链和知识包记录）。核验脚本检查旧医学查询、新专题别名和全部 6 条原句追溯。
+
+~~~powershell
+python -m scripts.verify_v3_graph --output evaluation/local-v3-graph-check.json
+~~~
+
+核验脚本自动读取私有 .env.v3-knowledge.local，也支持进程环境中的 MEDQA_V3_GRAPH_PASSWORD。脚本仅查询，不修改图谱。
+
+本轮原库观测到 394 个节点和 431 条关系。新容器经重建后按相同指纹恢复和幂等导入，验收结果记录于 [初次查询](../evaluation/v3-docker-graph-initial.json) 及 [重建核查](../evaluation/v3-docker-graph-acceptance.json)。
+
+本次验证使用实际 Docker Neo4j，Agent 端只替代生成函数以检查输入，未额外调用付费模型。首次启动脚本用了 Cypher Shell 不支持的认证环境变量名，已改为 NEO4J_USERNAME/NEO4J_PASSWORD 后构建、启动和重建通过。历史测试对全库固定为 394/431 的断言改为核对医学层数量，适用于原库和扩容库。部署和图谱相关 59 项测试通过，无跳过，新增脚本 Ruff 与严格类型检查通过。原有医学层的质量限制仍适用，历史来源关系的语义或专业审核未在本批升级。

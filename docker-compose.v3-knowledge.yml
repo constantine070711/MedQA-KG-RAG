@@ -1,0 +1,29 @@
+name: medqa-v3-knowledge
+services:
+  neo4j:
+    image: medqa/neo4j-v3-knowledge:2026-12-24
+    build:
+      context: ./deploy/graph-v3
+    container_name: medqa-v3-neo4j
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MEDQA_V3_HTTP_PORT:-17474}:7474"
+      - "127.0.0.1:${MEDQA_V3_BOLT_PORT:-17687}:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${MEDQA_V3_GRAPH_PASSWORD:?Set MEDQA_V3_GRAPH_PASSWORD in the private v3 graph env file}
+      MEDQA_GRAPH_PASSWORD: ${MEDQA_V3_GRAPH_PASSWORD:?Set MEDQA_V3_GRAPH_PASSWORD}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    volumes:
+      - graph-data:/data
+      - graph-logs:/logs
+    healthcheck:
+      test: ["CMD", "/opt/medqa/healthcheck.sh"]
+      interval: 10s
+      timeout: 10s
+      start_period: 60s
+      retries: 12
+volumes:
+  graph-data:
+  graph-logs:

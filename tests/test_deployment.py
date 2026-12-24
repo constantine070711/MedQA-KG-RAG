@@ -83,5 +83,35 @@ class TestContainerFiles(unittest.TestCase):
             self.assertIn(value, web_ignore)
 
 
+class TestV3GraphIsolation(unittest.TestCase):
+    def test_combined_graph_uses_independent_project_ports_and_volumes(self):
+        compose = yaml.safe_load((ROOT / "docker-compose.v3-knowledge.yml").read_text(encoding="utf-8"))
+        self.assertEqual(compose["name"], "medqa-v3-knowledge")
+        graph = compose["services"]["neo4j"]
+        self.assertEqual(graph["container_name"], "medqa-v3-neo4j")
+        self.assertEqual(graph["image"], "medqa/neo4j-v3-knowledge:2026-12-24")
+        self.assertTrue(all(port.startswith("127.0.0.1:") for port in graph["ports"]))
+        self.assertIn("17687", " ".join(graph["ports"]))
+        self.assertEqual(graph["volumes"], ["graph-data:/data", "graph-logs:/logs"])
+        self.assertFalse(any("medqa-neo4j-data" in volume for volume in graph["volumes"]))
+
+    def test_seed_is_version_checked_and_import_failure_blocks_readiness(self):
+        start = (ROOT / "deploy/graph-v3/start.sh").read_text(encoding="utf-8")
+        check = (ROOT / "deploy/graph-v3/healthcheck.sh").read_text(encoding="utf-8")
+        self.assertIn("sha256sum -c seed.sha256", start)
+        self.assertIn("if ! cypher-shell", start)
+        self.assertLess(start.index("if ! cypher-shell"), start.index("cp seed.sha256"))
+        self.assertIn("cmp -s", check)
+        self.assertIn("export NEO4J_PASSWORD=", start)
+        self.assertNotIn("CYPHER_SHELL_PASSWORD", start)
+
+    def test_image_context_contains_no_app_secrets_or_model_weights(self):
+        compose = yaml.safe_load((ROOT / "docker-compose.v3-knowledge.yml").read_text(encoding="utf-8"))
+        self.assertEqual(compose["services"]["neo4j"]["build"]["context"], "./deploy/graph-v3")
+        dockerfile = (ROOT / "deploy/graph-v3/Dockerfile").read_text(encoding="utf-8")
+        self.assertNotIn("PASSWORD", dockerfile)
+        self.assertNotIn("DEEPSEEK", dockerfile)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,8 @@ All notable changes to MedQA are documented here.
 
 ## [Unreleased: v3 batch 12] - 2026-12-24
 
+- Added a separate combined knowledge graph Docker image and Compose project with independent ports and persistent volumes, including medical and family health facts.
+
 - Added CDC sleep habits and adult physical activity topics with attributable excerpts and a versioned Neo4j source chain.
 - Routed everyday questions to general generation and kept health citations on the health portion of mixed requests. Emergency, crisis and restricted medical handling still take priority.
 - Fixed the topic identifier used for statement checks and exposed graph conditions and source locations in the evidence panel.

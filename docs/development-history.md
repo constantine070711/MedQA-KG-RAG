@@ -202,6 +202,8 @@ Latest product baseline: 88751e3 on v3; API/Web [CI 51392557684](https://github.
 
 ## 2026-12-24: v3 Family Health Expansion
 
+Built and ran the separate medqa/neo4j-v3-knowledge image with its own Compose project, ports and persistent volumes. The combined graph contains 424 nodes and 467 relationships. [Docker setup and checks](v3-docker-knowledge.md)
+
 Added two attributed subjects and a versioned Neo4j fact-to-source chain. The same conversation supports general model responses, family health excerpts and mixed questions. The isolated comparison separates the effect of adding documents, adding graph facts and ranking the documents. [Expansion report](v3-knowledge-expansion.md)
 
 ## Historical Public Baselines

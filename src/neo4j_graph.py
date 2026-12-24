@@ -96,7 +96,7 @@ def _empty_result(query: str, note: str = "") -> dict:
 class Neo4jGraphRetriever:
     """Neo4j 结构化图检索器（只读）。"""
 
-    def __init__(self, conn=None, entities_path=None):
+    def __init__(self, conn=None, entities_path=None) -> None:
         self._conn = conn  # 可注入（测试用 mock / 真实连接）
         self._entities_path = Path(entities_path) if entities_path else DEFAULT_ENTITIES
         self._name_map: Optional[dict] = None

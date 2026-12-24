@@ -209,11 +209,15 @@ class TestGraphRetrieverIntegration(unittest.TestCase):
     def test_db_counts_unchanged(self):
         conn = get_neo4j_connection()
         conn.connect()
-        nodes = conn.execute("MATCH (n) RETURN count(n) AS c")[0]["c"]
-        rels = conn.execute("MATCH ()-[r]->() RETURN count(r) AS c")[0]["c"]
+        # Both the original medical database and the expanded database retain
+        # the same raw and curated medical layers.
+        entities = conn.execute("MATCH (n:Entity) RETURN count(n) AS c")[0]["c"]
+        diseases = conn.execute("MATCH (n:Disease) RETURN count(n) AS c")[0]["c"]
+        drugs = conn.execute("MATCH (n:Drug) RETURN count(n) AS c")[0]["c"]
+        rels = conn.execute("MATCH ()-[r:RELATED_TO]->() RETURN count(r) AS c")[0]["c"]
         conn.close()
-        self.assertEqual(nodes, 394)
-        self.assertEqual(rels, 431)
+        self.assertEqual((entities, diseases, drugs), (380, 9, 5))
+        self.assertEqual(rels, 422)
 
     def test_search_entities(self):
         res = self.r.search_entities("二甲双胍")

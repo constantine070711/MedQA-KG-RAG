@@ -1,0 +1,33 @@
+{
+  "package": {
+    "family_version": "80fd2f41b3a9e08f08043b6cac276da24f8bad4c92f5c4a04a09fba104bf0f52",
+    "medical_relationships": 422,
+    "family_facts": 6,
+    "curated_entities": 14,
+    "medical_entities": 380,
+    "curated_relationships": 9,
+    "fingerprint": "7517ae8f8af40e472d74dbd86b62845e6be762b0000ffb4ef250abb4f3c32848",
+    "id": "medqa-v3-combined"
+  },
+  "counts": {
+    "Entity": 380,
+    "Disease": 9,
+    "Drug": 5,
+    "Fact": 6,
+    "Quote": 6,
+    "Passage": 5,
+    "SourceDocument": 2
+  },
+  "totals": {
+    "nodes": 424,
+    "relationships": 467
+  },
+  "family_fact_ids": [
+    "SLP-01",
+    "SLP-02",
+    "SLP-03",
+    "ACT-01",
+    "ACT-02",
+    "ACT-03"
+  ]
+}
