@@ -9,6 +9,8 @@
 
 ## v3 当前增量架构
 
+第十四批将nutrition-food-topics.json并入独立专题文档索引，新增7专题/28事实，通过版本化Fact/Quote/Passage/SourceDocument进入综合Docker。对象增加FoodGroup、Nutrient、LabelTerm、FoodHandling和StorageCondition，查询标签受控，事实条件和机构从真实来源传至模型和证据面板。食品计量仅在非医疗的明确食品语境识别，药物/补充剂/频次仍拦截；下一行相邻引用保持精确文本区间且不推断语义支持。[验证与边界](docs/v3-batch14-nutrition.md)
+
 第十三批由 graph_sources 以当前人工关系核对旧临床边的主谓宾和章节，把原文送入提示词及当前回答证据。旧文件名标签仅经确切内容和指纹恢复到完整来源路径，原文关联保持未核验。显式提供的官方专题和临床原文优先于普通检索实体保留。范围与新题结果见[本批验收](docs/v3-batch13-review.md)。
 
 综合图谱使用独立 Compose 文件 docker-compose.v3-knowledge.yml，项目 medqa-v3-knowledge，专属数据卷和本机 17474/17687 端口。镜像包含现有医学索引图、人工实体关系和家庭健康事实，启动校验并幂等导入事务后才提供健康状态。详见[运行说明](docs/v3-docker-knowledge.md)。

@@ -4,6 +4,10 @@ This timeline is a public, condensed record of work retained in the project
 development logs, phase reports, evaluation artifacts, and later Git history.
 It is not a retroactive reconstruction of Git commit timestamps.
 
+## 2026-12-24: V3 nutrition and food safety expansion
+
+Added seven official-source topics and 28 facts in 0d29ada; rebuilt the independent combined Docker graph to 34 active family facts. Preserved original medical data, source/prompt checks, initial model/browser failures and regression records. See [batch 14](v3-batch14-nutrition.md) for actual results, source jurisdiction and remaining review work.
+
 Early implementation was logged in the team's phase reports before the public
 repository was initialized. Public Git history starts with the v1.0.0 release
 on 2026-09-01; later v2 work is preserved through branches, pull-request-style

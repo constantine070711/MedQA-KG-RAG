@@ -45,7 +45,7 @@
 
 ## 1. 项目简介
 
-家庭知识的现有范围与下一批饮食营养、食品安全专题见[扩容清单](docs/v3-family-knowledge-roadmap.md)。旧图引用和新题验收见[第十三批报告](docs/v3-batch13-review.md)。
+家庭健康已新增饮食营养与食品安全7专题/28条原文事实，独立Docker图谱已更新。当前官方专题11个/40条摘录，活动家庭事实34条。查看[扩容清单](docs/v3-family-knowledge-roadmap.md)和[本批验证与限制](docs/v3-batch14-nutrition.md)。美国标签内容明确地区，未覆盖中国NRV法规；未完成专业医学评价。
 
 V3 综合知识图谱提供独立 Docker 镜像、容器和持久卷，可与原医学图谱同时运行。查看[Docker 运行说明](docs/v3-docker-knowledge.md)。
 

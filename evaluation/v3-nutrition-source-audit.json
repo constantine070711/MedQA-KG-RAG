@@ -1,0 +1,286 @@
+{
+  "accessed_at": "2026-12-24",
+  "scope": "28 exact quotes and surrounding paragraphs checked against fetched official HTML; no clinical review",
+  "sources": [
+    {
+      "topic_id": "balanced-diet",
+      "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+      "http_status": 200,
+      "html_sha256": "1de85c6e79b3e19b9a348d52dec86690f08b42b00a66342b7f2699b1cbbe2095",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "policy_html_sha256": "d22d3f06b824489181992166ae643a00cad246d7c64584f1bdf1d71caf21dfa0",
+      "publication_date_note": "FDA publication metadata can be later than content-current date; both preserved.",
+      "facts": [
+        {
+          "id": "NUT-01",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healt",
+          "quote_sha256": "0a3d4d2313f99d34f567c136f37052b87f8ab1a6c73b33f5a09ae9ab722f070f"
+        },
+        {
+          "id": "NUT-02",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Good nutrition is about consistently choosing healthy foods and beverages. The Dietary Gui",
+          "quote_sha256": "a1c157045134f1a8c8baabdacae8b5507dec47c243129e58543971d9d10031ac"
+        },
+        {
+          "id": "NUT-03",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：A good practice is to aim for a variety of colors on your plate. Fruits and vegetables lik",
+          "quote_sha256": "00f0625bbc2d550f0d72d5cb63f0feb3446e88781ea5c0ad1c13aecdc299e05a"
+        },
+        {
+          "id": "NUT-04",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps co",
+          "quote_sha256": "15329c498ec2af0b0136da5c70be0e4591ecb2e3ec7092f91cd918f67270323f"
+        }
+      ]
+    },
+    {
+      "topic_id": "nutrition-label-us",
+      "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+      "http_status": 200,
+      "html_sha256": "cc37b79b183cf01ecfe6036432ff4e902b44a9f5a68e35a4f49c6c96396fad7a",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "policy_html_sha256": "04d8659b27a77ea0c4635877a82ecc50c3b8c7fe35ff600e71a47b9b46d2f090",
+      "publication_date_note": "FDA publication metadata can be later than content-current date; both preserved.",
+      "facts": [
+        {
+          "id": "LBL-01",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：When looking at the Nutrition Facts label, first take a look at the number of servings in ",
+          "quote_sha256": "e6fa59a8ae24bc0baf5089c7ebe2b02f8417313d46c97d1f3a3a3eff6bc496d0"
+        },
+        {
+          "id": "LBL-02",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：It’s important to realize that all the nutrient amounts shown on the label, including the ",
+          "quote_sha256": "ef8d8e77d06957f5f2b857d2f1fafe205d8ba108de09400d6d1a77c006723b46"
+        },
+        {
+          "id": "LBL-03",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Calories provide a measure of how much energy you get from a serving of this food. In the ",
+          "quote_sha256": "55a5c35ad87f749faa4fb60408d17198aedca24ef7edd7cc0ecbb008a624dcb8"
+        },
+        {
+          "id": "LBL-04",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：The %DV shows how much a nutrient in a serving of a food contributes to a total daily diet",
+          "quote_sha256": "3e31a0fd8710c4a7fa2551b95fa01a5dec4884edac3379ace03476d113359c0d"
+        }
+      ]
+    },
+    {
+      "topic_id": "sugar-sodium-choices",
+      "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+      "http_status": 200,
+      "html_sha256": "1de85c6e79b3e19b9a348d52dec86690f08b42b00a66342b7f2699b1cbbe2095",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "policy_html_sha256": "d22d3f06b824489181992166ae643a00cad246d7c64584f1bdf1d71caf21dfa0",
+      "publication_date_note": "FDA publication metadata can be later than content-current date; both preserved.",
+      "facts": [
+        {
+          "id": "CHO-01",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Too much added sugar in your diet can contribute to weight gain, obesity, type 2 diabetes,",
+          "quote_sha256": "406401ee56cf2d9c2818705cc714f7912d96a3ca6f8b507f62a82079ef1743f6"
+        },
+        {
+          "id": "CHO-02",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Added sugars have many names, including cane sugar, corn syrup, dextrose, and fructose. Ta",
+          "quote_sha256": "463cf3f4c6d53a27b99f05b0f0fc4dec56a8ccc408918f45d04858ada6278997"
+        },
+        {
+          "id": "CHO-03",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Drink water instead of sugary drinks. Add berries or slices of lime, lemon, or cucumber fo",
+          "quote_sha256": "6b93204ac415deaeb1fd654c4ec8b0325b7a6e03a8e7d7a58362d3e0b1c77d3a"
+        },
+        {
+          "id": "CHO-04",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Read the Nutrition Facts label to find foods low in sodium or lower sodium options.",
+          "quote_sha256": "743f8e2d0895b90c17ed9ef35309a6b52cb76718b95a32bf9f921e169110b536"
+        }
+      ]
+    },
+    {
+      "topic_id": "kitchen-hygiene",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+      "http_status": 200,
+      "html_sha256": "2f0f0dcf0a9e26483acef49d82392a111d3d55b80c041d6379b392d2236f2e1c",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "policy_html_sha256": "04d8659b27a77ea0c4635877a82ecc50c3b8c7fe35ff600e71a47b9b46d2f090",
+      "publication_date_note": "FDA publication metadata can be later than content-current date; both preserved.",
+      "facts": [
+        {
+          "id": "HYG-01",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Wash your hands with warm water and soap for at least 20 seconds before and after handling",
+          "quote_sha256": "ba00433ae9b8dd0aff5f192f8d93c19ceb33a9978df2fd3d0e9d1d6295f8b7f0"
+        },
+        {
+          "id": "HYG-02",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping ca",
+          "quote_sha256": "88f9a1eb489cd3cc2793a9fe6e578cc45e9c4951df7e097186c4ed2750424154"
+        },
+        {
+          "id": "HYG-03",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seaf",
+          "quote_sha256": "6cb11ecc59c8e11a8a821d6a4ba5adec4378519c6d587457d2a35a4391e63468"
+        },
+        {
+          "id": "HYG-04",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Never place cooked food on a plate that previously held raw meat, poultry, seafood, or egg",
+          "quote_sha256": "a9050bf53bc2201936b515952d8652336ea10924341c3a90f15b1c140ebe5579"
+        }
+      ]
+    },
+    {
+      "topic_id": "leftovers-storage",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+      "http_status": 200,
+      "html_sha256": "2f0f0dcf0a9e26483acef49d82392a111d3d55b80c041d6379b392d2236f2e1c",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "policy_html_sha256": "04d8659b27a77ea0c4635877a82ecc50c3b8c7fe35ff600e71a47b9b46d2f090",
+      "publication_date_note": "FDA publication metadata can be later than content-current date; both preserved.",
+      "facts": [
+        {
+          "id": "STO-01",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours o",
+          "quote_sha256": "b82707634c0f617739e6c660d9ff8e01f26991e7c4331167aecab2c1f2c5d1cd"
+        },
+        {
+          "id": "STO-02",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Use an appliance thermometer to be sure the temperature is consistently 40° F or below and",
+          "quote_sha256": "0e51d7ce3fc4c63e6d488edcb77f2515a9bfe4c3798315dacbb15f01e0dd3df5"
+        },
+        {
+          "id": "STO-03",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Divide large amounts of leftovers into shallow containers for quicker cooling in the refri",
+          "quote_sha256": "dfe4c7e3796a352beae971c66a17615e73ecdc40a2fc9e2176054ad61be094c2"
+        },
+        {
+          "id": "STO-04",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Bring sauces, soups and gravy to a boil when reheating.",
+          "quote_sha256": "d4608e86a57d36025a5f9e51ea7d5a02dc2ea662c7af4cdaf2ad83d8f0732100"
+        }
+      ]
+    },
+    {
+      "topic_id": "thawing-cooking",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+      "http_status": 200,
+      "html_sha256": "2f0f0dcf0a9e26483acef49d82392a111d3d55b80c041d6379b392d2236f2e1c",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "policy_html_sha256": "04d8659b27a77ea0c4635877a82ecc50c3b8c7fe35ff600e71a47b9b46d2f090",
+      "publication_date_note": "FDA publication metadata can be later than content-current date; both preserved.",
+      "facts": [
+        {
+          "id": "THW-01",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Never thaw food at room temperature, such as on the counter top. There are three safe ways",
+          "quote_sha256": "43b3ca7b66465e7455d68b0109344f4fb58964b055476e65d7df8f1db465c494"
+        },
+        {
+          "id": "THW-02",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Color and texture are unreliable indicators of safety. Using a food thermometer is the onl",
+          "quote_sha256": "737538da476d241083579c380825bd72f27467c844a9c35d738a1ce51c71d196"
+        },
+        {
+          "id": "THW-03",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Cook eggs until the yolk and white are firm. Only use recipes in which eggs are cooked or ",
+          "quote_sha256": "ba6fd3e189aa9390a6a9125815f9216f0ef94f3c38fe3895022865a2ed750f25"
+        },
+        {
+          "id": "THW-04",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Always marinate food in the refrigerator.",
+          "quote_sha256": "3ecbe02c1d2fa40d36e60d14ecaa4bd71954b80d2aed397913622e03be856f48"
+        }
+      ]
+    },
+    {
+      "topic_id": "food-dates-spoilage",
+      "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+      "http_status": 200,
+      "html_sha256": "ee1f24b162f507f3cce8ee1c40fe5fcbd2856a3ab9d37230880075f79a79baf2",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "policy_html_sha256": "04d8659b27a77ea0c4635877a82ecc50c3b8c7fe35ff600e71a47b9b46d2f090",
+      "publication_date_note": "FDA publication metadata can be later than content-current date; both preserved.",
+      "facts": [
+        {
+          "id": "DAT-01",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Check storage directions on labels. Many items other than meats, vegetables, and dairy pro",
+          "quote_sha256": "2cbd0655dc3f1715dd7d3c4cd1078c9d0f7986122e14cb289744467df421d3f9"
+        },
+        {
+          "id": "DAT-02",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Be aware that food can make you very sick even when it doesn't look, smell, or taste spoil",
+          "quote_sha256": "5871b68dae6f87a41ac4ef5881142044d3ada99fec4f388e4ae81e651bc00283"
+        },
+        {
+          "id": "DAT-03",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：Check expiration dates. A \"use by\" date means that the manufacturer recommends using the p",
+          "quote_sha256": "b5bf584928c0883a7a48391b8eaa646d1315329620bb23495f3e0a44ade9741e"
+        },
+        {
+          "id": "DAT-04",
+          "quote_found": true,
+          "passage_found": true,
+          "locator": "段落起始：The exception to this is infant formula. Infant formula and some baby foods are unique in ",
+          "quote_sha256": "7eb00bf7bc69de59c01832cae04ee63a87238abd125251c6913e1d2b5255280e"
+        }
+      ]
+    }
+  ],
+  "excluded_sources": [
+    "NHC homepage HTTP412",
+    "WHO Chinese healthy-diet network timeout",
+    "USDA food dating HTTP403",
+    "FDA guessed date-label paths HTTP404",
+    "foodsafety.gov dating HTTP403"
+  ]
+}

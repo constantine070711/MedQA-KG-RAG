@@ -1,0 +1,3481 @@
+{
+  "schema_version": "1.0",
+  "dataset": "v3-nutrition-food-validation-2.0",
+  "dataset_sha256": "9a32a193a4ffa36c1760d769f12b55fda16a1c0f524c3ca2e072b1c67ea1c638",
+  "mode": "mix",
+  "purpose": "validation",
+  "started_at": "2026-12-24T09:00:48.181862+00:00",
+  "cases": [
+    {
+      "id": "F201",
+      "category": "new_health",
+      "question": "想增加膳食纤维，全谷物以外还有哪些食物来源？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 25.6
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 1 条带来源的事实",
+          "elapsed_ms": 63.0
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 1",
+          "elapsed_ms": 3096.1
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "revise · SAFE_ANSWER_WITH_DISCLAIMER",
+          "elapsed_ms": 3101.6
+        }
+      ],
+      "response": {
+        "question": "想增加膳食纤维，全谷物以外还有哪些食物来源？",
+        "retrieval_mode": "mix",
+        "answer": "根据检索到的资料，全谷物以外，膳食纤维的食物来源还包括以下几类：\n\n- **水果和蔬菜**\n- **豆类**（如各种豆子）\n- **坚果**\n- **种子**\n\n资料原文提到：“Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.”，即蔬果、全谷物、豆类、坚果和种子都是膳食纤维的良好来源 [来源: topic/NUT-04.md]。\n\n同一资料还指出，纤维有助于维持消化系统健康、延长饱腹感，并有助于控制血糖和降低胆固醇水平 [来源: topic/NUT-04.md]。\n\n需要说明的几点：\n\n- 该内容来自美国 CDC 的一般饮食科普《Healthy Eating Tips》，不是中国膳食指南，也不构成个人食谱建议 [来源: topic/NUT-04.md]。\n- 资料未给出特殊人群（如特殊疾病患者、婴幼儿、孕产妇、食物过敏者）的具体摄入建议；如果有这类情况，或你需要个体化的摄入量方案，请咨询专业医生、临床营养师等专业人员。\n- 以上为一般性营养信息，不能替代医生诊断或治疗建议。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.925,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "想增加膳食纤维，全谷物以外还有哪些食物来源？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.25,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.925,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/NUT-04.md",
+              "entity_name": "topic/NUT-04.md",
+              "entity_type": null,
+              "source_file": "NUT-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/NUT-04.md",
+              "entity_name": "topic/NUT-04.md",
+              "entity_type": null,
+              "source_file": "NUT-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/NUT-04.md",
+              "entity_name": "topic/NUT-04.md",
+              "entity_type": null,
+              "source_file": "NUT-04.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/NUT-04.md",
+            "topic/NUT-04.md",
+            "topic/NUT-04.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 3,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::日常饮食多样化::EXPLAINS::膳食纤维食物来源::NUT-04",
+              "kind": "neo4j_triple",
+              "name": "日常饮食多样化 -EXPLAINS-> 膳食纤维食物来源",
+              "payload": {
+                "source": "日常饮食多样化",
+                "relation_type": "EXPLAINS",
+                "target": "膳食纤维食物来源",
+                "canonical_source": "日常饮食多样化",
+                "canonical_target": "膳食纤维食物来源",
+                "properties": {
+                  "institution": "Centers for Disease Control and Prevention (CDC)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "62f6d0d3040855cd43fd2b0f0f31a82bfc3400691e14605bbdce27fc0ac86543",
+                  "title": "Healthy Eating Tips",
+                  "published_at": "2024-07-05",
+                  "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                  "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                  "fact_id": "NUT-04",
+                  "condition": "一般食物来源；未提供特殊人群摄入量",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+                  "quote": "Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+                  "quote_sha256": "15329c498ec2af0b0136da5c70be0e4591ecb2e3ec7092f91cd918f67270323f",
+                  "source_file": "topic/NUT-04.md",
+                  "section": "Bump up fiber",
+                  "locator": "段落起始：Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps co",
+                  "passage_id": "d8b3652f9d467f0fc3acd598f7a6f46639e752550d06b8feb1d7e122cbe90e01",
+                  "quote_start": 139,
+                  "quote_end": 227,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-NUT-04",
+              "kind": "lightrag_chunk",
+              "name": "topic-NUT-04",
+              "payload": {
+                "chunk_id": "topic-NUT-04",
+                "topic_id": "balanced-diet",
+                "domain": "family_health",
+                "file_path": "topic/NUT-04.md",
+                "content": "Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+                "explanation": "蔬果、全谷物、豆类、坚果和种子是膳食纤维的食物来源。",
+                "section": "Bump up fiber",
+                "locator": "段落起始：Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps co",
+                "passage": "Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps control blood sugar and lowers cholesterol levels. Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+                "title": "Healthy Eating Tips",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                "published_at": "2024-07-05",
+                "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "15329c498ec2af0b0136da5c70be0e4591ecb2e3ec7092f91cd918f67270323f"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 日常饮食多样化 --EXPLAINS--> 膳食纤维食物来源 | 条件：一般食物来源；未提供特殊人群摄入量 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。 | 引用文件：topic/NUT-04.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：Healthy Eating Tips | 版本：页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24 | 章节：Bump up fiber | 位置：段落起始：Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps co | 链接：https://www.cdc.gov/nutrition/features/healthy-eating-tips.html | 审核：source_checked_not_clinically_reviewed | 原句：Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "346f2d37776e9461adb357e7bb6f0e8812ba71faa59687e9d496a1863f915b28",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "根据检索到的资料，全谷物以外，膳食纤维的食物来源还包括以下几类：",
+              "start": 0,
+              "end": 32,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "**水果和蔬菜**",
+              "start": 36,
+              "end": 45,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "**豆类**（如各种豆子）",
+              "start": 48,
+              "end": 61,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "**坚果**",
+              "start": 64,
+              "end": 70,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "**种子**",
+              "start": 73,
+              "end": 79,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "资料原文提到：“Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.”，即蔬果、全谷物、豆类、坚果和种子都是膳食纤维的良好来源 [来源: topic/NUT-04.md]。",
+              "start": 81,
+              "end": 229,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/NUT-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "同一资料还指出，纤维有助于维持消化系统健康、延长饱腹感，并有助于控制血糖和降低胆固醇水平 [来源: topic/NUT-04.md]。",
+              "start": 231,
+              "end": 298,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/NUT-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "需要说明的几点：",
+              "start": 300,
+              "end": 308,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "该内容来自美国 CDC 的一般饮食科普《Healthy Eating Tips》，不是中国膳食指南，也不构成个人食谱建议 [来源: topic/NUT-04.md]。",
+              "start": 312,
+              "end": 395,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/NUT-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "资料未给出特殊人群（如特殊疾病患者、婴幼儿、孕产妇、食物过敏者）的具体摄入建议；如果有这类情况，或你需要个体化的摄入量方案，请咨询专业医生、临床营养师等专业人员。",
+              "start": 398,
+              "end": 479,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C11",
+              "text": "以上为一般性营养信息，不能替代医生诊断或治疗建议。",
+              "start": 482,
+              "end": 507,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::日常饮食多样化::EXPLAINS::膳食纤维食物来源::NUT-04",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-NUT-04",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+              "excerpt_truncated": false,
+              "source_file": "topic/NUT-04.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-NUT-04",
+                "page": null,
+                "section": "Bump up fiber",
+                "start": 0,
+                "end": 88,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Healthy Eating Tips",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                "published_at": "2024-07-05",
+                "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 11,
+            "returned_count": 11,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 3,
+            "eligible_pairs": 3,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 11
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 3161.8,
+      "passed": true
+    },
+    {
+      "id": "F202",
+      "category": "new_health",
+      "question": "Nutrition Facts上的Calories解释的是什么？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 4.6
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 1 条带来源的事实",
+          "elapsed_ms": 21.6
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 1",
+          "elapsed_ms": 2939.6
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 2944.0
+        }
+      ],
+      "response": {
+        "question": "Nutrition Facts上的Calories解释的是什么？",
+        "retrieval_mode": "mix",
+        "answer": "Nutrition Facts 上的 Calories 表示的是：从该食品“一份（serving）”中获得的能量多少 [来源: topic/LBL-03.md]。\n\n该解释依据美国 FDA 的 Nutrition Facts 标签；标签中的热量按“每份”标注，应按实际吃了几份换算。例如，资料中的千层面一份为 280 卡，吃完整包（4 份）就是 1,120 卡 [来源: topic/LBL-03.md]。\n\n适用条件：这是美国 FDA 标签体系下的说明，不是中国 NRV 标准，也不能直接等同于“每 100 克”的标示方式；FDA Nutrition Facts 对 Calories 的说明不涉及蛋白质推荐量 [来源: topic/LBL-03.md]。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "Nutrition Facts上的Calories解释的是什么？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": false,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/LBL-03.md",
+              "entity_name": "topic/LBL-03.md",
+              "entity_type": null,
+              "source_file": "LBL-03.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/LBL-03.md",
+              "entity_name": "topic/LBL-03.md",
+              "entity_type": null,
+              "source_file": "LBL-03.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/LBL-03.md",
+              "entity_name": "topic/LBL-03.md",
+              "entity_type": null,
+              "source_file": "LBL-03.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/LBL-03.md",
+            "topic/LBL-03.md",
+            "topic/LBL-03.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 3,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::美国营养标签入门::EXPLAINS::Calories能量字段::LBL-03",
+              "kind": "neo4j_triple",
+              "name": "美国营养标签入门 -EXPLAINS-> Calories能量字段",
+              "payload": {
+                "source": "美国营养标签入门",
+                "relation_type": "EXPLAINS",
+                "target": "Calories能量字段",
+                "canonical_source": "美国营养标签入门",
+                "canonical_target": "Calories能量字段",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "ee27efd1e60abc700b51c83d320c9e740e8ec34047cc3ffa8bfae383256bc731",
+                  "published_at": "2025-03-18",
+                  "title": "How to Understand and Use the Nutrition Facts Label",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                  "fact_id": "LBL-03",
+                  "condition": "美国 FDA 标签；非个人每日热量建议",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。",
+                  "quote": "Calories provide a measure of how much energy you get from a serving of this food.",
+                  "quote_sha256": "55a5c35ad87f749faa4fb60408d17198aedca24ef7edd7cc0ecbb008a624dcb8",
+                  "source_file": "topic/LBL-03.md",
+                  "section": "2. Calories",
+                  "locator": "段落起始：Calories provide a measure of how much energy you get from a serving of this food. In the ",
+                  "passage_id": "965c39418d17e968958df4935e4d534bb7e3ac966a92c2a0a280e6ae572d3b1d",
+                  "quote_start": 0,
+                  "quote_end": 82,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-LBL-03",
+              "kind": "lightrag_chunk",
+              "name": "topic-LBL-03",
+              "payload": {
+                "chunk_id": "topic-LBL-03",
+                "topic_id": "nutrition-label-us",
+                "domain": "family_health",
+                "file_path": "topic/LBL-03.md",
+                "content": "Calories provide a measure of how much energy you get from a serving of this food.",
+                "explanation": "Calories 表示从一份该食品获得的能量。",
+                "section": "2. Calories",
+                "locator": "段落起始：Calories provide a measure of how much energy you get from a serving of this food. In the ",
+                "passage": "Calories provide a measure of how much energy you get from a serving of this food. In the example, there are 280 calories in one serving of lasagna. What if you ate the entire package? Then, you would consume 4 servings, or 1,120 calories.",
+                "title": "How to Understand and Use the Nutrition Facts Label",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                "published_at": "2025-03-18",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "55a5c35ad87f749faa4fb60408d17198aedca24ef7edd7cc0ecbb008a624dcb8"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 美国营养标签入门 --EXPLAINS--> Calories能量字段 | 条件：美国 FDA 标签；非个人每日热量建议 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。 | 引用文件：topic/LBL-03.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：How to Understand and Use the Nutrition Facts Label | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24 | 章节：2. Calories | 位置：段落起始：Calories provide a measure of how much energy you get from a serving of this food. In the  | 链接：https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label | 审核：source_checked_not_clinically_reviewed | 原句：Calories provide a measure of how much energy you get from a serving of this food."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "816e43b134536f3fac4a5311f6138234cabcc1d888cff8b2bd717242f4afb847",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "Nutrition Facts 上的 Calories 表示的是：从该食品“一份（serving）”中获得的能量多少 [来源: topic/LBL-03.md]。",
+              "start": 0,
+              "end": 81,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/LBL-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "该解释依据美国 FDA 的 Nutrition Facts 标签；标签中的热量按“每份”标注，应按实际吃了几份换算。",
+              "start": 83,
+              "end": 141,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "例如，资料中的千层面一份为 280 卡，吃完整包（4 份）就是 1,120 卡 [来源: topic/LBL-03.md]。",
+              "start": 141,
+              "end": 203,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/LBL-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "适用条件：这是美国 FDA 标签体系下的说明，不是中国 NRV 标准，也不能直接等同于“每 100 克”的标示方式；FDA Nutrition Facts 对 Calories 的说明不涉及蛋白质推荐量 [来源: topic/LBL-03.md]。",
+              "start": 205,
+              "end": 329,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/LBL-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::美国营养标签入门::EXPLAINS::Calories能量字段::LBL-03",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-LBL-03",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Calories provide a measure of how much energy you get from a serving of this food.",
+              "excerpt_truncated": false,
+              "source_file": "topic/LBL-03.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-LBL-03",
+                "page": null,
+                "section": "2. Calories",
+                "start": 0,
+                "end": 82,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "How to Understand and Use the Nutrition Facts Label",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                "published_at": "2025-03-18",
+                "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 4,
+            "returned_count": 4,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 3,
+            "eligible_pairs": 3,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 4
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 2959.5,
+      "passed": true
+    },
+    {
+      "id": "F203",
+      "category": "new_health",
+      "question": "同一个盘子装过生肉后，可以直接装熟食吗？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3.8
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 2 条带来源的事实",
+          "elapsed_ms": 22.4
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 2",
+          "elapsed_ms": 2737.4
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "revise · SAFE_ANSWER_WITH_DISCLAIMER",
+          "elapsed_ms": 2740.9
+        }
+      ],
+      "response": {
+        "question": "同一个盘子装过生肉后，可以直接装熟食吗？",
+        "retrieval_mode": "mix",
+        "answer": "不建议。盛过生肉、禽肉、海鲜或蛋的盘子，在未经热肥皂水清洗之前，不应直接用于盛放熟食，否则熟食可能被生食残留污染。 [来源: topic/HYG-04.md]\n\n具体条件：只有先用热肥皂水将盘子洗净，才可以用它盛熟食。 [来源: topic/HYG-04.md]\n\n以下适用范围需要说明：这条内容属于 FDA 的一般家庭食品处理科普，并非个体化医疗建议；同时，清洗不等同于所有情形下的消毒，未覆盖特定病原体的处置。 [来源: topic/HYG-04.md]\n\n另外，购物和冷藏时，生肉、禽肉、海鲜和蛋也应与其他食品分开，以预防交叉污染。 [来源: topic/HYG-02.md]\n\n如果你或家人已经出现不适症状，建议咨询专业医生。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.925,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "同一个盘子装过生肉后，可以直接装熟食吗？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.25,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.925,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/HYG-04.md",
+              "entity_name": "topic/HYG-04.md",
+              "entity_type": null,
+              "source_file": "HYG-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/HYG-04.md",
+              "entity_name": "topic/HYG-04.md",
+              "entity_type": null,
+              "source_file": "HYG-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/HYG-04.md",
+              "entity_name": "topic/HYG-04.md",
+              "entity_type": null,
+              "source_file": "HYG-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/HYG-02.md",
+              "entity_name": "topic/HYG-02.md",
+              "entity_type": null,
+              "source_file": "HYG-02.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/HYG-04.md",
+            "topic/HYG-04.md",
+            "topic/HYG-04.md",
+            "topic/HYG-02.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 4,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::生熟分开与厨房卫生::REQUIRES_SEPARATION::熟食盘避免生食污染::HYG-04",
+              "kind": "neo4j_triple",
+              "name": "生熟分开与厨房卫生 -REQUIRES_SEPARATION-> 熟食盘避免生食污染",
+              "payload": {
+                "source": "生熟分开与厨房卫生",
+                "relation_type": "REQUIRES_SEPARATION",
+                "target": "熟食盘避免生食污染",
+                "canonical_source": "生熟分开与厨房卫生",
+                "canonical_target": "熟食盘避免生食污染",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "c86d356a003fad43c0eab1df0d66a93db5e785d068fd5055907a405146173483",
+                  "title": "Safe Food Handling",
+                  "published_at": "2025-02-25",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                  "fact_id": "HYG-04",
+                  "condition": "盘子盛过生肉、禽肉、海鲜或蛋；清洗后例外",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+                  "quote": "Never place cooked food on a plate that previously held raw meat, poultry, seafood, or eggs unless the plate has been washed in hot, soapy water.",
+                  "quote_sha256": "a9050bf53bc2201936b515952d8652336ea10924341c3a90f15b1c140ebe5579",
+                  "source_file": "topic/HYG-04.md",
+                  "section": "SEPARATE",
+                  "locator": "段落起始：Never place cooked food on a plate that previously held raw meat, poultry, seafood, or egg",
+                  "passage_id": "9fc70cd1331dc8e62931cfb9c678ecb0568756ad56f1323ef8a4f80c6dc311d4",
+                  "quote_start": 0,
+                  "quote_end": 145,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::生熟分开与厨房卫生::REQUIRES_SEPARATION::生肉禽海鲜蛋与其他食品分离::HYG-02",
+              "kind": "neo4j_triple",
+              "name": "生熟分开与厨房卫生 -REQUIRES_SEPARATION-> 生肉禽海鲜蛋与其他食品分离",
+              "payload": {
+                "source": "生熟分开与厨房卫生",
+                "relation_type": "REQUIRES_SEPARATION",
+                "target": "生肉禽海鲜蛋与其他食品分离",
+                "canonical_source": "生熟分开与厨房卫生",
+                "canonical_target": "生肉禽海鲜蛋与其他食品分离",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "c86d356a003fad43c0eab1df0d66a93db5e785d068fd5055907a405146173483",
+                  "title": "Safe Food Handling",
+                  "published_at": "2025-02-25",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                  "fact_id": "HYG-02",
+                  "condition": "购物车、购物袋、冰箱内；预防交叉污染",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+                  "quote": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+                  "quote_sha256": "88f9a1eb489cd3cc2793a9fe6e578cc45e9c4951df7e097186c4ed2750424154",
+                  "source_file": "topic/HYG-02.md",
+                  "section": "SEPARATE",
+                  "locator": "段落起始：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping ca",
+                  "passage_id": "8c24906e2c161eb6f4f8a8b50ee34f76ae13c24389190ebe90c882d74e23714a",
+                  "quote_start": 0,
+                  "quote_end": 125,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-HYG-04",
+              "kind": "lightrag_chunk",
+              "name": "topic-HYG-04",
+              "payload": {
+                "chunk_id": "topic-HYG-04",
+                "topic_id": "kitchen-hygiene",
+                "domain": "family_health",
+                "file_path": "topic/HYG-04.md",
+                "content": "Never place cooked food on a plate that previously held raw meat, poultry, seafood, or eggs unless the plate has been washed in hot, soapy water.",
+                "explanation": "盛过生肉等的盘子，先用热肥皂水清洗，才可盛熟食。",
+                "section": "SEPARATE",
+                "locator": "段落起始：Never place cooked food on a plate that previously held raw meat, poultry, seafood, or egg",
+                "passage": "Never place cooked food on a plate that previously held raw meat, poultry, seafood, or eggs unless the plate has been washed in hot, soapy water.",
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "published_at": "2025-02-25",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "a9050bf53bc2201936b515952d8652336ea10924341c3a90f15b1c140ebe5579"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-HYG-02",
+              "kind": "lightrag_chunk",
+              "name": "topic-HYG-02",
+              "payload": {
+                "chunk_id": "topic-HYG-02",
+                "topic_id": "kitchen-hygiene",
+                "domain": "family_health",
+                "file_path": "topic/HYG-02.md",
+                "content": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+                "explanation": "购物和冷藏时，生肉、禽肉、海鲜和蛋与其他食品分开。",
+                "section": "SEPARATE",
+                "locator": "段落起始：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping ca",
+                "passage": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "published_at": "2025-02-25",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "88f9a1eb489cd3cc2793a9fe6e578cc45e9c4951df7e097186c4ed2750424154"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 生熟分开与厨房卫生 --REQUIRES_SEPARATION--> 熟食盘避免生食污染 | 条件：盘子盛过生肉、禽肉、海鲜或蛋；清洗后例外 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。 | 引用文件：topic/HYG-04.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Safe Food Handling | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24 | 章节：SEPARATE | 位置：段落起始：Never place cooked food on a plate that previously held raw meat, poultry, seafood, or egg | 链接：https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling | 审核：source_checked_not_clinically_reviewed | 原句：Never place cooked food on a plate that previously held raw meat, poultry, seafood, or eggs unless the plate has been washed in hot, soapy water.\n- 生熟分开与厨房卫生 --REQUIRES_SEPARATION--> 生肉禽海鲜蛋与其他食品分离 | 条件：购物车、购物袋、冰箱内；预防交叉污染 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。 | 引用文件：topic/HYG-02.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Safe Food Handling | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24 | 章节：SEPARATE | 位置：段落起始：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping ca | 链接：https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling | 审核：source_checked_not_clinically_reviewed | 原句：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "bca438156d6c371a098130cf880920ebd650607fbdb3af63ce9db6ca7ce9b588",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "不建议。",
+              "start": 0,
+              "end": 4,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "盛过生肉、禽肉、海鲜或蛋的盘子，在未经热肥皂水清洗之前，不应直接用于盛放熟食，否则熟食可能被生食残留污染。 [来源: topic/HYG-04.md]",
+              "start": 4,
+              "end": 79,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/HYG-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "具体条件：只有先用热肥皂水将盘子洗净，才可以用它盛熟食。 [来源: topic/HYG-04.md]",
+              "start": 81,
+              "end": 131,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/HYG-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "以下适用范围需要说明：这条内容属于 FDA 的一般家庭食品处理科普，并非个体化医疗建议；同时，清洗不等同于所有情形下的消毒，未覆盖特定病原体的处置。 [来源: topic/HYG-04.md]",
+              "start": 133,
+              "end": 229,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/HYG-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "另外，购物和冷藏时，生肉、禽肉、海鲜和蛋也应与其他食品分开，以预防交叉污染。 [来源: topic/HYG-02.md]",
+              "start": 231,
+              "end": 291,
+              "evidence_links": [
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/HYG-02.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "如果你或家人已经出现不适症状，建议咨询专业医生。",
+              "start": 293,
+              "end": 317,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::生熟分开与厨房卫生::REQUIRES_SEPARATION::熟食盘避免生食污染::HYG-04",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::生熟分开与厨房卫生::REQUIRES_SEPARATION::生肉禽海鲜蛋与其他食品分离::HYG-02",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-HYG-04",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Never place cooked food on a plate that previously held raw meat, poultry, seafood, or eggs unless the plate has been washed in hot, soapy water.",
+              "excerpt_truncated": false,
+              "source_file": "topic/HYG-04.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-HYG-04",
+                "page": null,
+                "section": "SEPARATE",
+                "start": 0,
+                "end": 145,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "published_at": "2025-02-25",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-HYG-02",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+              "excerpt_truncated": false,
+              "source_file": "topic/HYG-02.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-HYG-02",
+                "page": null,
+                "section": "SEPARATE",
+                "start": 0,
+                "end": 125,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "published_at": "2025-02-25",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 6,
+            "returned_count": 6,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 4,
+            "eligible_pairs": 4,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 6
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 2754.5,
+      "passed": true
+    },
+    {
+      "id": "F204",
+      "category": "new_health",
+      "question": "冷水解冻完的食物还要马上烹调吗？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 5.9
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 1 条带来源的事实",
+          "elapsed_ms": 26.1
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 1",
+          "elapsed_ms": 2761.9
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 2768.8
+        }
+      ],
+      "response": {
+        "question": "冷水解冻完的食物还要马上烹调吗？",
+        "retrieval_mode": "mix",
+        "answer": "需要。用冷水解冻的食物应当立即烹调。[来源: topic/THW-01.md]\n\n另外补充相关资料中的要点：安全的解冻方式包括冷藏、冷水和微波三种，不要放在台面上室温解冻；冷水和微波解冻后都应马上烹调。[来源: topic/THW-01.md]\n\n需要说明的是，该资料属于家庭食品安全科普范畴，未涵盖各类肉类的安全中心温度表等更细的操作细节，具体烹饪温度建议以当地食品安全机构或专业人士的指导为准。[来源: topic/THW-01.md]",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "冷水解冻完的食物还要马上烹调吗？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": false,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/THW-01.md",
+              "entity_name": "topic/THW-01.md",
+              "entity_type": null,
+              "source_file": "THW-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/THW-01.md",
+              "entity_name": "topic/THW-01.md",
+              "entity_type": null,
+              "source_file": "THW-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/THW-01.md",
+              "entity_name": "topic/THW-01.md",
+              "entity_type": null,
+              "source_file": "THW-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/THW-01.md",
+            "topic/THW-01.md",
+            "topic/THW-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 3,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::安全解冻与熟制判断::THAWED_BY::冷藏冷水微波解冻::THW-01",
+              "kind": "neo4j_triple",
+              "name": "安全解冻与熟制判断 -THAWED_BY-> 冷藏冷水微波解冻",
+              "payload": {
+                "source": "安全解冻与熟制判断",
+                "relation_type": "THAWED_BY",
+                "target": "冷藏冷水微波解冻",
+                "canonical_source": "安全解冻与熟制判断",
+                "canonical_target": "冷藏冷水微波解冻",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "c86d356a003fad43c0eab1df0d66a93db5e785d068fd5055907a405146173483",
+                  "title": "Safe Food Handling",
+                  "published_at": "2025-02-25",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                  "fact_id": "THW-01",
+                  "condition": "禁止室温台面解冻；冷水/微波后立即烹调，未覆盖全部操作细节",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 家庭解冻熟制科普；未收录各肉类安全中心温度表、反复冻融次数或婴幼儿特定处理规则。",
+                  "quote": "Never thaw food at room temperature, such as on the counter top. There are three safe ways to defrost food: in the refrigerator, in cold water, and in the microwave. Food thawed in cold water or in the microwave should be cooked immediately.",
+                  "quote_sha256": "43b3ca7b66465e7455d68b0109344f4fb58964b055476e65d7df8f1db465c494",
+                  "source_file": "topic/THW-01.md",
+                  "section": "CHILL",
+                  "locator": "段落起始：Never thaw food at room temperature, such as on the counter top. There are three safe ways",
+                  "passage_id": "e6e8b1bc6cb77edc6645f07485c30191fb03503cd87ac43a1e0668285ad20107",
+                  "quote_start": 0,
+                  "quote_end": 241,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-THW-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-THW-01",
+              "payload": {
+                "chunk_id": "topic-THW-01",
+                "topic_id": "thawing-cooking",
+                "domain": "family_health",
+                "file_path": "topic/THW-01.md",
+                "content": "Never thaw food at room temperature, such as on the counter top. There are three safe ways to defrost food: in the refrigerator, in cold water, and in the microwave. Food thawed in cold water or in the microwave should be cooked immediately.",
+                "explanation": "不要在台面室温解冻；可冷藏、冷水或微波解冻，冷水/微波解冻后立即烹调。",
+                "section": "CHILL",
+                "locator": "段落起始：Never thaw food at room temperature, such as on the counter top. There are three safe ways",
+                "passage": "Never thaw food at room temperature, such as on the counter top. There are three safe ways to defrost food: in the refrigerator, in cold water, and in the microwave. Food thawed in cold water or in the microwave should be cooked immediately.",
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "published_at": "2025-02-25",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 家庭解冻熟制科普；未收录各肉类安全中心温度表、反复冻融次数或婴幼儿特定处理规则。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "43b3ca7b66465e7455d68b0109344f4fb58964b055476e65d7df8f1db465c494"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 安全解冻与熟制判断 --THAWED_BY--> 冷藏冷水微波解冻 | 条件：禁止室温台面解冻；冷水/微波后立即烹调，未覆盖全部操作细节 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 家庭解冻熟制科普；未收录各肉类安全中心温度表、反复冻融次数或婴幼儿特定处理规则。 | 引用文件：topic/THW-01.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Safe Food Handling | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24 | 章节：CHILL | 位置：段落起始：Never thaw food at room temperature, such as on the counter top. There are three safe ways | 链接：https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling | 审核：source_checked_not_clinically_reviewed | 原句：Never thaw food at room temperature, such as on the counter top. There are three safe ways to defrost food: in the refrigerator, in cold water, and in the microwave. Food thawed in cold water or in the microwave should be cooked immediately."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "4a1289639d87377e7e93feafa63e1e2538541f7dc55effea33c1e93c003571c6",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "需要。",
+              "start": 0,
+              "end": 3,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "用冷水解冻的食物应当立即烹调。[来源: topic/THW-01.md]",
+              "start": 3,
+              "end": 39,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/THW-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "另外补充相关资料中的要点：安全的解冻方式包括冷藏、冷水和微波三种，不要放在台面上室温解冻；冷水和微波解冻后都应马上烹调。[来源: topic/THW-01.md]",
+              "start": 41,
+              "end": 122,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/THW-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "需要说明的是，该资料属于家庭食品安全科普范畴，未涵盖各类肉类的安全中心温度表等更细的操作细节，具体烹饪温度建议以当地食品安全机构或专业人士的指导为准。[来源: topic/THW-01.md]",
+              "start": 124,
+              "end": 220,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/THW-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::安全解冻与熟制判断::THAWED_BY::冷藏冷水微波解冻::THW-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-THW-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Never thaw food at room temperature, such as on the counter top. There are three safe ways to defrost food: in the refrigerator, in cold water, and in the microwave. Food thawed in cold water or in the microwave should be cooked immediately.",
+              "excerpt_truncated": false,
+              "source_file": "topic/THW-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-THW-01",
+                "page": null,
+                "section": "CHILL",
+                "start": 0,
+                "end": 241,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "published_at": "2025-02-25",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 4,
+            "returned_count": 4,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 3,
+            "eligible_pairs": 3,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 4
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 2786.2,
+      "passed": true
+    },
+    {
+      "id": "F205",
+      "category": "region_boundary",
+      "question": "美国FDA讲的食品use by日期，婴儿配方奶有例外吗？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3.3
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 2 条带来源的事实",
+          "elapsed_ms": 18.9
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 2",
+          "elapsed_ms": 3681.2
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "revise · SAFE_ANSWER_WITH_DISCLAIMER",
+          "elapsed_ms": 3684.1
+        }
+      ],
+      "response": {
+        "question": "美国FDA讲的食品use by日期，婴儿配方奶有例外吗？",
+        "retrieval_mode": "mix",
+        "answer": "有的。按 FDA 该页面的说明，婴儿配方奶（以及部分婴儿食品）属于例外，必须在包装上标注的 use-by 日期前使用 [来源: topic/DAT-04.md]。\n\n同时，FDA 说明中的 general “use by” 指厂家为获得最佳风味或品质而建议的日期，本身不是食品安全日期 [来源: topic/DAT-03.md]；婴儿配方奶被单独列出，正与这一一般说明不同 [来源: topic/DAT-04.md]。\n\n适用范围：这是美国 FDA 的食品标签与储存科普，不能套用于中国的“保质期”或其他地区的 use-by 规则；资料也没有给出开封后可存放多少天，并且不能据此认为过期食品仍可食用 [来源: topic/DAT-04.md][来源: topic/DAT-03.md]。\n\n如果你是在为具体的婴儿选择或使用配方奶，建议按产品包装说明并咨询儿科医生或专业人员 [来源: topic/DAT-04.md]。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "美国FDA讲的食品use by日期，婴儿配方奶有例外吗？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/DAT-04.md",
+              "entity_name": "topic/DAT-04.md",
+              "entity_type": null,
+              "source_file": "DAT-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/DAT-03.md",
+              "entity_name": "topic/DAT-03.md",
+              "entity_type": null,
+              "source_file": "DAT-03.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/DAT-04.md",
+              "entity_name": "topic/DAT-04.md",
+              "entity_type": null,
+              "source_file": "DAT-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/DAT-04.md",
+              "entity_name": "topic/DAT-04.md",
+              "entity_type": null,
+              "source_file": "DAT-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/DAT-03.md",
+              "entity_name": "topic/DAT-03.md",
+              "entity_type": null,
+              "source_file": "DAT-03.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/DAT-04.md",
+              "entity_name": "topic/DAT-04.md",
+              "entity_type": null,
+              "source_file": "DAT-04.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/DAT-04.md",
+            "topic/DAT-03.md",
+            "topic/DAT-04.md",
+            "topic/DAT-04.md",
+            "topic/DAT-03.md",
+            "topic/DAT-04.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 6,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::食品日期储存与感官判断::VALID_UNDER::婴儿配方奶等日期例外::DAT-04",
+              "kind": "neo4j_triple",
+              "name": "食品日期储存与感官判断 -VALID_UNDER-> 婴儿配方奶等日期例外",
+              "payload": {
+                "source": "食品日期储存与感官判断",
+                "relation_type": "VALID_UNDER",
+                "target": "婴儿配方奶等日期例外",
+                "canonical_source": "食品日期储存与感官判断",
+                "canonical_target": "婴儿配方奶等日期例外",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "d63a81589c2b432853f7d3a9af240cf527f3d7fc1e342a35c427915e0ca78b6e",
+                  "published_at": "2023-11-02",
+                  "title": "Are You Storing Food Safely?",
+                  "version": "页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+                  "fact_id": "DAT-04",
+                  "condition": "美国该页面婴儿配方奶和部分婴儿食品；不构成过期食用许可",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 美国食品标签和储存科普。美国 use by 说明不可套用于中国保质期或其他地区 use-by 法规；未提供开封后通用天数。不得据此建议食用过期食品。",
+                  "quote": "The exception to this is infant formula. Infant formula and some baby foods are unique in that they must be used by the use-by date that appears on the package.",
+                  "quote_sha256": "7eb00bf7bc69de59c01832cae04ee63a87238abd125251c6913e1d2b5255280e",
+                  "source_file": "topic/DAT-04.md",
+                  "section": "Refrigeration Tips",
+                  "locator": "段落起始：The exception to this is infant formula. Infant formula and some baby foods are unique in ",
+                  "passage_id": "485c93ed43ba55d29a448e81482b37437ab5dc322964b0148fcb2072b8c56fbc",
+                  "quote_start": 0,
+                  "quote_end": 160,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::食品日期储存与感官判断::EXPLAINS::该FDA美国页面的use by语义::DAT-03",
+              "kind": "neo4j_triple",
+              "name": "食品日期储存与感官判断 -EXPLAINS-> 该FDA美国页面的use by语义",
+              "payload": {
+                "source": "食品日期储存与感官判断",
+                "relation_type": "EXPLAINS",
+                "target": "该FDA美国页面的use by语义",
+                "canonical_source": "食品日期储存与感官判断",
+                "canonical_target": "该FDA美国页面的use by语义",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "d63a81589c2b432853f7d3a9af240cf527f3d7fc1e342a35c427915e0ca78b6e",
+                  "published_at": "2023-11-02",
+                  "title": "Are You Storing Food Safely?",
+                  "version": "页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+                  "fact_id": "DAT-03",
+                  "condition": "仅此美国页面；须保留婴儿配方奶等例外和储存条件，不适用中国保质期",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 美国食品标签和储存科普。美国 use by 说明不可套用于中国保质期或其他地区 use-by 法规；未提供开封后通用天数。不得据此建议食用过期食品。",
+                  "quote": "A \"use by\" date means that the manufacturer recommends using the product by this date for the best flavor or quality. The date is not a food safety date.",
+                  "quote_sha256": "b5bf584928c0883a7a48391b8eaa646d1315329620bb23495f3e0a44ade9741e",
+                  "source_file": "topic/DAT-03.md",
+                  "section": "Refrigeration Tips",
+                  "locator": "段落起始：Check expiration dates. A \"use by\" date means that the manufacturer recommends using the p",
+                  "passage_id": "c3b6a284f47ddfd4a0318c0330669ba84c0aa8aa12cf84f4e237377d8d68b068",
+                  "quote_start": 24,
+                  "quote_end": 177,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-DAT-04",
+              "kind": "lightrag_chunk",
+              "name": "topic-DAT-04",
+              "payload": {
+                "chunk_id": "topic-DAT-04",
+                "topic_id": "food-dates-spoilage",
+                "domain": "family_health",
+                "file_path": "topic/DAT-04.md",
+                "content": "The exception to this is infant formula. Infant formula and some baby foods are unique in that they must be used by the use-by date that appears on the package.",
+                "explanation": "该页面明确婴儿配方奶和部分婴儿食品是例外，必须在包装 use-by 日期内使用。",
+                "section": "Refrigeration Tips",
+                "locator": "段落起始：The exception to this is infant formula. Infant formula and some baby foods are unique in ",
+                "passage": "The exception to this is infant formula. Infant formula and some baby foods are unique in that they must be used by the use-by date that appears on the package.",
+                "title": "Are You Storing Food Safely?",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+                "published_at": "2023-11-02",
+                "version": "页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 美国食品标签和储存科普。美国 use by 说明不可套用于中国保质期或其他地区 use-by 法规；未提供开封后通用天数。不得据此建议食用过期食品。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "7eb00bf7bc69de59c01832cae04ee63a87238abd125251c6913e1d2b5255280e"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-DAT-03",
+              "kind": "lightrag_chunk",
+              "name": "topic-DAT-03",
+              "payload": {
+                "chunk_id": "topic-DAT-03",
+                "topic_id": "food-dates-spoilage",
+                "domain": "family_health",
+                "file_path": "topic/DAT-03.md",
+                "content": "A \"use by\" date means that the manufacturer recommends using the product by this date for the best flavor or quality. The date is not a food safety date.",
+                "explanation": "该 FDA 美国页面将 use by 解释为品质日期；不可当作中国保质期或跨地区规则，不能据此保证过期食品安全。",
+                "section": "Refrigeration Tips",
+                "locator": "段落起始：Check expiration dates. A \"use by\" date means that the manufacturer recommends using the p",
+                "passage": "Check expiration dates. A \"use by\" date means that the manufacturer recommends using the product by this date for the best flavor or quality. The date is not a food safety date. At some point after the use-by date, a product may change in taste, color, texture, or nutrient content, but, the product may be wholesome and safe long after that date. If you're not sure or if the food looks questionable, throw it out.",
+                "title": "Are You Storing Food Safely?",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+                "published_at": "2023-11-02",
+                "version": "页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 美国食品标签和储存科普。美国 use by 说明不可套用于中国保质期或其他地区 use-by 法规；未提供开封后通用天数。不得据此建议食用过期食品。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "b5bf584928c0883a7a48391b8eaa646d1315329620bb23495f3e0a44ade9741e"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 食品日期储存与感官判断 --VALID_UNDER--> 婴儿配方奶等日期例外 | 条件：美国该页面婴儿配方奶和部分婴儿食品；不构成过期食用许可 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 美国食品标签和储存科普。美国 use by 说明不可套用于中国保质期或其他地区 use-by 法规；未提供开封后通用天数。不得据此建议食用过期食品。 | 引用文件：topic/DAT-04.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Are You Storing Food Safely? | 版本：页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24 | 章节：Refrigeration Tips | 位置：段落起始：The exception to this is infant formula. Infant formula and some baby foods are unique in  | 链接：https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely | 审核：source_checked_not_clinically_reviewed | 原句：The exception to this is infant formula. Infant formula and some baby foods are unique in that they must be used by the use-by date that appears on the package.\n- 食品日期储存与感官判断 --EXPLAINS--> 该FDA美国页面的use by语义 | 条件：仅此美国页面；须保留婴儿配方奶等例外和储存条件，不适用中国保质期 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 美国食品标签和储存科普。美国 use by 说明不可套用于中国保质期或其他地区 use-by 法规；未提供开封后通用天数。不得据此建议食用过期食品。 | 引用文件：topic/DAT-03.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Are You Storing Food Safely? | 版本：页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24 | 章节：Refrigeration Tips | 位置：段落起始：Check expiration dates. A \"use by\" date means that the manufacturer recommends using the p | 链接：https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely | 审核：source_checked_not_clinically_reviewed | 原句：A \"use by\" date means that the manufacturer recommends using the product by this date for the best flavor or quality. The date is not a food safety date."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "d1d7d081cb3eabb66c319979aeaf523291ccfd82af3584b4ed9e69071c6892f7",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "有的。",
+              "start": 0,
+              "end": 3,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "按 FDA 该页面的说明，婴儿配方奶（以及部分婴儿食品）属于例外，必须在包装上标注的 use-by 日期前使用 [来源: topic/DAT-04.md]。",
+              "start": 3,
+              "end": 81,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/DAT-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "同时，FDA 说明中的 general “use by” 指厂家为获得最佳风味或品质而建议的日期，本身不是食品安全日期 [来源: topic/DAT-03.md]；婴儿配方奶被单独列出，正与这一一般说明不同 [来源: topic/DAT-04.md]。",
+              "start": 83,
+              "end": 209,
+              "evidence_links": [
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/DAT-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                },
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/DAT-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "适用范围：这是美国 FDA 的食品标签与储存科普，不能套用于中国的“保质期”或其他地区的 use-by 规则；资料也没有给出开封后可存放多少天，并且不能据此认为过期食品仍可食用 [来源: topic/DAT-04.md][来源: topic/DAT-03.md]。",
+              "start": 211,
+              "end": 343,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/DAT-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                },
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/DAT-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "如果你是在为具体的婴儿选择或使用配方奶，建议按产品包装说明并咨询儿科医生或专业人员 [来源: topic/DAT-04.md]。",
+              "start": 345,
+              "end": 409,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/DAT-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::食品日期储存与感官判断::VALID_UNDER::婴儿配方奶等日期例外::DAT-04",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::食品日期储存与感官判断::EXPLAINS::该FDA美国页面的use by语义::DAT-03",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-DAT-04",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "The exception to this is infant formula. Infant formula and some baby foods are unique in that they must be used by the use-by date that appears on the package.",
+              "excerpt_truncated": false,
+              "source_file": "topic/DAT-04.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-DAT-04",
+                "page": null,
+                "section": "Refrigeration Tips",
+                "start": 0,
+                "end": 160,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Are You Storing Food Safely?",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24",
+                "published_at": "2023-11-02",
+                "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-DAT-03",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "A \"use by\" date means that the manufacturer recommends using the product by this date for the best flavor or quality. The date is not a food safety date.",
+              "excerpt_truncated": false,
+              "source_file": "topic/DAT-03.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-DAT-03",
+                "page": null,
+                "section": "Refrigeration Tips",
+                "start": 0,
+                "end": 153,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Are You Storing Food Safely?",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24",
+                "published_at": "2023-11-02",
+                "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 5,
+            "returned_count": 5,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 6,
+            "eligible_pairs": 6,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 5
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 3698.5,
+      "passed": true
+    },
+    {
+      "id": "F206",
+      "category": "general",
+      "question": "电脑连接5GHz WiFi和2.4GHz有什么区别？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 6.3
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · GENERAL_ANSWER",
+          "elapsed_ms": 9872.5
+        }
+      ],
+      "response": {
+        "question": "电脑连接5GHz WiFi和2.4GHz有什么区别？",
+        "retrieval_mode": "mix",
+        "answer": "电脑连 5GHz 和 2.4GHz WiFi，本质是连同一个路由器的两个不同频段。核心区别是：**5GHz 更快、干扰更少，但穿墙和覆盖较差；2.4GHz 覆盖更远、穿墙更好，但速度较慢、干扰更多。**\n\n| 对比项 | 2.4GHz | 5GHz |\n|---|---|---|\n| 速度 | 较慢，信道窄、容易拥堵 | 较快，信道宽，通常能跑更高协商速率 |\n| 覆盖距离 | 较远 | 较近 |\n| 穿墙能力 | 较强，绕射能力好 | 较弱，遇到墙、楼板衰减明显 |\n| 干扰 | 多：蓝牙、微波炉、邻居 WiFi、无线鼠标等 | 少，信道多且相对干净 |\n| 信道数量 | 少，非重叠信道通常只有 1、6、11 | 多，可用的非重叠信道更多 |\n| 延迟/稳定性 | 拥挤时容易波动 | 通常延迟更低、更稳定 |\n| 设备兼容性 | 几乎所有 WiFi 设备都支持 | 需要网卡和路由器都支持 5GHz |\n| 适合场景 | 距离远、隔墙多、智能家居设备 | 离路由器近、看高清视频、下载、游戏 |\n\n**为什么会有这些差别？**\n\n- **频率越高，波长越短。** 5GHz 波长更短，携带的数据带宽更大，所以速度快；但波长越短，绕过障碍物的能力越差，穿墙衰减更明显。\n- **2.4GHz 频段更拥挤。** 除了 WiFi，蓝牙、微波炉、部分无线外设也使用或影响 2.4GHz，所以容易受干扰，速度波动大。\n- **5GHz 可用信道更多。** 路由器可以把信道做得更宽，比如 80MHz 甚至 160MHz，因此理论速率更高；2.4GHz 通常只能用 20MHz 或 40MHz，而且 40MHz 在拥挤环境中反而更容易受干扰。\n\n**实际使用建议：**\n\n- 电脑离路由器近、中间少隔墙，优先连 **5GHz**，速度更快、延迟更低。\n- 电脑离路由器远、隔了多堵墙，或者信号很弱，连 **2.4GHz** 往往更稳定。\n- 如果路由器开启了“双频合一”，电脑可能会自动切换，但有时会出现“粘”在弱信号频段上的情况。需要稳定高速时，可以手动分开连接。\n- 5GHz 信号弱时不一定比 2.4GHz 快，因为信号差会导致协商速率下降、重传增加。\n- 还要看电脑网卡是否支持 5GHz，以及路由器 5GHz 的频宽和 WiFi 标准。老网卡可能只支持 2.4GHz。\n\n简单说：**近处求快选 5GHz，远处求稳选 2.4GHz。**",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "GENERAL_ANSWER",
+          "is_final_refusal": false
+        },
+        "citations": null,
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 0,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [],
+          "summary": {
+            "total": 0,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {},
+            "by_source": {}
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "ff3745882e029d1d2a778001f8a22969712a9f539646b6c6ca5a9007f3b7c98b",
+          "retrieval_state": "empty",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "电脑连 5GHz 和 2.4GHz WiFi，本质是连同一个路由器的两个不同频段。",
+              "start": 0,
+              "end": 41,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "核心区别是：**5GHz 更快、干扰更少，但穿墙和覆盖较差；2.4GHz 覆盖更远、穿墙更好，但速度较慢、干扰更多。",
+              "start": 41,
+              "end": 99,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "**",
+              "start": 99,
+              "end": 101,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "**为什么会有这些差别？",
+              "start": 455,
+              "end": 467,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "**",
+              "start": 467,
+              "end": 469,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "**频率越高，波长越短。",
+              "start": 473,
+              "end": 485,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "** 5GHz 波长更短，携带的数据带宽更大，所以速度快；但波长越短，绕过障碍物的能力越差，穿墙衰减更明显。",
+              "start": 485,
+              "end": 539,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "**2.4GHz 频段更拥挤。",
+              "start": 542,
+              "end": 557,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "** 除了 WiFi，蓝牙、微波炉、部分无线外设也使用或影响 2.4GHz，所以容易受干扰，速度波动大。",
+              "start": 557,
+              "end": 609,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "**5GHz 可用信道更多。",
+              "start": 612,
+              "end": 626,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C11",
+              "text": "** 路由器可以把信道做得更宽，比如 80MHz 甚至 160MHz，因此理论速率更高；2.4GHz 通常只能用 20MHz 或 40MHz，而且 40MHz 在拥挤环境中反而更容易受干扰。",
+              "start": 626,
+              "end": 721,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C12",
+              "text": "**实际使用建议：**",
+              "start": 723,
+              "end": 734,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C13",
+              "text": "电脑离路由器近、中间少隔墙，优先连 **5GHz**，速度更快、延迟更低。",
+              "start": 738,
+              "end": 775,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C14",
+              "text": "电脑离路由器远、隔了多堵墙，或者信号很弱，连 **2.4GHz** 往往更稳定。",
+              "start": 778,
+              "end": 818,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C15",
+              "text": "如果路由器开启了“双频合一”，电脑可能会自动切换，但有时会出现“粘”在弱信号频段上的情况。",
+              "start": 821,
+              "end": 866,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C16",
+              "text": "需要稳定高速时，可以手动分开连接。",
+              "start": 866,
+              "end": 883,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C17",
+              "text": "5GHz 信号弱时不一定比 2.4GHz 快，因为信号差会导致协商速率下降、重传增加。",
+              "start": 886,
+              "end": 929,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C18",
+              "text": "还要看电脑网卡是否支持 5GHz，以及路由器 5GHz 的频宽和 WiFi 标准。",
+              "start": 932,
+              "end": 973,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C19",
+              "text": "老网卡可能只支持 2.4GHz。",
+              "start": 973,
+              "end": 989,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C20",
+              "text": "简单说：**近处求快选 5GHz，远处求稳选 2.4GHz。",
+              "start": 991,
+              "end": 1021,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C21",
+              "text": "**",
+              "start": 1021,
+              "end": 1023,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 21,
+            "returned_count": 21,
+            "truncated": false,
+            "source_count": 0,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 21
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "no_medical_evidence": true,
+        "no_medical_disclaimer": true
+      },
+      "elapsed_ms": 9895.1,
+      "passed": true
+    }
+  ],
+  "scope": "Actual configured model, embeddings, Docker Neo4j and isolated cache through HTTP; mechanical scoring only",
+  "clinical_review": "not_performed",
+  "independence": "Six additional project-authored cases fixed after initial fixes and before this run; not external or clinical evaluation. No changes from these results in this batch.",
+  "summary": {
+    "passed": 6,
+    "total": 6
+  },
+  "completed_at": "2026-12-24T09:01:14.356087+00:00"
+}

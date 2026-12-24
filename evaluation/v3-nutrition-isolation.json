@@ -1,0 +1,21 @@
+{
+  "old_graph_read_only": {
+    "nodes": 394,
+    "relationships": 431
+  },
+  "new_object_label_counts": {
+    "HealthTopic": 9,
+    "FoodGroup": 4,
+    "Nutrient": 1,
+    "LabelTerm": 6,
+    "FoodHandling": 11,
+    "StorageCondition": 3
+  },
+  "active_family_release": {
+    "facts": 34,
+    "topics": 9
+  },
+  "original_cache_sha256": "09ca495a59c17676692440e4f75bead2cef259d555a6f8d48f0c10d6ef439fd0",
+  "new_graph_volume_bytes": "542327109",
+  "source_package_bytes": 44060
+}

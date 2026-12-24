@@ -2,7 +2,9 @@
 
 ## Start Here
 
-- [Family knowledge inventory and next expansion](v3-family-knowledge-roadmap.md) lists existing topics and proposed nutrition/food safety additions.
+- [v3 nutrition and food safety expansion](v3-batch14-nutrition.md) records seven implemented topics, 28 new facts, Docker persistence, actual failures and remaining source gaps.
+
+- [Family knowledge inventory and next expansion](v3-family-knowledge-roadmap.md) lists existing topics, delivered nutrition/food safety coverage and remaining additions.
 - [v3 batch 13 review](v3-batch13-review.md) records clinical source repair, real Docker/model checks and first-run validation failures.
 
 - [v3 combined graph Docker](v3-docker-knowledge.md) describes the separate image, volumes, local credentials and start/stop commands.

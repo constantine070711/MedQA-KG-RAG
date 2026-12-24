@@ -1,0 +1,1485 @@
+{
+  "scope": "Real browser/API/model/embeddings/Docker graph; no API interception",
+  "checks": [
+    {
+      "name": "1280 real Docker graph participates",
+      "passed": true
+    },
+    {
+      "name": "1280 generated claim opens exact source excerpt",
+      "passed": true
+    },
+    {
+      "name": "1280 no runtime error or overflow",
+      "passed": true
+    },
+    {
+      "name": "390 real Docker graph participates",
+      "passed": true
+    }
+  ],
+  "responses": [
+    {
+      "width": 1280,
+      "response": {
+        "question": "美国营养标签的每份量是推荐量吗？请引用原文。",
+        "retrieval_mode": "mix",
+        "answer": "**不是。** 美国 FDA 营养标签上的“每份量（serving size）”反映的是人们通常食用或饮用的量，并非“你应该吃多少”的推荐量。\n\n原文依据：\n\n> “The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink.”\n> [来源: topic/LBL-01.md]\n\n同一份 FDA 说明还指出：标签上所有营养素含量（包括热量）都对应所标的每份量；查看时还应留意整包中共有多少份，因为你可能只吃半份、一份或更多，若吃了两倍份量，就需要把热量、营养素和 %DV 一并乘以相应倍数。原文表述为：\n\n> “It's important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving. Pay attention to the serving size, especially how many servings there are in the food package.”\n> [来源: topic/LBL-02.md]\n\n需要说明的适用范围与不确定性：\n\n- 这两条材料仅解释**美国 FDA Nutrition Facts 标签**（每份、Calories、%DV），不等同于中国 NRV 或“每100克”标准，也不能直接套用到中国法规。[来源: topic/LBL-01.md]\n- 材料未覆盖蛋白质推荐量等内容，因此我无法据此回答与推荐摄入量（如每日蛋白质需求）相关的问题。[来源: topic/LBL-01.md]\n- 上述资料为来源已核对但未经医学专业复核的科普摘录，不构成医疗或个体化营养处方；如有具体膳食或疾病相关问题，建议咨询医生或注册营养师。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.925,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "美国营养标签的每份量是推荐量吗？请引用原文。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.25,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.925,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/LBL-01.md",
+              "entity_name": "topic/LBL-01.md",
+              "entity_type": null,
+              "source_file": "LBL-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/LBL-02.md",
+              "entity_name": "topic/LBL-02.md",
+              "entity_type": null,
+              "source_file": "LBL-02.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/LBL-01.md",
+              "entity_name": "topic/LBL-01.md",
+              "entity_type": null,
+              "source_file": "LBL-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/LBL-01.md",
+              "entity_name": "topic/LBL-01.md",
+              "entity_type": null,
+              "source_file": "LBL-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/LBL-01.md",
+            "topic/LBL-02.md",
+            "topic/LBL-01.md",
+            "topic/LBL-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 4,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::美国营养标签入门::EXPLAINS::美国标签每份量::LBL-01",
+              "kind": "neo4j_triple",
+              "name": "美国营养标签入门 -EXPLAINS-> 美国标签每份量",
+              "payload": {
+                "source": "美国营养标签入门",
+                "relation_type": "EXPLAINS",
+                "target": "美国标签每份量",
+                "canonical_source": "美国营养标签入门",
+                "canonical_target": "美国标签每份量",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "ee27efd1e60abc700b51c83d320c9e740e8ec34047cc3ffa8bfae383256bc731",
+                  "published_at": "2025-03-18",
+                  "title": "How to Understand and Use the Nutrition Facts Label",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                  "fact_id": "LBL-01",
+                  "condition": "美国 FDA 标签；不是个人推荐食用量",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。",
+                  "quote": "The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink.",
+                  "quote_sha256": "e6fa59a8ae24bc0baf5089c7ebe2b02f8417313d46c97d1f3a3a3eff6bc496d0",
+                  "source_file": "topic/LBL-01.md",
+                  "section": "1. Serving Information",
+                  "locator": "段落起始：When looking at the Nutrition Facts label, first take a look at the number of servings in ",
+                  "passage_id": "2fddcbe55d8d89134c0b85766ba58563c424537adab072eae5961b5361ec7751",
+                  "quote_start": 347,
+                  "quote_end": 483,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::美国营养标签入门::EXPLAINS::每份营养量计量基准::LBL-02",
+              "kind": "neo4j_triple",
+              "name": "美国营养标签入门 -EXPLAINS-> 每份营养量计量基准",
+              "payload": {
+                "source": "美国营养标签入门",
+                "relation_type": "EXPLAINS",
+                "target": "每份营养量计量基准",
+                "canonical_source": "美国营养标签入门",
+                "canonical_target": "每份营养量计量基准",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "ee27efd1e60abc700b51c83d320c9e740e8ec34047cc3ffa8bfae383256bc731",
+                  "published_at": "2025-03-18",
+                  "title": "How to Understand and Use the Nutrition Facts Label",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                  "fact_id": "LBL-02",
+                  "condition": "美国 FDA 标签；不能默认等于每100克",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。",
+                  "quote": "It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving.",
+                  "quote_sha256": "ef8d8e77d06957f5f2b857d2f1fafe205d8ba108de09400d6d1a77c006723b46",
+                  "source_file": "topic/LBL-02.md",
+                  "section": "1. Serving Information",
+                  "locator": "段落起始：It’s important to realize that all the nutrient amounts shown on the label, including the ",
+                  "passage_id": "d5fc768b72374339788d66c738e3d18e0e7ae0565c57b8b47e779cfcffa5fdb2",
+                  "quote_start": 0,
+                  "quote_end": 143,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-LBL-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-LBL-01",
+              "payload": {
+                "chunk_id": "topic-LBL-01",
+                "topic_id": "nutrition-label-us",
+                "domain": "family_health",
+                "file_path": "topic/LBL-01.md",
+                "content": "The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink.",
+                "explanation": "美国标签每份量反映通常食用量，不是你应吃的推荐量。",
+                "section": "1. Serving Information",
+                "locator": "段落起始：When looking at the Nutrition Facts label, first take a look at the number of servings in ",
+                "passage": "When looking at the Nutrition Facts label, first take a look at the number of servings in the package (servings per container) and the serving size. Serving sizes are standardized to make it easier to compare similar foods; they are provided in familiar units, such as cups or pieces, followed by the metric amount, e.g., the number of grams (g). The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink.",
+                "title": "How to Understand and Use the Nutrition Facts Label",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                "published_at": "2025-03-18",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "e6fa59a8ae24bc0baf5089c7ebe2b02f8417313d46c97d1f3a3a3eff6bc496d0"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-LBL-02",
+              "kind": "lightrag_chunk",
+              "name": "topic-LBL-02",
+              "payload": {
+                "chunk_id": "topic-LBL-02",
+                "topic_id": "nutrition-label-us",
+                "domain": "family_health",
+                "file_path": "topic/LBL-02.md",
+                "content": "It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving.",
+                "explanation": "美国标签营养素和热量对应所标每份量，计算总摄入要考虑吃了几份。",
+                "section": "1. Serving Information",
+                "locator": "段落起始：It’s important to realize that all the nutrient amounts shown on the label, including the ",
+                "passage": "It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving. Pay attention to the serving size, especially how many servings there are in the food package. For example, you might ask yourself if you are consuming ½ serving, 1 serving, or more. In the sample label, one serving of lasagna equals 1 cup. If you ate two cups, you would be consuming two servings. That is two times the calories and nutrients shown in the sample label, so you would need to double the nutrient and calorie amounts, as well as the %DVs, to see what you are getting in two servings.",
+                "title": "How to Understand and Use the Nutrition Facts Label",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                "published_at": "2025-03-18",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "ef8d8e77d06957f5f2b857d2f1fafe205d8ba108de09400d6d1a77c006723b46"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 美国营养标签入门 --EXPLAINS--> 美国标签每份量 | 条件：美国 FDA 标签；不是个人推荐食用量 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。 | 引用文件：topic/LBL-01.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：How to Understand and Use the Nutrition Facts Label | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24 | 章节：1. Serving Information | 位置：段落起始：When looking at the Nutrition Facts label, first take a look at the number of servings in  | 链接：https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label | 审核：source_checked_not_clinically_reviewed | 原句：The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink.\n- 美国营养标签入门 --EXPLAINS--> 每份营养量计量基准 | 条件：美国 FDA 标签；不能默认等于每100克 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。 | 引用文件：topic/LBL-02.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：How to Understand and Use the Nutrition Facts Label | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24 | 章节：1. Serving Information | 位置：段落起始：It’s important to realize that all the nutrient amounts shown on the label, including the  | 链接：https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label | 审核：source_checked_not_clinically_reviewed | 原句：It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "d5c638cf7b30c673f91967ea488136ac50c21b5d4dc07e215c834205ee4cb6ef",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "**不是。",
+              "start": 0,
+              "end": 5,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "** 美国 FDA 营养标签上的“每份量（serving size）”反映的是人们通常食用或饮用的量，并非“你应该吃多少”的推荐量。",
+              "start": 5,
+              "end": 71,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "原文依据：",
+              "start": 73,
+              "end": 78,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "“The serving size reflects the amount that people typically eat or drink.",
+              "start": 82,
+              "end": 155,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "It is not a recommendation of how much you should eat or drink.”",
+              "start": 156,
+              "end": 220,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "同一份 FDA 说明还指出：标签上所有营养素含量（包括热量）都对应所标的每份量；查看时还应留意整包中共有多少份，因为你可能只吃半份、一份或更多，若吃了两倍份量，就需要把热量、营养素和 %DV 一并乘以相应倍数。",
+              "start": 246,
+              "end": 351,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "原文表述为：",
+              "start": 351,
+              "end": 357,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "“It's important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving.",
+              "start": 361,
+              "end": 505,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "Pay attention to the serving size, especially how many servings there are in the food package.”",
+              "start": 506,
+              "end": 601,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "需要说明的适用范围与不确定性：",
+              "start": 627,
+              "end": 642,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C11",
+              "text": "这两条材料仅解释**美国 FDA Nutrition Facts 标签**（每份、Calories、%DV），不等同于中国 NRV 或“每100克”标准，也不能直接套用到中国法规。[来源: topic/LBL-01.md]",
+              "start": 646,
+              "end": 757,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/LBL-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C12",
+              "text": "材料未覆盖蛋白质推荐量等内容，因此我无法据此回答与推荐摄入量（如每日蛋白质需求）相关的问题。[来源: topic/LBL-01.md]",
+              "start": 760,
+              "end": 827,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/LBL-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C13",
+              "text": "上述资料为来源已核对但未经医学专业复核的科普摘录，不构成医疗或个体化营养处方；如有具体膳食或疾病相关问题，建议咨询医生或注册营养师。",
+              "start": 830,
+              "end": 896,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::美国营养标签入门::EXPLAINS::美国标签每份量::LBL-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::美国营养标签入门::EXPLAINS::每份营养量计量基准::LBL-02",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-LBL-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink.",
+              "excerpt_truncated": false,
+              "source_file": "topic/LBL-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-LBL-01",
+                "page": null,
+                "section": "1. Serving Information",
+                "start": 0,
+                "end": 136,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "How to Understand and Use the Nutrition Facts Label",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                "published_at": "2025-03-18",
+                "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-LBL-02",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving.",
+              "excerpt_truncated": false,
+              "source_file": "topic/LBL-02.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-LBL-02",
+                "page": null,
+                "section": "1. Serving Information",
+                "start": 0,
+                "end": 143,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "How to Understand and Use the Nutrition Facts Label",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+                "published_at": "2025-03-18",
+                "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 13,
+            "returned_count": 13,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 2,
+            "eligible_pairs": 2,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 13
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      }
+    },
+    {
+      "width": 390,
+      "response": {
+        "question": "生肉和蔬菜能用同一个砧板吗？请引用原文。",
+        "retrieval_mode": "mix",
+        "answer": "**不建议共用同一块砧板。**\n\n根据美国 FDA《Safe Food Handling》中“SEPARATE（分开）”部分的原文建议：\n\n> “Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood.”\n> （非官方中文解释：新鲜蔬果使用一块砧板，生肉、禽肉和海鲜另用一块砧板。）\n> [来源: topic/HYG-03.md]\n\n此外，同一份资料在购物与冷藏环节也提出类似的分开原则：\n\n> “Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.”\n> （非官方中文解释：在购物车、购物袋和冰箱中，生肉、禽肉、海鲜和蛋应与其他食品分开。）\n> [来源: topic/HYG-02.md]\n\n**适用限制说明：** 以上内容属于 FDA 的一般家庭食品处理科普，并非针对个人情况的医疗或营养处方；资料也指出“清洗”不等同于所有情形下的消毒，且未涵盖特定病原体的处置方案。如果您有特定的免疫状态、食品安全风险，或需要明确的厨房消毒方案，建议咨询专业医生或当地食品安全/公共卫生机构。\n\n来源：U.S. Food and Drug Administration (FDA), *Safe Food Handling*（页面标示内容日期 2024-03-05；摘录整理：topic/HYG-02.md、topic/HYG-03.md，未完成医学专业复核）。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "生肉和蔬菜能用同一个砧板吗？请引用原文。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/HYG-03.md",
+              "entity_name": "topic/HYG-03.md",
+              "entity_type": null,
+              "source_file": "HYG-03.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/HYG-02.md",
+              "entity_name": "topic/HYG-02.md",
+              "entity_type": null,
+              "source_file": "HYG-02.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/HYG-03.md",
+            "topic/HYG-02.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 2,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::生熟分开与厨房卫生::REQUIRES_SEPARATION::生肉禽海鲜蛋与其他食品分离::HYG-02",
+              "kind": "neo4j_triple",
+              "name": "生熟分开与厨房卫生 -REQUIRES_SEPARATION-> 生肉禽海鲜蛋与其他食品分离",
+              "payload": {
+                "source": "生熟分开与厨房卫生",
+                "relation_type": "REQUIRES_SEPARATION",
+                "target": "生肉禽海鲜蛋与其他食品分离",
+                "canonical_source": "生熟分开与厨房卫生",
+                "canonical_target": "生肉禽海鲜蛋与其他食品分离",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "c86d356a003fad43c0eab1df0d66a93db5e785d068fd5055907a405146173483",
+                  "title": "Safe Food Handling",
+                  "published_at": "2025-02-25",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                  "fact_id": "HYG-02",
+                  "condition": "购物车、购物袋、冰箱内；预防交叉污染",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+                  "quote": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+                  "quote_sha256": "88f9a1eb489cd3cc2793a9fe6e578cc45e9c4951df7e097186c4ed2750424154",
+                  "source_file": "topic/HYG-02.md",
+                  "section": "SEPARATE",
+                  "locator": "段落起始：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping ca",
+                  "passage_id": "8c24906e2c161eb6f4f8a8b50ee34f76ae13c24389190ebe90c882d74e23714a",
+                  "quote_start": 0,
+                  "quote_end": 125,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::生熟分开与厨房卫生::REQUIRES_SEPARATION::蔬果与生肉分用砧板::HYG-03",
+              "kind": "neo4j_triple",
+              "name": "生熟分开与厨房卫生 -REQUIRES_SEPARATION-> 蔬果与生肉分用砧板",
+              "payload": {
+                "source": "生熟分开与厨房卫生",
+                "relation_type": "REQUIRES_SEPARATION",
+                "target": "蔬果与生肉分用砧板",
+                "canonical_source": "生熟分开与厨房卫生",
+                "canonical_target": "蔬果与生肉分用砧板",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "c86d356a003fad43c0eab1df0d66a93db5e785d068fd5055907a405146173483",
+                  "title": "Safe Food Handling",
+                  "published_at": "2025-02-25",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                  "fact_id": "HYG-03",
+                  "condition": "新鲜蔬果和生肉、禽肉、海鲜",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+                  "quote": "Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood.",
+                  "quote_sha256": "6cb11ecc59c8e11a8a821d6a4ba5adec4378519c6d587457d2a35a4391e63468",
+                  "source_file": "topic/HYG-03.md",
+                  "section": "SEPARATE",
+                  "locator": "段落起始：Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seaf",
+                  "passage_id": "62150892d77c27d26ccbaa70b6a6d8c75dbfa378b51dadbdf66ce07def9b4e4f",
+                  "quote_start": 0,
+                  "quote_end": 94,
+                  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-HYG-02",
+              "kind": "lightrag_chunk",
+              "name": "topic-HYG-02",
+              "payload": {
+                "chunk_id": "topic-HYG-02",
+                "topic_id": "kitchen-hygiene",
+                "domain": "family_health",
+                "file_path": "topic/HYG-02.md",
+                "content": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+                "explanation": "购物和冷藏时，生肉、禽肉、海鲜和蛋与其他食品分开。",
+                "section": "SEPARATE",
+                "locator": "段落起始：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping ca",
+                "passage": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "published_at": "2025-02-25",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "88f9a1eb489cd3cc2793a9fe6e578cc45e9c4951df7e097186c4ed2750424154"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-HYG-03",
+              "kind": "lightrag_chunk",
+              "name": "topic-HYG-03",
+              "payload": {
+                "chunk_id": "topic-HYG-03",
+                "topic_id": "kitchen-hygiene",
+                "domain": "family_health",
+                "file_path": "topic/HYG-03.md",
+                "content": "Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood.",
+                "explanation": "新鲜蔬果与生肉禽海鲜使用不同砧板。",
+                "section": "SEPARATE",
+                "locator": "段落起始：Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seaf",
+                "passage": "Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood.",
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "published_at": "2025-02-25",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "6cb11ecc59c8e11a8a821d6a4ba5adec4378519c6d587457d2a35a4391e63468"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 生熟分开与厨房卫生 --REQUIRES_SEPARATION--> 生肉禽海鲜蛋与其他食品分离 | 条件：购物车、购物袋、冰箱内；预防交叉污染 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。 | 引用文件：topic/HYG-02.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Safe Food Handling | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24 | 章节：SEPARATE | 位置：段落起始：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping ca | 链接：https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling | 审核：source_checked_not_clinically_reviewed | 原句：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.\n- 生熟分开与厨房卫生 --REQUIRES_SEPARATION--> 蔬果与生肉分用砧板 | 条件：新鲜蔬果和生肉、禽肉、海鲜 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。 | 引用文件：topic/HYG-03.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Safe Food Handling | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24 | 章节：SEPARATE | 位置：段落起始：Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seaf | 链接：https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling | 审核：source_checked_not_clinically_reviewed | 原句：Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "c31089927ae554dd60f46990356e4f5c94bd293291aad9e10f253296dbb495ba",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "**不建议共用同一块砧板。",
+              "start": 0,
+              "end": 13,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "**",
+              "start": 13,
+              "end": 15,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "根据美国 FDA《Safe Food Handling》中“SEPARATE（分开）”部分的原文建议：",
+              "start": 17,
+              "end": 68,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "“Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood.”",
+              "start": 72,
+              "end": 168,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "（非官方中文解释：新鲜蔬果使用一块砧板，生肉、禽肉和海鲜另用一块砧板。",
+              "start": 171,
+              "end": 206,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "）",
+              "start": 206,
+              "end": 207,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "此外，同一份资料在购物与冷藏环节也提出类似的分开原则：",
+              "start": 233,
+              "end": 260,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "“Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.”",
+              "start": 264,
+              "end": 391,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "（非官方中文解释：在购物车、购物袋和冰箱中，生肉、禽肉、海鲜和蛋应与其他食品分开。",
+              "start": 394,
+              "end": 435,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "）",
+              "start": 435,
+              "end": 436,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C11",
+              "text": "**适用限制说明：** 以上内容属于 FDA 的一般家庭食品处理科普，并非针对个人情况的医疗或营养处方；资料也指出“清洗”不等同于所有情形下的消毒，且未涵盖特定病原体的处置方案。",
+              "start": 462,
+              "end": 551,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C12",
+              "text": "如果您有特定的免疫状态、食品安全风险，或需要明确的厨房消毒方案，建议咨询专业医生或当地食品安全/公共卫生机构。",
+              "start": 551,
+              "end": 606,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C13",
+              "text": "来源：U.S.",
+              "start": 608,
+              "end": 615,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C14",
+              "text": "Food and Drug Administration (FDA), *Safe Food Handling*（页面标示内容日期 2024-03-05；摘录整理：topic/HYG-02.md、topic/HYG-03.md，未完成医学专业复核）。",
+              "start": 616,
+              "end": 741,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::生熟分开与厨房卫生::REQUIRES_SEPARATION::生肉禽海鲜蛋与其他食品分离::HYG-02",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::生熟分开与厨房卫生::REQUIRES_SEPARATION::蔬果与生肉分用砧板::HYG-03",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-HYG-02",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+              "excerpt_truncated": false,
+              "source_file": "topic/HYG-02.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-HYG-02",
+                "page": null,
+                "section": "SEPARATE",
+                "start": 0,
+                "end": 125,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "published_at": "2025-02-25",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-HYG-03",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood.",
+              "excerpt_truncated": false,
+              "source_file": "topic/HYG-03.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-HYG-03",
+                "page": null,
+                "section": "SEPARATE",
+                "start": 0,
+                "end": 94,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "published_at": "2025-02-25",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 14,
+            "returned_count": 14,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 14
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      }
+    }
+  ],
+  "passed": false,
+  "error": "Expected source was returned but not cited by a visible claim"
+}

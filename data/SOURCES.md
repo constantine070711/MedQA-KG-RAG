@@ -94,7 +94,13 @@ aliases: ["Type 2 Diabetes Mellitus", "T2DM"]
 
 ---
 
-## 推荐数据源（待后续获取）
+## V3本批来源（2026-12-24）
+
+已新增饮食/食品安全7专题、28条署名短摘录，使用CDC Healthy Eating Tips及FDA营养标签、安全处理、安全储存4篇官方页面。逐页原句、政策URL、日期和内容指纹见[本批来源审计](../evaluation/v3-nutrition-source-audit.json)，适用地区和未覆盖内容见[本批报告](../docs/v3-batch14-nutrition.md)。FDA公共领域政策保留另有标注例外，第三方内容/标识/图片排除；CDC沿用无背书和国际/商业再使用审阅限制。中文解释为项目整理，不是官方译文。未把中国NRV或保质期法规填充为已核实事实。
+
+以下推荐来源与许可判断是2026-07历史记录，不能视为当前已完成逐数据集核验或公开分发授权。V3未摄入CMeIE/CBLUE/CMeKG研究包，当前判断见[扩容来源审核](../docs/v3-knowledge-expansion.md)。
+
+## 推荐数据源（待后续获取，历史记录）
 
 > ⚠️ License 审查日期: 2026-07-26 (Phase 4)
 > 审查结论: 仅 CBLUE 3.0 (CC BY-NC-SA 4.0) 可安全用于学术研究

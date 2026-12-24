@@ -1,0 +1,175 @@
+{
+  "scope": "Actual Docker and Agent; generation stub, not real model quality",
+  "passed": 28,
+  "total": 28,
+  "checks": [
+    {
+      "fact_id": "NUT-01",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "NUT-02",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "NUT-03",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "NUT-04",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "LBL-01",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "LBL-02",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "LBL-03",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "LBL-04",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "CHO-01",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "CHO-02",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "CHO-03",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "CHO-04",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "HYG-01",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "HYG-02",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "HYG-03",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "HYG-04",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "STO-01",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "STO-02",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "STO-03",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "STO-04",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "THW-01",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "THW-02",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "THW-03",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "THW-04",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "DAT-01",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "DAT-02",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "DAT-03",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    },
+    {
+      "fact_id": "DAT-04",
+      "prompt_quote_scope_condition": true,
+      "real_graph_source_chain": true,
+      "panel_excerpt_institution": true
+    }
+  ]
+}

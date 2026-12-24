@@ -56,6 +56,8 @@ docker compose --env-file .env.v3-knowledge.local -f docker-compose.v3-knowledge
 
 ## 本轮验收
 
+第十四批已将饮食营养/食品安全28条新事实编译进同一独立V3镜像并实际重建。当前9个家庭专题/34条活动事实，持久卷573节点/697关系（含历史归档），原医学容器仍394/431。强制重建后版本、计数和34条原句追溯一致。镜像标签和端口沿用本说明；[本批结果](v3-batch14-nutrition.md)与[重建核查](../evaluation/v3-nutrition-docker-recreated.json)为最新依据，下文为历史验收。
+
 第十三批更新成人专题的匹配/人群元数据后已重建镜像，活动家庭事实仍 6 条。保留历史发布的当前持久卷为 437 节点/498 关系，下方 424/467 是首批新卷验收数。新运行检查见[当前图核验](../evaluation/v3-docker-graph-batch13.json)，完整网页/模型检查见[第十三批报告](v3-batch13-review.md)。
 
 2026-12-24 本机已实际构建并启动。知识包包含原索引 380 个 Entity/422 条 RELATED_TO、9 个 Disease/5 个 Drug/9 条临床关系，以及家庭健康 6 个 Fact、6 个 Quote、5 个 Passage、2 个 SourceDocument。全库共 424 个节点、467 条关系（包括来源链和知识包记录）。核验脚本检查旧医学查询、新专题别名和全部 6 条原句追溯。

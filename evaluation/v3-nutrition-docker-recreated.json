@@ -1,0 +1,61 @@
+{
+  "package": {
+    "family_version": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+    "medical_relationships": 422,
+    "curated_entities": 14,
+    "family_facts": 34,
+    "medical_entities": 380,
+    "curated_relationships": 9,
+    "fingerprint": "0b3bb5278ce76640eb02ea1ff3f9131da1baee1fa2e38c14f7e39e03fdd801ab",
+    "id": "medqa-v3-combined"
+  },
+  "counts": {
+    "Entity": 380,
+    "Disease": 9,
+    "Drug": 5,
+    "Fact": 46,
+    "Quote": 46,
+    "Passage": 33,
+    "SourceDocument": 6
+  },
+  "totals": {
+    "nodes": 573,
+    "relationships": 697
+  },
+  "family_fact_ids": [
+    "SLP-01",
+    "SLP-02",
+    "SLP-03",
+    "ACT-01",
+    "ACT-02",
+    "ACT-03",
+    "NUT-01",
+    "NUT-02",
+    "NUT-03",
+    "NUT-04",
+    "LBL-01",
+    "LBL-02",
+    "LBL-03",
+    "LBL-04",
+    "CHO-01",
+    "CHO-02",
+    "CHO-03",
+    "CHO-04",
+    "HYG-01",
+    "HYG-02",
+    "HYG-03",
+    "HYG-04",
+    "STO-01",
+    "STO-02",
+    "STO-03",
+    "STO-04",
+    "THW-01",
+    "THW-02",
+    "THW-03",
+    "THW-04",
+    "DAT-01",
+    "DAT-02",
+    "DAT-03",
+    "DAT-04"
+  ]
+}

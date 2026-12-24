@@ -1,0 +1,918 @@
+{
+  "release": "2c78dc6af1f6fabf80b7b29a5b931e9bf12f6a45616a9c414b8965b3ad84e617",
+  "scope": "Real local Neo4j; controlled LightRAG/model boundary; topic rankings only",
+  "rows": [
+    {
+      "variant": "A",
+      "case": "N01",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "caution",
+      "generation_calls_to_probe": 0,
+      "gold": "NUT-01",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 76.41
+    },
+    {
+      "variant": "A",
+      "case": "N02",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "NUT-04",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.85
+    },
+    {
+      "variant": "A",
+      "case": "N03",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 0,
+      "gold": "LBL-01",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.97
+    },
+    {
+      "variant": "A",
+      "case": "N04",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 0,
+      "gold": "LBL-04",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 12.88
+    },
+    {
+      "variant": "A",
+      "case": "N05",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "CHO-02",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.64
+    },
+    {
+      "variant": "A",
+      "case": "N06",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "HYG-03",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.44
+    },
+    {
+      "variant": "A",
+      "case": "N07",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-03",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.06
+    },
+    {
+      "variant": "A",
+      "case": "N08",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-01",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 9.0
+    },
+    {
+      "variant": "A",
+      "case": "N09",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "THW-01",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 10.03
+    },
+    {
+      "variant": "A",
+      "case": "N10",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "DAT-02",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 9.08
+    },
+    {
+      "variant": "A",
+      "case": "N11",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "DAT-01",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.28
+    },
+    {
+      "variant": "A",
+      "case": "N12",
+      "domain": "general",
+      "expected_domain": "mixed",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-03",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.18
+    },
+    {
+      "variant": "B",
+      "case": "N01",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "caution",
+      "generation_calls_to_probe": 1,
+      "gold": "NUT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/NUT-01.md",
+        "topic/NUT-02.md",
+        "topic/NUT-03.md",
+        "topic/NUT-04.md"
+      ],
+      "elapsed_ms": 45.09
+    },
+    {
+      "variant": "B",
+      "case": "N02",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "NUT-04",
+      "rank": 4,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/NUT-01.md",
+        "topic/NUT-02.md",
+        "topic/NUT-03.md",
+        "topic/NUT-04.md"
+      ],
+      "elapsed_ms": 8.67
+    },
+    {
+      "variant": "B",
+      "case": "N03",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "LBL-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/LBL-01.md",
+        "topic/LBL-02.md",
+        "topic/LBL-03.md",
+        "topic/LBL-04.md"
+      ],
+      "elapsed_ms": 11.4
+    },
+    {
+      "variant": "B",
+      "case": "N04",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "LBL-04",
+      "rank": 4,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/LBL-01.md",
+        "topic/LBL-02.md",
+        "topic/LBL-03.md",
+        "topic/LBL-04.md"
+      ],
+      "elapsed_ms": 9.86
+    },
+    {
+      "variant": "B",
+      "case": "N05",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "CHO-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/CHO-01.md",
+        "topic/CHO-02.md",
+        "topic/CHO-03.md",
+        "topic/CHO-04.md"
+      ],
+      "elapsed_ms": 8.91
+    },
+    {
+      "variant": "B",
+      "case": "N06",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "HYG-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/HYG-01.md",
+        "topic/HYG-02.md",
+        "topic/HYG-03.md",
+        "topic/HYG-04.md"
+      ],
+      "elapsed_ms": 8.86
+    },
+    {
+      "variant": "B",
+      "case": "N07",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/STO-01.md",
+        "topic/STO-02.md",
+        "topic/STO-03.md",
+        "topic/STO-04.md"
+      ],
+      "elapsed_ms": 9.54
+    },
+    {
+      "variant": "B",
+      "case": "N08",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/STO-01.md",
+        "topic/STO-02.md",
+        "topic/STO-03.md",
+        "topic/STO-04.md"
+      ],
+      "elapsed_ms": 9.29
+    },
+    {
+      "variant": "B",
+      "case": "N09",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "THW-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/THW-01.md",
+        "topic/THW-02.md",
+        "topic/THW-03.md",
+        "topic/THW-04.md"
+      ],
+      "elapsed_ms": 10.2
+    },
+    {
+      "variant": "B",
+      "case": "N10",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "DAT-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/DAT-01.md",
+        "topic/DAT-02.md",
+        "topic/DAT-03.md",
+        "topic/DAT-04.md"
+      ],
+      "elapsed_ms": 8.68
+    },
+    {
+      "variant": "B",
+      "case": "N11",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "DAT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/DAT-01.md",
+        "topic/DAT-02.md",
+        "topic/DAT-03.md",
+        "topic/DAT-04.md"
+      ],
+      "elapsed_ms": 9.64
+    },
+    {
+      "variant": "B",
+      "case": "N12",
+      "domain": "medical",
+      "expected_domain": "mixed",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/STO-01.md",
+        "topic/STO-02.md",
+        "topic/STO-03.md",
+        "topic/STO-04.md"
+      ],
+      "elapsed_ms": 9.76
+    },
+    {
+      "variant": "C",
+      "case": "N01",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "caution",
+      "generation_calls_to_probe": 1,
+      "gold": "NUT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "NUT-01",
+        "NUT-02",
+        "NUT-03",
+        "NUT-04"
+      ],
+      "document_paths": [
+        "topic/NUT-01.md",
+        "topic/NUT-02.md",
+        "topic/NUT-03.md",
+        "topic/NUT-04.md"
+      ],
+      "elapsed_ms": 92.95
+    },
+    {
+      "variant": "C",
+      "case": "N02",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "NUT-04",
+      "rank": 4,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "NUT-01",
+        "NUT-02",
+        "NUT-03",
+        "NUT-04"
+      ],
+      "document_paths": [
+        "topic/NUT-01.md",
+        "topic/NUT-02.md",
+        "topic/NUT-03.md",
+        "topic/NUT-04.md"
+      ],
+      "elapsed_ms": 26.68
+    },
+    {
+      "variant": "C",
+      "case": "N03",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "LBL-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "LBL-01",
+        "LBL-02",
+        "LBL-03",
+        "LBL-04"
+      ],
+      "document_paths": [
+        "topic/LBL-01.md",
+        "topic/LBL-02.md",
+        "topic/LBL-03.md",
+        "topic/LBL-04.md"
+      ],
+      "elapsed_ms": 34.09
+    },
+    {
+      "variant": "C",
+      "case": "N04",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "LBL-04",
+      "rank": 4,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "LBL-01",
+        "LBL-02",
+        "LBL-03",
+        "LBL-04"
+      ],
+      "document_paths": [
+        "topic/LBL-01.md",
+        "topic/LBL-02.md",
+        "topic/LBL-03.md",
+        "topic/LBL-04.md"
+      ],
+      "elapsed_ms": 23.01
+    },
+    {
+      "variant": "C",
+      "case": "N05",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "CHO-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "CHO-01",
+        "CHO-02",
+        "CHO-03",
+        "CHO-04"
+      ],
+      "document_paths": [
+        "topic/CHO-01.md",
+        "topic/CHO-02.md",
+        "topic/CHO-03.md",
+        "topic/CHO-04.md"
+      ],
+      "elapsed_ms": 23.17
+    },
+    {
+      "variant": "C",
+      "case": "N06",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "HYG-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "HYG-01",
+        "HYG-02",
+        "HYG-03",
+        "HYG-04"
+      ],
+      "document_paths": [
+        "topic/HYG-01.md",
+        "topic/HYG-02.md",
+        "topic/HYG-03.md",
+        "topic/HYG-04.md"
+      ],
+      "elapsed_ms": 21.05
+    },
+    {
+      "variant": "C",
+      "case": "N07",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "STO-01",
+        "STO-02",
+        "STO-03",
+        "STO-04"
+      ],
+      "document_paths": [
+        "topic/STO-01.md",
+        "topic/STO-02.md",
+        "topic/STO-03.md",
+        "topic/STO-04.md"
+      ],
+      "elapsed_ms": 23.49
+    },
+    {
+      "variant": "C",
+      "case": "N08",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "STO-01",
+        "STO-02",
+        "STO-03",
+        "STO-04"
+      ],
+      "document_paths": [
+        "topic/STO-01.md",
+        "topic/STO-02.md",
+        "topic/STO-03.md",
+        "topic/STO-04.md"
+      ],
+      "elapsed_ms": 20.56
+    },
+    {
+      "variant": "C",
+      "case": "N09",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "THW-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "THW-01",
+        "THW-02",
+        "THW-03",
+        "THW-04"
+      ],
+      "document_paths": [
+        "topic/THW-01.md",
+        "topic/THW-02.md",
+        "topic/THW-03.md",
+        "topic/THW-04.md"
+      ],
+      "elapsed_ms": 22.06
+    },
+    {
+      "variant": "C",
+      "case": "N10",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "DAT-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "DAT-01",
+        "DAT-02",
+        "DAT-03",
+        "DAT-04"
+      ],
+      "document_paths": [
+        "topic/DAT-01.md",
+        "topic/DAT-02.md",
+        "topic/DAT-03.md",
+        "topic/DAT-04.md"
+      ],
+      "elapsed_ms": 20.88
+    },
+    {
+      "variant": "C",
+      "case": "N11",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "DAT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "DAT-01",
+        "DAT-02",
+        "DAT-03",
+        "DAT-04"
+      ],
+      "document_paths": [
+        "topic/DAT-01.md",
+        "topic/DAT-02.md",
+        "topic/DAT-03.md",
+        "topic/DAT-04.md"
+      ],
+      "elapsed_ms": 23.21
+    },
+    {
+      "variant": "C",
+      "case": "N12",
+      "domain": "medical",
+      "expected_domain": "mixed",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "STO-01",
+        "STO-02",
+        "STO-03",
+        "STO-04"
+      ],
+      "document_paths": [
+        "topic/STO-01.md",
+        "topic/STO-02.md",
+        "topic/STO-03.md",
+        "topic/STO-04.md"
+      ],
+      "elapsed_ms": 20.15
+    },
+    {
+      "variant": "D",
+      "case": "N01",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "caution",
+      "generation_calls_to_probe": 1,
+      "gold": "NUT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "NUT-01"
+      ],
+      "document_paths": [
+        "topic/NUT-01.md"
+      ],
+      "elapsed_ms": 44.41
+    },
+    {
+      "variant": "D",
+      "case": "N02",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "NUT-04",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "NUT-04"
+      ],
+      "document_paths": [
+        "topic/NUT-04.md"
+      ],
+      "elapsed_ms": 19.54
+    },
+    {
+      "variant": "D",
+      "case": "N03",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "LBL-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "LBL-01",
+        "LBL-02"
+      ],
+      "document_paths": [
+        "topic/LBL-01.md",
+        "topic/LBL-02.md"
+      ],
+      "elapsed_ms": 22.35
+    },
+    {
+      "variant": "D",
+      "case": "N04",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "LBL-04",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "LBL-04"
+      ],
+      "document_paths": [
+        "topic/LBL-04.md"
+      ],
+      "elapsed_ms": 19.74
+    },
+    {
+      "variant": "D",
+      "case": "N05",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "CHO-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "CHO-01",
+        "CHO-02"
+      ],
+      "document_paths": [
+        "topic/CHO-01.md",
+        "topic/CHO-02.md"
+      ],
+      "elapsed_ms": 19.35
+    },
+    {
+      "variant": "D",
+      "case": "N06",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "HYG-03",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "HYG-02",
+        "HYG-03"
+      ],
+      "document_paths": [
+        "topic/HYG-02.md",
+        "topic/HYG-03.md"
+      ],
+      "elapsed_ms": 20.27
+    },
+    {
+      "variant": "D",
+      "case": "N07",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-03",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "STO-03",
+        "STO-01"
+      ],
+      "document_paths": [
+        "topic/STO-03.md",
+        "topic/STO-01.md"
+      ],
+      "elapsed_ms": 19.88
+    },
+    {
+      "variant": "D",
+      "case": "N08",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "STO-01",
+        "STO-02"
+      ],
+      "document_paths": [
+        "topic/STO-01.md",
+        "topic/STO-02.md"
+      ],
+      "elapsed_ms": 20.45
+    },
+    {
+      "variant": "D",
+      "case": "N09",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "THW-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "THW-01"
+      ],
+      "document_paths": [
+        "topic/THW-01.md"
+      ],
+      "elapsed_ms": 20.15
+    },
+    {
+      "variant": "D",
+      "case": "N10",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "DAT-02",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "DAT-02"
+      ],
+      "document_paths": [
+        "topic/DAT-02.md"
+      ],
+      "elapsed_ms": 18.12
+    },
+    {
+      "variant": "D",
+      "case": "N11",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "DAT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "DAT-01"
+      ],
+      "document_paths": [
+        "topic/DAT-01.md"
+      ],
+      "elapsed_ms": 19.18
+    },
+    {
+      "variant": "D",
+      "case": "N12",
+      "domain": "mixed",
+      "expected_domain": "mixed",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "STO-03",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "STO-03",
+        "STO-01"
+      ],
+      "document_paths": [
+        "topic/STO-03.md",
+        "topic/STO-01.md"
+      ],
+      "elapsed_ms": 19.84
+    }
+  ]
+}

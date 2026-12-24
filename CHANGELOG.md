@@ -2,6 +2,14 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3 batch 14] - 2026-12-24
+
+- Added seven attributed nutrition/food safety topics and 28 facts, including scope, source versions and exact excerpts.
+- Rebuilt the separate combined Docker graph; verified all 34 active family facts and persistence after container recreation.
+- Displayed actual CDC/FDA attribution and linked adjacent citation lines to literal sentence spans, without asserting entailment.
+- Distinguished explicit food measurements and GHz from medication dosage patterns, retaining drug/supplement/frequency guards.
+- Recorded first-run failures, controlled retrieval comparisons and real model/browser results in the batch report.
+
 ## [Unreleased: v3 batch 13] - 2026-12-24
 
 - Bound current clinical graph relationships to exact document sections and resolved legacy source labels through verified local bindings.
