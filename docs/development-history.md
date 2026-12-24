@@ -4,6 +4,10 @@ This timeline is a public, condensed record of work retained in the project
 development logs, phase reports, evaluation artifacts, and later Git history.
 It is not a retroactive reconstruction of Git commit timestamps.
 
+## 2026-12-24: V3 family sources and daily integration
+
+Implementation2bf0915 added13 topics/38 facts, citation/source governance, deferred retrieval loading and local evaluation tooling;2ff983b/cf7398d fixed Windows worker cleanup. Fast-forward integrated daily v3 with the independent Docker graph and cache. Current family72 facts, official24 topics/78 excerpts. Actual checks and unresolved human/professional review are recorded in [batch15](v3-batch15-family.md); no production release or clinical accuracy claim.
+
 ## 2026-12-24: V3 nutrition and food safety expansion
 
 Added seven official-source topics and 28 facts in 0d29ada; rebuilt the independent combined Docker graph to 34 active family facts. Preserved original medical data, source/prompt checks, initial model/browser failures and regression records. See [batch 14](v3-batch14-nutrition.md) for actual results, source jurisdiction and remaining review work.

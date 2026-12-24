@@ -11,7 +11,8 @@ from typing import Any
 def build_pack(reports: list[dict[str, Any]], seed: int) -> tuple[dict[str, Any], dict[str, Any]]:
     """Shuffle actual answers while keeping arm identity in a separate key."""
     grouped: dict[str, list[dict[str, Any]]] = {}
-    for arm, report in enumerate(reports):
+    arms = [arm for report in reports for arm in report.get("arms", [report])]
+    for arm, report in enumerate(arms):
         for case in report.get("cases", []):
             if not case.get("response", {}).get("answer"):
                 continue
@@ -22,6 +23,8 @@ def build_pack(reports: list[dict[str, Any]], seed: int) -> tuple[dict[str, Any]
                 "sources": [{"excerpt": s.get("excerpt"), "source_file": s.get("source_file"),
                              "metadata": s.get("metadata")} for s in sources if s.get("excerpt")],
             })
+    if not grouped:
+        raise ValueError("No actual answers found in the supplied reports")
     rng = random.Random(seed)
     items = []
     key: dict[str, Any] = {}

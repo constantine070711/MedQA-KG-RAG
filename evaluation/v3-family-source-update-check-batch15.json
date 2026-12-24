@@ -1,0 +1,259 @@
+{
+  "checked_at": "2026-12-24T10:30:00.150514+00:00",
+  "sources": [
+    {
+      "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+      "fact_ids": [
+        "HTN-01",
+        "HTN-02",
+        "HTN-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "afb28d8fa692e95dfb97af3bfa610f10af9585c23060648282a4dda21796cf6b",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+      "fact_ids": [
+        "T2D-01",
+        "T2D-02",
+        "T2D-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "faab5c9ca7292f784f5715f121473f4e98945c6aa5d0a52bfd3e94f8de4ed8ed",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cdc.gov/sleep/about/index.html",
+      "fact_ids": [
+        "SLP-01",
+        "SLP-02",
+        "SLP-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "5e0c08bcddc6cbd8154ec9b06668dce3701bd1dde482f761ab61e01e6a1cc5a6",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cdc.gov/physical-activity-basics/adding-adults/index.html",
+      "fact_ids": [
+        "ACT-01",
+        "ACT-02",
+        "ACT-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "84078d4a220729001648cfa369fae81324ac6c2d9dca86ad52805e9751d0a7f8",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+      "fact_ids": [
+        "NUT-01",
+        "NUT-02",
+        "NUT-03",
+        "NUT-04",
+        "CHO-01",
+        "CHO-02",
+        "CHO-03",
+        "CHO-04",
+        "PRO-01"
+      ],
+      "http_status": 200,
+      "html_sha256": "a4f7ac4a4bdcd1d01c673cfe47ec7d6a0d3b5ba06569b161049b71c5995c9ad4",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+      "fact_ids": [
+        "LBL-01",
+        "LBL-02",
+        "LBL-03",
+        "LBL-04",
+        "CAL-01"
+      ],
+      "http_status": 200,
+      "html_sha256": "cc37b79b183cf01ecfe6036432ff4e902b44a9f5a68e35a4f49c6c96396fad7a",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+      "fact_ids": [
+        "HYG-01",
+        "HYG-02",
+        "HYG-03",
+        "HYG-04",
+        "STO-01",
+        "STO-02",
+        "STO-03",
+        "STO-04",
+        "THW-01",
+        "THW-02",
+        "THW-03",
+        "THW-04"
+      ],
+      "http_status": 200,
+      "html_sha256": "2f0f0dcf0a9e26483acef49d82392a111d3d55b80c041d6379b392d2236f2e1c",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+      "fact_ids": [
+        "DAT-01",
+        "DAT-02",
+        "DAT-03",
+        "DAT-04"
+      ],
+      "http_status": 200,
+      "html_sha256": "4e0411625650c4379ad0eabca26c6bc2768becd36b2c46fb2fc4c9e9e123d1b4",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "fact_ids": [
+        "CND-01",
+        "CND-02",
+        "CND-03",
+        "CND-04"
+      ],
+      "http_status": 200,
+      "html_sha256": "391c4c1d59f2edbfd893236b12610a4ddaeb1bc1578592e3fdd8445ba817b3a2",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": [
+        "2022-05-16"
+      ]
+    },
+    {
+      "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+      "fact_ids": [
+        "CNL-01",
+        "CNL-02",
+        "CNL-03",
+        "CNL-04"
+      ],
+      "http_status": 200,
+      "html_sha256": "dd3890ded6a7fda8e0d0d08f1c460bb17c09b2e9d0e8858a9ecc6fa6c9bbc114",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": [
+        "2025-09-25",
+        "2027年3月16"
+      ]
+    },
+    {
+      "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "fact_ids": [
+        "CNF-01",
+        "CNF-02",
+        "HOM-01",
+        "HOM-02",
+        "HOM-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "6bfd16c2b66c4ce60359cde015db4493fa60f44f7cad228d1a048bf19e9c89f1",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": [
+        "2024年05月28",
+        "2024年5月28"
+      ]
+    },
+    {
+      "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+      "fact_ids": [
+        "WAT-01",
+        "WAT-02",
+        "WAT-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "3450b82badc0de33128f2e40a27a4f65c657bc905c01d28f2e74b7def4750a5c",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+      "fact_ids": [
+        "ALG-01",
+        "ALG-02",
+        "ALG-03",
+        "ALG-04"
+      ],
+      "http_status": 200,
+      "html_sha256": "1d99359102fc889ec62fb7ccdab8ee119a84866690a622dd639ce44297582453",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+      "fact_ids": [
+        "BMI-01",
+        "BMI-02",
+        "BMI-03",
+        "BMI-04"
+      ],
+      "http_status": 200,
+      "html_sha256": "1a179a31660a0229302c1d693d26771e165116f6df964475fd9227f760de7e13",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html",
+      "fact_ids": [
+        "PRG-01",
+        "PRG-02",
+        "PRG-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "3f21a62dd84a3d5bc138ef039ea4cc97af208c9294b92089563e16ea3d311f03",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cdc.gov/food-safety/foods/adults-65-older.html",
+      "fact_ids": [
+        "OLD-01",
+        "OLD-02",
+        "OLD-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "ccdf712675a97e66845fa061f57b2e08ab899f69624c89b503ea2700bea24f79",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    },
+    {
+      "url": "https://www.cdc.gov/food-safety/foods/children-under-5.html",
+      "fact_ids": [
+        "CHD-01",
+        "CHD-02",
+        "CHD-03"
+      ],
+      "http_status": 200,
+      "html_sha256": "c98a6ae78d1ce0d03f21275e26f44a59bccdd507d112c800f022a24f66ddc1dc",
+      "missing_quote_ids": [],
+      "state": "quotes_present_version_review_required",
+      "date_hints": []
+    }
+  ],
+  "policy": "Read-only source check; no facts, review states or versions were automatically changed."
+}

@@ -2,6 +2,9 @@
 
 ## Start Here
 
+- [v3 batch 15 family knowledge](v3-batch15-family.md) records 13 new topics, current 72 active graph facts, real checks, failures and remaining human review.
+- [Daily startup, source maintenance and anonymous review](v3-family-operations.md) provides reproducible commands and local evaluation steps.
+
 - [v3 nutrition and food safety expansion](v3-batch14-nutrition.md) records seven implemented topics, 28 new facts, Docker persistence, actual failures and remaining source gaps.
 
 - [Family knowledge inventory and next expansion](v3-family-knowledge-roadmap.md) lists existing topics, delivered nutrition/food safety coverage and remaining additions.

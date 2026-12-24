@@ -116,6 +116,16 @@ class TestSourceBoundaries(unittest.TestCase):
 
 
 class TestReviewPreparation(unittest.TestCase):
+    def test_comparison_report_retains_distinct_arms(self) -> None:
+        report = {"arms": [{"cases": [{"question": "test", "response": {"answer": "documents"}}]},
+                           {"cases": [{"question": "test", "response": {"answer": "graph"}}]}]}
+        pack, key = build_pack([report], 42)
+        self.assertEqual(len(pack["items"]), 1)
+        self.assertEqual({v["answer"] for v in pack["items"][0]["variants"]}, {"documents", "graph"})
+        self.assertEqual(set(key.values()), {0, 1})
+        with self.assertRaises(ValueError):
+            build_pack([{}], 42)
+
     def test_actual_answers_are_anonymized_and_no_scores_fabricated(self) -> None:
         report = {"cases": [{"question": "synthetic question", "response": {"answer": "actual test answer"}}]}
         pack, key = build_pack([report, copy.deepcopy(report)], 42)

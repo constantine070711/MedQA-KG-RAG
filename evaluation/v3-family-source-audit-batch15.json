@@ -1,0 +1,364 @@
+{
+  "accessed_at": "2026-12-24",
+  "scope": "Literal short excerpts, not professional review or blanket reuse permission",
+  "sources": [
+    {
+      "topic_id": "cn-balanced-diet",
+      "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "http_status": 200,
+      "html_sha256": "89873c604e0b428ac35ede927c1fd674eef8e58072d081db487cb9e56c9953b6",
+      "reuse_status": "attributed_limited_quotation_not_open_licensed",
+      "policy_url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "facts": [
+        {
+          "id": "CND-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "475f7c77a986b8ef23f6dbe511306554904458484aaaacb8bf18a602e6989944"
+        },
+        {
+          "id": "CND-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "7077725fa9f9a8a6d816e203ba51caf513418629690232b550e385f2fa691e42"
+        },
+        {
+          "id": "CND-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "00909ebe2c52ccfa2369c657ec73e67182dbc28fac09756aa0a5401ac87edb8e"
+        },
+        {
+          "id": "CND-04",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "75dac2c8fc14497ae6190717a2758ab54a6039eb0960626f80384a57f901e840"
+        }
+      ]
+    },
+    {
+      "topic_id": "cn-nutrition-label",
+      "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+      "http_status": 200,
+      "html_sha256": "e2501bdb314d9f33ba622b6ec71872b1d5826f71433d7e6ea6663276b08e440a",
+      "reuse_status": "attributed_limited_quotation_not_open_licensed",
+      "policy_url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+      "facts": [
+        {
+          "id": "CNL-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "c4dcfcf9570060890e0de1be7c2bc0e1af74ba1a088ea617c40611c94b310679"
+        },
+        {
+          "id": "CNL-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "09c8f9eb4b0ab88cbb6215ae2c53cd84bcad0517191d9593a57045dea9a6d308"
+        },
+        {
+          "id": "CNL-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "d80a859fec763b53916edb632531bad972e469e07ffcf84287fff5afb2f5d718"
+        },
+        {
+          "id": "CNL-04",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "17aa3f88301c7f8f585d3003a27f9e8964641db45524fa9f1e983c5f233cbe68"
+        }
+      ]
+    },
+    {
+      "topic_id": "cn-food-dates",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "http_status": 200,
+      "html_sha256": "82c2d44be2f7538f1a762adefbf7120db355ee6542ff9a79d5526d551db1c614",
+      "reuse_status": "attributed_limited_quotation_not_open_licensed",
+      "policy_url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "facts": [
+        {
+          "id": "CNF-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "2310821b8092dad230e5e3da1830a1bd3209a7c931004c130d28e795dfcb9e83"
+        },
+        {
+          "id": "CNF-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "aabbafe0dbfa537a9791982d5920995d31161575df6610bc8dff4213c97c5232"
+        }
+      ]
+    },
+    {
+      "topic_id": "water-habits",
+      "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+      "http_status": 200,
+      "html_sha256": "0085a729dc493381d6753c10f61d6b47643db681e7e7f8da782a2034eeda2c03",
+      "reuse_status": "official_site_policy_with_exceptions",
+      "policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "facts": [
+        {
+          "id": "WAT-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f"
+        },
+        {
+          "id": "WAT-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "d123a6701a85d3b2b034252dae9d730073d6f5b5515dfe74e1c660c9339a1ce9"
+        },
+        {
+          "id": "WAT-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "aafef008144b116fbc7357d18617843f0b55b6de0d00deea4a8422d2d1ceb17c"
+        }
+      ]
+    },
+    {
+      "topic_id": "food-allergy-basics",
+      "url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+      "http_status": 200,
+      "html_sha256": "d87ff9476250dcea4075b9b9e426b2777870ad849ba7ac59b65ebd27f77847ba",
+      "reuse_status": "official_site_policy_with_exceptions",
+      "policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "facts": [
+        {
+          "id": "ALG-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "a873ce352174087db282f43c3fdf27be1e455b354e79baadbf15aeb5017eaae9"
+        },
+        {
+          "id": "ALG-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "e422106af24aeebc510fb3a15c5bc079b4441a4c99433e9e01f372452013b277"
+        },
+        {
+          "id": "ALG-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "046630e9a45bc2bad07010eec819525d2607ccfc90c020da69cfdfffe5eb0e3f"
+        },
+        {
+          "id": "ALG-04",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "78d1182f0e4e77897df33d6c413e990e22a0c0fb017fa76da9063bb92e7bba12"
+        }
+      ]
+    },
+    {
+      "topic_id": "weight-indicators",
+      "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+      "http_status": 200,
+      "html_sha256": "ea9ceb2e593ab46681d90257c932acf0a9d760bd24a2640d4988d5069d9f7089",
+      "reuse_status": "official_site_policy_with_exceptions",
+      "policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "facts": [
+        {
+          "id": "BMI-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "c8dab4241ccbbdf6891f27323b5de15aaef1f9d25a25df685235adee0111c960"
+        },
+        {
+          "id": "BMI-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "9adc49746989ec895f553d669d121e4819f1e8546035818d586620daef2cc3e7"
+        },
+        {
+          "id": "BMI-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "15f6aeebb5cd5b485fa4d9568e3af47f1f7fd245b5edb45d82f4d57fb6ccafef"
+        },
+        {
+          "id": "BMI-04",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "e99a43bf42452bcc48515f3037f2950860c82ce61532f0d432f631c907e50492"
+        }
+      ]
+    },
+    {
+      "topic_id": "pregnancy-food-safety",
+      "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html",
+      "http_status": 200,
+      "html_sha256": "0f21ac4df756f271c96be71d62c6e1d4f013fd1da0be917a3643c4106f92a5bc",
+      "reuse_status": "official_site_policy_with_exceptions",
+      "policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "facts": [
+        {
+          "id": "PRG-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "fce33fa583f2dbe178cf6c558827f97259a22e58625af6b06498d78543df8fb0"
+        },
+        {
+          "id": "PRG-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "9e1a90402149103eee273b43d2b2e1e3e8da15a65e7c355d2276ba2c6cb60576"
+        },
+        {
+          "id": "PRG-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "beaa3479417695213003f7d3a02a204abeca03917bbbc912437af5ecd99aefcc"
+        }
+      ]
+    },
+    {
+      "topic_id": "older-food-safety",
+      "url": "https://www.cdc.gov/food-safety/foods/adults-65-older.html",
+      "http_status": 200,
+      "html_sha256": "c2a2492687059a0bca1196e6377a252ae2b80421508a0da5ee96c9d9040ffb96",
+      "reuse_status": "official_site_policy_with_exceptions",
+      "policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "facts": [
+        {
+          "id": "OLD-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "dc13f4318525ffaaa7612329693848513952bfed6bddc99173d56639b03a6ae7"
+        },
+        {
+          "id": "OLD-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "9e1a90402149103eee273b43d2b2e1e3e8da15a65e7c355d2276ba2c6cb60576"
+        },
+        {
+          "id": "OLD-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "beaa3479417695213003f7d3a02a204abeca03917bbbc912437af5ecd99aefcc"
+        }
+      ]
+    },
+    {
+      "topic_id": "child-food-safety",
+      "url": "https://www.cdc.gov/food-safety/foods/children-under-5.html",
+      "http_status": 200,
+      "html_sha256": "febbe60723f912bcb5462546aeed7b38af680aa8b4a52bc23fb98c63ec72f2d1",
+      "reuse_status": "official_site_policy_with_exceptions",
+      "policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "facts": [
+        {
+          "id": "CHD-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "a57b9ffca170710503893c1fdd3aaba86bfa6cf05ae5cec80f606040630e3534"
+        },
+        {
+          "id": "CHD-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "9e1a90402149103eee273b43d2b2e1e3e8da15a65e7c355d2276ba2c6cb60576"
+        },
+        {
+          "id": "CHD-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "beaa3479417695213003f7d3a02a204abeca03917bbbc912437af5ecd99aefcc"
+        }
+      ]
+    },
+    {
+      "topic_id": "family-hygiene-cn",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "http_status": 200,
+      "html_sha256": "82c2d44be2f7538f1a762adefbf7120db355ee6542ff9a79d5526d551db1c614",
+      "reuse_status": "attributed_limited_quotation_not_open_licensed",
+      "policy_url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "facts": [
+        {
+          "id": "HOM-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "f0e39d851e239f8514f688c9ac28fe3c33ce45f149982e6fddeba96499ed309a"
+        },
+        {
+          "id": "HOM-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "c4f858bbfcfb139e63f773342e189810d0badc28daba2b251dcd5ddafa589011"
+        },
+        {
+          "id": "HOM-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "2bcc98717274b65e0a1ae5385d082d12f843690b54bb68812c557a728e31d796"
+        }
+      ]
+    },
+    {
+      "topic_id": "protein-food-basics",
+      "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+      "http_status": 200,
+      "html_sha256": "1de85c6e79b3e19b9a348d52dec86690f08b42b00a66342b7f2699b1cbbe2095",
+      "reuse_status": "official_site_policy_with_exceptions",
+      "policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "facts": [
+        {
+          "id": "PRO-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "26b1ce21f398049afd9857e874fda160337802378638b486cacbed54ceb40808"
+        }
+      ]
+    },
+    {
+      "topic_id": "calcium-label-basics",
+      "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+      "http_status": 200,
+      "html_sha256": "cc37b79b183cf01ecfe6036432ff4e902b44a9f5a68e35a4f49c6c96396fad7a",
+      "reuse_status": "official_site_policy_with_exceptions",
+      "policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "facts": [
+        {
+          "id": "CAL-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "045a47850ba3ce044ff5bd69eccff2ff93f04e4ff15f08f60b1c2a962f62a7d6"
+        }
+      ]
+    },
+    {
+      "topic_id": "health-indicators-cn",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "http_status": 200,
+      "html_sha256": "82c2d44be2f7538f1a762adefbf7120db355ee6542ff9a79d5526d551db1c614",
+      "reuse_status": "attributed_limited_quotation_not_open_licensed",
+      "policy_url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "facts": [
+        {
+          "id": "IND-01",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "1356312ee69e9268de3f3726bdf74c8e3adb319bd22ca51c2f086b0fa9056892"
+        },
+        {
+          "id": "IND-02",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "30f91e77949366cdfdd3d5fec0f25a2e561edd0dd81a5124c9a308f6cd58054b"
+        },
+        {
+          "id": "IND-03",
+          "quote_found": true,
+          "passage_found": true,
+          "quote_sha256": "7a2b0bc2b1716c24848ab57adf248b7722db6abf2bb857c6a8ec21365bed34a5"
+        }
+      ]
+    }
+  ]
+}

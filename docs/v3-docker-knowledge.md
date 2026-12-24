@@ -16,9 +16,9 @@
 
 ## 本机已配置
 
-开发工作树为 D:/Coding/MedQA-v3-knowledge-expansion，分支 codex/v3-knowledge-expansion。本地 .env 已连接 bolt://127.0.0.1:17687，LightRAG 使用该工作树的隔离缓存。凭据保存在被忽略的 .env.v3-knowledge.local 和该工作树的 .env，Neo4j 用户为 neo4j。模型密钥沿用已有本地配置。
+日常工作区D:/Coding/MedQA-GitHub的v3已集成扩容；独立开发树D:/Coding/MedQA-v3-knowledge-expansion继续保留。日常start_v3.ps1自动启动综合图，API内覆盖连接17687并使用lightrag_cache_v3，不改原.env。私有.env.v3-knowledge.local不入Git，Neo4j用户neo4j。完整命令见[运行维护](v3-family-operations.md)。
 
-打开 [新图谱 Browser](http://localhost:17474)，Bolt 地址使用 bolt://localhost:17687。扩容版 MedQA 使用此工作树运行，原工作区继续使用自己的配置。
+打开[新图谱Browser](http://localhost:17474)，Bolt为bolt://localhost:17687，日常应用http://127.0.0.1:3000。使用综合图时Docker需保持运行，日常脚本会拉起它；停止API/Web不停止图容器。旧图7474/7687独立保留。
 
 启动图谱。
 
@@ -55,6 +55,8 @@ docker compose --env-file .env.v3-knowledge.local -f docker-compose.v3-knowledge
 编译输入、种子和清单保存在 deploy/graph-v3/seed，沿用本地知识索引的非公开范围。镜像已包含这些知识，运行时使用镜像和专属卷。镜像推送或公开分发需按项目来源条款逐项审核。研究数据集与其它工作区不参与构建。
 
 ## 本轮验收
+
+第十五批当前72条活动家庭事实（22专题），全部官方文档24专题/78摘录。独立镜像已重建，持久卷949节点/1438关系，含187个Fact/Quote、67个Passage/17个SourceDocument；总量含归档。医学380/422与14/9保持，旧库394/431。72/72事实回查原句并进入Agent输入/证据数据，另有日常真实模型/浏览器验收，见[本批报告](v3-batch15-family.md)和[图核查](../evaluation/v3-family-docker-final-batch15.json)。下文为历史计数。
 
 第十四批已将饮食营养/食品安全28条新事实编译进同一独立V3镜像并实际重建。当前9个家庭专题/34条活动事实，持久卷573节点/697关系（含历史归档），原医学容器仍394/431。强制重建后版本、计数和34条原句追溯一致。镜像标签和端口沿用本说明；[本批结果](v3-batch14-nutrition.md)与[重建核查](../evaluation/v3-nutrition-docker-recreated.json)为最新依据，下文为历史验收。
 

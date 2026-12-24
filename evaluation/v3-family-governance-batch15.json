@@ -1,0 +1,15 @@
+{
+  "scope": "Disposable real Neo4j, synthetic operational states; daily/original graphs excluded",
+  "checks": {
+    "idempotent_import": true,
+    "withdrawn_and_conflicted_facts_withheld": true,
+    "package_version_mismatch_withheld": true,
+    "stored_release_rollback": true,
+    "empty_release_deactivates_all_facts": true
+  },
+  "versions": {
+    "baseline": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+    "held": "ebbe5053f7a79172d3a7d42b9c8ad734e9d5e5aa5f24c51cf54a6165c9f6253a",
+    "empty": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

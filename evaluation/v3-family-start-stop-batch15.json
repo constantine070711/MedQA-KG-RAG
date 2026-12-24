@@ -1,0 +1,15 @@
+{
+  "scope": "Actual original workspace API/Web stop/start; both graph containers preserved",
+  "code_commit": "cf7398d",
+  "checks": {
+    "legacy_record_stops_python_launcher_and_worker": true,
+    "timestamp_record_stops_worker_and_releases_ports": true,
+    "restart_without_rebuild_healthy": true,
+    "api_http_200": true,
+    "web_http_200": true,
+    "mismatched_creation_time_preserved": true,
+    "unrelated_process_preserved": true
+  },
+  "failure_before_fix": "Exact string timestamp comparison rejected JSON-parsed dates; corrected to UTC datetime comparison before final stop/start",
+  "human_reviewers": 0
+}

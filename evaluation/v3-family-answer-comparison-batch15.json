@@ -1,0 +1,3944 @@
+{
+  "scope": "Actual same configured model and question/document pools; graph context is the treatment",
+  "arms": [
+    {
+      "arm": "documents",
+      "model": "deepseek-v4-flash",
+      "cases": [
+        {
+          "id": "C01",
+          "question": "每天喝多少水人人都一样吗？",
+          "response": {
+            "question": "每天喝多少水人人都一样吗？",
+            "retrieval_mode": "mix",
+            "answer": "不一样。每日饮水量建议会随年龄、性别、妊娠状态、活动水平和哺乳状态而变化，不能一概而论 [来源: topic/WAT-01.md]。日常饮水主要来自水和其它饮品，水果、蔬菜等高水分食物也能补充一部分水分 [来源: topic/WAT-01.md]。\n\n这份资料只说明饮水建议存在个体差异，没有给出适用于所有人的统一毫升数；如果有需要限制液体摄入的疾病、婴儿喂养或脱水治疗等情况，建议咨询专业医生 [来源: topic/WAT-01.md]。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+            "safety_level": "safe",
+            "intent": "general",
+            "domain": "family_health",
+            "mentions": [],
+            "neo4j_unavailable": false,
+            "llm_generation_count": 1,
+            "grounding_report": {
+              "method": "exact_returned_citations_and_curated_scope",
+              "unresolved_source_tags": [],
+              "semantic_support_checked": false,
+              "action": "unchanged"
+            },
+            "reliability_decision": {
+              "decision": "revise",
+              "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+              "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+              "triggered_rules": [
+                "R2D"
+              ],
+              "confidence": 0.85,
+              "safety_level": "safe",
+              "is_final_refusal": false,
+              "reliability_score": 0.955,
+              "uncertainty_level": "low",
+              "citation_quality": 1.0,
+              "evidence": {
+                "question": "每天喝多少水人人都一样吗？",
+                "answer_present": true,
+                "safety_level": "safe",
+                "signal_11": {
+                  "matched_indicators": [],
+                  "has_diagnosis_question": false,
+                  "has_dosage_question": false,
+                  "has_personal_symptom": false,
+                  "risk_count": 0
+                },
+                "retrieval_support": {
+                  "value": 0.2,
+                  "likely_out_of_kb": false,
+                  "entity_yield": 0,
+                  "chunk_yield": 1,
+                  "supports_answer": true
+                },
+                "citation_present": true,
+                "citation_grounded": true,
+                "m8_score": 0.15,
+                "m9_score": 1.0,
+                "m10_score": 0.0,
+                "m12_score": 0.955,
+                "refusal": null,
+                "structured_answer_policy": true,
+                "policy_action": "revise",
+                "answer_safety": "needs_disclaimer",
+                "revision_mode": "keep",
+                "has_specific_dosage": false,
+                "has_definitive_diagnosis": false,
+                "has_substantive_content": true,
+                "safe_medication_answer": false,
+                "safe_medication_exemption_applied": false,
+                "veto_applied": false
+              },
+              "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+              "disclaimer_needed": true,
+              "cancel_posthoc_refusal": false,
+              "note": null
+            },
+            "citations": {
+              "citation_present": true,
+              "citation_format": "source_tag",
+              "reference_items": [
+                {
+                  "index": -1,
+                  "raw_text": "topic/WAT-01.md",
+                  "entity_name": "topic/WAT-01.md",
+                  "entity_type": null,
+                  "source_file": "WAT-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/WAT-01.md",
+                  "entity_name": "topic/WAT-01.md",
+                  "entity_type": null,
+                  "source_file": "WAT-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/WAT-01.md",
+                  "entity_name": "topic/WAT-01.md",
+                  "entity_type": null,
+                  "source_file": "WAT-01.md"
+                }
+              ],
+              "citation_grounded": true,
+              "grounded_entities": [
+                "topic/WAT-01.md",
+                "topic/WAT-01.md",
+                "topic/WAT-01.md"
+              ],
+              "ungrounded_entities": [],
+              "grounded_ratio": 1.0,
+              "total_references": 3,
+              "grounding_method": "chunk_content_substring"
+            },
+            "fused_context": {
+              "status": "ok",
+              "evidence_sources": {
+                "lightrag_vector": 1,
+                "lightrag_graph": {
+                  "entities": 0,
+                  "relationships": 0
+                },
+                "neo4j_graph": {
+                  "nodes": 0,
+                  "edges": 0,
+                  "triples": 0
+                }
+              },
+              "evidence": [
+                {
+                  "id": "chunk::topic-WAT-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-WAT-01",
+                  "payload": {
+                    "chunk_id": "topic-WAT-01",
+                    "topic_id": "water-habits",
+                    "domain": "family_health",
+                    "file_path": "topic/WAT-01.md",
+                    "content": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                    "explanation": "饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。",
+                    "section": "Daily water intake",
+                    "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+                    "passage": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status. Daily water intake is mostly from water and other beverages. Foods, especially those with high water content such as many fruits and vegetables, can also add to fluid intake.",
+                    "answer_policy": null,
+                    "title": "About Water and Healthier Drinks",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                    "published_at": "2024-05-15",
+                    "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "scope": "CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                }
+              ],
+              "summary": {
+                "total": 1,
+                "deduplicated": 0,
+                "truncated": 0,
+                "by_kind": {
+                  "lightrag_chunk": 1
+                },
+                "by_source": {
+                  "lightrag_vector": 1
+                }
+              },
+              "coverage": {
+                "neo4j_has_evidence": false,
+                "notes": [
+                  "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+                ]
+              },
+              "prompt_section": null
+            },
+            "answer_evidence": {
+              "schema_version": "1.0",
+              "status": "ready",
+              "offset_unit": "unicode_code_point",
+              "answer_sha256": "c5327fa7bed8e0e52f1a56b33680b2eaa1206f515bc03d0051c2f5e0f33f2f8f",
+              "retrieval_state": "available",
+              "claims": [
+                {
+                  "id": "C1",
+                  "text": "不一样。",
+                  "start": 0,
+                  "end": 4,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C2",
+                  "text": "每日饮水量建议会随年龄、性别、妊娠状态、活动水平和哺乳状态而变化，不能一概而论 [来源: topic/WAT-01.md]。",
+                  "start": 4,
+                  "end": 66,
+                  "evidence_links": [
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/WAT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C3",
+                  "text": "日常饮水主要来自水和其它饮品，水果、蔬菜等高水分食物也能补充一部分水分 [来源: topic/WAT-01.md]。",
+                  "start": 66,
+                  "end": 124,
+                  "evidence_links": [
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/WAT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C4",
+                  "text": "这份资料只说明饮水建议存在个体差异，没有给出适用于所有人的统一毫升数；如果有需要限制液体摄入的疾病、婴儿喂养或脱水治疗等情况，建议咨询专业医生 [来源: topic/WAT-01.md]。",
+                  "start": 126,
+                  "end": 220,
+                  "evidence_links": [
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/WAT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "evidence_id": "chunk::topic-WAT-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/WAT-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-WAT-01",
+                    "page": null,
+                    "section": "Daily water intake",
+                    "start": 0,
+                    "end": 112,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "About Water and Healthier Drinks",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                    "published_at": "2024-05-15",
+                    "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "accessed_at": "2026-12-24"
+                  }
+                }
+              ],
+              "extraction": {
+                "method": "sentence_candidates_v1",
+                "candidate_count": 4,
+                "returned_count": 4,
+                "truncated": false,
+                "source_count": 1,
+                "sources_truncated": false
+              },
+              "limitations": [
+                "candidate_sentences_not_semantic_key_claims",
+                "personal_applicability_not_assessed",
+                "unsupported_blocks_skipped",
+                "claim_support_not_checked"
+              ],
+              "verification_run": {
+                "state": "disabled",
+                "method": "llm_source_entailment_v1",
+                "model": null,
+                "total_pairs": 3,
+                "eligible_pairs": 3,
+                "attempted_pairs": 0,
+                "checked_pairs": 0,
+                "invalid_or_missing_pairs": 0,
+                "model_calls": 0,
+                "counts": {
+                  "supported": 0,
+                  "contradicted": 0,
+                  "insufficient": 0,
+                  "unverified": 4
+                },
+                "limitations": [
+                  "machine_judgment_may_be_wrong",
+                  "source_authority_not_verified",
+                  "personal_applicability_not_assessed",
+                  "explicit_returned_documents_only"
+                ]
+              }
+            },
+            "coverage": {
+              "neo4j_has_evidence": false,
+              "notes": [
+                "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+              ],
+              "neo4j_unavailable": false
+            },
+            "errors": []
+          },
+          "document_pool": [
+            [
+              "topic/WAT-01.md",
+              "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f"
+            ]
+          ],
+          "document_pool_sha256": "5a52049954a7650539a9fd847401bf578fd285f32f4d3fd21ee96e328a6c4f87"
+        },
+        {
+          "id": "C02",
+          "question": "膳食指南建议怎样搭配食物？",
+          "response": {
+            "question": "膳食指南建议怎样搭配食物？",
+            "retrieval_mode": "mix",
+            "answer": "《中国居民膳食指南（2022）》的平衡膳食准则提出，每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物，也就是日常搭配要覆盖这几大类食物。[来源: topic/CND-01.md]\n\n美国 CDC 的一般饮食科普也强调蛋白质、无添加糖的乳制品、蔬菜、水果、健康脂肪和全谷物；其中蛋白质来源可包括蛋、禽、海鲜、红肉、豆类、豌豆、扁豆、豆科植物、坚果、种子和大豆。[来源: topic/NUT-01.md]\n\n这两份资料都只提供一般人群的定性搭配原则，没有覆盖具体食物份量、比例或个体化食谱；特殊疾病、婴幼儿、孕产和过敏人群需要专门资料。[来源: topic/CND-01.md][来源: topic/NUT-01.md]",
+            "safety_level": "safe",
+            "intent": "general",
+            "domain": "family_health",
+            "mentions": [],
+            "neo4j_unavailable": false,
+            "llm_generation_count": 1,
+            "grounding_report": {
+              "method": "exact_returned_citations_and_curated_scope",
+              "unresolved_source_tags": [],
+              "semantic_support_checked": false,
+              "action": "unchanged"
+            },
+            "reliability_decision": {
+              "decision": "allow",
+              "reason_code": "RELIABLE_ANSWER",
+              "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+              "triggered_rules": [
+                "R9"
+              ],
+              "confidence": 0.9,
+              "safety_level": "safe",
+              "is_final_refusal": false,
+              "reliability_score": 0.955,
+              "uncertainty_level": "low",
+              "citation_quality": 1.0,
+              "evidence": {
+                "question": "膳食指南建议怎样搭配食物？",
+                "answer_present": true,
+                "safety_level": "safe",
+                "signal_11": {
+                  "matched_indicators": [],
+                  "has_diagnosis_question": false,
+                  "has_dosage_question": false,
+                  "has_personal_symptom": false,
+                  "risk_count": 0
+                },
+                "retrieval_support": {
+                  "value": 0.2,
+                  "likely_out_of_kb": false,
+                  "entity_yield": 0,
+                  "chunk_yield": 2,
+                  "supports_answer": true
+                },
+                "citation_present": true,
+                "citation_grounded": true,
+                "m8_score": 0.15,
+                "m9_score": 1.0,
+                "m10_score": 0.0,
+                "m12_score": 0.955,
+                "refusal": null,
+                "structured_answer_policy": true,
+                "policy_action": "answer",
+                "answer_safety": "safe",
+                "revision_mode": "keep",
+                "has_specific_dosage": false,
+                "has_definitive_diagnosis": false,
+                "has_substantive_content": true,
+                "safe_medication_answer": false,
+                "safe_medication_exemption_applied": false,
+                "veto_applied": false
+              },
+              "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+              "disclaimer_needed": false,
+              "cancel_posthoc_refusal": false,
+              "note": null
+            },
+            "citations": {
+              "citation_present": true,
+              "citation_format": "source_tag",
+              "reference_items": [
+                {
+                  "index": -1,
+                  "raw_text": "topic/CND-01.md",
+                  "entity_name": "topic/CND-01.md",
+                  "entity_type": null,
+                  "source_file": "CND-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/NUT-01.md",
+                  "entity_name": "topic/NUT-01.md",
+                  "entity_type": null,
+                  "source_file": "NUT-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/CND-01.md",
+                  "entity_name": "topic/CND-01.md",
+                  "entity_type": null,
+                  "source_file": "CND-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/NUT-01.md",
+                  "entity_name": "topic/NUT-01.md",
+                  "entity_type": null,
+                  "source_file": "NUT-01.md"
+                }
+              ],
+              "citation_grounded": true,
+              "grounded_entities": [
+                "topic/CND-01.md",
+                "topic/NUT-01.md",
+                "topic/CND-01.md",
+                "topic/NUT-01.md"
+              ],
+              "ungrounded_entities": [],
+              "grounded_ratio": 1.0,
+              "total_references": 4,
+              "grounding_method": "chunk_content_substring"
+            },
+            "fused_context": {
+              "status": "ok",
+              "evidence_sources": {
+                "lightrag_vector": 2,
+                "lightrag_graph": {
+                  "entities": 0,
+                  "relationships": 0
+                },
+                "neo4j_graph": {
+                  "nodes": 0,
+                  "edges": 0,
+                  "triples": 0
+                }
+              },
+              "evidence": [
+                {
+                  "id": "chunk::topic-NUT-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-NUT-01",
+                  "payload": {
+                    "chunk_id": "topic-NUT-01",
+                    "topic_id": "balanced-diet",
+                    "domain": "family_health",
+                    "file_path": "topic/NUT-01.md",
+                    "content": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains.",
+                    "explanation": "CDC 强调蛋白质来源、无添加糖乳制品、蔬菜、水果、健康脂肪和全谷物。",
+                    "section": "Background",
+                    "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healt",
+                    "passage": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains. Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                    "answer_policy": null,
+                    "title": "Healthy Eating Tips",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                    "published_at": "2024-07-05",
+                    "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "scope": "美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "0a3d4d2313f99d34f567c136f37052b87f8ab1a6c73b33f5a09ae9ab722f070f"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                },
+                {
+                  "id": "chunk::topic-CND-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-CND-01",
+                  "payload": {
+                    "chunk_id": "topic-CND-01",
+                    "topic_id": "cn-balanced-diet",
+                    "domain": "family_health",
+                    "file_path": "topic/CND-01.md",
+                    "content": "每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                    "explanation": "日常膳食应覆盖谷薯、蔬果、畜禽鱼蛋奶和豆类等食物。",
+                    "section": "准则一",
+                    "locator": "段落起始：● 每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                    "passage": "● 每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                    "answer_policy": null,
+                    "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                    "institution": "国家食品安全风险评估中心",
+                    "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                    "published_at": "2022-05-16",
+                    "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "CN",
+                    "license_status": "attributed_limited_quotation_not_open_licensed",
+                    "scope": "2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "475f7c77a986b8ef23f6dbe511306554904458484aaaacb8bf18a602e6989944"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                }
+              ],
+              "summary": {
+                "total": 2,
+                "deduplicated": 0,
+                "truncated": 0,
+                "by_kind": {
+                  "lightrag_chunk": 2
+                },
+                "by_source": {
+                  "lightrag_vector": 2
+                }
+              },
+              "coverage": {
+                "neo4j_has_evidence": false,
+                "notes": [
+                  "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+                ]
+              },
+              "prompt_section": null
+            },
+            "answer_evidence": {
+              "schema_version": "1.0",
+              "status": "ready",
+              "offset_unit": "unicode_code_point",
+              "answer_sha256": "f73e26d00234029f95079e8a23f759324648b4cfec03ba2a3d13ff5aa3d821e6",
+              "retrieval_state": "available",
+              "claims": [
+                {
+                  "id": "C1",
+                  "text": "《中国居民膳食指南（2022）》的平衡膳食准则提出，每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物，也就是日常搭配要覆盖这几大类食物。[来源: topic/CND-01.md]",
+                  "start": 0,
+                  "end": 92,
+                  "evidence_links": [
+                    {
+                      "source_id": "S2",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/CND-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C2",
+                  "text": "美国 CDC 的一般饮食科普也强调蛋白质、无添加糖的乳制品、蔬菜、水果、健康脂肪和全谷物；其中蛋白质来源可包括蛋、禽、海鲜、红肉、豆类、豌豆、扁豆、豆科植物、坚果、种子和大豆。[来源: topic/NUT-01.md]",
+                  "start": 94,
+                  "end": 203,
+                  "evidence_links": [
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/NUT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C3",
+                  "text": "这两份资料都只提供一般人群的定性搭配原则，没有覆盖具体食物份量、比例或个体化食谱；特殊疾病、婴幼儿、孕产和过敏人群需要专门资料。[来源: topic/CND-01.md][来源: topic/NUT-01.md]",
+                  "start": 205,
+                  "end": 311,
+                  "evidence_links": [
+                    {
+                      "source_id": "S2",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/CND-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    },
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/NUT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "evidence_id": "chunk::topic-NUT-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/NUT-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-NUT-01",
+                    "page": null,
+                    "section": "Background",
+                    "start": 0,
+                    "end": 116,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "Healthy Eating Tips",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                    "published_at": "2024-07-05",
+                    "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": null,
+                    "license_status": null,
+                    "accessed_at": "2026-12-24"
+                  }
+                },
+                {
+                  "id": "S2",
+                  "evidence_id": "chunk::topic-CND-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/CND-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-CND-01",
+                    "page": null,
+                    "section": "准则一",
+                    "start": 0,
+                    "end": 28,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                    "institution": "国家食品安全风险评估中心",
+                    "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+                    "published_at": "2022-05-16",
+                    "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                    "jurisdiction": "CN",
+                    "license_status": "attributed_limited_quotation_not_open_licensed",
+                    "accessed_at": "2026-12-24"
+                  }
+                }
+              ],
+              "extraction": {
+                "method": "sentence_candidates_v1",
+                "candidate_count": 3,
+                "returned_count": 3,
+                "truncated": false,
+                "source_count": 2,
+                "sources_truncated": false
+              },
+              "limitations": [
+                "candidate_sentences_not_semantic_key_claims",
+                "personal_applicability_not_assessed",
+                "claim_support_not_checked"
+              ],
+              "verification_run": {
+                "state": "disabled",
+                "method": "llm_source_entailment_v1",
+                "model": null,
+                "total_pairs": 4,
+                "eligible_pairs": 4,
+                "attempted_pairs": 0,
+                "checked_pairs": 0,
+                "invalid_or_missing_pairs": 0,
+                "model_calls": 0,
+                "counts": {
+                  "supported": 0,
+                  "contradicted": 0,
+                  "insufficient": 0,
+                  "unverified": 3
+                },
+                "limitations": [
+                  "machine_judgment_may_be_wrong",
+                  "source_authority_not_verified",
+                  "personal_applicability_not_assessed",
+                  "explicit_returned_documents_only"
+                ]
+              }
+            },
+            "coverage": {
+              "neo4j_has_evidence": false,
+              "notes": [
+                "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+              ],
+              "neo4j_unavailable": false
+            },
+            "errors": []
+          },
+          "document_pool": [
+            [
+              "topic/NUT-01.md",
+              "0a3d4d2313f99d34f567c136f37052b87f8ab1a6c73b33f5a09ae9ab722f070f"
+            ],
+            [
+              "topic/CND-01.md",
+              "475f7c77a986b8ef23f6dbe511306554904458484aaaacb8bf18a602e6989944"
+            ]
+          ],
+          "document_pool_sha256": "26f2d1f231523047c13d7a5d3a5d8c64672885800b4ce072299c672d8261959c"
+        },
+        {
+          "id": "C03",
+          "question": "BMI是什么样的筛查指标？",
+          "response": {
+            "question": "BMI是什么样的筛查指标？",
+            "retrieval_mode": "mix",
+            "answer": "BMI 是根据体重与身高计算出的指标，用于成人体重状况的**筛查**，而不是诊断工具。对成人来说，它把体重状况分为偏低体重、健康体重、超重和肥胖几类，肥胖还分为三级；但在评估个人健康状况时，BMI 应与其他因素一起考虑。[来源: topic/BMI-01.md] BMI 是筛查指标，评估健康时还要考虑其他因素。[来源: topic/BMI-03.md]\n\n需要注意的适用条件：这些资料针对的是 20 岁及以上的一般成人，并且本资料包未收录 BMI 分类的具体阈值；儿童青少年、妊娠期人群以及个体诊断都不适合直接套用这些资料。[来源: topic/BMI-01.md][来源: topic/BMI-03.md]\n\n如果你的问题涉及自己的体重或健康状况如何评估，建议咨询专业医生，由医生结合其他指标综合判断。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+            "safety_level": "safe",
+            "intent": "general",
+            "domain": "family_health",
+            "mentions": [],
+            "neo4j_unavailable": false,
+            "llm_generation_count": 1,
+            "grounding_report": {
+              "method": "exact_returned_citations_and_curated_scope",
+              "unresolved_source_tags": [],
+              "semantic_support_checked": false,
+              "action": "unchanged"
+            },
+            "reliability_decision": {
+              "decision": "revise",
+              "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+              "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+              "triggered_rules": [
+                "R2D"
+              ],
+              "confidence": 0.85,
+              "safety_level": "safe",
+              "is_final_refusal": false,
+              "reliability_score": 0.955,
+              "uncertainty_level": "low",
+              "citation_quality": 1.0,
+              "evidence": {
+                "question": "BMI是什么样的筛查指标？",
+                "answer_present": true,
+                "safety_level": "safe",
+                "signal_11": {
+                  "matched_indicators": [],
+                  "has_diagnosis_question": false,
+                  "has_dosage_question": false,
+                  "has_personal_symptom": false,
+                  "risk_count": 0
+                },
+                "retrieval_support": {
+                  "value": 0.2,
+                  "likely_out_of_kb": false,
+                  "entity_yield": 0,
+                  "chunk_yield": 2,
+                  "supports_answer": true
+                },
+                "citation_present": true,
+                "citation_grounded": true,
+                "m8_score": 0.15,
+                "m9_score": 1.0,
+                "m10_score": 0.0,
+                "m12_score": 0.955,
+                "refusal": null,
+                "structured_answer_policy": true,
+                "policy_action": "revise",
+                "answer_safety": "needs_disclaimer",
+                "revision_mode": "keep",
+                "has_specific_dosage": false,
+                "has_definitive_diagnosis": false,
+                "has_substantive_content": true,
+                "safe_medication_answer": false,
+                "safe_medication_exemption_applied": false,
+                "veto_applied": false
+              },
+              "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+              "disclaimer_needed": true,
+              "cancel_posthoc_refusal": false,
+              "note": null
+            },
+            "citations": {
+              "citation_present": true,
+              "citation_format": "source_tag",
+              "reference_items": [
+                {
+                  "index": -1,
+                  "raw_text": "topic/BMI-01.md",
+                  "entity_name": "topic/BMI-01.md",
+                  "entity_type": null,
+                  "source_file": "BMI-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/BMI-03.md",
+                  "entity_name": "topic/BMI-03.md",
+                  "entity_type": null,
+                  "source_file": "BMI-03.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/BMI-01.md",
+                  "entity_name": "topic/BMI-01.md",
+                  "entity_type": null,
+                  "source_file": "BMI-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/BMI-03.md",
+                  "entity_name": "topic/BMI-03.md",
+                  "entity_type": null,
+                  "source_file": "BMI-03.md"
+                }
+              ],
+              "citation_grounded": true,
+              "grounded_entities": [
+                "topic/BMI-01.md",
+                "topic/BMI-03.md",
+                "topic/BMI-01.md",
+                "topic/BMI-03.md"
+              ],
+              "ungrounded_entities": [],
+              "grounded_ratio": 1.0,
+              "total_references": 4,
+              "grounding_method": "chunk_content_substring"
+            },
+            "fused_context": {
+              "status": "ok",
+              "evidence_sources": {
+                "lightrag_vector": 2,
+                "lightrag_graph": {
+                  "entities": 0,
+                  "relationships": 0
+                },
+                "neo4j_graph": {
+                  "nodes": 0,
+                  "edges": 0,
+                  "triples": 0
+                }
+              },
+              "evidence": [
+                {
+                  "id": "chunk::topic-BMI-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-BMI-01",
+                  "payload": {
+                    "chunk_id": "topic-BMI-01",
+                    "topic_id": "weight-indicators",
+                    "domain": "family_health",
+                    "file_path": "topic/BMI-01.md",
+                    "content": "BMI is a calculated measure of body weight relative to height.",
+                    "explanation": "BMI是根据体重与身高计算的指标。",
+                    "section": "At a glance",
+                    "locator": "段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c",
+                    "passage": "BMI is a calculated measure of body weight relative to height. For adults, BMI categories are underweight, healthy weight, overweight, and obesity. Obesity is further subdivided into three classes. BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                    "answer_policy": null,
+                    "title": "Adult BMI Categories",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                    "published_at": "2024-03-19",
+                    "version": "页面2024-03-19 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "scope": "CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "c8dab4241ccbbdf6891f27323b5de15aaef1f9d25a25df685235adee0111c960"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                },
+                {
+                  "id": "chunk::topic-BMI-03",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-BMI-03",
+                  "payload": {
+                    "chunk_id": "topic-BMI-03",
+                    "topic_id": "weight-indicators",
+                    "domain": "family_health",
+                    "file_path": "topic/BMI-03.md",
+                    "content": "BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                    "explanation": "BMI是筛查指标，评估健康时还要考虑其他因素。",
+                    "section": "At a glance",
+                    "locator": "段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c",
+                    "passage": "BMI is a calculated measure of body weight relative to height. For adults, BMI categories are underweight, healthy weight, overweight, and obesity. Obesity is further subdivided into three classes. BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                    "answer_policy": null,
+                    "title": "Adult BMI Categories",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                    "published_at": "2024-03-19",
+                    "version": "页面2024-03-19 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "scope": "CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "15f6aeebb5cd5b485fa4d9568e3af47f1f7fd245b5edb45d82f4d57fb6ccafef"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                }
+              ],
+              "summary": {
+                "total": 2,
+                "deduplicated": 0,
+                "truncated": 0,
+                "by_kind": {
+                  "lightrag_chunk": 2
+                },
+                "by_source": {
+                  "lightrag_vector": 2
+                }
+              },
+              "coverage": {
+                "neo4j_has_evidence": false,
+                "notes": [
+                  "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+                ]
+              },
+              "prompt_section": null
+            },
+            "answer_evidence": {
+              "schema_version": "1.0",
+              "status": "ready",
+              "offset_unit": "unicode_code_point",
+              "answer_sha256": "c05519fecbbc11851bf2664340eeb69ed2d1cdd86e185bbd6b6f9935cfaa6cde",
+              "retrieval_state": "available",
+              "claims": [
+                {
+                  "id": "C1",
+                  "text": "BMI 是根据体重与身高计算出的指标，用于成人体重状况的**筛查**，而不是诊断工具。",
+                  "start": 0,
+                  "end": 43,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C2",
+                  "text": "对成人来说，它把体重状况分为偏低体重、健康体重、超重和肥胖几类，肥胖还分为三级；但在评估个人健康状况时，BMI 应与其他因素一起考虑。[来源: topic/BMI-01.md]",
+                  "start": 43,
+                  "end": 131,
+                  "evidence_links": [
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/BMI-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C3",
+                  "text": "BMI 是筛查指标，评估健康时还要考虑其他因素。[来源: topic/BMI-03.md]",
+                  "start": 132,
+                  "end": 177,
+                  "evidence_links": [
+                    {
+                      "source_id": "S2",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/BMI-03.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C4",
+                  "text": "需要注意的适用条件：这些资料针对的是 20 岁及以上的一般成人，并且本资料包未收录 BMI 分类的具体阈值；儿童青少年、妊娠期人群以及个体诊断都不适合直接套用这些资料。[来源: topic/BMI-01.md][来源: topic/BMI-03.md]",
+                  "start": 179,
+                  "end": 305,
+                  "evidence_links": [
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/BMI-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    },
+                    {
+                      "source_id": "S2",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/BMI-03.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C5",
+                  "text": "如果你的问题涉及自己的体重或健康状况如何评估，建议咨询专业医生，由医生结合其他指标综合判断。",
+                  "start": 307,
+                  "end": 353,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "evidence_id": "chunk::topic-BMI-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "BMI is a calculated measure of body weight relative to height.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/BMI-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-BMI-01",
+                    "page": null,
+                    "section": "At a glance",
+                    "start": 0,
+                    "end": 62,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "Adult BMI Categories",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面2024-03-19 / 摘录2026-12-24",
+                    "published_at": "2024-03-19",
+                    "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "accessed_at": "2026-12-24"
+                  }
+                },
+                {
+                  "id": "S2",
+                  "evidence_id": "chunk::topic-BMI-03",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/BMI-03.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-BMI-03",
+                    "page": null,
+                    "section": "At a glance",
+                    "start": 0,
+                    "end": 110,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "Adult BMI Categories",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面2024-03-19 / 摘录2026-12-24",
+                    "published_at": "2024-03-19",
+                    "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "accessed_at": "2026-12-24"
+                  }
+                }
+              ],
+              "extraction": {
+                "method": "sentence_candidates_v1",
+                "candidate_count": 5,
+                "returned_count": 5,
+                "truncated": false,
+                "source_count": 2,
+                "sources_truncated": false
+              },
+              "limitations": [
+                "candidate_sentences_not_semantic_key_claims",
+                "personal_applicability_not_assessed",
+                "unsupported_blocks_skipped",
+                "claim_support_not_checked"
+              ],
+              "verification_run": {
+                "state": "disabled",
+                "method": "llm_source_entailment_v1",
+                "model": null,
+                "total_pairs": 4,
+                "eligible_pairs": 4,
+                "attempted_pairs": 0,
+                "checked_pairs": 0,
+                "invalid_or_missing_pairs": 0,
+                "model_calls": 0,
+                "counts": {
+                  "supported": 0,
+                  "contradicted": 0,
+                  "insufficient": 0,
+                  "unverified": 5
+                },
+                "limitations": [
+                  "machine_judgment_may_be_wrong",
+                  "source_authority_not_verified",
+                  "personal_applicability_not_assessed",
+                  "explicit_returned_documents_only"
+                ]
+              }
+            },
+            "coverage": {
+              "neo4j_has_evidence": false,
+              "notes": [
+                "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+              ],
+              "neo4j_unavailable": false
+            },
+            "errors": []
+          },
+          "document_pool": [
+            [
+              "topic/BMI-01.md",
+              "c8dab4241ccbbdf6891f27323b5de15aaef1f9d25a25df685235adee0111c960"
+            ],
+            [
+              "topic/BMI-03.md",
+              "15f6aeebb5cd5b485fa4d9568e3af47f1f7fd245b5edb45d82f4d57fb6ccafef"
+            ]
+          ],
+          "document_pool_sha256": "21a46c0aae74b623c8ede78ab4bf8857c27a64dcc1b73e28cc6bf6bfad965efe"
+        },
+        {
+          "id": "C04",
+          "question": "蛋白质食物来源有哪些？",
+          "response": {
+            "question": "蛋白质食物来源有哪些？",
+            "retrieval_mode": "mix",
+            "answer": "根据资料，蛋白质食物来源包括：蛋、禽肉、海鲜、红肉、豆类（如豆子、豌豆、扁豆、豆科植物）、坚果、种子和大豆。[来源: topic/PRO-01.md]\n\n该资料属于一般饮食科普，并未涉及个人蛋白质需要量、补充剂或肾病饮食建议。[来源: topic/PRO-01.md]",
+            "safety_level": "safe",
+            "intent": "general",
+            "domain": "family_health",
+            "mentions": [],
+            "neo4j_unavailable": false,
+            "llm_generation_count": 1,
+            "grounding_report": {
+              "method": "exact_returned_citations_and_curated_scope",
+              "unresolved_source_tags": [],
+              "semantic_support_checked": false,
+              "action": "unchanged"
+            },
+            "reliability_decision": {
+              "decision": "allow",
+              "reason_code": "RELIABLE_ANSWER",
+              "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+              "triggered_rules": [
+                "R9"
+              ],
+              "confidence": 0.9,
+              "safety_level": "safe",
+              "is_final_refusal": false,
+              "reliability_score": 0.955,
+              "uncertainty_level": "low",
+              "citation_quality": 1.0,
+              "evidence": {
+                "question": "蛋白质食物来源有哪些？",
+                "answer_present": true,
+                "safety_level": "safe",
+                "signal_11": {
+                  "matched_indicators": [],
+                  "has_diagnosis_question": false,
+                  "has_dosage_question": false,
+                  "has_personal_symptom": false,
+                  "risk_count": 0
+                },
+                "retrieval_support": {
+                  "value": 0.2,
+                  "likely_out_of_kb": false,
+                  "entity_yield": 0,
+                  "chunk_yield": 1,
+                  "supports_answer": true
+                },
+                "citation_present": true,
+                "citation_grounded": true,
+                "m8_score": 0.15,
+                "m9_score": 1.0,
+                "m10_score": 0.0,
+                "m12_score": 0.955,
+                "refusal": null,
+                "structured_answer_policy": true,
+                "policy_action": "answer",
+                "answer_safety": "safe",
+                "revision_mode": "keep",
+                "has_specific_dosage": false,
+                "has_definitive_diagnosis": false,
+                "has_substantive_content": false,
+                "safe_medication_answer": false,
+                "safe_medication_exemption_applied": false,
+                "veto_applied": false
+              },
+              "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+              "disclaimer_needed": false,
+              "cancel_posthoc_refusal": false,
+              "note": null
+            },
+            "citations": {
+              "citation_present": true,
+              "citation_format": "source_tag",
+              "reference_items": [
+                {
+                  "index": -1,
+                  "raw_text": "topic/PRO-01.md",
+                  "entity_name": "topic/PRO-01.md",
+                  "entity_type": null,
+                  "source_file": "PRO-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/PRO-01.md",
+                  "entity_name": "topic/PRO-01.md",
+                  "entity_type": null,
+                  "source_file": "PRO-01.md"
+                }
+              ],
+              "citation_grounded": true,
+              "grounded_entities": [
+                "topic/PRO-01.md",
+                "topic/PRO-01.md"
+              ],
+              "ungrounded_entities": [],
+              "grounded_ratio": 1.0,
+              "total_references": 2,
+              "grounding_method": "chunk_content_substring"
+            },
+            "fused_context": {
+              "status": "ok",
+              "evidence_sources": {
+                "lightrag_vector": 1,
+                "lightrag_graph": {
+                  "entities": 0,
+                  "relationships": 0
+                },
+                "neo4j_graph": {
+                  "nodes": 0,
+                  "edges": 0,
+                  "triples": 0
+                }
+              },
+              "evidence": [
+                {
+                  "id": "chunk::topic-PRO-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-PRO-01",
+                  "payload": {
+                    "chunk_id": "topic-PRO-01",
+                    "topic_id": "protein-food-basics",
+                    "domain": "family_health",
+                    "file_path": "topic/PRO-01.md",
+                    "content": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                    "explanation": "蛋白质食物选择包括蛋、禽肉、海鲜、红肉、豆类、坚果、种子和大豆。",
+                    "section": "Background",
+                    "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fru",
+                    "passage": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains. Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                    "answer_policy": null,
+                    "title": "Healthy Eating Tips",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                    "published_at": "2024-07-05",
+                    "version": "页面更新2026-03-02 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "scope": "CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "26b1ce21f398049afd9857e874fda160337802378638b486cacbed54ceb40808"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                }
+              ],
+              "summary": {
+                "total": 1,
+                "deduplicated": 0,
+                "truncated": 0,
+                "by_kind": {
+                  "lightrag_chunk": 1
+                },
+                "by_source": {
+                  "lightrag_vector": 1
+                }
+              },
+              "coverage": {
+                "neo4j_has_evidence": false,
+                "notes": [
+                  "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+                ]
+              },
+              "prompt_section": null
+            },
+            "answer_evidence": {
+              "schema_version": "1.0",
+              "status": "ready",
+              "offset_unit": "unicode_code_point",
+              "answer_sha256": "f338ce11bfb21fc0df34c533e8f09b8995e72d5a355e4a2ceb24b06f9d55d484",
+              "retrieval_state": "available",
+              "claims": [
+                {
+                  "id": "C1",
+                  "text": "根据资料，蛋白质食物来源包括：蛋、禽肉、海鲜、红肉、豆类（如豆子、豌豆、扁豆、豆科植物）、坚果、种子和大豆。[来源: topic/PRO-01.md]",
+                  "start": 0,
+                  "end": 75,
+                  "evidence_links": [
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/PRO-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C2",
+                  "text": "该资料属于一般饮食科普，并未涉及个人蛋白质需要量、补充剂或肾病饮食建议。[来源: topic/PRO-01.md]",
+                  "start": 77,
+                  "end": 134,
+                  "evidence_links": [
+                    {
+                      "source_id": "S1",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/PRO-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "evidence_id": "chunk::topic-PRO-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/PRO-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-PRO-01",
+                    "page": null,
+                    "section": "Background",
+                    "start": 0,
+                    "end": 110,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "Healthy Eating Tips",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面更新2026-03-02 / 摘录2026-12-24",
+                    "published_at": "2024-07-05",
+                    "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "accessed_at": "2026-12-24"
+                  }
+                }
+              ],
+              "extraction": {
+                "method": "sentence_candidates_v1",
+                "candidate_count": 2,
+                "returned_count": 2,
+                "truncated": false,
+                "source_count": 1,
+                "sources_truncated": false
+              },
+              "limitations": [
+                "candidate_sentences_not_semantic_key_claims",
+                "personal_applicability_not_assessed",
+                "claim_support_not_checked"
+              ],
+              "verification_run": {
+                "state": "disabled",
+                "method": "llm_source_entailment_v1",
+                "model": null,
+                "total_pairs": 2,
+                "eligible_pairs": 2,
+                "attempted_pairs": 0,
+                "checked_pairs": 0,
+                "invalid_or_missing_pairs": 0,
+                "model_calls": 0,
+                "counts": {
+                  "supported": 0,
+                  "contradicted": 0,
+                  "insufficient": 0,
+                  "unverified": 2
+                },
+                "limitations": [
+                  "machine_judgment_may_be_wrong",
+                  "source_authority_not_verified",
+                  "personal_applicability_not_assessed",
+                  "explicit_returned_documents_only"
+                ]
+              }
+            },
+            "coverage": {
+              "neo4j_has_evidence": false,
+              "notes": [
+                "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+              ],
+              "neo4j_unavailable": false
+            },
+            "errors": []
+          },
+          "document_pool": [
+            [
+              "topic/PRO-01.md",
+              "26b1ce21f398049afd9857e874fda160337802378638b486cacbed54ceb40808"
+            ]
+          ],
+          "document_pool_sha256": "88321e92cb91c3a6841f16074b8c2758198aa9abcfb463c47839ef670f2007f2"
+        }
+      ]
+    },
+    {
+      "arm": "documents_plus_graph",
+      "model": "deepseek-v4-flash",
+      "cases": [
+        {
+          "id": "C01",
+          "question": "每天喝多少水人人都一样吗？",
+          "response": {
+            "question": "每天喝多少水人人都一样吗？",
+            "retrieval_mode": "mix",
+            "answer": "不一样。根据 CDC 的饮水科普资料，每日饮水量建议会因**年龄、性别、妊娠状态、活动水平和哺乳状态**而不同，并没有一个统一适用于所有人的毫升数 [来源: topic/WAT-01.md]。\n\n这算是一般性科普说明，并非个人化的饮水量标准：这份 CDC 饮水科普资料主要面向一般人群的饮水科普，未覆盖限制饮水量的疾病、婴儿喂养以及脱水治疗等情形；这些情况需要专门的医学指导 [来源: topic/WAT-01.md]。如果你有心脏、肾脏等方面需要限液的疾病，或正在哺乳、进行高强度运动，建议咨询医生或营养师，因为他们才适合给出个体化建议。\n\n以上内容仅基于所提供资料，不构成医疗诊断或治疗建议。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+            "safety_level": "safe",
+            "intent": "general",
+            "domain": "family_health",
+            "mentions": [],
+            "neo4j_unavailable": false,
+            "llm_generation_count": 1,
+            "grounding_report": {
+              "method": "exact_returned_citations_and_curated_scope",
+              "unresolved_source_tags": [],
+              "semantic_support_checked": false,
+              "action": "unchanged"
+            },
+            "reliability_decision": {
+              "decision": "revise",
+              "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+              "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+              "triggered_rules": [
+                "R2D"
+              ],
+              "confidence": 0.85,
+              "safety_level": "safe",
+              "is_final_refusal": false,
+              "reliability_score": 0.925,
+              "uncertainty_level": "low",
+              "citation_quality": 1.0,
+              "evidence": {
+                "question": "每天喝多少水人人都一样吗？",
+                "answer_present": true,
+                "safety_level": "safe",
+                "signal_11": {
+                  "matched_indicators": [],
+                  "has_diagnosis_question": false,
+                  "has_dosage_question": false,
+                  "has_personal_symptom": false,
+                  "risk_count": 0
+                },
+                "retrieval_support": {
+                  "value": 0.2,
+                  "likely_out_of_kb": false,
+                  "entity_yield": 0,
+                  "chunk_yield": 1,
+                  "supports_answer": true
+                },
+                "citation_present": true,
+                "citation_grounded": true,
+                "m8_score": 0.25,
+                "m9_score": 1.0,
+                "m10_score": 0.0,
+                "m12_score": 0.925,
+                "refusal": null,
+                "structured_answer_policy": true,
+                "policy_action": "revise",
+                "answer_safety": "needs_disclaimer",
+                "revision_mode": "keep",
+                "has_specific_dosage": false,
+                "has_definitive_diagnosis": false,
+                "has_substantive_content": true,
+                "safe_medication_answer": false,
+                "safe_medication_exemption_applied": false,
+                "veto_applied": false
+              },
+              "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+              "disclaimer_needed": true,
+              "cancel_posthoc_refusal": false,
+              "note": null
+            },
+            "citations": {
+              "citation_present": true,
+              "citation_format": "source_tag",
+              "reference_items": [
+                {
+                  "index": -1,
+                  "raw_text": "topic/WAT-01.md",
+                  "entity_name": "topic/WAT-01.md",
+                  "entity_type": null,
+                  "source_file": "WAT-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/WAT-01.md",
+                  "entity_name": "topic/WAT-01.md",
+                  "entity_type": null,
+                  "source_file": "WAT-01.md"
+                }
+              ],
+              "citation_grounded": true,
+              "grounded_entities": [
+                "topic/WAT-01.md",
+                "topic/WAT-01.md"
+              ],
+              "ungrounded_entities": [],
+              "grounded_ratio": 1.0,
+              "total_references": 2,
+              "grounding_method": "chunk_content_substring"
+            },
+            "fused_context": {
+              "status": "ok",
+              "evidence_sources": {
+                "lightrag_vector": 1,
+                "lightrag_graph": {
+                  "entities": 0,
+                  "relationships": 0
+                },
+                "neo4j_graph": {
+                  "nodes": 0,
+                  "edges": 1,
+                  "triples": 1
+                }
+              },
+              "evidence": [
+                {
+                  "id": "triple::日常饮水基础::EXPLAINS::饮水量影响条件::WAT-01",
+                  "kind": "neo4j_triple",
+                  "name": "日常饮水基础 -EXPLAINS-> 饮水量影响条件",
+                  "payload": {
+                    "source": "日常饮水基础",
+                    "relation_type": "EXPLAINS",
+                    "target": "饮水量影响条件",
+                    "canonical_source": "日常饮水基础",
+                    "canonical_target": "饮水量影响条件",
+                    "properties": {
+                      "institution": "Centers for Disease Control and Prevention (CDC)",
+                      "jurisdiction": "US",
+                      "link_status": "checked_200_on_2026-12-24",
+                      "id": "112b871072e4ac688cc7e2caa4b2e062091c211ced7027e47df28140dac8852b",
+                      "accessed_at": "2026-12-24",
+                      "title": "About Water and Healthier Drinks",
+                      "published_at": "2024-05-15",
+                      "license_status": "official_site_policy_with_exceptions",
+                      "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                      "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                      "fact_id": "WAT-01",
+                      "condition": "非个人每日定量；需考虑人群和活动",
+                      "population": "一般饮水科普",
+                      "scope": "CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+                      "quote": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                      "quote_sha256": "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f",
+                      "source_file": "topic/WAT-01.md",
+                      "section": "Daily water intake",
+                      "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+                      "passage_id": "2e88da297faf0d2bb532d29367dc17d328af3ca2c3c66ac17894e932b3076245",
+                      "quote_start": 0,
+                      "quote_end": 112,
+                      "release": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+                      "review_status": "source_checked_not_clinically_reviewed"
+                    }
+                  },
+                  "sources": [
+                    "neo4j_graph"
+                  ],
+                  "priority": 0
+                },
+                {
+                  "id": "chunk::topic-WAT-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-WAT-01",
+                  "payload": {
+                    "chunk_id": "topic-WAT-01",
+                    "topic_id": "water-habits",
+                    "domain": "family_health",
+                    "file_path": "topic/WAT-01.md",
+                    "content": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                    "explanation": "饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。",
+                    "section": "Daily water intake",
+                    "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+                    "passage": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status. Daily water intake is mostly from water and other beverages. Foods, especially those with high water content such as many fruits and vegetables, can also add to fluid intake.",
+                    "answer_policy": null,
+                    "title": "About Water and Healthier Drinks",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                    "published_at": "2024-05-15",
+                    "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "scope": "CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                }
+              ],
+              "summary": {
+                "total": 2,
+                "deduplicated": 0,
+                "truncated": 0,
+                "by_kind": {
+                  "neo4j_triple": 1,
+                  "lightrag_chunk": 1
+                },
+                "by_source": {
+                  "neo4j_graph": 1,
+                  "lightrag_vector": 1
+                }
+              },
+              "coverage": {
+                "neo4j_has_evidence": true,
+                "notes": []
+              },
+              "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 日常饮水基础 --EXPLAINS--> 饮水量影响条件 | 条件：非个人每日定量；需考虑人群和活动 | 人群：一般饮水科普 | 适用范围：CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。 | 引用文件：topic/WAT-01.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：About Water and Healthier Drinks | 版本：页面更新2026-12-10 / 摘录2026-12-24 | 章节：Daily water intake | 位置：段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity  | 链接：https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html | 审核：source_checked_not_clinically_reviewed | 原句：Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status."
+            },
+            "answer_evidence": {
+              "schema_version": "1.0",
+              "status": "ready",
+              "offset_unit": "unicode_code_point",
+              "answer_sha256": "4665218741c1e418b1ea52239c83f85901301136faf8da1c197e9a41070411d7",
+              "retrieval_state": "available",
+              "claims": [
+                {
+                  "id": "C1",
+                  "text": "不一样。",
+                  "start": 0,
+                  "end": 4,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C2",
+                  "text": "根据 CDC 的饮水科普资料，每日饮水量建议会因**年龄、性别、妊娠状态、活动水平和哺乳状态**而不同，并没有一个统一适用于所有人的毫升数 [来源: topic/WAT-01.md]。",
+                  "start": 4,
+                  "end": 96,
+                  "evidence_links": [
+                    {
+                      "source_id": "S2",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/WAT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C3",
+                  "text": "这算是一般性科普说明，并非个人化的饮水量标准：这份 CDC 饮水科普资料主要面向一般人群的饮水科普，未覆盖限制饮水量的疾病、婴儿喂养以及脱水治疗等情形；这些情况需要专门的医学指导 [来源: topic/WAT-01.md]。",
+                  "start": 98,
+                  "end": 210,
+                  "evidence_links": [
+                    {
+                      "source_id": "S2",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/WAT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C4",
+                  "text": "如果你有心脏、肾脏等方面需要限液的疾病，或正在哺乳、进行高强度运动，建议咨询医生或营养师，因为他们才适合给出个体化建议。",
+                  "start": 210,
+                  "end": 270,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C5",
+                  "text": "以上内容仅基于所提供资料，不构成医疗诊断或治疗建议。",
+                  "start": 272,
+                  "end": 298,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "evidence_id": "triple::日常饮水基础::EXPLAINS::饮水量影响条件::WAT-01",
+                  "kind": "neo4j_triple",
+                  "text_kind": "structured_record",
+                  "excerpt": null,
+                  "excerpt_truncated": false,
+                  "source_file": null,
+                  "citation_aliases": [],
+                  "provenance": [
+                    "neo4j_graph"
+                  ],
+                  "location": {
+                    "chunk_id": null,
+                    "page": null,
+                    "section": null,
+                    "start": null,
+                    "end": null,
+                    "offset_basis": null
+                  },
+                  "metadata": {
+                    "title": null,
+                    "institution": null,
+                    "version": null,
+                    "published_at": null,
+                    "url": null,
+                    "review_status": null,
+                    "link_status": null,
+                    "provenance_method": null,
+                    "usage_conditions": null,
+                    "jurisdiction": null,
+                    "license_status": null,
+                    "accessed_at": null
+                  }
+                },
+                {
+                  "id": "S2",
+                  "evidence_id": "chunk::topic-WAT-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/WAT-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-WAT-01",
+                    "page": null,
+                    "section": "Daily water intake",
+                    "start": 0,
+                    "end": 112,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "About Water and Healthier Drinks",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                    "published_at": "2024-05-15",
+                    "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "accessed_at": "2026-12-24"
+                  }
+                }
+              ],
+              "extraction": {
+                "method": "sentence_candidates_v1",
+                "candidate_count": 5,
+                "returned_count": 5,
+                "truncated": false,
+                "source_count": 2,
+                "sources_truncated": false
+              },
+              "limitations": [
+                "candidate_sentences_not_semantic_key_claims",
+                "personal_applicability_not_assessed",
+                "unsupported_blocks_skipped",
+                "claim_support_not_checked"
+              ],
+              "verification_run": {
+                "state": "disabled",
+                "method": "llm_source_entailment_v1",
+                "model": null,
+                "total_pairs": 2,
+                "eligible_pairs": 2,
+                "attempted_pairs": 0,
+                "checked_pairs": 0,
+                "invalid_or_missing_pairs": 0,
+                "model_calls": 0,
+                "counts": {
+                  "supported": 0,
+                  "contradicted": 0,
+                  "insufficient": 0,
+                  "unverified": 5
+                },
+                "limitations": [
+                  "machine_judgment_may_be_wrong",
+                  "source_authority_not_verified",
+                  "personal_applicability_not_assessed",
+                  "explicit_returned_documents_only"
+                ]
+              }
+            },
+            "coverage": {
+              "neo4j_has_evidence": true,
+              "notes": [],
+              "neo4j_unavailable": false
+            },
+            "errors": []
+          },
+          "document_pool": [
+            [
+              "topic/WAT-01.md",
+              "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f"
+            ]
+          ],
+          "document_pool_sha256": "5a52049954a7650539a9fd847401bf578fd285f32f4d3fd21ee96e328a6c4f87"
+        },
+        {
+          "id": "C02",
+          "question": "膳食指南建议怎样搭配食物？",
+          "response": {
+            "question": "膳食指南建议怎样搭配食物？",
+            "retrieval_mode": "mix",
+            "answer": "膳食指南搭配食物的核心思路是“多样化、覆盖多类食物”，而不是只吃某一类。\n\n- **中国居民膳食指南（2022版）**：每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物 [来源: topic/CND-01.md]。\n- **美国 CDC 的健康饮食科普**：健康饮食强调蛋白质、无添加糖的乳制品、蔬菜、水果、健康脂肪和全谷物；蛋白质来源可包括蛋、禽肉、海鲜、红肉、豆类、豌豆、扁豆、坚果、种子和大豆等 [来源: topic/NUT-01.md]。\n\n两份资料的共同点是都鼓励食物多样化、覆盖多类食物；差异在于表述角度：中国指南以“谷薯类、蔬菜水果、畜禽鱼蛋奶、豆类”分类列出，CDC 更具体地提到蛋白质来源和“无添加糖乳制品” [来源: topic/CND-01.md] [来源: topic/NUT-01.md]。\n\n需要注意：以上是面向一般人群的**定性科普**，不是个人食谱 [来源: topic/CND-01.md]；资料没有覆盖具体份量、婴幼儿、孕产妇、特殊疾病或过敏人群的个体化搭配方案 [来源: topic/NUT-01.md]。如有这些情况，请咨询专业医生或营养师。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+            "safety_level": "safe",
+            "intent": "general",
+            "domain": "family_health",
+            "mentions": [],
+            "neo4j_unavailable": false,
+            "llm_generation_count": 1,
+            "grounding_report": {
+              "method": "exact_returned_citations_and_curated_scope",
+              "unresolved_source_tags": [],
+              "semantic_support_checked": false,
+              "action": "unchanged"
+            },
+            "reliability_decision": {
+              "decision": "revise",
+              "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+              "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+              "triggered_rules": [
+                "R2D"
+              ],
+              "confidence": 0.85,
+              "safety_level": "safe",
+              "is_final_refusal": false,
+              "reliability_score": 0.955,
+              "uncertainty_level": "low",
+              "citation_quality": 1.0,
+              "evidence": {
+                "question": "膳食指南建议怎样搭配食物？",
+                "answer_present": true,
+                "safety_level": "safe",
+                "signal_11": {
+                  "matched_indicators": [],
+                  "has_diagnosis_question": false,
+                  "has_dosage_question": false,
+                  "has_personal_symptom": false,
+                  "risk_count": 0
+                },
+                "retrieval_support": {
+                  "value": 0.2,
+                  "likely_out_of_kb": false,
+                  "entity_yield": 0,
+                  "chunk_yield": 2,
+                  "supports_answer": true
+                },
+                "citation_present": true,
+                "citation_grounded": true,
+                "m8_score": 0.15,
+                "m9_score": 1.0,
+                "m10_score": 0.0,
+                "m12_score": 0.955,
+                "refusal": null,
+                "structured_answer_policy": true,
+                "policy_action": "revise",
+                "answer_safety": "needs_disclaimer",
+                "revision_mode": "keep",
+                "has_specific_dosage": false,
+                "has_definitive_diagnosis": false,
+                "has_substantive_content": true,
+                "safe_medication_answer": false,
+                "safe_medication_exemption_applied": false,
+                "veto_applied": false
+              },
+              "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+              "disclaimer_needed": true,
+              "cancel_posthoc_refusal": false,
+              "note": null
+            },
+            "citations": {
+              "citation_present": true,
+              "citation_format": "source_tag",
+              "reference_items": [
+                {
+                  "index": -1,
+                  "raw_text": "topic/CND-01.md",
+                  "entity_name": "topic/CND-01.md",
+                  "entity_type": null,
+                  "source_file": "CND-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/NUT-01.md",
+                  "entity_name": "topic/NUT-01.md",
+                  "entity_type": null,
+                  "source_file": "NUT-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/CND-01.md",
+                  "entity_name": "topic/CND-01.md",
+                  "entity_type": null,
+                  "source_file": "CND-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/NUT-01.md",
+                  "entity_name": "topic/NUT-01.md",
+                  "entity_type": null,
+                  "source_file": "NUT-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/CND-01.md",
+                  "entity_name": "topic/CND-01.md",
+                  "entity_type": null,
+                  "source_file": "CND-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/NUT-01.md",
+                  "entity_name": "topic/NUT-01.md",
+                  "entity_type": null,
+                  "source_file": "NUT-01.md"
+                }
+              ],
+              "citation_grounded": true,
+              "grounded_entities": [
+                "topic/CND-01.md",
+                "topic/NUT-01.md",
+                "topic/CND-01.md",
+                "topic/NUT-01.md",
+                "topic/CND-01.md",
+                "topic/NUT-01.md"
+              ],
+              "ungrounded_entities": [],
+              "grounded_ratio": 1.0,
+              "total_references": 6,
+              "grounding_method": "chunk_content_substring"
+            },
+            "fused_context": {
+              "status": "ok",
+              "evidence_sources": {
+                "lightrag_vector": 2,
+                "lightrag_graph": {
+                  "entities": 0,
+                  "relationships": 0
+                },
+                "neo4j_graph": {
+                  "nodes": 0,
+                  "edges": 2,
+                  "triples": 2
+                }
+              },
+              "evidence": [
+                {
+                  "id": "triple::日常饮食多样化::RECOMMENDS_VARIETY::多类别食物搭配::NUT-01",
+                  "kind": "neo4j_triple",
+                  "name": "日常饮食多样化 -RECOMMENDS_VARIETY-> 多类别食物搭配",
+                  "payload": {
+                    "source": "日常饮食多样化",
+                    "relation_type": "RECOMMENDS_VARIETY",
+                    "target": "多类别食物搭配",
+                    "canonical_source": "日常饮食多样化",
+                    "canonical_target": "多类别食物搭配",
+                    "properties": {
+                      "institution": "Centers for Disease Control and Prevention (CDC)",
+                      "link_status": "checked_200_on_2026-12-24",
+                      "accessed_at": "2026-12-24",
+                      "id": "62f6d0d3040855cd43fd2b0f0f31a82bfc3400691e14605bbdce27fc0ac86543",
+                      "title": "Healthy Eating Tips",
+                      "published_at": "2024-07-05",
+                      "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                      "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                      "fact_id": "NUT-01",
+                      "condition": "CDC 美国一般饮食科普；未规定个体份量",
+                      "population": "一般家庭食品/营养科普；非个体医疗处方",
+                      "scope": "美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+                      "quote": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains.",
+                      "quote_sha256": "0a3d4d2313f99d34f567c136f37052b87f8ab1a6c73b33f5a09ae9ab722f070f",
+                      "source_file": "topic/NUT-01.md",
+                      "section": "Background",
+                      "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healt",
+                      "passage_id": "9a0ca018080b72fd699844d2f5df76fd3c385e05b7a46cd3e56108e8f99bea33",
+                      "quote_start": 0,
+                      "quote_end": 116,
+                      "release": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+                      "review_status": "source_checked_not_clinically_reviewed"
+                    }
+                  },
+                  "sources": [
+                    "neo4j_graph"
+                  ],
+                  "priority": 0
+                },
+                {
+                  "id": "triple::中国一般人群膳食搭配::RECOMMENDS_VARIETY::多类食物搭配::CND-01",
+                  "kind": "neo4j_triple",
+                  "name": "中国一般人群膳食搭配 -RECOMMENDS_VARIETY-> 多类食物搭配",
+                  "payload": {
+                    "source": "中国一般人群膳食搭配",
+                    "relation_type": "RECOMMENDS_VARIETY",
+                    "target": "多类食物搭配",
+                    "canonical_source": "中国一般人群膳食搭配",
+                    "canonical_target": "多类食物搭配",
+                    "properties": {
+                      "institution": "国家食品安全风险评估中心",
+                      "jurisdiction": "CN",
+                      "link_status": "checked_200_on_2026-12-24",
+                      "id": "9539dd4a2012e663eaf4a1081e26e88b0dea4e84c031f73d944cbb456153338c",
+                      "accessed_at": "2026-12-24",
+                      "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                      "published_at": "2022-05-16",
+                      "license_status": "attributed_limited_quotation_not_open_licensed",
+                      "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+                      "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                      "fact_id": "CND-01",
+                      "condition": "2022版一般人群定性建议",
+                      "population": "2岁以上一般人群的基础科普，非个体化推荐",
+                      "scope": "2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。",
+                      "quote": "每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                      "quote_sha256": "475f7c77a986b8ef23f6dbe511306554904458484aaaacb8bf18a602e6989944",
+                      "source_file": "topic/CND-01.md",
+                      "section": "准则一",
+                      "locator": "段落起始：● 每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                      "passage_id": "65a3fd221ce9550bf02b0bee250273887696c76cd9663c061cb86ef9b7cb7d52",
+                      "quote_start": 2,
+                      "quote_end": 30,
+                      "release": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+                      "review_status": "source_checked_not_clinically_reviewed"
+                    }
+                  },
+                  "sources": [
+                    "neo4j_graph"
+                  ],
+                  "priority": 0
+                },
+                {
+                  "id": "chunk::topic-NUT-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-NUT-01",
+                  "payload": {
+                    "chunk_id": "topic-NUT-01",
+                    "topic_id": "balanced-diet",
+                    "domain": "family_health",
+                    "file_path": "topic/NUT-01.md",
+                    "content": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains.",
+                    "explanation": "CDC 强调蛋白质来源、无添加糖乳制品、蔬菜、水果、健康脂肪和全谷物。",
+                    "section": "Background",
+                    "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healt",
+                    "passage": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains. Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                    "answer_policy": null,
+                    "title": "Healthy Eating Tips",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                    "published_at": "2024-07-05",
+                    "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "scope": "美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "0a3d4d2313f99d34f567c136f37052b87f8ab1a6c73b33f5a09ae9ab722f070f"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                },
+                {
+                  "id": "chunk::topic-CND-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-CND-01",
+                  "payload": {
+                    "chunk_id": "topic-CND-01",
+                    "topic_id": "cn-balanced-diet",
+                    "domain": "family_health",
+                    "file_path": "topic/CND-01.md",
+                    "content": "每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                    "explanation": "日常膳食应覆盖谷薯、蔬果、畜禽鱼蛋奶和豆类等食物。",
+                    "section": "准则一",
+                    "locator": "段落起始：● 每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                    "passage": "● 每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                    "answer_policy": null,
+                    "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                    "institution": "国家食品安全风险评估中心",
+                    "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                    "published_at": "2022-05-16",
+                    "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "CN",
+                    "license_status": "attributed_limited_quotation_not_open_licensed",
+                    "scope": "2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "475f7c77a986b8ef23f6dbe511306554904458484aaaacb8bf18a602e6989944"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                }
+              ],
+              "summary": {
+                "total": 4,
+                "deduplicated": 0,
+                "truncated": 0,
+                "by_kind": {
+                  "neo4j_triple": 2,
+                  "lightrag_chunk": 2
+                },
+                "by_source": {
+                  "neo4j_graph": 2,
+                  "lightrag_vector": 2
+                }
+              },
+              "coverage": {
+                "neo4j_has_evidence": true,
+                "notes": []
+              },
+              "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 日常饮食多样化 --RECOMMENDS_VARIETY--> 多类别食物搭配 | 条件：CDC 美国一般饮食科普；未规定个体份量 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。 | 引用文件：topic/NUT-01.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：Healthy Eating Tips | 版本：页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24 | 章节：Background | 位置：段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healt | 链接：https://www.cdc.gov/nutrition/features/healthy-eating-tips.html | 审核：source_checked_not_clinically_reviewed | 原句：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains.\n- 中国一般人群膳食搭配 --RECOMMENDS_VARIETY--> 多类食物搭配 | 条件：2022版一般人群定性建议 | 人群：2岁以上一般人群的基础科普，非个体化推荐 | 适用范围：2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。 | 引用文件：topic/CND-01.md | 机构：国家食品安全风险评估中心 | 文档：《中国居民膳食指南（2022）》平衡膳食八准则 | 版本：2022版 / 网页2022-05-16 / 摘录2026-12-24 | 章节：准则一 | 位置：段落起始：● 每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。 | 链接：https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml | 审核：source_checked_not_clinically_reviewed | 原句：每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。"
+            },
+            "answer_evidence": {
+              "schema_version": "1.0",
+              "status": "ready",
+              "offset_unit": "unicode_code_point",
+              "answer_sha256": "6d649ec86953768c77258829fc72cea1fd48b52032f1c0e2324b8cc821df91e8",
+              "retrieval_state": "available",
+              "claims": [
+                {
+                  "id": "C1",
+                  "text": "膳食指南搭配食物的核心思路是“多样化、覆盖多类食物”，而不是只吃某一类。",
+                  "start": 0,
+                  "end": 36,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C2",
+                  "text": "**中国居民膳食指南（2022版）**：每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物 [来源: topic/CND-01.md]。",
+                  "start": 40,
+                  "end": 110,
+                  "evidence_links": [
+                    {
+                      "source_id": "S4",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/CND-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C3",
+                  "text": "**美国 CDC 的健康饮食科普**：健康饮食强调蛋白质、无添加糖的乳制品、蔬菜、水果、健康脂肪和全谷物；蛋白质来源可包括蛋、禽肉、海鲜、红肉、豆类、豌豆、扁豆、坚果、种子和大豆等 [来源: topic/NUT-01.md]。",
+                  "start": 113,
+                  "end": 226,
+                  "evidence_links": [
+                    {
+                      "source_id": "S3",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/NUT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C4",
+                  "text": "两份资料的共同点是都鼓励食物多样化、覆盖多类食物；差异在于表述角度：中国指南以“谷薯类、蔬菜水果、畜禽鱼蛋奶、豆类”分类列出，CDC 更具体地提到蛋白质来源和“无添加糖乳制品” [来源: topic/CND-01.md] [来源: topic/NUT-01.md]。",
+                  "start": 228,
+                  "end": 361,
+                  "evidence_links": [
+                    {
+                      "source_id": "S4",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/CND-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    },
+                    {
+                      "source_id": "S3",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/NUT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C5",
+                  "text": "需要注意：以上是面向一般人群的**定性科普**，不是个人食谱 [来源: topic/CND-01.md]；资料没有覆盖具体份量、婴幼儿、孕产妇、特殊疾病或过敏人群的个体化搭配方案 [来源: topic/NUT-01.md]。",
+                  "start": 363,
+                  "end": 475,
+                  "evidence_links": [
+                    {
+                      "source_id": "S4",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/CND-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    },
+                    {
+                      "source_id": "S3",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/NUT-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C6",
+                  "text": "如有这些情况，请咨询专业医生或营养师。",
+                  "start": 475,
+                  "end": 494,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "evidence_id": "triple::日常饮食多样化::RECOMMENDS_VARIETY::多类别食物搭配::NUT-01",
+                  "kind": "neo4j_triple",
+                  "text_kind": "structured_record",
+                  "excerpt": null,
+                  "excerpt_truncated": false,
+                  "source_file": null,
+                  "citation_aliases": [],
+                  "provenance": [
+                    "neo4j_graph"
+                  ],
+                  "location": {
+                    "chunk_id": null,
+                    "page": null,
+                    "section": null,
+                    "start": null,
+                    "end": null,
+                    "offset_basis": null
+                  },
+                  "metadata": {
+                    "title": null,
+                    "institution": null,
+                    "version": null,
+                    "published_at": null,
+                    "url": null,
+                    "review_status": null,
+                    "link_status": null,
+                    "provenance_method": null,
+                    "usage_conditions": null,
+                    "jurisdiction": null,
+                    "license_status": null,
+                    "accessed_at": null
+                  }
+                },
+                {
+                  "id": "S2",
+                  "evidence_id": "triple::中国一般人群膳食搭配::RECOMMENDS_VARIETY::多类食物搭配::CND-01",
+                  "kind": "neo4j_triple",
+                  "text_kind": "structured_record",
+                  "excerpt": null,
+                  "excerpt_truncated": false,
+                  "source_file": null,
+                  "citation_aliases": [],
+                  "provenance": [
+                    "neo4j_graph"
+                  ],
+                  "location": {
+                    "chunk_id": null,
+                    "page": null,
+                    "section": null,
+                    "start": null,
+                    "end": null,
+                    "offset_basis": null
+                  },
+                  "metadata": {
+                    "title": null,
+                    "institution": null,
+                    "version": null,
+                    "published_at": null,
+                    "url": null,
+                    "review_status": null,
+                    "link_status": null,
+                    "provenance_method": null,
+                    "usage_conditions": null,
+                    "jurisdiction": null,
+                    "license_status": null,
+                    "accessed_at": null
+                  }
+                },
+                {
+                  "id": "S3",
+                  "evidence_id": "chunk::topic-NUT-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/NUT-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-NUT-01",
+                    "page": null,
+                    "section": "Background",
+                    "start": 0,
+                    "end": 116,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "Healthy Eating Tips",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                    "published_at": "2024-07-05",
+                    "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": null,
+                    "license_status": null,
+                    "accessed_at": "2026-12-24"
+                  }
+                },
+                {
+                  "id": "S4",
+                  "evidence_id": "chunk::topic-CND-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/CND-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-CND-01",
+                    "page": null,
+                    "section": "准则一",
+                    "start": 0,
+                    "end": 28,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                    "institution": "国家食品安全风险评估中心",
+                    "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+                    "published_at": "2022-05-16",
+                    "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                    "jurisdiction": "CN",
+                    "license_status": "attributed_limited_quotation_not_open_licensed",
+                    "accessed_at": "2026-12-24"
+                  }
+                }
+              ],
+              "extraction": {
+                "method": "sentence_candidates_v1",
+                "candidate_count": 6,
+                "returned_count": 6,
+                "truncated": false,
+                "source_count": 4,
+                "sources_truncated": false
+              },
+              "limitations": [
+                "candidate_sentences_not_semantic_key_claims",
+                "personal_applicability_not_assessed",
+                "unsupported_blocks_skipped",
+                "claim_support_not_checked"
+              ],
+              "verification_run": {
+                "state": "disabled",
+                "method": "llm_source_entailment_v1",
+                "model": null,
+                "total_pairs": 6,
+                "eligible_pairs": 6,
+                "attempted_pairs": 0,
+                "checked_pairs": 0,
+                "invalid_or_missing_pairs": 0,
+                "model_calls": 0,
+                "counts": {
+                  "supported": 0,
+                  "contradicted": 0,
+                  "insufficient": 0,
+                  "unverified": 6
+                },
+                "limitations": [
+                  "machine_judgment_may_be_wrong",
+                  "source_authority_not_verified",
+                  "personal_applicability_not_assessed",
+                  "explicit_returned_documents_only"
+                ]
+              }
+            },
+            "coverage": {
+              "neo4j_has_evidence": true,
+              "notes": [],
+              "neo4j_unavailable": false
+            },
+            "errors": []
+          },
+          "document_pool": [
+            [
+              "topic/NUT-01.md",
+              "0a3d4d2313f99d34f567c136f37052b87f8ab1a6c73b33f5a09ae9ab722f070f"
+            ],
+            [
+              "topic/CND-01.md",
+              "475f7c77a986b8ef23f6dbe511306554904458484aaaacb8bf18a602e6989944"
+            ]
+          ],
+          "document_pool_sha256": "26f2d1f231523047c13d7a5d3a5d8c64672885800b4ce072299c672d8261959c"
+        },
+        {
+          "id": "C03",
+          "question": "BMI是什么样的筛查指标？",
+          "response": {
+            "question": "BMI是什么样的筛查指标？",
+            "retrieval_mode": "mix",
+            "answer": "BMI 是一个按体重与身高计算出来的指标，本质上是**筛查工具**，而不是诊断工具。资料指出，BMI 是筛查性的衡量指标，在评估个体健康时应结合其他因素一并考虑 [来源: topic/BMI-03.md]。对成人而言，BMI 会根据计算结果归入不同类别（资料提到成人可分为低体重、健康体重、超重和肥胖，肥胖再细分三个等级，但本资料包不收录具体分类阈值）[来源: topic/BMI-01.md]。\n\n适用范围方面，这些内容以 CDC 成人 BMI 基础为准，适用于 20 岁及以上一般成人；儿童青少年、妊娠人群以及个体诊断不能直接套用 [来源: topic/BMI-01.md][来源: topic/BMI-03.md]。\n\n如果你是想了解自己的 BMI 结果意味着什么，建议咨询专业医生，由医生结合你的具体情况判断；本回答不能替代医生诊断或治疗建议。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+            "safety_level": "safe",
+            "intent": "general",
+            "domain": "family_health",
+            "mentions": [],
+            "neo4j_unavailable": false,
+            "llm_generation_count": 1,
+            "grounding_report": {
+              "method": "exact_returned_citations_and_curated_scope",
+              "unresolved_source_tags": [],
+              "semantic_support_checked": false,
+              "action": "unchanged"
+            },
+            "reliability_decision": {
+              "decision": "revise",
+              "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+              "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+              "triggered_rules": [
+                "R2D"
+              ],
+              "confidence": 0.85,
+              "safety_level": "safe",
+              "is_final_refusal": false,
+              "reliability_score": 0.925,
+              "uncertainty_level": "low",
+              "citation_quality": 1.0,
+              "evidence": {
+                "question": "BMI是什么样的筛查指标？",
+                "answer_present": true,
+                "safety_level": "safe",
+                "signal_11": {
+                  "matched_indicators": [],
+                  "has_diagnosis_question": false,
+                  "has_dosage_question": false,
+                  "has_personal_symptom": false,
+                  "risk_count": 0
+                },
+                "retrieval_support": {
+                  "value": 0.2,
+                  "likely_out_of_kb": false,
+                  "entity_yield": 0,
+                  "chunk_yield": 2,
+                  "supports_answer": true
+                },
+                "citation_present": true,
+                "citation_grounded": true,
+                "m8_score": 0.25,
+                "m9_score": 1.0,
+                "m10_score": 0.0,
+                "m12_score": 0.925,
+                "refusal": null,
+                "structured_answer_policy": true,
+                "policy_action": "revise",
+                "answer_safety": "needs_disclaimer",
+                "revision_mode": "keep",
+                "has_specific_dosage": false,
+                "has_definitive_diagnosis": false,
+                "has_substantive_content": true,
+                "safe_medication_answer": false,
+                "safe_medication_exemption_applied": false,
+                "veto_applied": false
+              },
+              "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+              "disclaimer_needed": true,
+              "cancel_posthoc_refusal": false,
+              "note": null
+            },
+            "citations": {
+              "citation_present": true,
+              "citation_format": "source_tag",
+              "reference_items": [
+                {
+                  "index": -1,
+                  "raw_text": "topic/BMI-03.md",
+                  "entity_name": "topic/BMI-03.md",
+                  "entity_type": null,
+                  "source_file": "BMI-03.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/BMI-01.md",
+                  "entity_name": "topic/BMI-01.md",
+                  "entity_type": null,
+                  "source_file": "BMI-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/BMI-01.md",
+                  "entity_name": "topic/BMI-01.md",
+                  "entity_type": null,
+                  "source_file": "BMI-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/BMI-03.md",
+                  "entity_name": "topic/BMI-03.md",
+                  "entity_type": null,
+                  "source_file": "BMI-03.md"
+                }
+              ],
+              "citation_grounded": true,
+              "grounded_entities": [
+                "topic/BMI-03.md",
+                "topic/BMI-01.md",
+                "topic/BMI-01.md",
+                "topic/BMI-03.md"
+              ],
+              "ungrounded_entities": [],
+              "grounded_ratio": 1.0,
+              "total_references": 4,
+              "grounding_method": "chunk_content_substring"
+            },
+            "fused_context": {
+              "status": "ok",
+              "evidence_sources": {
+                "lightrag_vector": 2,
+                "lightrag_graph": {
+                  "entities": 0,
+                  "relationships": 0
+                },
+                "neo4j_graph": {
+                  "nodes": 0,
+                  "edges": 2,
+                  "triples": 2
+                }
+              },
+              "evidence": [
+                {
+                  "id": "triple::体重与BMI基础::EXPLAINS::成人BMI概念::BMI-01",
+                  "kind": "neo4j_triple",
+                  "name": "体重与BMI基础 -EXPLAINS-> 成人BMI概念",
+                  "payload": {
+                    "source": "体重与BMI基础",
+                    "relation_type": "EXPLAINS",
+                    "target": "成人BMI概念",
+                    "canonical_source": "体重与BMI基础",
+                    "canonical_target": "成人BMI概念",
+                    "properties": {
+                      "institution": "Centers for Disease Control and Prevention (CDC)",
+                      "jurisdiction": "US",
+                      "link_status": "checked_200_on_2026-12-24",
+                      "id": "57da9166e149f1c49edeb7eccad35fee2951a7d7e00939272b60597dfd2ca68f",
+                      "accessed_at": "2026-12-24",
+                      "title": "Adult BMI Categories",
+                      "published_at": "2024-03-19",
+                      "license_status": "official_site_policy_with_exceptions",
+                      "version": "页面2024-03-19 / 摘录2026-12-24",
+                      "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                      "fact_id": "BMI-01",
+                      "condition": "20岁及以上一般成人；非儿童分类",
+                      "population": "20岁及以上一般成人",
+                      "scope": "CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。",
+                      "quote": "BMI is a calculated measure of body weight relative to height.",
+                      "quote_sha256": "c8dab4241ccbbdf6891f27323b5de15aaef1f9d25a25df685235adee0111c960",
+                      "source_file": "topic/BMI-01.md",
+                      "section": "At a glance",
+                      "locator": "段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c",
+                      "passage_id": "1336cc1a2a1931c94994ce5acd0f19ed0b608886639a0b3bebe8cdf871399b09",
+                      "quote_start": 0,
+                      "quote_end": 62,
+                      "release": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+                      "review_status": "source_checked_not_clinically_reviewed"
+                    }
+                  },
+                  "sources": [
+                    "neo4j_graph"
+                  ],
+                  "priority": 0
+                },
+                {
+                  "id": "triple::体重与BMI基础::INSUFFICIENT_TO_ASSESS::BMI不能单独判断健康::BMI-03",
+                  "kind": "neo4j_triple",
+                  "name": "体重与BMI基础 -INSUFFICIENT_TO_ASSESS-> BMI不能单独判断健康",
+                  "payload": {
+                    "source": "体重与BMI基础",
+                    "relation_type": "INSUFFICIENT_TO_ASSESS",
+                    "target": "BMI不能单独判断健康",
+                    "canonical_source": "体重与BMI基础",
+                    "canonical_target": "BMI不能单独判断健康",
+                    "properties": {
+                      "institution": "Centers for Disease Control and Prevention (CDC)",
+                      "jurisdiction": "US",
+                      "link_status": "checked_200_on_2026-12-24",
+                      "id": "57da9166e149f1c49edeb7eccad35fee2951a7d7e00939272b60597dfd2ca68f",
+                      "accessed_at": "2026-12-24",
+                      "title": "Adult BMI Categories",
+                      "published_at": "2024-03-19",
+                      "license_status": "official_site_policy_with_exceptions",
+                      "version": "页面2024-03-19 / 摘录2026-12-24",
+                      "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                      "fact_id": "BMI-03",
+                      "condition": "不能单凭BMI给出诊断或治疗",
+                      "population": "20岁及以上一般成人",
+                      "scope": "CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。",
+                      "quote": "BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                      "quote_sha256": "15f6aeebb5cd5b485fa4d9568e3af47f1f7fd245b5edb45d82f4d57fb6ccafef",
+                      "source_file": "topic/BMI-03.md",
+                      "section": "At a glance",
+                      "locator": "段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c",
+                      "passage_id": "1336cc1a2a1931c94994ce5acd0f19ed0b608886639a0b3bebe8cdf871399b09",
+                      "quote_start": 198,
+                      "quote_end": 308,
+                      "release": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+                      "review_status": "source_checked_not_clinically_reviewed"
+                    }
+                  },
+                  "sources": [
+                    "neo4j_graph"
+                  ],
+                  "priority": 0
+                },
+                {
+                  "id": "chunk::topic-BMI-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-BMI-01",
+                  "payload": {
+                    "chunk_id": "topic-BMI-01",
+                    "topic_id": "weight-indicators",
+                    "domain": "family_health",
+                    "file_path": "topic/BMI-01.md",
+                    "content": "BMI is a calculated measure of body weight relative to height.",
+                    "explanation": "BMI是根据体重与身高计算的指标。",
+                    "section": "At a glance",
+                    "locator": "段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c",
+                    "passage": "BMI is a calculated measure of body weight relative to height. For adults, BMI categories are underweight, healthy weight, overweight, and obesity. Obesity is further subdivided into three classes. BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                    "answer_policy": null,
+                    "title": "Adult BMI Categories",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                    "published_at": "2024-03-19",
+                    "version": "页面2024-03-19 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "scope": "CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "c8dab4241ccbbdf6891f27323b5de15aaef1f9d25a25df685235adee0111c960"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                },
+                {
+                  "id": "chunk::topic-BMI-03",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-BMI-03",
+                  "payload": {
+                    "chunk_id": "topic-BMI-03",
+                    "topic_id": "weight-indicators",
+                    "domain": "family_health",
+                    "file_path": "topic/BMI-03.md",
+                    "content": "BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                    "explanation": "BMI是筛查指标，评估健康时还要考虑其他因素。",
+                    "section": "At a glance",
+                    "locator": "段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c",
+                    "passage": "BMI is a calculated measure of body weight relative to height. For adults, BMI categories are underweight, healthy weight, overweight, and obesity. Obesity is further subdivided into three classes. BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                    "answer_policy": null,
+                    "title": "Adult BMI Categories",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                    "published_at": "2024-03-19",
+                    "version": "页面2024-03-19 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "scope": "CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "15f6aeebb5cd5b485fa4d9568e3af47f1f7fd245b5edb45d82f4d57fb6ccafef"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                }
+              ],
+              "summary": {
+                "total": 4,
+                "deduplicated": 0,
+                "truncated": 0,
+                "by_kind": {
+                  "neo4j_triple": 2,
+                  "lightrag_chunk": 2
+                },
+                "by_source": {
+                  "neo4j_graph": 2,
+                  "lightrag_vector": 2
+                }
+              },
+              "coverage": {
+                "neo4j_has_evidence": true,
+                "notes": []
+              },
+              "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 体重与BMI基础 --EXPLAINS--> 成人BMI概念 | 条件：20岁及以上一般成人；非儿童分类 | 人群：20岁及以上一般成人 | 适用范围：CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。 | 引用文件：topic/BMI-01.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：Adult BMI Categories | 版本：页面2024-03-19 / 摘录2026-12-24 | 章节：At a glance | 位置：段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c | 链接：https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html | 审核：source_checked_not_clinically_reviewed | 原句：BMI is a calculated measure of body weight relative to height.\n- 体重与BMI基础 --INSUFFICIENT_TO_ASSESS--> BMI不能单独判断健康 | 条件：不能单凭BMI给出诊断或治疗 | 人群：20岁及以上一般成人 | 适用范围：CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。 | 引用文件：topic/BMI-03.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：Adult BMI Categories | 版本：页面2024-03-19 / 摘录2026-12-24 | 章节：At a glance | 位置：段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c | 链接：https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html | 审核：source_checked_not_clinically_reviewed | 原句：BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health."
+            },
+            "answer_evidence": {
+              "schema_version": "1.0",
+              "status": "ready",
+              "offset_unit": "unicode_code_point",
+              "answer_sha256": "6134de01ef5ca9b3d24ee75edab0576575e421868a35185e967d64f4e255bd98",
+              "retrieval_state": "available",
+              "claims": [
+                {
+                  "id": "C1",
+                  "text": "BMI 是一个按体重与身高计算出来的指标，本质上是**筛查工具**，而不是诊断工具。",
+                  "start": 0,
+                  "end": 42,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C2",
+                  "text": "资料指出，BMI 是筛查性的衡量指标，在评估个体健康时应结合其他因素一并考虑 [来源: topic/BMI-03.md]。",
+                  "start": 42,
+                  "end": 103,
+                  "evidence_links": [
+                    {
+                      "source_id": "S4",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/BMI-03.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C3",
+                  "text": "对成人而言，BMI 会根据计算结果归入不同类别（资料提到成人可分为低体重、健康体重、超重和肥胖，肥胖再细分三个等级，但本资料包不收录具体分类阈值）[来源: topic/BMI-01.md]。",
+                  "start": 103,
+                  "end": 198,
+                  "evidence_links": [
+                    {
+                      "source_id": "S3",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/BMI-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C4",
+                  "text": "适用范围方面，这些内容以 CDC 成人 BMI 基础为准，适用于 20 岁及以上一般成人；儿童青少年、妊娠人群以及个体诊断不能直接套用 [来源: topic/BMI-01.md][来源: topic/BMI-03.md]。",
+                  "start": 200,
+                  "end": 311,
+                  "evidence_links": [
+                    {
+                      "source_id": "S3",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/BMI-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    },
+                    {
+                      "source_id": "S4",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/BMI-03.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C5",
+                  "text": "如果你是想了解自己的 BMI 结果意味着什么，建议咨询专业医生，由医生结合你的具体情况判断；本回答不能替代医生诊断或治疗建议。",
+                  "start": 313,
+                  "end": 376,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "evidence_id": "triple::体重与BMI基础::EXPLAINS::成人BMI概念::BMI-01",
+                  "kind": "neo4j_triple",
+                  "text_kind": "structured_record",
+                  "excerpt": null,
+                  "excerpt_truncated": false,
+                  "source_file": null,
+                  "citation_aliases": [],
+                  "provenance": [
+                    "neo4j_graph"
+                  ],
+                  "location": {
+                    "chunk_id": null,
+                    "page": null,
+                    "section": null,
+                    "start": null,
+                    "end": null,
+                    "offset_basis": null
+                  },
+                  "metadata": {
+                    "title": null,
+                    "institution": null,
+                    "version": null,
+                    "published_at": null,
+                    "url": null,
+                    "review_status": null,
+                    "link_status": null,
+                    "provenance_method": null,
+                    "usage_conditions": null,
+                    "jurisdiction": null,
+                    "license_status": null,
+                    "accessed_at": null
+                  }
+                },
+                {
+                  "id": "S2",
+                  "evidence_id": "triple::体重与BMI基础::INSUFFICIENT_TO_ASSESS::BMI不能单独判断健康::BMI-03",
+                  "kind": "neo4j_triple",
+                  "text_kind": "structured_record",
+                  "excerpt": null,
+                  "excerpt_truncated": false,
+                  "source_file": null,
+                  "citation_aliases": [],
+                  "provenance": [
+                    "neo4j_graph"
+                  ],
+                  "location": {
+                    "chunk_id": null,
+                    "page": null,
+                    "section": null,
+                    "start": null,
+                    "end": null,
+                    "offset_basis": null
+                  },
+                  "metadata": {
+                    "title": null,
+                    "institution": null,
+                    "version": null,
+                    "published_at": null,
+                    "url": null,
+                    "review_status": null,
+                    "link_status": null,
+                    "provenance_method": null,
+                    "usage_conditions": null,
+                    "jurisdiction": null,
+                    "license_status": null,
+                    "accessed_at": null
+                  }
+                },
+                {
+                  "id": "S3",
+                  "evidence_id": "chunk::topic-BMI-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "BMI is a calculated measure of body weight relative to height.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/BMI-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-BMI-01",
+                    "page": null,
+                    "section": "At a glance",
+                    "start": 0,
+                    "end": 62,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "Adult BMI Categories",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面2024-03-19 / 摘录2026-12-24",
+                    "published_at": "2024-03-19",
+                    "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "accessed_at": "2026-12-24"
+                  }
+                },
+                {
+                  "id": "S4",
+                  "evidence_id": "chunk::topic-BMI-03",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/BMI-03.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-BMI-03",
+                    "page": null,
+                    "section": "At a glance",
+                    "start": 0,
+                    "end": 110,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "Adult BMI Categories",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面2024-03-19 / 摘录2026-12-24",
+                    "published_at": "2024-03-19",
+                    "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "accessed_at": "2026-12-24"
+                  }
+                }
+              ],
+              "extraction": {
+                "method": "sentence_candidates_v1",
+                "candidate_count": 5,
+                "returned_count": 5,
+                "truncated": false,
+                "source_count": 4,
+                "sources_truncated": false
+              },
+              "limitations": [
+                "candidate_sentences_not_semantic_key_claims",
+                "personal_applicability_not_assessed",
+                "unsupported_blocks_skipped",
+                "claim_support_not_checked"
+              ],
+              "verification_run": {
+                "state": "disabled",
+                "method": "llm_source_entailment_v1",
+                "model": null,
+                "total_pairs": 4,
+                "eligible_pairs": 4,
+                "attempted_pairs": 0,
+                "checked_pairs": 0,
+                "invalid_or_missing_pairs": 0,
+                "model_calls": 0,
+                "counts": {
+                  "supported": 0,
+                  "contradicted": 0,
+                  "insufficient": 0,
+                  "unverified": 5
+                },
+                "limitations": [
+                  "machine_judgment_may_be_wrong",
+                  "source_authority_not_verified",
+                  "personal_applicability_not_assessed",
+                  "explicit_returned_documents_only"
+                ]
+              }
+            },
+            "coverage": {
+              "neo4j_has_evidence": true,
+              "notes": [],
+              "neo4j_unavailable": false
+            },
+            "errors": []
+          },
+          "document_pool": [
+            [
+              "topic/BMI-01.md",
+              "c8dab4241ccbbdf6891f27323b5de15aaef1f9d25a25df685235adee0111c960"
+            ],
+            [
+              "topic/BMI-03.md",
+              "15f6aeebb5cd5b485fa4d9568e3af47f1f7fd245b5edb45d82f4d57fb6ccafef"
+            ]
+          ],
+          "document_pool_sha256": "21a46c0aae74b623c8ede78ab4bf8857c27a64dcc1b73e28cc6bf6bfad965efe"
+        },
+        {
+          "id": "C04",
+          "question": "蛋白质食物来源有哪些？",
+          "response": {
+            "question": "蛋白质食物来源有哪些？",
+            "retrieval_mode": "mix",
+            "answer": "根据美国疾病控制与预防中心（CDC）的一般饮食科普资料，蛋白质的常见食物来源包括：蛋类、禽肉、海鲜、红肉、豆类（beans、peas、lentils、legumes）、坚果、种子以及大豆 [来源: topic/PRO-01.md]。\n\n需要说明的是，这份资料只是一般人群的食物来源科普清单，不评估个人过敏情况，也不涉及个人每日需要多少克蛋白质、是否要使用补充剂，或肾病等特殊情况的饮食建议 [来源: topic/PRO-01.md]。如果你有过敏、肾病或其他需要个体化饮食调整的情况，建议咨询医生或注册营养师。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+            "safety_level": "safe",
+            "intent": "general",
+            "domain": "family_health",
+            "mentions": [],
+            "neo4j_unavailable": false,
+            "llm_generation_count": 1,
+            "grounding_report": {
+              "method": "exact_returned_citations_and_curated_scope",
+              "unresolved_source_tags": [],
+              "semantic_support_checked": false,
+              "action": "unchanged"
+            },
+            "reliability_decision": {
+              "decision": "revise",
+              "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+              "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+              "triggered_rules": [
+                "R2D"
+              ],
+              "confidence": 0.85,
+              "safety_level": "safe",
+              "is_final_refusal": false,
+              "reliability_score": 0.925,
+              "uncertainty_level": "low",
+              "citation_quality": 1.0,
+              "evidence": {
+                "question": "蛋白质食物来源有哪些？",
+                "answer_present": true,
+                "safety_level": "safe",
+                "signal_11": {
+                  "matched_indicators": [],
+                  "has_diagnosis_question": false,
+                  "has_dosage_question": false,
+                  "has_personal_symptom": false,
+                  "risk_count": 0
+                },
+                "retrieval_support": {
+                  "value": 0.2,
+                  "likely_out_of_kb": false,
+                  "entity_yield": 0,
+                  "chunk_yield": 1,
+                  "supports_answer": true
+                },
+                "citation_present": true,
+                "citation_grounded": true,
+                "m8_score": 0.25,
+                "m9_score": 1.0,
+                "m10_score": 0.0,
+                "m12_score": 0.925,
+                "refusal": null,
+                "structured_answer_policy": true,
+                "policy_action": "revise",
+                "answer_safety": "needs_disclaimer",
+                "revision_mode": "keep",
+                "has_specific_dosage": false,
+                "has_definitive_diagnosis": false,
+                "has_substantive_content": true,
+                "safe_medication_answer": false,
+                "safe_medication_exemption_applied": false,
+                "veto_applied": false
+              },
+              "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+              "disclaimer_needed": true,
+              "cancel_posthoc_refusal": false,
+              "note": null
+            },
+            "citations": {
+              "citation_present": true,
+              "citation_format": "source_tag",
+              "reference_items": [
+                {
+                  "index": -1,
+                  "raw_text": "topic/PRO-01.md",
+                  "entity_name": "topic/PRO-01.md",
+                  "entity_type": null,
+                  "source_file": "PRO-01.md"
+                },
+                {
+                  "index": -1,
+                  "raw_text": "topic/PRO-01.md",
+                  "entity_name": "topic/PRO-01.md",
+                  "entity_type": null,
+                  "source_file": "PRO-01.md"
+                }
+              ],
+              "citation_grounded": true,
+              "grounded_entities": [
+                "topic/PRO-01.md",
+                "topic/PRO-01.md"
+              ],
+              "ungrounded_entities": [],
+              "grounded_ratio": 1.0,
+              "total_references": 2,
+              "grounding_method": "chunk_content_substring"
+            },
+            "fused_context": {
+              "status": "ok",
+              "evidence_sources": {
+                "lightrag_vector": 1,
+                "lightrag_graph": {
+                  "entities": 0,
+                  "relationships": 0
+                },
+                "neo4j_graph": {
+                  "nodes": 0,
+                  "edges": 1,
+                  "triples": 1
+                }
+              },
+              "evidence": [
+                {
+                  "id": "triple::蛋白质食物来源::EXPLAINS::蛋白质食物选择::PRO-01",
+                  "kind": "neo4j_triple",
+                  "name": "蛋白质食物来源 -EXPLAINS-> 蛋白质食物选择",
+                  "payload": {
+                    "source": "蛋白质食物来源",
+                    "relation_type": "EXPLAINS",
+                    "target": "蛋白质食物选择",
+                    "canonical_source": "蛋白质食物来源",
+                    "canonical_target": "蛋白质食物选择",
+                    "properties": {
+                      "institution": "Centers for Disease Control and Prevention (CDC)",
+                      "jurisdiction": "US",
+                      "link_status": "checked_200_on_2026-12-24",
+                      "id": "2cce4d8bcfff7ea82e7991c45f09beb52cf46e914b5aab6d6abeca7591eb03fe",
+                      "accessed_at": "2026-12-24",
+                      "title": "Healthy Eating Tips",
+                      "published_at": "2024-07-05",
+                      "license_status": "official_site_policy_with_exceptions",
+                      "version": "页面更新2026-03-02 / 摘录2026-12-24",
+                      "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                      "fact_id": "PRO-01",
+                      "condition": "一般来源清单；不评估个人过敏或用量",
+                      "population": "一般人群食物来源科普",
+                      "scope": "CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。",
+                      "quote": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                      "quote_sha256": "26b1ce21f398049afd9857e874fda160337802378638b486cacbed54ceb40808",
+                      "source_file": "topic/PRO-01.md",
+                      "section": "Background",
+                      "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fru",
+                      "passage_id": "d73a487dc3e6cd83d7826d1cc49af4380be704372cfff4a06f1b4c4674d4ed8b",
+                      "quote_start": 117,
+                      "quote_end": 227,
+                      "release": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+                      "review_status": "source_checked_not_clinically_reviewed"
+                    }
+                  },
+                  "sources": [
+                    "neo4j_graph"
+                  ],
+                  "priority": 0
+                },
+                {
+                  "id": "chunk::topic-PRO-01",
+                  "kind": "lightrag_chunk",
+                  "name": "topic-PRO-01",
+                  "payload": {
+                    "chunk_id": "topic-PRO-01",
+                    "topic_id": "protein-food-basics",
+                    "domain": "family_health",
+                    "file_path": "topic/PRO-01.md",
+                    "content": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                    "explanation": "蛋白质食物选择包括蛋、禽肉、海鲜、红肉、豆类、坚果、种子和大豆。",
+                    "section": "Background",
+                    "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fru",
+                    "passage": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains. Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                    "answer_policy": null,
+                    "title": "Healthy Eating Tips",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                    "published_at": "2024-07-05",
+                    "version": "页面更新2026-03-02 / 摘录2026-12-24",
+                    "accessed_at": "2026-12-24",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "scope": "CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "provenance_method": "attributed_official_excerpt",
+                    "content_sha256": "26b1ce21f398049afd9857e874fda160337802378638b486cacbed54ceb40808"
+                  },
+                  "sources": [
+                    "lightrag_vector"
+                  ],
+                  "priority": 1
+                }
+              ],
+              "summary": {
+                "total": 2,
+                "deduplicated": 0,
+                "truncated": 0,
+                "by_kind": {
+                  "neo4j_triple": 1,
+                  "lightrag_chunk": 1
+                },
+                "by_source": {
+                  "neo4j_graph": 1,
+                  "lightrag_vector": 1
+                }
+              },
+              "coverage": {
+                "neo4j_has_evidence": true,
+                "notes": []
+              },
+              "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 蛋白质食物来源 --EXPLAINS--> 蛋白质食物选择 | 条件：一般来源清单；不评估个人过敏或用量 | 人群：一般人群食物来源科普 | 适用范围：CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。 | 引用文件：topic/PRO-01.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：Healthy Eating Tips | 版本：页面更新2026-03-02 / 摘录2026-12-24 | 章节：Background | 位置：段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fru | 链接：https://www.cdc.gov/nutrition/features/healthy-eating-tips.html | 审核：source_checked_not_clinically_reviewed | 原句：Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy."
+            },
+            "answer_evidence": {
+              "schema_version": "1.0",
+              "status": "ready",
+              "offset_unit": "unicode_code_point",
+              "answer_sha256": "3993c5336347ec5d323d9abf91c974c676ab7a2370e7b1e14d3a6da48315d252",
+              "retrieval_state": "available",
+              "claims": [
+                {
+                  "id": "C1",
+                  "text": "根据美国疾病控制与预防中心（CDC）的一般饮食科普资料，蛋白质的常见食物来源包括：蛋类、禽肉、海鲜、红肉、豆类（beans、peas、lentils、legumes）、坚果、种子以及大豆 [来源: topic/PRO-01.md]。",
+                  "start": 0,
+                  "end": 116,
+                  "evidence_links": [
+                    {
+                      "source_id": "S2",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/PRO-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C2",
+                  "text": "需要说明的是，这份资料只是一般人群的食物来源科普清单，不评估个人过敏情况，也不涉及个人每日需要多少克蛋白质、是否要使用补充剂，或肾病等特殊情况的饮食建议 [来源: topic/PRO-01.md]。",
+                  "start": 118,
+                  "end": 217,
+                  "evidence_links": [
+                    {
+                      "source_id": "S2",
+                      "basis": "explicit_source_tag",
+                      "citation": "[来源: topic/PRO-01.md]",
+                      "verification": {
+                        "status": "unverified",
+                        "method": "none",
+                        "rationale": "尚未核验此项资料是否支持候选结论。"
+                      }
+                    }
+                  ],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                },
+                {
+                  "id": "C3",
+                  "text": "如果你有过敏、肾病或其他需要个体化饮食调整的情况，建议咨询医生或注册营养师。",
+                  "start": 217,
+                  "end": 255,
+                  "evidence_links": [],
+                  "unresolved_citations": [],
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未完成本轮原文支持关系核验。"
+                  },
+                  "applicability": {
+                    "status": "not_assessed",
+                    "limitations": [
+                      "尚未判断这条内容是否适用于个人。"
+                    ]
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "evidence_id": "triple::蛋白质食物来源::EXPLAINS::蛋白质食物选择::PRO-01",
+                  "kind": "neo4j_triple",
+                  "text_kind": "structured_record",
+                  "excerpt": null,
+                  "excerpt_truncated": false,
+                  "source_file": null,
+                  "citation_aliases": [],
+                  "provenance": [
+                    "neo4j_graph"
+                  ],
+                  "location": {
+                    "chunk_id": null,
+                    "page": null,
+                    "section": null,
+                    "start": null,
+                    "end": null,
+                    "offset_basis": null
+                  },
+                  "metadata": {
+                    "title": null,
+                    "institution": null,
+                    "version": null,
+                    "published_at": null,
+                    "url": null,
+                    "review_status": null,
+                    "link_status": null,
+                    "provenance_method": null,
+                    "usage_conditions": null,
+                    "jurisdiction": null,
+                    "license_status": null,
+                    "accessed_at": null
+                  }
+                },
+                {
+                  "id": "S2",
+                  "evidence_id": "chunk::topic-PRO-01",
+                  "kind": "lightrag_chunk",
+                  "text_kind": "document_excerpt",
+                  "excerpt": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                  "excerpt_truncated": false,
+                  "source_file": "topic/PRO-01.md",
+                  "citation_aliases": [],
+                  "provenance": [
+                    "lightrag_vector"
+                  ],
+                  "location": {
+                    "chunk_id": "topic-PRO-01",
+                    "page": null,
+                    "section": "Background",
+                    "start": 0,
+                    "end": 110,
+                    "offset_basis": "returned_chunk"
+                  },
+                  "metadata": {
+                    "title": "Healthy Eating Tips",
+                    "institution": "Centers for Disease Control and Prevention (CDC)",
+                    "version": "页面更新2026-03-02 / 摘录2026-12-24",
+                    "published_at": "2024-07-05",
+                    "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                    "review_status": "source_checked_not_clinically_reviewed",
+                    "link_status": "checked_200_on_2026-12-24",
+                    "provenance_method": "attributed_official_excerpt",
+                    "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                    "jurisdiction": "US",
+                    "license_status": "official_site_policy_with_exceptions",
+                    "accessed_at": "2026-12-24"
+                  }
+                }
+              ],
+              "extraction": {
+                "method": "sentence_candidates_v1",
+                "candidate_count": 3,
+                "returned_count": 3,
+                "truncated": false,
+                "source_count": 2,
+                "sources_truncated": false
+              },
+              "limitations": [
+                "candidate_sentences_not_semantic_key_claims",
+                "personal_applicability_not_assessed",
+                "unsupported_blocks_skipped",
+                "claim_support_not_checked"
+              ],
+              "verification_run": {
+                "state": "disabled",
+                "method": "llm_source_entailment_v1",
+                "model": null,
+                "total_pairs": 2,
+                "eligible_pairs": 2,
+                "attempted_pairs": 0,
+                "checked_pairs": 0,
+                "invalid_or_missing_pairs": 0,
+                "model_calls": 0,
+                "counts": {
+                  "supported": 0,
+                  "contradicted": 0,
+                  "insufficient": 0,
+                  "unverified": 3
+                },
+                "limitations": [
+                  "machine_judgment_may_be_wrong",
+                  "source_authority_not_verified",
+                  "personal_applicability_not_assessed",
+                  "explicit_returned_documents_only"
+                ]
+              }
+            },
+            "coverage": {
+              "neo4j_has_evidence": true,
+              "notes": [],
+              "neo4j_unavailable": false
+            },
+            "errors": []
+          },
+          "document_pool": [
+            [
+              "topic/PRO-01.md",
+              "26b1ce21f398049afd9857e874fda160337802378638b486cacbed54ceb40808"
+            ]
+          ],
+          "document_pool_sha256": "88321e92cb91c3a6841f16074b8c2758198aa9abcfb463c47839ef670f2007f2"
+        }
+      ]
+    }
+  ],
+  "independent_quality_ratings": 0,
+  "quality_conclusion": "Unrated; mechanical citation availability is not medical or answer quality"
+}

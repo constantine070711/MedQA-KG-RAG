@@ -1,0 +1,20 @@
+{
+  "scope": "Regenerated nested comparison import, actual answer identity and local review UI; no human ratings",
+  "checks": [
+    {
+      "width": 1280,
+      "actual_answer_pairs": 4,
+      "variants": 8,
+      "download_defaults_unassessed": true,
+      "no_errors_or_overflow": true
+    },
+    {
+      "width": 390,
+      "actual_answer_pairs": 4,
+      "variants": 8,
+      "download_defaults_unassessed": true,
+      "no_errors_or_overflow": true
+    }
+  ],
+  "real_reviewers": 0
+}

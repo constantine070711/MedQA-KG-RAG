@@ -1,0 +1,925 @@
+{
+  "scope": "Real browser/API/model/embeddings/Docker graph; no API interception",
+  "checks": [
+    {
+      "name": "1280 real Docker graph participates",
+      "passed": true
+    },
+    {
+      "name": "1280 generated claim opens exact source excerpt",
+      "passed": true
+    },
+    {
+      "name": "1280 no runtime error or overflow",
+      "passed": true
+    },
+    {
+      "name": "390 real Docker graph participates",
+      "passed": true
+    },
+    {
+      "name": "390 generated claim opens exact source excerpt",
+      "passed": true
+    },
+    {
+      "name": "390 no runtime error or overflow",
+      "passed": true
+    }
+  ],
+  "responses": [
+    {
+      "width": 1280,
+      "response": {
+        "question": "中国营养标签NRV是什么？请引用原文。",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。 [来源: topic/CNL-01.md]\n\n资料范围：国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "中国营养标签NRV是什么？请引用原文。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": 0,
+              "raw_text": "topic/CNL-01.md",
+              "entity_name": "topic/CNL-01.md",
+              "entity_type": null,
+              "source_file": "CNL-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CNL-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 1,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::中国预包装食品营养标签::EXPLAINS::中国营养素参考值::CNL-01",
+              "kind": "neo4j_triple",
+              "name": "中国预包装食品营养标签 -EXPLAINS-> 中国营养素参考值",
+              "payload": {
+                "source": "中国预包装食品营养标签",
+                "relation_type": "EXPLAINS",
+                "target": "中国营养素参考值",
+                "canonical_source": "中国预包装食品营养标签",
+                "canonical_target": "中国营养素参考值",
+                "properties": {
+                  "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "dd38102a059a8e5313ecfdadeec09ab3af207edaddfa4748a4a0bbe07e857e1a",
+                  "accessed_at": "2026-12-24",
+                  "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                  "published_at": "2025-09-25",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                  "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                  "fact_id": "CNL-01",
+                  "condition": "GB28050-2025问答；新标2027-03-16实施，非美国%DV",
+                  "population": "中国预包装食品标签阅读，非个人摄入处方",
+                  "scope": "国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。",
+                  "quote": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+                  "quote_sha256": "c4dcfcf9570060890e0de1be7c2bc0e1af74ba1a088ea617c40611c94b310679",
+                  "source_file": "topic/CNL-01.md",
+                  "section": "二十二、营养素参考值",
+                  "locator": "段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行",
+                  "passage_id": "5ac591b8599f1eb9bcc8fd904c8bb1557c7f00688bc5d3709ea5c762bb23340f",
+                  "quote_start": 0,
+                  "quote_end": 65,
+                  "release": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CNL-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CNL-01",
+              "payload": {
+                "chunk_id": "topic-CNL-01",
+                "topic_id": "cn-nutrition-label",
+                "domain": "family_health",
+                "file_path": "topic/CNL-01.md",
+                "content": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+                "explanation": "NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。",
+                "section": "二十二、营养素参考值",
+                "locator": "段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行",
+                "passage": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行比较，能方便消费者更好地理解由食品提供的营养成分含量对一日宜摄取该营养成分总量的贡献高低。",
+                "answer_policy": "curated_explanations",
+                "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                "published_at": "2025-09-25",
+                "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "c4dcfcf9570060890e0de1be7c2bc0e1af74ba1a088ea617c40611c94b310679"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 中国预包装食品营养标签 --EXPLAINS--> 中国营养素参考值 | 条件：GB28050-2025问答；新标2027-03-16实施，非美国%DV | 人群：中国预包装食品标签阅读，非个人摄入处方 | 适用范围：国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。 | 引用文件：topic/CNL-01.md | 机构：国家卫生健康委；安徽省卫生健康委员会公开转载 | 文档：《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答 | 版本：GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24 | 章节：二十二、营养素参考值 | 位置：段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行 | 链接：https://wjw.ah.gov.cn/public/7001/57992921.html | 审核：source_checked_not_clinically_reviewed | 原句：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "1441aad089c5bc1758ec590bd7d969b3814c86a6780a278df036be5db557c1dd",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。 [来源: topic/CNL-01.md]",
+              "start": 20,
+              "end": 74,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CNL-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "资料范围：国家卫生健康委GB28050-2025问答。",
+              "start": 76,
+              "end": 103,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。",
+              "start": 103,
+              "end": 158,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "NRV是标签参考值，不能据此判断个人需要。",
+              "start": 158,
+              "end": 179,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::中国预包装食品营养标签::EXPLAINS::中国营养素参考值::CNL-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-CNL-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CNL-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CNL-01",
+                "page": null,
+                "section": "二十二、营养素参考值",
+                "start": 0,
+                "end": 65,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                "published_at": "2025-09-25",
+                "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 5,
+            "returned_count": 5,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 1,
+            "eligible_pairs": 1,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 5
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      }
+    },
+    {
+      "width": 390,
+      "response": {
+        "question": "四大生命体征包含哪些指标？请引用原文。",
+        "retrieval_mode": "mix",
+        "answer": "四大生命体征包括：**血压、体温、呼吸和心率**。原文表述为：“血压、体温、呼吸和心率是人体的四大生命体征。”[来源: topic/IND-02.md]\n\n该内容出自《中国公民健康素养——基本知识与技能（2024年版）》第8条，属于基础健康科普；本资料未涵盖个人正常值判定、检查频率或诊断阈值。[来源: topic/IND-02.md]\n\n以上为健康知识参考，不能替代医生的诊断和个体化建议。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "unchanged"
+        },
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.925,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "四大生命体征包含哪些指标？请引用原文。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.25,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.925,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/IND-02.md",
+              "entity_name": "topic/IND-02.md",
+              "entity_type": null,
+              "source_file": "IND-02.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/IND-02.md",
+              "entity_name": "topic/IND-02.md",
+              "entity_type": null,
+              "source_file": "IND-02.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/IND-02.md",
+            "topic/IND-02.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 2,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::体检与生命体征基础::EXPLAINS::四大生命体征::IND-02",
+              "kind": "neo4j_triple",
+              "name": "体检与生命体征基础 -EXPLAINS-> 四大生命体征",
+              "payload": {
+                "source": "体检与生命体征基础",
+                "relation_type": "EXPLAINS",
+                "target": "四大生命体征",
+                "canonical_source": "体检与生命体征基础",
+                "canonical_target": "四大生命体征",
+                "properties": {
+                  "institution": "国家卫生健康委办公厅；中国政府网发布",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "aac7f5e7ff4500e6f577486f3c6eddb9b0216c9a2e69198f223f106941c042ac",
+                  "accessed_at": "2026-12-24",
+                  "title": "中国公民健康素养——基本知识与技能（2024年版）",
+                  "published_at": "2024-05-30",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "2024年版 / 国卫办宣传函〔2024〕191号 / 成文2024-05-28 / 摘录2026-12-24",
+                  "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+                  "fact_id": "IND-02",
+                  "condition": "基础概念；无诊断阈值",
+                  "population": "一般人群健康科普",
+                  "scope": "中国健康素养2024版基础。本包没有个人正常值判定、检查频率或诊断阈值。",
+                  "quote": "8.血压、体温、呼吸和心率是人体的四大生命体征。",
+                  "quote_sha256": "30f91e77949366cdfdd3d5fec0f25a2e561edd0dd81a5124c9a308f6cd58054b",
+                  "source_file": "topic/IND-02.md",
+                  "section": "第8条",
+                  "locator": "段落起始：8.血压、体温、呼吸和心率是人体的四大生命体征。",
+                  "passage_id": "f6cdb132087eca151fd6c5e169997e15762f75a6400d3014d888cfc35796e2f5",
+                  "quote_start": 0,
+                  "quote_end": 24,
+                  "release": "b1481dc9d2f1455964406c31721ec521197c1cc5e1f2581aad99a2d893508df4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-IND-02",
+              "kind": "lightrag_chunk",
+              "name": "topic-IND-02",
+              "payload": {
+                "chunk_id": "topic-IND-02",
+                "topic_id": "health-indicators-cn",
+                "domain": "family_health",
+                "file_path": "topic/IND-02.md",
+                "content": "8.血压、体温、呼吸和心率是人体的四大生命体征。",
+                "explanation": "血压、体温、呼吸和心率是四大生命体征。",
+                "section": "第8条",
+                "locator": "段落起始：8.血压、体温、呼吸和心率是人体的四大生命体征。",
+                "passage": "8.血压、体温、呼吸和心率是人体的四大生命体征。",
+                "answer_policy": null,
+                "title": "中国公民健康素养——基本知识与技能（2024年版）",
+                "institution": "国家卫生健康委办公厅；中国政府网发布",
+                "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+                "published_at": "2024-05-30",
+                "version": "2024年版 / 国卫办宣传函〔2024〕191号 / 成文2024-05-28 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "中国健康素养2024版基础。本包没有个人正常值判定、检查频率或诊断阈值。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "30f91e77949366cdfdd3d5fec0f25a2e561edd0dd81a5124c9a308f6cd58054b"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 体检与生命体征基础 --EXPLAINS--> 四大生命体征 | 条件：基础概念；无诊断阈值 | 人群：一般人群健康科普 | 适用范围：中国健康素养2024版基础。本包没有个人正常值判定、检查频率或诊断阈值。 | 引用文件：topic/IND-02.md | 机构：国家卫生健康委办公厅；中国政府网发布 | 文档：中国公民健康素养——基本知识与技能（2024年版） | 版本：2024年版 / 国卫办宣传函〔2024〕191号 / 成文2024-05-28 / 摘录2026-12-24 | 章节：第8条 | 位置：段落起始：8.血压、体温、呼吸和心率是人体的四大生命体征。 | 链接：https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm | 审核：source_checked_not_clinically_reviewed | 原句：8.血压、体温、呼吸和心率是人体的四大生命体征。"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "30c151b289e59d645d838a14f192e01b0f75e33aa0f2d59850ae7deb04212831",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "四大生命体征包括：**血压、体温、呼吸和心率**。",
+              "start": 0,
+              "end": 25,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "原文表述为：“血压、体温、呼吸和心率是人体的四大生命体征。",
+              "start": 25,
+              "end": 54,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "”[来源: topic/IND-02.md]",
+              "start": 54,
+              "end": 76,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/IND-02.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "该内容出自《中国公民健康素养——基本知识与技能（2024年版）》第8条，属于基础健康科普；本资料未涵盖个人正常值判定、检查频率或诊断阈值。[来源: topic/IND-02.md]",
+              "start": 78,
+              "end": 168,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/IND-02.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "以上为健康知识参考，不能替代医生的诊断和个体化建议。",
+              "start": 170,
+              "end": 196,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::体检与生命体征基础::EXPLAINS::四大生命体征::IND-02",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-IND-02",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "8.血压、体温、呼吸和心率是人体的四大生命体征。",
+              "excerpt_truncated": false,
+              "source_file": "topic/IND-02.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-IND-02",
+                "page": null,
+                "section": "第8条",
+                "start": 0,
+                "end": 24,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "中国公民健康素养——基本知识与技能（2024年版）",
+                "institution": "国家卫生健康委办公厅；中国政府网发布",
+                "version": "2024年版 / 国卫办宣传函〔2024〕191号 / 成文2024-05-28 / 摘录2026-12-24",
+                "published_at": "2024-05-30",
+                "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 5,
+            "returned_count": 5,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 2,
+            "eligible_pairs": 2,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 5
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      }
+    }
+  ],
+  "passed": true
+}

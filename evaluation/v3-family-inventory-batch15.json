@@ -1,0 +1,18 @@
+{
+  "topic_count": 23,
+  "fact_count": 75,
+  "duplicate_quote_groups": [
+    [
+      "PRG-02",
+      "OLD-02",
+      "CHD-02"
+    ],
+    [
+      "PRG-03",
+      "OLD-03",
+      "CHD-03"
+    ]
+  ],
+  "conditional_variants": [],
+  "note": "Duplicate wording is not automatic equivalence or conflict. Different conditions and sources remain separate."
+}

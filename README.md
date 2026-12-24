@@ -45,7 +45,9 @@
 
 ## 1. 项目简介
 
-家庭健康已新增饮食营养与食品安全7专题/28条原文事实，独立Docker图谱已更新。当前官方专题11个/40条摘录，活动家庭事实34条。查看[扩容清单](docs/v3-family-knowledge-roadmap.md)和[本批验证与限制](docs/v3-batch14-nutrition.md)。美国标签内容明确地区，未覆盖中国NRV法规；未完成专业医学评价。
+家庭健康扩容已接入日常v3和独立Docker：本批新增13专题/38条事实，当前官方专题24个/78条摘录、活动家庭22专题/72条事实，含中国膳食/NRV、饮水、过敏、体重及特殊人群食品安全。查看[已有与待增清单](docs/v3-family-knowledge-roadmap.md)、[本批实际验证](docs/v3-batch15-family.md)及[启动/维护/匿名评价](docs/v3-family-operations.md)。中国营养标签新标准实施日2027-03-16，保留过渡范围；尚无真人专业评价。
+
+本机日常入口：在项目根目录执行 pwsh -File scripts/start_v3.ps1，打开 http://127.0.0.1:3000；停止API/Web用 pwsh -File scripts/stop_v3.ps1。新图17474/17687及专属卷与旧医学图隔离，首次依赖/缓存准备见上述运行说明。
 
 V3 综合知识图谱提供独立 Docker 镜像、容器和持久卷，可与原医学图谱同时运行。查看[Docker 运行说明](docs/v3-docker-knowledge.md)。
 

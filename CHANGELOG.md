@@ -2,6 +2,14 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3 batch 15] - 2026-12-24
+
+- Added 13 official-source family topics and 38 facts; total 24 topics/78 excerpts and 72 active family graph facts, including Chinese label scope and population conditions.
+- Added citation-boundary fallbacks, source withdrawal/conflict maintenance, version checks and local anonymous review preparation.
+- Deferred heavy retrieval initialization, recorded actual local model/graph latency and provider token usage; independent quality ratings remain absent.
+- Integrated the separate graph/cache into daily v3 startup, with owned Windows process cleanup and preserved original medical environment.
+- Preserved first-run failures, actual model/browser checks and authorization limits in the [batch report](docs/v3-batch15-family.md).
+
 ## [Unreleased: v3 batch 14] - 2026-12-24
 
 - Added seven attributed nutrition/food safety topics and 28 facts, including scope, source versions and exact excerpts.

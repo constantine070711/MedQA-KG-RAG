@@ -1,0 +1,20 @@
+{
+  "scope": "Synthetic UI interaction only; no real reviewers",
+  "checks": [
+    {
+      "width": 1280,
+      "rendered_actual_answer_pairs": 4,
+      "local_download_valid": true,
+      "default_ratings_unassessed": true,
+      "no_page_errors_or_overflow": true
+    },
+    {
+      "width": 390,
+      "rendered_actual_answer_pairs": 4,
+      "local_download_valid": true,
+      "default_ratings_unassessed": true,
+      "no_page_errors_or_overflow": true
+    }
+  ],
+  "real_reviewers": 0
+}

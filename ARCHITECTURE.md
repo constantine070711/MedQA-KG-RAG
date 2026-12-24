@@ -9,6 +9,8 @@
 
 ## v3 当前增量架构
 
+第十五批以family-extended-topics.json扩至24官方专题/78摘录、72条活动家庭事实；中文/地区/人群过滤及专题轮转预算进入同一入口。answer_grounding约束来源标签和标签/日期专题回答边界；普通有效引用不等于语义核验。knowledge_governance统一暂停文档/关系/家庭图中的待审、撤回及冲突事实，重建镜像与应用重启后生效，归档和活动版本继续对齐。独立缓存及start/stop脚本已接原日常v3。新图总949节点/1438关系含归档，通用问答仍走模型。详见[第十五批](docs/v3-batch15-family.md)及[运行维护](docs/v3-family-operations.md)。下方逐批和旧Phase说明为历史，规模以本段为准。
+
 第十四批将nutrition-food-topics.json并入独立专题文档索引，新增7专题/28事实，通过版本化Fact/Quote/Passage/SourceDocument进入综合Docker。对象增加FoodGroup、Nutrient、LabelTerm、FoodHandling和StorageCondition，查询标签受控，事实条件和机构从真实来源传至模型和证据面板。食品计量仅在非医疗的明确食品语境识别，药物/补充剂/频次仍拦截；下一行相邻引用保持精确文本区间且不推断语义支持。[验证与边界](docs/v3-batch14-nutrition.md)
 
 第十三批由 graph_sources 以当前人工关系核对旧临床边的主谓宾和章节，把原文送入提示词及当前回答证据。旧文件名标签仅经确切内容和指纹恢复到完整来源路径，原文关联保持未核验。显式提供的官方专题和临床原文优先于普通检索实体保留。范围与新题结果见[本批验收](docs/v3-batch13-review.md)。

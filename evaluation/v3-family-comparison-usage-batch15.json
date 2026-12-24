@@ -1,0 +1,119 @@
+{
+  "scope": "Actual comparison adapter receipts, no prompts or credentials",
+  "receipts": [
+    {
+      "at": "2026-12-24T10:52:17.747321+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 3338.13,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 448,
+        "completion_tokens": 155,
+        "total_tokens": 603
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T10:52:19.803443+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 2013.34,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 584,
+        "completion_tokens": 331,
+        "total_tokens": 915
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T10:52:21.654549+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 1837.9,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 601,
+        "completion_tokens": 231,
+        "total_tokens": 832
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T10:52:23.180562+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 1509.91,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 432,
+        "completion_tokens": 141,
+        "total_tokens": 573
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T10:52:25.217484+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 1926.5,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 699,
+        "completion_tokens": 246,
+        "total_tokens": 945
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T10:52:27.999323+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 2734.89,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 1102,
+        "completion_tokens": 412,
+        "total_tokens": 1514
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T10:52:29.984935+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 1947.18,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 1070,
+        "completion_tokens": 262,
+        "total_tokens": 1332
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T10:52:31.881303+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 1864.36,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 677,
+        "completion_tokens": 163,
+        "total_tokens": 840
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    }
+  ],
+  "currency_cost": null,
+  "price_status": "account_rates_not_provided"
+}
