@@ -57,6 +57,11 @@ function SourceDetails({ source }: { source: AnswerEvidenceSource }) {
           通过返回片段与本地完整文档内容一致恢复文件关联，不代表医学出处已核实。
         </p>
       ) : null}
+      {source.metadata.provenance_method === "current_curated_relation_section" ? (
+        <p className="text-xs text-[var(--ink-soft)]">
+          这段原文来自当前图谱关系对应的本地整理文档章节，尚未经过医学专业复核。
+        </p>
+      ) : null}
       {url &&
       !["broken", "expired"].includes(source.metadata.link_status ?? "") ? (
         <a

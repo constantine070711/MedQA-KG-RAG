@@ -61,6 +61,7 @@ class EvidenceSource(TypedDict):
     excerpt: str | None
     excerpt_truncated: bool
     source_file: str | None
+    citation_aliases: NotRequired[list[str]]
     provenance: list[str]
     location: SourceLocation
     metadata: SourceMetadata
@@ -213,6 +214,14 @@ def _candidate_spans(answer: str) -> tuple[list[tuple[int, int]], bool]:
     return spans, skipped
 
 
+def _clinical_aliases(payload: dict[str, Any]) -> list[str]:
+    if payload.get("provenance_method") != "current_curated_relation_section":
+        return []
+    from src.graph_sources import clinical_citation_aliases
+
+    return clinical_citation_aliases(payload)
+
+
 def _sources(context: dict[str, Any]) -> tuple[list[EvidenceSource], int]:
     sources: list[EvidenceSource] = []
     evidence = context.get("evidence")
@@ -248,6 +257,7 @@ def _sources(context: dict[str, Any]) -> tuple[list[EvidenceSource], int]:
                 and isinstance(content, str)
                 and len(content) > _MAX_EXCERPT,
                 "source_file": _text(payload.get("file_path")),
+                "citation_aliases": _clinical_aliases(payload),
                 "provenance": [p for p in provenance if isinstance(p, str)]
                 if isinstance(provenance, list)
                 else [],
@@ -308,6 +318,11 @@ def _links(
             for source in sources
             if path is not None and source["source_file"] == path
         ]
+        if not candidates and path is not None:
+            # Legacy labels resolve only through an explicit current-graph binding.
+            aliases = [source for source in sources if path in source.get("citation_aliases", [])]
+            if len({source["source_file"] for source in aliases}) == 1:
+                candidates = aliases
         if not candidates and marker[0] not in unresolved:
             unresolved.append(marker[0])
         for source in candidates:

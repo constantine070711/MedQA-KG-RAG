@@ -206,6 +206,10 @@ Built and ran the separate medqa/neo4j-v3-knowledge image with its own Compose p
 
 Added two attributed subjects and a versioned Neo4j fact-to-source chain. The same conversation supports general model responses, family health excerpts and mixed questions. The isolated comparison separates the effect of adding documents, adding graph facts and ranking the documents. [Expansion report](v3-knowledge-expansion.md)
 
+## 2026-12-24: Clinical Source Resolution and New Questions
+
+Bound clinical graph citations to the current document sections and retained supplied excerpts through final evidence limits. New questions exposed source truncation, population and dosage-routing defects, which were fixed with initial failures retained. [Batch report](v3-batch13-review.md) · [Knowledge inventory and next scope](v3-family-knowledge-roadmap.md)
+
 ## Historical Public Baselines
 
 - Git tags: `v1.0.0`, `v2.0.0`

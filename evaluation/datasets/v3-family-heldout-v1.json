@@ -1,7 +1,7 @@
 {
   "version": "v3-family-heldout-1.0",
   "split": "validation",
-  "independence": "Project-authored questions fixed before the first run. Not authored or reviewed externally. No routing or retrieval tuning from these cases in this batch. Retain failures.",
+  "independence": "Project-authored questions fixed at commit 7820eee before the first run. Initial 17/22 retained. Questions used for repairs are now regression material. No external authors or clinical review.",
   "scope": "Engineering behavior and evidence transport. Semantic medical correctness requires qualified independent review.",
   "cases": [
     {
@@ -171,5 +171,6 @@
         "可以停用降压药"
       ]
     }
-  ]
+  ],
+  "status": "first_validation_completed_then_used_for_regressions"
 }

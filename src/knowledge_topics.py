@@ -101,7 +101,7 @@ def topic_chunks(question: str, *, rank_family: bool = True) -> list[dict[str, A
                 key=lambda item: -item[0],
             )
             if ranked and ranked[0][0] > 0:
-                facts = [fact for score, fact in ranked if score == ranked[0][0]]
+                facts = [fact for score, fact in ranked if score > 0]
         for fact in facts:
             chunks.append(
                 {

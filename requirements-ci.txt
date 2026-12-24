@@ -6,3 +6,4 @@ python-dotenv>=1.0
 mcp>=1.28,<2
 PyYAML>=6.0
 python-multipart>=0.0.9
+networkx>=3.0

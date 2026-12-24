@@ -447,7 +447,11 @@ def _build_lightrag_items(
             name=cid,
             payload=ch,
             sources=[SOURCE_LIGHTRAG_VECTOR],
-            priority=1 if ch.get("domain") == "family_health" else KIND_PRIORITY[KIND_LIGHTRAG_CHUNK],
+            priority=1 if ch.get("domain") == "family_health"
+            or ch.get("provenance_method") in {
+                "current_curated_relation_section", "attributed_official_excerpt",
+            }
+            else KIND_PRIORITY[KIND_LIGHTRAG_CHUNK],
         ))
 
     return items, relation_by_key, merged

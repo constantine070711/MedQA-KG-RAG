@@ -62,6 +62,7 @@ from src.retrieval_prompt import escape_prompt_text
 from src.answer_evidence import build_answer_evidence
 from src.claim_verification import ClaimReviewer, verify_answer_evidence
 from src.source_catalog import enrich_source_provenance
+from src.graph_sources import bind_clinical_sources, clinical_source_prompt
 from src.family_evidence_graph import retrieve_family_edges
 from src.knowledge_topics import topic_prompt, topic_selection
 from src.llm_client import LLMClient
@@ -435,6 +436,8 @@ class MedQAAgent:
 
     def _retrieve_graph(self, mentions: list[str], chunks: list[dict]) -> dict:
         result = _retrieve_neo4j(mentions, retriever=self._get_retriever()) if mentions else {}
+        if mentions:
+            result = bind_clinical_sources(result, max_chunks=max(0, self._config.max_chunks - len(chunks)))
         if chunks and self._family_graph:
             try:
                 edges = retrieve_family_edges(self._get_retriever().conn, chunks)
@@ -478,7 +481,13 @@ class MedQAAgent:
         # 经 invoke config 传入，不进 AgentState、不进检索、不进证据/决策。
         if ctx:
             system_prompt = _append_conversation_context(system_prompt, ctx)
-        topic_section, chunks = state.get("topic_section", ""), state.get("topic_chunks", [])
+        topic_section, chunks = state.get("topic_section", ""), list(state.get("topic_chunks", []))
+        clinical_chunks = (state.get("neo4j_evidence") or {}).get("source_chunks", [])
+        if clinical_chunks:
+            system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + escape_prompt_text(
+                clinical_source_prompt(clinical_chunks)
+            )
+            chunks.extend(clinical_chunks)
         if topic_section:
             system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + topic_section
         if domain == "mixed":

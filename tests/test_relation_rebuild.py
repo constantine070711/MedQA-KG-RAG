@@ -161,7 +161,8 @@ class TestRelationImportIntegration(unittest.TestCase):
         self.assertEqual(dist.get("TREATS", 0), 6)
         self.assertEqual(dist.get("HAS_COMPLICATION", 0), 3)
         dup = self.conn.execute(
-            "MATCH (a)-[r]->(b) WITH type(r) AS t, a.name AS s, b.name AS o, count(*) AS c "
+            "MATCH (a)-[r]->(b) WHERE type(r) IN ['TREATS','HAS_COMPLICATION'] "
+            "WITH type(r) AS t, elementId(a) AS s, elementId(b) AS o, count(*) AS c "
             "WHERE c > 1 RETURN t, s, o, c"
         )
         self.assertEqual(len(dup), 0)

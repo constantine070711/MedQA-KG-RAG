@@ -45,6 +45,8 @@
 
 ## 1. 项目简介
 
+家庭知识的现有范围与下一批饮食营养、食品安全专题见[扩容清单](docs/v3-family-knowledge-roadmap.md)。旧图引用和新题验收见[第十三批报告](docs/v3-batch13-review.md)。
+
 V3 综合知识图谱提供独立 Docker 镜像、容器和持久卷，可与原医学图谱同时运行。查看[Docker 运行说明](docs/v3-docker-knowledge.md)。
 
 V3 开发分支支持在同一对话中提问医疗知识、家庭健康和日常通用问题。首批家庭专题覆盖睡眠习惯与成人身体活动，提供 CDC 原文和适用范围。通用回答使用模型知识。查看[扩容范围、隔离运行和验收](docs/v3-knowledge-expansion.md)。

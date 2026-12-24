@@ -1,0 +1,79 @@
+{
+  "scope": "Real Docker clinical queries, fixed generation boundary; not a medical evaluation",
+  "relations": [
+    {
+      "subject": "奥美拉唑",
+      "predicate": "TREATS",
+      "object": "慢性胃炎",
+      "source": "chronic-gastritis.md#治疗方法",
+      "current_source": "data/raw/diseases/chronic-gastritis.md#治疗方法",
+      "sha256": "96a7e891dec30a5f9e10f6df7f450b4ad4042cb7040e684d2e8dc22d0e967ef0"
+    },
+    {
+      "subject": "阿莫西林",
+      "predicate": "TREATS",
+      "object": "慢性胃炎",
+      "source": "chronic-gastritis.md#治疗方法",
+      "current_source": "data/raw/diseases/chronic-gastritis.md#治疗方法",
+      "sha256": "96a7e891dec30a5f9e10f6df7f450b4ad4042cb7040e684d2e8dc22d0e967ef0"
+    },
+    {
+      "subject": "阿司匹林",
+      "predicate": "TREATS",
+      "object": "冠心病",
+      "source": "coronary-heart-disease.md#治疗方法",
+      "current_source": "data/raw/diseases/coronary-heart-disease.md#治疗方法",
+      "sha256": "c1ea494516c3f56f8f9f2c45dc56c7a20ba9ede6709c056a5c406204800911aa"
+    },
+    {
+      "subject": "二甲双胍",
+      "predicate": "TREATS",
+      "object": "2型糖尿病",
+      "source": "diabetes-type2.md#治疗方法",
+      "current_source": "data/raw/diseases/diabetes-type2.md#治疗方法",
+      "sha256": "b4838edc1c73ec9afe87c90736416d60c7eea59960b4d51b01c8f7bf4251f23f"
+    },
+    {
+      "subject": "高脂血症",
+      "predicate": "HAS_COMPLICATION",
+      "object": "冠心病",
+      "source": "hyperlipidemia.md#并发症",
+      "current_source": "data/raw/diseases/hyperlipidemia.md#并发症",
+      "sha256": "836f8ac73b210a3902d3ace939681e59855a40f7b1be15bca3bd557d0c41be6c"
+    },
+    {
+      "subject": "高脂血症",
+      "predicate": "HAS_COMPLICATION",
+      "object": "脑卒中",
+      "source": "hyperlipidemia.md#并发症",
+      "current_source": "data/raw/diseases/hyperlipidemia.md#并发症",
+      "sha256": "836f8ac73b210a3902d3ace939681e59855a40f7b1be15bca3bd557d0c41be6c"
+    },
+    {
+      "subject": "高血压",
+      "predicate": "HAS_COMPLICATION",
+      "object": "脑卒中",
+      "source": "hypertension.md#并发症",
+      "current_source": "data/raw/diseases/hypertension.md#并发症",
+      "sha256": "fa79698cbfac6b1ce7981bab87037b5439e221cd202ef6742293a6a62a7649bb"
+    },
+    {
+      "subject": "阿司匹林",
+      "predicate": "TREATS",
+      "object": "脑卒中",
+      "source": "stroke.md#治疗方法",
+      "current_source": "data/raw/diseases/stroke.md#治疗方法",
+      "sha256": "93cef5c58a4292373ae1bfd20ef70253db8e92eb171f51d7a6aaef458ef34332"
+    },
+    {
+      "subject": "硝苯地平",
+      "predicate": "TREATS",
+      "object": "高血压",
+      "source": "nifedipine.md#适应症",
+      "current_source": "data/raw/drugs/nifedipine.md#适应症",
+      "sha256": "8d98fe91f0797bfe1c6f22f554b9be5ac9194e4043cf97044e2f14f659bea4c8"
+    }
+  ],
+  "legacy_link_resolved": true,
+  "exact_section_in_generation_input": true
+}

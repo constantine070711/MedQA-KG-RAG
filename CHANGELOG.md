@@ -2,6 +2,13 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3 batch 13] - 2026-12-24
+
+- Bound current clinical graph relationships to exact document sections and resolved legacy source labels through verified local bindings.
+- Retained supplied official and clinical excerpts when competing graph results fill the evidence budget.
+- Fixed child population filtering and additional dosage wording found in new validation questions.
+- Added real Docker browser checks, fixed-question validation reports and a family nutrition/food safety expansion inventory.
+
 ## [Unreleased: v3 batch 12] - 2026-12-24
 
 - Added a separate combined knowledge graph Docker image and Compose project with independent ports and persistent volumes, including medical and family health facts.

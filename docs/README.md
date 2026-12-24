@@ -2,6 +2,9 @@
 
 ## Start Here
 
+- [Family knowledge inventory and next expansion](v3-family-knowledge-roadmap.md) lists existing topics and proposed nutrition/food safety additions.
+- [v3 batch 13 review](v3-batch13-review.md) records clinical source repair, real Docker/model checks and first-run validation failures.
+
 - [v3 combined graph Docker](v3-docker-knowledge.md) describes the separate image, volumes, local credentials and start/stop commands.
 
 - [v3 family health and general questions](v3-knowledge-expansion.md) covers the architecture audit, source review, isolated import and evaluation.

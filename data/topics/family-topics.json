@@ -105,7 +105,7 @@
       "domain": "family_health",
       "title": "成人身体活动",
       "exclude": [
-        "儿童|幼儿|青少年|小学生|孕妇|怀孕|孕期|产后|术后|康复|卧床",
+        "儿童|孩子|小孩|幼儿|青少年|小学生|孕妇|怀孕|孕期|产后|术后|康复|卧床",
         "\\b(?:child(?:ren)?|teens?|pregnan\\w*|postpartum|rehabilitation)\\b"
       ],
       "aliases": [
@@ -143,6 +143,7 @@
             "分次",
             "累计",
             "一次完成",
+            "一次做完",
             "拆开",
             "分几次",
             "break up",
