@@ -7,14 +7,18 @@ import asyncio
 import json
 import os
 import time
+from contextlib import nullcontext
+from copy import deepcopy
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
+from unittest.mock import patch
 
 from src.agent import MedQAAgent
 from src.family_evidence_graph import graph_snapshot
 from src.knowledge_topics import topic_data
 from src.neo4j_graph import Neo4jGraphRetriever
 from src.neo4j_utils import Neo4jConnection
+from src.rag_engine import RAGEngine
 
 # Product development examples. The expected value is a source identifier, not an answer.
 CASES = (
@@ -67,14 +71,15 @@ class ProbeEngine:
 
     async def query_with_context(
         self, question: str, *, mode: str, system_prompt: str
-    ) -> dict:
+    ) -> dict[str, Any]:
         return {
             "data": {},
             "llm_response": await self.generate(question, system_prompt or ""),
         }
 
 
-async def run(conn: Neo4jConnection) -> dict[str, Any]:
+async def run(conn: Neo4jConnection, *, nutrition: bool = False) -> dict[str, Any]:
+    data = topic_data()
     quotes = {
         fact["id"]: fact["quote"]
         for topic in topic_data()["topics"]
@@ -87,11 +92,17 @@ async def run(conn: Neo4jConnection) -> dict[str, Any]:
         "C": (True, True, False),
         "D": (True, True, True),
     }
+    cases: tuple[tuple[str, str, str | None, str | None], ...] = CASES
+    if nutrition:
+        dataset = json.loads((Path(__file__).resolve().parents[1] / "evaluation/datasets/v3-nutrition-validation-v1.json").read_text(encoding="utf-8"))
+        cases = tuple((case["id"], case["question"], case["source"].removeprefix("topic/").removesuffix(".md"), case["domain"])
+                      for case in dataset["cases"][:12])
+        corpus["A"] = (True, True, True)
     rows: list[dict[str, Any]] = []
     for variant, (documents, graph, routing) in corpus.items():
         engine = ProbeEngine()
         agent = MedQAAgent(
-            engine=engine,
+            engine=cast(RAGEngine, engine),
             retriever=Neo4jGraphRetriever(conn),
             direct_generate=engine.generate,
             enforce_safe_generation_prompt=True,
@@ -99,10 +110,14 @@ async def run(conn: Neo4jConnection) -> dict[str, Any]:
             family_graph=graph,
             domain_routing=routing,
         )
-        for case, question, target, domain in CASES:
+        for case, question, target, domain in cases:
             engine.prompt = ""
             start = time.perf_counter()
-            result = await agent.run(question)
+            previous = deepcopy(data)
+            previous["topics"] = [t for t in previous["topics"] if t["id"] in {"hypertension", "type2-diabetes", "healthy-sleep", "adult-physical-activity"}]
+            context = patch("src.knowledge_topics.topic_data", return_value=previous) if nutrition and variant == "A" else nullcontext()
+            with context:
+                result = await agent.run(question)
             if result.get("status") == "error":
                 raise RuntimeError(f"{variant}/{case}: {result['errors']}")
             items = result["fused_context"].get("evidence", [])
@@ -146,13 +161,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--nutrition", action="store_true", help="Compare this batch against the previous four-topic package")
     args = parser.parse_args()
     if args.port in (7473, 7474, 7687) or args.output.exists():
         parser.error("Choose an isolated Bolt port and a new output file")
     with Neo4jConnection(
         uri=f"bolt://127.0.0.1:{args.port}", user="neo4j", password=os.getenv("MEDQA_FAMILY_GRAPH_PASSWORD", "")
     ) as conn:
-        result = asyncio.run(run(conn))
+        result = asyncio.run(run(conn, nutrition=args.nutrition))
     args.output.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

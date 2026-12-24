@@ -1,0 +1,849 @@
+{
+  "schema_version": "1.0",
+  "topics": [
+    {
+      "id": "balanced-diet",
+      "title": "日常饮食多样化",
+      "domain": "family_health",
+      "aliases": [
+        "均衡饮食",
+        "饮食搭配",
+        "膳食",
+        "营养搭配",
+        "吃得健康",
+        "食物多样",
+        "蔬果",
+        "全谷物",
+        "膳食纤维",
+        "healthy eating",
+        "balanced diet"
+      ],
+      "scope": "美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+      "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "source": {
+        "title": "Healthy Eating Tips",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+        "published_at": "2024-07-05",
+        "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "facts": [
+        {
+          "id": "NUT-01",
+          "section": "Background",
+          "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healt",
+          "quote": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains.",
+          "passage": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains. Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+          "explanation": "CDC 强调蛋白质来源、无添加糖乳制品、蔬菜、水果、健康脂肪和全谷物。",
+          "terms": [
+            "搭配",
+            "类别",
+            "均衡",
+            "多样",
+            "蛋白质",
+            "乳制品"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_VARIETY",
+            "object": "多类别食物搭配",
+            "object_type": "FoodGroup",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "CDC 美国一般饮食科普；未规定个体份量"
+          }
+        },
+        {
+          "id": "NUT-02",
+          "section": "Background",
+          "locator": "段落起始：Good nutrition is about consistently choosing healthy foods and beverages. The Dietary Gui",
+          "quote": "Healthy eating patterns can include foods and beverages that reflect personal preferences and budgetary considerations.",
+          "passage": "Good nutrition is about consistently choosing healthy foods and beverages. The Dietary Guidelines for Americans promote \"Eat Real Food.\" Healthy eating patterns can include foods and beverages that reflect personal preferences and budgetary considerations.",
+          "explanation": "饮食方式可以考虑个人偏好和预算。",
+          "terms": [
+            "预算",
+            "便宜",
+            "偏好",
+            "口味"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "饮食偏好与预算",
+            "object_type": "Lifestyle",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "一般健康饮食选择；不替代治疗性膳食"
+          }
+        },
+        {
+          "id": "NUT-03",
+          "section": "Aim for a variety of colors",
+          "locator": "段落起始：A good practice is to aim for a variety of colors on your plate. Fruits and vegetables lik",
+          "quote": "A good practice is to aim for a variety of colors on your plate.",
+          "passage": "A good practice is to aim for a variety of colors on your plate. Fruits and vegetables like oranges, tomatoes, and dark, leafy greens—and even fresh herbs—are loaded with vitamins, fiber, and minerals.",
+          "explanation": "CDC 建议餐盘中尽量包含多种颜色；该段讨论蔬菜和水果。",
+          "terms": [
+            "颜色",
+            "蔬菜",
+            "水果",
+            "蔬果"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_VARIETY",
+            "object": "多种颜色的蔬果",
+            "object_type": "FoodGroup",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "原段语境为蔬菜水果；不按颜色判断全部营养"
+          }
+        },
+        {
+          "id": "NUT-04",
+          "section": "Bump up fiber",
+          "locator": "段落起始：Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps co",
+          "quote": "Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+          "passage": "Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps control blood sugar and lowers cholesterol levels. Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+          "explanation": "蔬果、全谷物、豆类、坚果和种子是膳食纤维的食物来源。",
+          "terms": [
+            "纤维",
+            "全谷物",
+            "豆类",
+            "坚果",
+            "种子"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "膳食纤维食物来源",
+            "object_type": "FoodGroup",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "一般食物来源；未提供特殊人群摄入量"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nutrition-label-us",
+      "title": "美国营养标签入门",
+      "domain": "family_health",
+      "aliases": [
+        "营养标签",
+        "营养成分表",
+        "每份",
+        "每100克",
+        "NRV",
+        "%DV",
+        "能量标签",
+        "Nutrition Facts",
+        "serving size"
+      ],
+      "scope": "仅解释美国 FDA Nutrition Facts：每份、Calories、%DV。不是中国 NRV、每100克标准，不可直接换成中国法规；未覆盖蛋白质推荐量。",
+      "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "source": {
+        "title": "How to Understand and Use the Nutrition Facts Label",
+        "institution": "U.S. Food and Drug Administration (FDA)",
+        "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+        "published_at": "2025-03-18",
+        "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-03-18 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "facts": [
+        {
+          "id": "LBL-01",
+          "section": "1. Serving Information",
+          "locator": "段落起始：When looking at the Nutrition Facts label, first take a look at the number of servings in ",
+          "quote": "The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink.",
+          "passage": "When looking at the Nutrition Facts label, first take a look at the number of servings in the package (servings per container) and the serving size. Serving sizes are standardized to make it easier to compare similar foods; they are provided in familiar units, such as cups or pieces, followed by the metric amount, e.g., the number of grams (g). The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink.",
+          "explanation": "美国标签每份量反映通常食用量，不是你应吃的推荐量。",
+          "terms": [
+            "每份",
+            "份量",
+            "推荐",
+            "建议",
+            "serving size"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "美国标签每份量",
+            "object_type": "LabelTerm",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "美国 FDA 标签；不是个人推荐食用量"
+          }
+        },
+        {
+          "id": "LBL-02",
+          "section": "1. Serving Information",
+          "locator": "段落起始：It’s important to realize that all the nutrient amounts shown on the label, including the ",
+          "quote": "It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving.",
+          "passage": "It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving. Pay attention to the serving size, especially how many servings there are in the food package. For example, you might ask yourself if you are consuming ½ serving, 1 serving, or more. In the sample label, one serving of lasagna equals 1 cup. If you ate two cups, you would be consuming two servings. That is two times the calories and nutrients shown in the sample label, so you would need to double the nutrient and calorie amounts, as well as the %DVs, to see what you are getting in two servings.",
+          "explanation": "美国标签营养素和热量对应所标每份量，计算总摄入要考虑吃了几份。",
+          "terms": [
+            "几份",
+            "两份",
+            "每份",
+            "总量",
+            "整包",
+            "蛋白质"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "每份营养量计量基准",
+            "object_type": "LabelTerm",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "美国 FDA 标签；不能默认等于每100克"
+          }
+        },
+        {
+          "id": "LBL-03",
+          "section": "2. Calories",
+          "locator": "段落起始：Calories provide a measure of how much energy you get from a serving of this food. In the ",
+          "quote": "Calories provide a measure of how much energy you get from a serving of this food.",
+          "passage": "Calories provide a measure of how much energy you get from a serving of this food. In the example, there are 280 calories in one serving of lasagna. What if you ate the entire package? Then, you would consume 4 servings, or 1,120 calories.",
+          "explanation": "Calories 表示从一份该食品获得的能量。",
+          "terms": [
+            "能量",
+            "热量",
+            "Calories",
+            "卡路里"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "Calories能量字段",
+            "object_type": "LabelTerm",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "美国 FDA 标签；非个人每日热量建议"
+          }
+        },
+        {
+          "id": "LBL-04",
+          "section": "4. The Percent Daily Value",
+          "locator": "段落起始：The %DV shows how much a nutrient in a serving of a food contributes to a total daily diet",
+          "quote": "The %DV shows how much a nutrient in a serving of a food contributes to a total daily diet.",
+          "passage": "The %DV shows how much a nutrient in a serving of a food contributes to a total daily diet.",
+          "explanation": "美国 %DV 表示每份中营养素对每日饮食参考值的贡献；不能直接等同中国 NRV%。",
+          "terms": [
+            "%DV",
+            "NRV",
+            "百分比",
+            "参考值",
+            "钠"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "美国标签每日参考值百分比",
+            "object_type": "LabelTerm",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "美国 %DV；非中国 NRV 标准或个人需要量"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sugar-sodium-choices",
+      "title": "添加糖与低钠选择",
+      "domain": "family_health",
+      "aliases": [
+        "控糖",
+        "控盐",
+        "低钠",
+        "钠含量",
+        "添加糖",
+        "含糖饮料",
+        "蜂蜜",
+        "白水",
+        "饮料怎么选",
+        "少盐",
+        "少糖",
+        "added sugar",
+        "sugary drinks"
+      ],
+      "scope": "美国 CDC 一般饮食科普；不提供糖尿病治疗、个人限钠/限糖量或中国标签阈值。",
+      "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "source": {
+        "title": "Healthy Eating Tips",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+        "published_at": "2024-07-05",
+        "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "facts": [
+        {
+          "id": "CHO-01",
+          "section": "Limit added sugars",
+          "locator": "段落起始：Too much added sugar in your diet can contribute to weight gain, obesity, type 2 diabetes,",
+          "quote": "Added sugars are sugars and syrups that are added to foods and drinks when they are processed or prepared.",
+          "passage": "Too much added sugar in your diet can contribute to weight gain, obesity, type 2 diabetes, and heart disease. Added sugars are sugars and syrups that are added to foods and drinks when they are processed or prepared.",
+          "explanation": "添加糖是食品饮料加工或制作时加入的糖和糖浆。",
+          "terms": [
+            "添加糖",
+            "定义",
+            "是什么"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "添加糖",
+            "object_type": "Nutrient",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "加工制作时加入；不等同所有天然存在的糖"
+          }
+        },
+        {
+          "id": "CHO-02",
+          "section": "Limit added sugars",
+          "locator": "段落起始：Added sugars have many names, including cane sugar, corn syrup, dextrose, and fructose. Ta",
+          "quote": "Table sugar, maple syrup, and honey are also considered added sugars.",
+          "passage": "Added sugars have many names, including cane sugar, corn syrup, dextrose, and fructose. Table sugar, maple syrup, and honey are also considered added sugars. Sugary drinks are a common source of added sugars.",
+          "explanation": "CDC 将餐桌糖、枫糖浆和蜂蜜也列为添加糖。",
+          "terms": [
+            "蜂蜜",
+            "枫糖",
+            "天然",
+            "白糖"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "蜂蜜等添加糖来源",
+            "object_type": "FoodGroup",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "一般添加糖科普；非个体食用建议"
+          }
+        },
+        {
+          "id": "CHO-03",
+          "section": "Limit added sugars",
+          "locator": "段落起始：Drink water instead of sugary drinks. Add berries or slices of lime, lemon, or cucumber fo",
+          "quote": "Drink water instead of sugary drinks.",
+          "passage": "Drink water instead of sugary drinks. Add berries or slices of lime, lemon, or cucumber for more flavor.",
+          "explanation": "CDC 建议用水替代含糖饮料。",
+          "terms": [
+            "饮料",
+            "白水",
+            "喝水",
+            "汽水",
+            "奶茶",
+            "替代"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "用水替代含糖饮料",
+            "object_type": "Lifestyle",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "一般饮食选择；特殊限液人群需另行评估"
+          }
+        },
+        {
+          "id": "CHO-04",
+          "section": "Cut back on sodium",
+          "locator": "段落起始：Read the Nutrition Facts label to find foods low in sodium or lower sodium options.",
+          "quote": "Read the Nutrition Facts label to find foods low in sodium or lower sodium options.",
+          "passage": "Read the Nutrition Facts label to find foods low in sodium or lower sodium options.",
+          "explanation": "阅读营养标签寻找低钠或钠含量更低的选项；这里没有定义中国低钠声称阈值。",
+          "terms": [
+            "低钠",
+            "钠",
+            "控盐",
+            "少盐",
+            "标签",
+            "比较"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "比较标签选择较低钠食品",
+            "object_type": "Lifestyle",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "美国标签科普；比较同等计量基准，非中国低钠法规"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kitchen-hygiene",
+      "title": "生熟分开与厨房卫生",
+      "domain": "family_health",
+      "aliases": [
+        "生熟",
+        "生肉",
+        "砧板",
+        "菜板",
+        "交叉污染",
+        "厨房卫生",
+        "洗手",
+        "切肉",
+        "熟食盘",
+        "raw meat",
+        "cross contamination"
+      ],
+      "scope": "FDA 一般家庭食品处理科普；清洗不等同所有情形下的消毒，未覆盖特定病原体处置。",
+      "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "source": {
+        "title": "Safe Food Handling",
+        "institution": "U.S. Food and Drug Administration (FDA)",
+        "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+        "published_at": "2025-02-25",
+        "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "facts": [
+        {
+          "id": "HYG-01",
+          "section": "CLEAN",
+          "locator": "段落起始：Wash your hands with warm water and soap for at least 20 seconds before and after handling",
+          "quote": "Wash your hands with warm water and soap for at least 20 seconds before and after handling food and after using the bathroom, changing diapers, and handling pets.",
+          "passage": "Wash your hands with warm water and soap for at least 20 seconds before and after handling food and after using the bathroom, changing diapers, and handling pets.",
+          "explanation": "处理食物前后等情形，用温水和肥皂洗手至少20秒。",
+          "terms": [
+            "洗手",
+            "双手",
+            "20秒"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HANDLING",
+            "object": "处理食物前后洗手",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "温水和肥皂至少20秒；原文列出的情形"
+          }
+        },
+        {
+          "id": "HYG-02",
+          "section": "SEPARATE",
+          "locator": "段落起始：Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping ca",
+          "quote": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+          "passage": "Separate raw meat, poultry, seafood, and eggs from other foods in your grocery shopping cart, grocery bags, and refrigerator.",
+          "explanation": "购物和冷藏时，生肉、禽肉、海鲜和蛋与其他食品分开。",
+          "terms": [
+            "生肉",
+            "冰箱",
+            "购物",
+            "分开",
+            "交叉污染"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_SEPARATION",
+            "object": "生肉禽海鲜蛋与其他食品分离",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "购物车、购物袋、冰箱内；预防交叉污染"
+          }
+        },
+        {
+          "id": "HYG-03",
+          "section": "SEPARATE",
+          "locator": "段落起始：Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seaf",
+          "quote": "Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood.",
+          "passage": "Use one cutting board for fresh produce and a separate one for raw meat, poultry, and seafood.",
+          "explanation": "新鲜蔬果与生肉禽海鲜使用不同砧板。",
+          "terms": [
+            "砧板",
+            "菜板",
+            "切肉",
+            "生熟"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_SEPARATION",
+            "object": "蔬果与生肉分用砧板",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "新鲜蔬果和生肉、禽肉、海鲜"
+          }
+        },
+        {
+          "id": "HYG-04",
+          "section": "SEPARATE",
+          "locator": "段落起始：Never place cooked food on a plate that previously held raw meat, poultry, seafood, or egg",
+          "quote": "Never place cooked food on a plate that previously held raw meat, poultry, seafood, or eggs unless the plate has been washed in hot, soapy water.",
+          "passage": "Never place cooked food on a plate that previously held raw meat, poultry, seafood, or eggs unless the plate has been washed in hot, soapy water.",
+          "explanation": "盛过生肉等的盘子，先用热肥皂水清洗，才可盛熟食。",
+          "terms": [
+            "盘子",
+            "熟食",
+            "洗盘",
+            "同一个盘"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_SEPARATION",
+            "object": "熟食盘避免生食污染",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "盘子盛过生肉、禽肉、海鲜或蛋；清洗后例外"
+          }
+        }
+      ]
+    },
+    {
+      "id": "leftovers-storage",
+      "title": "剩菜外卖与冷藏复热",
+      "domain": "family_health",
+      "aliases": [
+        "剩菜",
+        "剩饭",
+        "外卖",
+        "打包饭",
+        "冷藏",
+        "冰箱温度",
+        "复热",
+        "剩汤",
+        "leftovers",
+        "refrigerator"
+      ],
+      "scope": "FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。",
+      "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "source": {
+        "title": "Safe Food Handling",
+        "institution": "U.S. Food and Drug Administration (FDA)",
+        "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+        "published_at": "2025-02-25",
+        "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "facts": [
+        {
+          "id": "STO-01",
+          "section": "CHILL",
+          "locator": "段落起始：Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours o",
+          "quote": "Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours of cooking or purchasing. Refrigerate within 1 hour if the temperature outside is above 90° F.",
+          "passage": "Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours of cooking or purchasing. Refrigerate within 1 hour if the temperature outside is above 90° F.",
+          "explanation": "易腐食物烹调或购买后2小时内冷藏/冷冻；外界高于90°F（约32.2°C）时1小时内冷藏。",
+          "terms": [
+            "多久",
+            "小时",
+            "室温",
+            "外卖",
+            "剩菜",
+            "夏天",
+            "放置"
+          ],
+          "relation": {
+            "predicate": "STORED_UNDER",
+            "object": "易腐食物及时冷藏",
+            "object_type": "StorageCondition",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "烹调或购买起2小时内；外界>90°F时1小时内，不保证储存失当食物安全"
+          }
+        },
+        {
+          "id": "STO-02",
+          "section": "CHILL",
+          "locator": "段落起始：Use an appliance thermometer to be sure the temperature is consistently 40° F or below and",
+          "quote": "Use an appliance thermometer to be sure the temperature is consistently 40° F or below and the freezer temperature is 0° F or below.",
+          "passage": "Use an appliance thermometer to be sure the temperature is consistently 40° F or below and the freezer temperature is 0° F or below.",
+          "explanation": "检查冷藏持续不高于40°F（约4.4°C）、冷冻不高于0°F（约-17.8°C）；保留原文华氏基准。",
+          "terms": [
+            "温度",
+            "几度",
+            "冷藏",
+            "冷冻",
+            "温度计"
+          ],
+          "relation": {
+            "predicate": "STORED_UNDER",
+            "object": "冰箱与冷冻温度检查",
+            "object_type": "StorageCondition",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "FDA 原文40°F/0°F及以下；摄氏近似换算，非中国标准"
+          }
+        },
+        {
+          "id": "STO-03",
+          "section": "CHILL",
+          "locator": "段落起始：Divide large amounts of leftovers into shallow containers for quicker cooling in the refri",
+          "quote": "Divide large amounts of leftovers into shallow containers for quicker cooling in the refrigerator.",
+          "passage": "Divide large amounts of leftovers into shallow containers for quicker cooling in the refrigerator.",
+          "explanation": "大量剩菜分装浅容器，以便在冰箱中更快冷却。",
+          "terms": [
+            "浅容器",
+            "容器",
+            "分装",
+            "大锅",
+            "晾凉",
+            "冷却"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HANDLING",
+            "object": "剩菜浅容器分装",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "大量剩菜冷藏加快冷却；不应久置室温等待"
+          }
+        },
+        {
+          "id": "STO-04",
+          "section": "COOK",
+          "locator": "段落起始：Bring sauces, soups and gravy to a boil when reheating.",
+          "quote": "Bring sauces, soups and gravy to a boil when reheating.",
+          "passage": "Bring sauces, soups and gravy to a boil when reheating.",
+          "explanation": "酱汁、汤和肉汁复热至沸腾；不表示所有剩菜仅需煮开。",
+          "terms": [
+            "复热",
+            "加热",
+            "剩汤",
+            "汤",
+            "烧开"
+          ],
+          "relation": {
+            "predicate": "REHEATED_UNDER",
+            "object": "汤酱汁肉汁复热至沸腾",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "只针对 sauces、soups、gravy；不能挽救储存失当食物"
+          }
+        }
+      ]
+    },
+    {
+      "id": "thawing-cooking",
+      "title": "安全解冻与熟制判断",
+      "domain": "family_health",
+      "aliases": [
+        "解冻",
+        "化冻",
+        "熟没熟",
+        "熟制",
+        "食品温度计",
+        "肉的颜色",
+        "煎蛋",
+        "thaw",
+        "defrost",
+        "腌肉",
+        "腌制"
+      ],
+      "scope": "FDA 家庭解冻熟制科普；未收录各肉类安全中心温度表、反复冻融次数或婴幼儿特定处理规则。",
+      "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "source": {
+        "title": "Safe Food Handling",
+        "institution": "U.S. Food and Drug Administration (FDA)",
+        "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+        "published_at": "2025-02-25",
+        "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "facts": [
+        {
+          "id": "THW-01",
+          "section": "CHILL",
+          "locator": "段落起始：Never thaw food at room temperature, such as on the counter top. There are three safe ways",
+          "quote": "Never thaw food at room temperature, such as on the counter top. There are three safe ways to defrost food: in the refrigerator, in cold water, and in the microwave. Food thawed in cold water or in the microwave should be cooked immediately.",
+          "passage": "Never thaw food at room temperature, such as on the counter top. There are three safe ways to defrost food: in the refrigerator, in cold water, and in the microwave. Food thawed in cold water or in the microwave should be cooked immediately.",
+          "explanation": "不要在台面室温解冻；可冷藏、冷水或微波解冻，冷水/微波解冻后立即烹调。",
+          "terms": [
+            "解冻",
+            "台面",
+            "室温",
+            "冷水",
+            "微波",
+            "立即",
+            "化冻"
+          ],
+          "relation": {
+            "predicate": "THAWED_BY",
+            "object": "冷藏冷水微波解冻",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "禁止室温台面解冻；冷水/微波后立即烹调，未覆盖全部操作细节"
+          }
+        },
+        {
+          "id": "THW-02",
+          "section": "COOK",
+          "locator": "段落起始：Color and texture are unreliable indicators of safety. Using a food thermometer is the onl",
+          "quote": "Color and texture are unreliable indicators of safety. Using a food thermometer is the only way to ensure the safety of meat, poultry, seafood, and egg products for all cooking methods.",
+          "passage": "Color and texture are unreliable indicators of safety. Using a food thermometer is the only way to ensure the safety of meat, poultry, seafood, and egg products for all cooking methods. These foods must be cooked to a safe minimum internal temperature to destroy any harmful bacteria.",
+          "explanation": "不能仅凭颜色和质地判断熟制安全，需用食品温度计核对安全温度。",
+          "terms": [
+            "颜色",
+            "熟没熟",
+            "温度计",
+            "质地",
+            "熟制"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_COOKING_CONDITION",
+            "object": "温度计检查熟制",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "肉禽海鲜蛋制品；本包未含各食品具体中心温度，不得臆造"
+          }
+        },
+        {
+          "id": "THW-03",
+          "section": "COOK",
+          "locator": "段落起始：Cook eggs until the yolk and white are firm. Only use recipes in which eggs are cooked or ",
+          "quote": "Cook eggs until the yolk and white are firm. Only use recipes in which eggs are cooked or heated thoroughly.",
+          "passage": "Cook eggs until the yolk and white are firm. Only use recipes in which eggs are cooked or heated thoroughly.",
+          "explanation": "FDA 建议鸡蛋加热至蛋黄和蛋白凝固，采用能彻底加热的食谱。",
+          "terms": [
+            "鸡蛋",
+            "蛋黄",
+            "蛋白",
+            "煎蛋",
+            "溏心"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_COOKING_CONDITION",
+            "object": "鸡蛋彻底加热",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "FDA 一般安全熟制建议；非个体食用许可"
+          }
+        },
+        {
+          "id": "THW-04",
+          "section": "CHILL",
+          "locator": "段落起始：Always marinate food in the refrigerator.",
+          "quote": "Always marinate food in the refrigerator.",
+          "passage": "Always marinate food in the refrigerator.",
+          "explanation": "食物应在冰箱中腌制。",
+          "terms": [
+            "腌制",
+            "腌肉",
+            "腌料"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HANDLING",
+            "object": "冷藏腌制",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "腌制期间冷藏；不是通过腌制使生食安全"
+          }
+        }
+      ]
+    },
+    {
+      "id": "food-dates-spoilage",
+      "title": "食品日期储存与感官判断",
+      "domain": "family_health",
+      "aliases": [
+        "保质期",
+        "有效期",
+        "过期",
+        "use by",
+        "best before",
+        "开封",
+        "变质",
+        "闻着",
+        "气味",
+        "异味",
+        "储存标签",
+        "食品日期",
+        "food date"
+      ],
+      "scope": "FDA 美国食品标签和储存科普。美国 use by 说明不可套用于中国保质期或其他地区 use-by 法规；未提供开封后通用天数。不得据此建议食用过期食品。",
+      "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "source": {
+        "title": "Are You Storing Food Safely?",
+        "institution": "U.S. Food and Drug Administration (FDA)",
+        "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+        "published_at": "2023-11-02",
+        "version": "页面标示内容日期 2023-01-18 / 发布元数据 2023-11-02 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "facts": [
+        {
+          "id": "DAT-01",
+          "section": "Storage Basics",
+          "locator": "段落起始：Check storage directions on labels. Many items other than meats, vegetables, and dairy pro",
+          "quote": "Check storage directions on labels. Many items other than meats, vegetables, and dairy products need to be kept cold.",
+          "passage": "Check storage directions on labels. Many items other than meats, vegetables, and dairy products need to be kept cold. If you've neglected to properly refrigerate something, it's usually best to throw it out.",
+          "explanation": "核对标签储存要求，不只有肉、蔬菜、乳制品可能需要冷藏；开封后期限查具体标签。",
+          "terms": [
+            "储存",
+            "标签",
+            "开封",
+            "保存",
+            "冷藏"
+          ],
+          "relation": {
+            "predicate": "VALID_UNDER",
+            "object": "按标签储存要求保存",
+            "object_type": "StorageCondition",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "具体食品标签；无通用开封后保存天数"
+          }
+        },
+        {
+          "id": "DAT-02",
+          "section": "Storage Basics",
+          "locator": "段落起始：Be aware that food can make you very sick even when it doesn't look, smell, or taste spoil",
+          "quote": "Be aware that food can make you very sick even when it doesn't look, smell, or taste spoiled.",
+          "passage": "Be aware that food can make you very sick even when it doesn't look, smell, or taste spoiled. That's because foodborne illnesses are caused by pathogenic bacteria, which are different from the spoilage bacteria that make foods \"go bad.\" Many pathogenic organisms are present in raw or undercooked meat, poultry, seafood, milk, and eggs; unclean water; and on fruits and vegetables. Keeping these foods properly chilled will slow the growth of bacteria.",
+          "explanation": "外观气味味道正常也不能证明没有致病风险；不要尝味验证安全。",
+          "terms": [
+            "气味",
+            "闻着",
+            "没坏",
+            "外观",
+            "味道",
+            "变质",
+            "异味",
+            "安全"
+          ],
+          "relation": {
+            "predicate": "INSUFFICIENT_TO_ASSESS",
+            "object": "感官正常不足以证明食品安全",
+            "object_type": "FoodHandling",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "感官无异常不能排除食源性致病风险"
+          }
+        },
+        {
+          "id": "DAT-03",
+          "section": "Refrigeration Tips",
+          "locator": "段落起始：Check expiration dates. A \"use by\" date means that the manufacturer recommends using the p",
+          "quote": "A \"use by\" date means that the manufacturer recommends using the product by this date for the best flavor or quality. The date is not a food safety date.",
+          "passage": "Check expiration dates. A \"use by\" date means that the manufacturer recommends using the product by this date for the best flavor or quality. The date is not a food safety date. At some point after the use-by date, a product may change in taste, color, texture, or nutrient content, but, the product may be wholesome and safe long after that date. If you're not sure or if the food looks questionable, throw it out.",
+          "explanation": "该 FDA 美国页面将 use by 解释为品质日期；不可当作中国保质期或跨地区规则，不能据此保证过期食品安全。",
+          "terms": [
+            "日期",
+            "use by",
+            "best before",
+            "过期",
+            "保质期",
+            "有效期"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "该FDA美国页面的use by语义",
+            "object_type": "LabelTerm",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "仅此美国页面；须保留婴儿配方奶等例外和储存条件，不适用中国保质期"
+          }
+        },
+        {
+          "id": "DAT-04",
+          "section": "Refrigeration Tips",
+          "locator": "段落起始：The exception to this is infant formula. Infant formula and some baby foods are unique in ",
+          "quote": "The exception to this is infant formula. Infant formula and some baby foods are unique in that they must be used by the use-by date that appears on the package.",
+          "passage": "The exception to this is infant formula. Infant formula and some baby foods are unique in that they must be used by the use-by date that appears on the package.",
+          "explanation": "该页面明确婴儿配方奶和部分婴儿食品是例外，必须在包装 use-by 日期内使用。",
+          "terms": [
+            "日期",
+            "use by",
+            "婴儿",
+            "配方奶",
+            "过期",
+            "保质期",
+            "有效期"
+          ],
+          "relation": {
+            "predicate": "VALID_UNDER",
+            "object": "婴儿配方奶等日期例外",
+            "object_type": "LabelTerm",
+            "population": "一般家庭食品/营养科普；非个体医疗处方",
+            "condition": "美国该页面婴儿配方奶和部分婴儿食品；不构成过期食用许可"
+          }
+        }
+      ]
+    }
+  ]
+}

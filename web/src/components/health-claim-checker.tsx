@@ -277,7 +277,7 @@ export function HealthClaimChecker({
                   ) : null}
                   <p className="text-xs">
                     Source:
-                    CDC，原文在CDC.gov免费可读；引用不代表CDC、HHS或美国政府认可本产品。未完成医学专业复核。
+                    {source.metadata.institution || "机构未提供"}。原文可通过出处链接免费查阅；引用不代表来源机构或美国政府认可本产品。未完成医学专业复核。
                   </p>
                 </details>
               ))}

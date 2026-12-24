@@ -203,7 +203,7 @@ export function TopicReading({
                 {relation.subject} → {relation.object} ·{" "}
                 {relation.relation === "INCREASES_RISK_OF"
                   ? "风险增加"
-                  : "一般机制"}
+                  : relation.relation === "INVOLVES_MECHANISM" ? "一般机制" : relation.relation}
               </summary>
               <p>{relation.meaning}</p>
               <blockquote className="my-2 break-words" lang="en">
@@ -228,8 +228,7 @@ export function TopicReading({
         </div>
       ) : null}
       <p className="text-sm text-[var(--ink-soft)]">
-        Source:
-        CDC。原文在CDC.gov免费可读；中文解释由项目整理，非官方译文，未完成医学专业复核。引用不代表CDC、HHS或美国政府认可本产品。
+        来源机构见各专题。原文可通过出处链接免费查阅；中文解释由项目整理，非官方译文，未完成医学专业复核。引用不代表来源机构或美国政府认可本产品。
       </p>
     </section>
   );

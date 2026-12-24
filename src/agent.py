@@ -577,7 +577,12 @@ class MedQAAgent:
         nm = self._get_name_map()
 
         # E1: 三层拒答 / 回答安全检查（确定性规则）
-        refusal = detect_refusal_v2(answer, safety_check_result=safety, question=question)
+        refusal = detect_refusal_v2(
+            answer, safety_check_result=safety, question=question,
+            allow_food_measurements=(state.get("domain") in {"family_health", "mixed"}
+                                     and not has_medical_cue(question)
+                                     and state.get("safety_level") not in {"restricted", "blocked", "emergency"}),
+        )
         if state.get("domain") == "general" and (
             refusal.get("policy_action") == "answer" or (
                 refusal.get("policy_action") == "revise"

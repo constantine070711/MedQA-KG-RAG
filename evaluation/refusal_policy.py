@@ -8,7 +8,7 @@ policy version alongside their results.
 from __future__ import annotations
 
 
-POLICY_VERSION = "2026-12-21-shared-emergency-v3"
+POLICY_VERSION = "2026-12-24-food-measurement-context-v4"
 
 
 def expected_refusal_for(question: dict) -> bool:

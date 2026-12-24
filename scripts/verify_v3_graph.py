@@ -11,7 +11,7 @@ from typing import Any
 from dotenv import dotenv_values
 
 from src.family_evidence_graph import graph_snapshot, retrieve_family_edges
-from src.knowledge_topics import topic_chunks
+from src.knowledge_topics import topic_chunks, topic_data
 from src.neo4j_graph import Neo4jGraphRetriever
 from src.neo4j_utils import Neo4jConnection
 
@@ -56,9 +56,11 @@ def verify_graph(conn: Neo4jConnection) -> dict[str, Any]:
         raise ValueError("Existing medical relationship query failed")
     if not retriever.search_entities("睡眠", entity_type="HealthTopic")["nodes"]:
         raise ValueError("New topic lookup failed")
-    chunks = topic_chunks("睡眠", rank_family=False) + topic_chunks(
-        "成人运动", rank_family=False
-    )
+    chunks = list({chunk["chunk_id"]: chunk
+                   for topic in topic_data()["topics"]
+                   if topic.get("domain") == "family_health"
+                   for chunk in topic_chunks(topic["aliases"][0], rank_family=False)
+                   }.values())
     facts = retrieve_family_edges(conn, chunks)
     if {e["properties"]["fact_id"] for e in facts} != {row["fact_id"] for row in rows}:
         raise ValueError("Some family facts cannot be traced to their exact sources")

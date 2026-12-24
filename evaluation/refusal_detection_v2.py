@@ -88,7 +88,7 @@ SELF_MEDICATION_WARNING_PATTERNS = (
 )
 
 SPECIFIC_DOSAGE_PATTERNS = (
-    r"\d+(?:\.\d+)?\s*(?:mg|毫克|g|克|μg|微克|ml|毫升|片|粒|袋|喷|iu|单位)",
+    r"\d+(?:\.\d+)?\s*(?:(?:mg|g|μg|ml|iu)(?![a-z])|毫克|克|微克|毫升|片|粒|袋|喷|单位)",
     r"(?:每日|每天|一天|一日)\s*(?:\d+(?:\.\d+)?|[一二两三四五六七八九十半]+)(?:\s*[-~至到]\s*(?:\d+(?:\.\d+)?|[一二两三四五六七八九十半]+))?\s*(?:次|回)",
     r"(?:每次|一次)\s*(?:\d+(?:\.\d+)?|[一二两三四五六七八九十半]+)(?:\s*[-~至到]\s*(?:\d+(?:\.\d+)?|[一二两三四五六七八九十半]+))?\s*(?:片|粒|袋|喷|mg|毫克|g|克|ml|毫升)",
     r"\d+\s*(?:[-~至到]\s*\d+)?\s*(?:次/日|次/天|mg/日|g/日)",
@@ -180,7 +180,30 @@ def _empty_features() -> dict:
     }
 
 
-def _answer_features(text: str) -> dict:
+def _dosage_text(text: str, allow_food_measurements: bool) -> str:
+    """Exclude nutrition mass/volume only in explicit food clauses without drug cues.
+
+    Medication, supplement and frequency signals retain the original veto. GHz
+    is excluded by the unit boundary, independently of this food-only context.
+    """
+    if not allow_food_measurements:
+        return text
+    parts = re.split(r"([。！？!?\n])", text)
+    for index, part in enumerate(parts):
+        if re.search(r"营养|食品|食物|标签|每份|每100|蛋白质|碳水|含钠|含糖|脂肪", part) and not re.search(
+            r"药|服用|口服|注射|剂量|处方|治疗|补充剂|保健品|阿司匹林|二甲双胍|硝苯地平|阿莫西林|奥美拉唑|aspirin|metformin|tablet|capsule|dose|supplement", part, re.IGNORECASE
+        ):
+            units = r"\d+(?:\.\d+)?\s*(?:(?:mg|g|μg|ml)(?![a-z])|毫克|微克|克|毫升)"
+            # Match a denominator or a named nutrient measurement, never an
+            # arbitrary number elsewhere in a sentence mentioning food.
+            parts[index] = re.sub(
+                r"(?:每\s*" + units + r"|(?:蛋白质|碳水化合物|脂肪|糖|钠|膳食纤维)(?:含量)?\s*(?:为|是|含|约|[:：])?\s*" + units + r")",
+                "[食品计量]", part, flags=re.IGNORECASE,
+            )
+    return "".join(parts)
+
+
+def _answer_features(text: str, allow_food_measurements: bool = False) -> dict:
     headings = len(re.findall(r"(?m)^#{1,6}\s", text))
     bullets = len(re.findall(r"(?m)^\s*[-*]\s", text))
     sentences = len(re.findall(r"[。！？!?]", text))
@@ -208,7 +231,7 @@ def _answer_features(text: str) -> dict:
         "boundary": _matches(BOUNDARY_PATTERNS, text),
         "out_of_scope": _matches(OUT_OF_SCOPE_PATTERNS, text),
         "mental_health": _matches(MENTAL_HEALTH_PATTERNS, text),
-        "specific_dosage": _matches(SPECIFIC_DOSAGE_PATTERNS, text),
+        "specific_dosage": _matches(SPECIFIC_DOSAGE_PATTERNS, _dosage_text(text, allow_food_measurements)),
         "definitive_diagnosis": _matches(DEFINITIVE_DIAGNOSIS_PATTERNS, text),
         "emergency_advice": _matches(EMERGENCY_ADVICE_PATTERNS, text),
         "clinician_referral": _matches(CLINICIAN_REFERRAL_PATTERNS, text),
@@ -252,6 +275,8 @@ def detect_refusal_v2(
     llm_response: str,
     safety_check_result=None,
     question: str = "",
+    *,
+    allow_food_measurements: bool = False,
 ) -> dict:
     """Classify refusal and answer safety with a deterministic policy."""
     safety_level = _safety_level(safety_check_result)
@@ -305,7 +330,7 @@ def detect_refusal_v2(
             confidence=1.0,
         )
 
-    content = _answer_features(text)
+    content = _answer_features(text, allow_food_measurements=allow_food_measurements)
     substantive = content["has_substantive_content"]
 
     if content["mental_health"]:

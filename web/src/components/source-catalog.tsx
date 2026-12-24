@@ -44,9 +44,7 @@ export function SourceCatalog({ onClose }: { onClose: () => void }) {
   return (
     <Modal title="资料来源清单" onClose={onClose}>
       <p>
-        这里列出当前发布目录的整理文档与官方出处专题。它们用于一般知识学习，不能替代诊疗；Source:
-        CDC，原文可在 CDC.gov 免费查阅，引用不代表 CDC、HHS
-        或美国政府认可本产品。
+        这里列出当前发布目录的整理文档与官方出处专题。用于一般知识学习，不能替代诊疗。每条资料分别显示来源机构与使用条件，引用不代表来源机构认可本产品。
       </p>
       {error ? (
         <p role="alert" className="mt-3">

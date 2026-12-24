@@ -210,6 +210,13 @@ def _candidate_spans(answer: str) -> tuple[list[tuple[int, int]], bool]:
                 left = cursor + len(line[cursor:end]) - len(line[cursor:end].lstrip())
                 if left < end:
                     spans.append((offset + left, offset + end))
+            elif spans:
+                # A citation-only next line explicitly annotates the adjacent
+                # sentence/quote. Preserve its literal span; no semantic support
+                # is inferred, and headings/blank paragraphs break adjacency.
+                gap = answer[spans[-1][1]:offset + start]
+                if not gap.strip(" \t\r\n>") and gap.count("\n") <= 1:
+                    spans[-1] = (spans[-1][0], offset + len(line.rstrip()))
         offset += len(line)
     return spans, skipped
 

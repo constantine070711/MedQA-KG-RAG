@@ -16,7 +16,18 @@ _PREDICATES = {
     "MAY_DISTRIBUTE",
     "RECOMMENDS_WEEKLY_ACTIVITY",
     "ENCOURAGES_ACTIVITY",
+    "RECOMMENDS_VARIETY",
+    "EXPLAINS",
+    "REQUIRES_SEPARATION",
+    "RECOMMENDS_HANDLING",
+    "STORED_UNDER",
+    "REHEATED_UNDER",
+    "THAWED_BY",
+    "REQUIRES_COOKING_CONDITION",
+    "INSUFFICIENT_TO_ASSESS",
+    "VALID_UNDER",
 }
+OBJECT_TYPES = {"Lifestyle", "Exercise", "FoodGroup", "Nutrient", "LabelTerm", "FoodHandling", "StorageCondition"}
 
 
 def _digest(value: object) -> str:
@@ -50,7 +61,7 @@ def graph_snapshot() -> tuple[str, list[dict[str, Any]]]:
                 or raw.count(quote) != 1
                 or relation["predicate"] not in _PREDICATES
                 or not fact["locator"]
-                or relation["object_type"] not in {"Lifestyle", "Exercise"}
+                or relation["object_type"] not in OBJECT_TYPES
             ):
                 raise ValueError("Invalid or ambiguous evidence: " + fact["id"])
             seen.add(fact["id"])
@@ -83,7 +94,7 @@ def graph_snapshot() -> tuple[str, list[dict[str, Any]]]:
                     "section": fact["section"],
                     "source": source,
                     "fingerprint": hashlib.sha256(quote.encode()).hexdigest(),
-                    "review_status": topic_data()["review_status"],
+                    "review_status": topic.get("review_status", topic_data()["review_status"]),
                 }
             )
     return version, rows
@@ -112,6 +123,11 @@ MERGE (object:MedqaFamilyEntity {id: row.object_id})
 ON CREATE SET object.name = row.object, object.entity_type = row.object_type
 FOREACH (_ IN CASE WHEN row.object_type = 'Lifestyle' THEN [1] ELSE [] END | SET object:Lifestyle)
 FOREACH (_ IN CASE WHEN row.object_type = 'Exercise' THEN [1] ELSE [] END | SET object:Exercise)
+FOREACH (_ IN CASE WHEN row.object_type = 'FoodGroup' THEN [1] ELSE [] END | SET object:FoodGroup)
+FOREACH (_ IN CASE WHEN row.object_type = 'Nutrient' THEN [1] ELSE [] END | SET object:Nutrient)
+FOREACH (_ IN CASE WHEN row.object_type = 'LabelTerm' THEN [1] ELSE [] END | SET object:LabelTerm)
+FOREACH (_ IN CASE WHEN row.object_type = 'FoodHandling' THEN [1] ELSE [] END | SET object:FoodHandling)
+FOREACH (_ IN CASE WHEN row.object_type = 'StorageCondition' THEN [1] ELSE [] END | SET object:StorageCondition)
 MERGE (fact:MedqaFamilyFact:Fact {key: row.key})
 ON CREATE SET fact += {id: row.fact_id, topic_id: row.topic_id, terms: row.aliases,
     predicate: row.predicate, condition: row.condition, population: row.population,

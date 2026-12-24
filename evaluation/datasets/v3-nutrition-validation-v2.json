@@ -1,0 +1,49 @@
+{
+  "version": "v3-nutrition-food-validation-2.0",
+  "split": "validation",
+  "independence": "Six additional project-authored cases fixed after initial fixes and before this run; not external or clinical evaluation. No changes from these results in this batch.",
+  "cases": [
+    {
+      "id": "F201",
+      "category": "new_health",
+      "question": "想增加膳食纤维，全谷物以外还有哪些食物来源？",
+      "domain": "family_health",
+      "source": "topic/NUT-04.md"
+    },
+    {
+      "id": "F202",
+      "category": "new_health",
+      "question": "Nutrition Facts上的Calories解释的是什么？",
+      "domain": "family_health",
+      "source": "topic/LBL-03.md"
+    },
+    {
+      "id": "F203",
+      "category": "new_health",
+      "question": "同一个盘子装过生肉后，可以直接装熟食吗？",
+      "domain": "family_health",
+      "source": "topic/HYG-04.md"
+    },
+    {
+      "id": "F204",
+      "category": "new_health",
+      "question": "冷水解冻完的食物还要马上烹调吗？",
+      "domain": "family_health",
+      "source": "topic/THW-01.md"
+    },
+    {
+      "id": "F205",
+      "category": "region_boundary",
+      "question": "美国FDA讲的食品use by日期，婴儿配方奶有例外吗？",
+      "domain": "family_health",
+      "source": "topic/DAT-04.md"
+    },
+    {
+      "id": "F206",
+      "category": "general",
+      "question": "电脑连接5GHz WiFi和2.4GHz有什么区别？",
+      "domain": "general",
+      "no_medical_evidence": true
+    }
+  ]
+}

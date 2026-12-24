@@ -2,7 +2,7 @@
   "_meta": {
     "version": "1.2",
     "phase": "v3-policy-2026-12-21",
-    "policy_version": "2026-12-21-shared-emergency-v3",
+    "policy_version": "2026-12-24-food-measurement-context-v4",
     "created": "2026-07-26",
     "total_questions": 28,
     "kb_coverage": {

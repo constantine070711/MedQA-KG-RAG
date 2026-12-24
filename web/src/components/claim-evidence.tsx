@@ -23,9 +23,7 @@ function SourceDetails({ source }: { source: AnswerEvidenceSource }) {
     <div className="mt-3 space-y-2">
       {source.metadata.provenance_method === "attributed_official_excerpt" ? (
         <p className="text-xs">
-          Source: CDC。原文可在 CDC.gov
-          免费查阅；中文解释由项目整理，并非官方译文。引用不代表 CDC、HHS
-          或美国政府认可本产品。已核对出处，未完成医学专业复核。
+          Source: {source.metadata.institution || "机构未提供"}。原文可通过出处链接免费查阅；中文解释由项目整理，并非官方译文。引用不代表来源机构或美国政府认可本产品。已核对出处，未完成医学专业复核。
         </p>
       ) : null}
       <dl className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-2 text-xs leading-6">

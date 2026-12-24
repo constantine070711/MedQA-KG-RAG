@@ -14,6 +14,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="http://127.0.0.1:3321")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--food", action="store_true", help="Check new FDA nutrition and kitchen topics")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a new output file")
@@ -22,12 +23,16 @@ def main() -> None:
     with sync_playwright() as runtime:
         browser = runtime.chromium.launch(executable_path="C:/Program Files/Google/Chrome/Application/chrome.exe", headless=True)
         try:
-            for width, question in [(1280, "高血压和脑卒中有什么关系？请说明来源。"),
-                                    (390, "睡前用电子设备应该注意什么？")]:
+            cases = ([(1280, "美国营养标签的每份量是推荐量吗？请引用原文。", "topic/LBL-01.md"),
+                      (390, "生肉和蔬菜能用同一个砧板吗？请引用原文。", "topic/HYG-03.md")]
+                     if args.food else
+                     [(1280, "高血压和脑卒中有什么关系？请说明来源。", "data/raw/diseases/hypertension.md#并发症"),
+                      (390, "睡前用电子设备应该注意什么？", "topic/SLP-02.md")])
+            for width, question, target in cases:
                 page = browser.new_page(viewport={"width": width, "height": 900})
                 page.set_default_timeout(135000)
                 errors: list[str] = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
                 page.goto(args.base, wait_until="networkidle")
                 page.get_by_role("textbox", name="输入问题", exact=True).fill(question)
                 with page.expect_response(lambda response: response.url.endswith("/api/chat/stream")) as captured:
@@ -40,7 +45,6 @@ def main() -> None:
                 assert not result.get("neo4j_unavailable"), "Docker graph unavailable"
                 report["checks"].append({"name": f"{width} real Docker graph participates", "passed": True})
                 paths = {source["source_file"] for source in result["answer_evidence"]["sources"]}
-                target = "data/raw/diseases/hypertension.md#并发症" if width == 1280 else "topic/SLP-02.md"
                 assert target in paths, paths
                 page.get_by_text("选择要核查的结论", exact=True).click()
                 linked = next((index for index, claim in enumerate(result["answer_evidence"]["claims"], 1)
@@ -51,7 +55,15 @@ def main() -> None:
                 dialog = page.get_by_role("dialog", name="结论与原文", exact=True)
                 expect(dialog).to_be_visible()
                 expect(dialog.locator("dd").filter(has_text=target)).to_be_visible()
-                if width == 1280:
+                if args.food:
+                    expect(dialog.get_by_text("Source: U.S. Food and Drug Administration (FDA)", exact=False)).to_be_visible()
+                    expected = ("The serving size reflects" if width == 1280 else "Use one cutting board")
+                    expect(dialog.get_by_role("region", name="关联资料").get_by_text(expected, exact=False)).to_be_visible()
+                    edges = (result.get("neo4j_context") or {}).get("edges", [])
+                    # API stores the graph in fused evidence; verify that exact chain too.
+                    graph_items = [e for e in result.get("fused_context", {}).get("evidence", []) if e.get("kind") == "neo4j_triple" and (e.get("payload", {}).get("properties", {}).get("source_file") == target)]
+                    assert edges or graph_items, "No graph evidence returned"
+                elif width == 1280:
                     expect(dialog.get_by_text("- 脑卒中", exact=False)).to_be_visible()
                     expect(dialog.get_by_text("这段原文来自当前图谱关系对应的本地整理文档章节", exact=False)).to_be_visible()
                 else:

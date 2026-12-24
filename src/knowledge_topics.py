@@ -14,21 +14,23 @@ from src.retrieval_prompt import escape_prompt_text
 
 PATH = Path(__file__).resolve().parents[1] / "data/topics/core-topics.json"
 FAMILY_PATH = PATH.with_name("family-topics.json")
+NUTRITION_PATH = PATH.with_name("nutrition-food-topics.json")
 
 
 @lru_cache(maxsize=1)
 def topic_data() -> dict[str, Any]:
     """Load the installed source snapshot until restart."""
     value: dict[str, Any] = json.loads(PATH.read_text(encoding="utf-8"))
-    value["topics"].extend(json.loads(FAMILY_PATH.read_text(encoding="utf-8"))["topics"])
+    for path in (FAMILY_PATH, NUTRITION_PATH):
+        value["topics"].extend(json.loads(path.read_text(encoding="utf-8"))["topics"])
     return value
 
 
 def matches_term(text: str, term: str) -> bool:
     """Match Chinese phrases literally and Latin aliases at word boundaries."""
     if term.isascii():
-        return bool(re.search(r"" + re.escape(term) + r"", text, re.IGNORECASE))
-    return re.sub(r"s+", "", term).casefold() in re.sub(r"s+", "", text).casefold()
+        return bool(re.search(r"(?<![a-z0-9_])" + re.escape(term) + r"(?![a-z0-9_])", text, re.IGNORECASE))
+    return re.sub(r"\s+", "", term).casefold() in re.sub(r"\s+", "", text).casefold()
 
 
 def topic_selection(question: str) -> tuple[set[str], list[str]]:
@@ -116,8 +118,8 @@ def topic_chunks(question: str, *, rank_family: bool = True) -> list[dict[str, A
                     "passage": fact.get("passage"),
                     **topic["source"],
                     "scope": topic["scope"],
-                    "review_status": data["review_status"],
-                    "usage_conditions": data["usage_conditions"],
+                    "review_status": topic.get("review_status", data["review_status"]),
+                    "usage_conditions": topic.get("usage_conditions", data["usage_conditions"]),
                     "provenance_method": "attributed_official_excerpt",
                     "content_sha256": hashlib.sha256(
                         fact["quote"].encode()
@@ -140,6 +142,7 @@ def topic_prompt(
     lines = [
         "已核对出处的专题短摘录（未完成医学专业复核）：",
         "仅回答资料覆盖内容，保留条件；资料冲突时说明出处差异，不按优先级决定医学真伪。引用使用精确 [来源: topic/条目ID.md]。",
+        "把引用紧跟在所依据的句子末尾。优先简明回答用户所问，不复述无关的医学或个人营养处方提示。",
     ]
     lines.extend(notes)
     for chunk in chunks:
@@ -163,9 +166,9 @@ def topic_catalog_rows() -> list[dict[str, Any]]:
             "id": "topic/" + topic["id"],
             **copy.deepcopy(topic["source"]),
             "entity_type": "topic",
-            "source_description": "Source: CDC; unchanged short excerpts with project explanations",
+            "source_description": "Source: " + topic["source"]["institution"] + "; unchanged short excerpts with project explanations",
             "curated_updated_at": topic["source"]["accessed_at"],
-            "usage_conditions": data["usage_conditions"],
+            "usage_conditions": topic.get("usage_conditions", data["usage_conditions"]),
             "applicability": topic["scope"],
             "review_status": data["review_status"],
             "content_sha256": hashlib.sha256(
