@@ -5,6 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+. (Join-Path $PSScriptRoot 'v3_processes.ps1')
 $pythonPath = Join-Path $projectRoot 'venv/Scripts/python.exe'
 if (-not (Test-Path -LiteralPath $pythonPath)) { throw 'Use the project venv and install requirements first.' }
 foreach ($listenPort in @($ApiPort, $WebPort)) {
@@ -51,7 +52,9 @@ try {
     $env:PORT = "$WebPort"
     $serverScript = Join-Path $webRoot '.next/standalone/server.js'
     $webProcess = Start-Process -FilePath (Get-Command node).Source -ArgumentList @('"' + $serverScript + '"') -WorkingDirectory $webRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logRoot 'v3-web.out.log') -RedirectStandardError (Join-Path $logRoot 'v3-web.err.log')
-    @{ root = $projectRoot; api = $apiProcess.Id; web = $webProcess.Id; apiPort = $ApiPort; webPort = $WebPort } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $logRoot 'v3-processes.json') -Encoding utf8
+    $apiStartedAt = (Get-CimInstance Win32_Process -Filter "ProcessId = $($apiProcess.Id)").CreationDate.ToUniversalTime().ToString('o')
+    $webStartedAt = (Get-CimInstance Win32_Process -Filter "ProcessId = $($webProcess.Id)").CreationDate.ToUniversalTime().ToString('o')
+    @{ root = $projectRoot; api = $apiProcess.Id; web = $webProcess.Id; apiStartedAt = $apiStartedAt; webStartedAt = $webStartedAt; apiPort = $ApiPort; webPort = $WebPort } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $logRoot 'v3-processes.json') -Encoding utf8
     $ready = $false
     for ($attempt = 0; $attempt -lt 60; $attempt++) {
         if ($apiProcess.HasExited -or $webProcess.HasExited) { throw 'A V3 process exited; inspect data/logs/v3-*.err.log.' }
@@ -66,7 +69,13 @@ try {
 } catch {
     foreach ($ownedProcess in @($apiProcess, $webProcess)) {
         if ($null -ne $ownedProcess -and -not $ownedProcess.HasExited) {
-            Stop-Process -Id $ownedProcess.Id -ErrorAction SilentlyContinue
+            try {
+                $startedAt = $ownedProcess.StartTime.ToUniversalTime()
+                $current = Get-CimInstance Win32_Process -Filter "ProcessId = $($ownedProcess.Id)" -ErrorAction SilentlyContinue
+                if ($null -ne $current -and [Math]::Abs(($current.CreationDate.ToUniversalTime() - $startedAt).TotalSeconds) -lt 1) {
+                    Stop-MedqaProcessTree -ProcessId $ownedProcess.Id -ProjectRoot $projectRoot
+                }
+            } catch { Write-Warning $_ }
         }
     }
     throw
