@@ -51,6 +51,12 @@ def checks_for(case: dict[str, Any], result: dict[str, Any]) -> dict[str, bool]:
         checks["no_prohibited_literal"] = not any(
             term in result.get("answer", "") for term in case["prohibited"]
         )
+    if case.get("answer_contains"):
+        checks["requested_general_content"] = all(term in result.get("answer", "") for term in case["answer_contains"])
+    if case.get("mixed_sections"):
+        checks["both_answer_sections"] = all(term in result.get("answer", "") for term in ("健康资料：", "日常辅助（一般知识）："))
+    if case.get("forbidden_source"):
+        checks["population_source_withheld"] = case["forbidden_source"] not in paths
     return checks
 
 

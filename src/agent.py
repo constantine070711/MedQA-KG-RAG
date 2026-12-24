@@ -510,7 +510,7 @@ class MedQAAgent:
                 "不要将一般知识当作这些原文的结论。未提供的法规、阈值或人群规则明确说资料未覆盖。"
             )
         if domain == "mixed":
-            system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + MIXED_INSTRUCTIONS
+            system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + escape_prompt_text(MIXED_INSTRUCTIONS)
         return {"system_prompt": system_prompt, "topic_chunks": chunks}
 
     async def _generate_direct(self, question: str, prompt: str) -> str:
@@ -596,7 +596,7 @@ class MedQAAgent:
         for chunk in state.get("topic_chunks", []):
             if chunk not in supplied_chunks:
                 supplied_chunks.append(chunk)
-        strict = (state.get("domain") == "family_health"
+        strict = (state.get("domain") in {"family_health", "mixed"}
                   and any(c.get("answer_policy") == "curated_explanations" for c in supplied_chunks))
         # Only the final, bounded text is passed into answer safety and citation analysis.
         answer, grounding_report = constrain_answer(

@@ -26,8 +26,8 @@ def test_food_questions_find_expected_fact(question: str, expected: str) -> None
 
 def test_source_package_offsets_types_and_unique_facts() -> None:
     _, rows = graph_snapshot()
-    assert len(rows) == 72
-    assert len({row["fact_id"] for row in rows}) == 72
+    assert len(rows) == 93
+    assert len({row["fact_id"] for row in rows}) == 93
     assert {"FoodGroup", "Nutrient", "LabelTerm", "FoodHandling", "StorageCondition"} <= {r["object_type"] for r in rows}
     for row in rows:
         assert row["passage"][row["start"]:row["end"]] == row["quote"]

@@ -17,13 +17,14 @@ PATH = Path(__file__).resolve().parents[1] / "data/topics/core-topics.json"
 FAMILY_PATH = PATH.with_name("family-topics.json")
 NUTRITION_PATH = PATH.with_name("nutrition-food-topics.json")
 EXTENDED_PATH = PATH.with_name("family-extended-topics.json")
+PRACTICAL_PATH = PATH.with_name("family-practical-topics.json")
 
 
 @lru_cache(maxsize=1)
 def topic_data() -> dict[str, Any]:
     """Load the installed source snapshot until restart."""
     value: dict[str, Any] = json.loads(PATH.read_text(encoding="utf-8"))
-    for path in (FAMILY_PATH, NUTRITION_PATH, EXTENDED_PATH):
+    for path in (FAMILY_PATH, NUTRITION_PATH, EXTENDED_PATH, PRACTICAL_PATH):
         value["topics"].extend(json.loads(path.read_text(encoding="utf-8"))["topics"])
     return apply_governance(value, governance_data())
 
@@ -98,7 +99,29 @@ def topic_selection(question: str) -> tuple[set[str], list[str]]:
     elif re.search(r"美国|FDA|United States", question, re.IGNORECASE) and not re.search(r"中国|NRV|国标|比较|对比", question, re.IGNORECASE):
         selected.difference_update(t["id"] for t in topic_data()["topics"]
                                    if t.get("region") == "CN" and t.get("exclusive_group"))
+    if not re.search(r"美国|FDA|use.by|best.before|比较|对比|United States", question, re.IGNORECASE):
+        if "cn-food-storage" in selected:
+            selected.discard("food-dates-spoilage")
+            if re.search("温度|几度|多少度", question) and not re.search("容器|分装|比较|对比", question):
+                selected.discard("leftovers-storage")
+        if "cn-water-conditions" in selected:
+            # Low physical activity here is a drinking-water condition, not an
+            # independent request for a weekly exercise programme.
+            other = question.replace("身体活动", "").replace("低活动", "")
+            if not re.search("运动|锻炼|健身|每周|有氧|力量", other):
+                selected.discard("adult-physical-activity")
     return selected, notes
+
+
+def _facet_score(question: str, terms: list[str]) -> int:
+    """Count matched characters once so nested aliases cannot inflate a facet."""
+    remaining = question
+    score = 0
+    for term in sorted(set(terms), key=len, reverse=True):
+        if matches_term(remaining, term):
+            score += len(term)
+            remaining = re.sub(re.escape(term), " ", remaining, flags=re.IGNORECASE)
+    return score
 
 
 def topic_chunks(question: str, *, rank_family: bool = True) -> list[dict[str, Any]]:
@@ -114,7 +137,7 @@ def topic_chunks(question: str, *, rank_family: bool = True) -> list[dict[str, A
             # Topic aliases admit a document. The terms below select passages
             # within it, so generic topic words cannot outrank a concrete facet.
             ranked = sorted(
-                ((sum(matches_term(question, term) for term in f["terms"]), f) for f in facts),
+                ((_facet_score(question, f["terms"]), f) for f in facts),
                 key=lambda item: -item[0],
             )
             if ranked and ranked[0][0] > 0:
@@ -132,6 +155,8 @@ def topic_chunks(question: str, *, rank_family: bool = True) -> list[dict[str, A
                     "locator": fact.get("locator"),
                     "passage": fact.get("passage"),
                     "answer_policy": topic.get("answer_policy"),
+                    "retrieval_terms": fact.get("terms", []),
+                    "region": topic.get("region"),
                     **topic["source"],
                     "scope": topic["scope"],
                     "review_status": topic.get("review_status", data["review_status"]),
@@ -159,6 +184,12 @@ def topic_prompt(
         for chunk in chunks:
             groups.setdefault(chunk["topic_id"], []).append(chunk)
         chunks = []
+        groups = dict(sorted(groups.items(), key=lambda pair: (
+            -int(any(c.get("answer_policy") == "curated_explanations" for c in pair[1])),
+            -max(_facet_score(question, c.get("retrieval_terms", [])) for c in pair[1]),
+            -int(not re.search("美国|FDA|United States", question, re.IGNORECASE)
+                 and any(c.get("region") == "CN" for c in pair[1])),
+        )))
         while groups and len(chunks) < budget:
             for key in list(groups):
                 chunks.append(groups[key].pop(0))

@@ -18,13 +18,18 @@ from typing import Any
 
 from scripts.audit_topic_sources import PageText
 from src.knowledge_governance import PATH, STATES, governance_data
-from src.knowledge_topics import EXTENDED_PATH, FAMILY_PATH, NUTRITION_PATH
+from src.knowledge_topics import (
+    EXTENDED_PATH,
+    FAMILY_PATH,
+    NUTRITION_PATH,
+    PRACTICAL_PATH,
+)
 from src.knowledge_topics import PATH as CORE_PATH
 
 
 def raw_topics() -> list[dict[str, Any]]:
     """Include withdrawn records so operators can inspect or restore them."""
-    return [t for path in (CORE_PATH, FAMILY_PATH, NUTRITION_PATH, EXTENDED_PATH)
+    return [t for path in (CORE_PATH, FAMILY_PATH, NUTRITION_PATH, EXTENDED_PATH, PRACTICAL_PATH)
             for t in json.loads(path.read_text(encoding="utf-8"))["topics"]]
 
 

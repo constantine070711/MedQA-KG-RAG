@@ -5,15 +5,46 @@ citation, or present curated explanations for scope-sensitive label topics.
 """
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 
 _TAG = re.compile(r"\[来源\s*[:：]\s*([^]\n]+)\]")
 
 
+def split_mixed_answer(answer: str) -> tuple[str, str, dict[str, Any]]:
+    """Accept explicit model sections; never guess a safe general paragraph."""
+    from src.question_domain import has_medical_cue
+
+    raw = answer.strip()
+    fence = chr(96) * 3
+    if raw.startswith(fence):
+        raw = raw.split(chr(10), 1)[-1].rsplit(fence, 1)[0].strip()
+    try:
+        value = json.loads(raw)
+    except (ValueError, TypeError):
+        return answer, "", {"mixed_sections": "not_structured"}
+    if not isinstance(value, dict) or set(value) != {"health_answer", "general_answer"} or not all(isinstance(v, str) for v in value.values()):
+        return "", "", {"mixed_sections": "invalid_structure"}
+    general = value["general_answer"].strip()
+    # This is a conservative lexical boundary, not a semantic safety proof.
+    health_terms = "营养|饮食|食品|食物|喝水|饮水|睡前|睡眠|运动|锻炼|减重|补钙|钠|蛋白质|全谷|蔬菜|水果|牛奶|奶类|虾皮|芝麻酱|多吃|少吃|冷藏|冷冻|剩菜|加热|复热|过期|保质期|摄入|处方|毫克|毫升|剂量|服用|健康|病|药|医院|医生|diet|dose|health|medical|symptom|treat|food|nutrition|calorie"
+    rejected = bool(_TAG.search(general) or has_medical_cue(general)
+                    or re.search(health_terms, general, re.IGNORECASE)
+                    or re.search(r"https?://|\[[^]]*来源", general))
+    return value["health_answer"], "" if rejected else general, {
+        "mixed_sections": "general_withheld" if rejected else "structured",
+        "general_semantic_support_checked": False,
+    }
+
+
 def constrain_answer(answer: str, chunks: list[dict[str, Any]], *,
                      domain: str, strict: bool = False) -> tuple[str, dict[str, Any]]:
     """Keep citation bindings exact; fall back to supplied curated explanations."""
+    general = ""
+    mixed_report: dict[str, Any] = {}
+    if domain == "mixed":
+        answer, general, mixed_report = split_mixed_answer(answer)
     allowed = {c.get("file_path") for c in chunks if c.get("file_path")}
     aliases = {alias for c in chunks for alias in c.get("citation_aliases", [])}
     from src.graph_sources import clinical_citation_aliases
@@ -26,18 +57,17 @@ def constrain_answer(answer: str, chunks: list[dict[str, Any]], *,
         "unresolved_source_tags": invalid,
         "semantic_support_checked": False,
         "action": "unchanged",
+        **mixed_report,
     }
-    if domain == "general" or (not invalid and not strict):
-        return answer, report
+    if domain == "general" or (not invalid and not strict and answer.strip()):
+        return _join_parts(answer, general, domain), report
     official = [c for c in chunks if c.get("provenance_method") == "attributed_official_excerpt"
                 and c.get("explanation") and c.get("file_path")]
     report["action"] = "curated_explanations" if official else "evidence_gap"
     if not official:
-        return "本轮回答的出处无法与已返回原文对应，目前不能据此给出可靠说明。请缩小问题范围后重试。", report
+        return _join_parts("本轮健康资料不足或出处无法与已返回原文对应，目前不能据此给出可靠说明。", general, domain), report
     if domain == "mixed":
-        # Do not mix an ungrounded free-form health answer into general advice.
-        # The user can ask the general part separately instead of silently losing it.
-        lead = "本轮先列出可回查的健康资料说明；日常问题部分请单独提问。"
+        lead = "以下健康部分采用可回查资料的项目说明："
     else:
         lead = "以下是本轮可回查资料的项目说明："
     lines = [lead]
@@ -50,4 +80,12 @@ def constrain_answer(answer: str, chunks: list[dict[str, Any]], *,
     scopes = list(dict.fromkeys(c["scope"] for c in official[:6] if c.get("scope")))
     if scopes:
         lines.append("资料范围：" + "；".join(scopes))
-    return "\n\n".join(lines), report
+    return _join_parts("\n\n".join(lines), general, domain), report
+
+
+def _join_parts(health: str, general: str, domain: str) -> str:
+    if domain != "mixed":
+        return health
+    if not general:
+        return health
+    return "健康资料：" + chr(10) + health + chr(10) * 2 + "日常辅助（一般知识）：" + chr(10) + general

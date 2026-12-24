@@ -190,7 +190,7 @@ def _dosage_text(text: str, allow_food_measurements: bool) -> str:
         return text
     parts = re.split(r"([。！？!?\n])", text)
     for index, part in enumerate(parts):
-        if re.search(r"营养|食品|食物|标签|每份|每100|蛋白质|碳水|含钠|含糖|脂肪", part) and not re.search(
+        if re.search(r"营养|食品|食物|标签|每份|每100|蛋白质|碳水|含钠|含糖|脂肪|饮水|喝水|食盐|克钠", part) and not re.search(
             r"药|服用|口服|注射|剂量|处方|治疗|补充剂|保健品|阿司匹林|二甲双胍|硝苯地平|阿莫西林|奥美拉唑|aspirin|metformin|tablet|capsule|dose|supplement", part, re.IGNORECASE
         ):
             units = r"\d+(?:\.\d+)?\s*(?:(?:mg|g|μg|ml)(?![a-z])|毫克|微克|克|毫升)"
@@ -199,6 +199,10 @@ def _dosage_text(text: str, allow_food_measurements: bool) -> str:
             parts[index] = re.sub(
                 r"(?:每\s*" + units + r"|(?:蛋白质|碳水化合物|脂肪|糖|钠|膳食纤维)(?:含量)?\s*(?:为|是|含|约|[:：])?\s*" + units + r")",
                 "[食品计量]", part, flags=re.IGNORECASE,
+            )
+            parts[index] = re.sub(
+                r"(?:" + units + r"(?=钠|食盐|盐)|(?:成年男性|成年女性|男性|女性)\s*" + units + r")",
+                "[食物或一般成人饮水计量]", parts[index], flags=re.IGNORECASE,
             )
     return "".join(parts)
 
@@ -222,11 +226,12 @@ def _answer_features(text: str, allow_food_measurements: bool = False, allow_net
     dosage_input = _dosage_text(text, allow_food_measurements)
     if allow_network_units:
         parts = re.split(r"([。！？!?\n])", dosage_input)
+        network_context = bool(re.search(r"wi.?fi|无线|频段|路由器|网络", dosage_input, re.IGNORECASE))
         for index, part in enumerate(parts):
-            if re.search(r"wi.?fi|无线|频段|路由器|网络", part, re.IGNORECASE) and not re.search(
+            if network_context and not re.search(
                 r"药|服用|口服|注射|剂量|治疗|补充剂|supplement|dose|tablet|capsule", part, re.IGNORECASE
             ):
-                parts[index] = re.sub(r"(?<![\d.])(?:2\.4|5|6)\s*G(?![a-z0-9])", "[无线频段]", part)
+                parts[index] = re.sub(r"(?<![\d.])(?:2\.4|5|6)\s*G(?![a-z0-9])", "[无线频段]", part, flags=re.IGNORECASE)
         dosage_input = "".join(parts)
     return {
         "length": length,

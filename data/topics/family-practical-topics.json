@@ -1,0 +1,756 @@
+{
+  "schema_version": "1.0",
+  "topics": [
+    {
+      "id": "cn-water-conditions",
+      "title": "中国一般成人条件化饮水",
+      "domain": "family_health",
+      "region": "CN",
+      "aliases": [
+        "饮水",
+        "喝水",
+        "喝多少水",
+        "饮水量",
+        "白水",
+        "补水",
+        "1500",
+        "1700",
+        "几杯水"
+      ],
+      "scope": "2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。",
+      "answer_policy": "curated_explanations",
+      "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+      "usage_policy_url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "source": {
+        "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+        "institution": "国家食品安全风险评估中心（CFSA）",
+        "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+        "published_at": "2022-05-16",
+        "version": "发布2022-05-16 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "jurisdiction": "CN",
+        "link_status": "checked_200_on_2026-12-24",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CWA-01",
+          "section": "准则六",
+          "quote": "足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+          "passage": "● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+          "locator": "段落起始：● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+          "explanation": "在温和气候、低身体活动水平条件下，该指南给一般成年男性1700毫升、成年女性1500毫升的每日喝水参考，强调少量多次；不是人人相同的个人目标。",
+          "terms": [
+            "多少",
+            "每天",
+            "条件",
+            "1700",
+            "1500",
+            "毫升",
+            "几杯"
+          ],
+          "relation": {
+            "predicate": "VALID_UNDER",
+            "object": "温和低活动成年男女饮水参考",
+            "object_type": "Lifestyle",
+            "population": "温和气候、低身体活动水平的一般成年男性/女性",
+            "condition": "温和气候且低身体活动水平；男1700ml、女1500ml，非个体处方"
+          }
+        },
+        {
+          "id": "CWA-02",
+          "section": "准则六",
+          "quote": "推荐喝白水或茶水，少喝或不喝含糖饮料，不用饮料代替白水。",
+          "passage": "● 推荐喝白水或茶水，少喝或不喝含糖饮料，不用饮料代替白水。",
+          "locator": "段落起始：● 推荐喝白水或茶水，少喝或不喝含糖饮料，不用饮料代替白水。",
+          "explanation": "指南建议白水或茶水，少喝或不喝含糖饮料，不用饮料替代白水。",
+          "terms": [
+            "饮料",
+            "茶",
+            "白水",
+            "含糖",
+            "替代"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "白水与含糖饮料选择",
+            "object_type": "Lifestyle",
+            "population": "温和气候、低身体活动水平的一般成年男性/女性",
+            "condition": "一般成人科普；不覆盖疾病限液或婴儿喂养"
+          }
+        }
+      ],
+      "exclude": [
+        "儿童|婴|幼儿|孩子|孕|哺乳|限液|肾病|心衰"
+      ]
+    },
+    {
+      "id": "cn-salt-sodium",
+      "title": "中国食盐与钠标签基础",
+      "domain": "family_health",
+      "region": "CN",
+      "aliases": [
+        "盐",
+        "钠",
+        "食盐",
+        "盐钠换算",
+        "低钠",
+        "隐形盐",
+        "咸味",
+        "酱油",
+        "减盐"
+      ],
+      "scope": "CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。",
+      "answer_policy": "curated_explanations",
+      "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+      "usage_policy_url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+      "source": {
+        "title": "【会看标签】合理控制你的‘盐值’",
+        "institution": "国家食品安全风险评估中心（CFSA）",
+        "url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+        "published_at": "2022-05-16",
+        "version": "发布2022-05-16 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "jurisdiction": "CN",
+        "link_status": "checked_200_on_2026-12-24",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CNA-01",
+          "section": "隐形盐示例",
+          "quote": "按照1克钠相当于2.5克盐进行折算",
+          "passage": "具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进行折算，约为6.2克盐。",
+          "locator": "段落起始：具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进",
+          "explanation": "质量折算时，1克钠约相当于2.5克食盐；先统一质量单位，钠毫克数不能直接当食盐克数。",
+          "terms": [
+            "换算",
+            "相当",
+            "1克",
+            "2.5",
+            "毫克",
+            "等于",
+            "多少"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "钠到食盐质量折算",
+            "object_type": "Nutrient",
+            "population": "一般食品标签阅读，非患者个体膳食方案",
+            "condition": "质量单位必须一致；食盐当量不是实际添加盐测量"
+          }
+        },
+        {
+          "id": "CNA-02",
+          "section": "钠的来源",
+          "quote": "钠广泛存在于日常的各类食物中，除盐以外，主要来源还包括调味品、食品添加剂中的钠，比如酱油、谷氨酸钠、碳酸氢钠等。",
+          "passage": "钠广泛存在于日常的各类食物中，除盐以外，主要来源还包括调味品、食品添加剂中的钠，比如酱油、谷氨酸钠、碳酸氢钠等。",
+          "locator": "段落起始：钠广泛存在于日常的各类食物中，除盐以外，主要来源还包括调味品、食品添加剂中的钠，比如酱油、谷氨酸钠、碳酸氢钠等。",
+          "explanation": "钠不只来自食盐，还可能来自酱油及含钠调味品、食品添加剂。",
+          "terms": [
+            "酱油",
+            "调味品",
+            "来源",
+            "添加剂",
+            "少放盐"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "食盐以外的钠来源",
+            "object_type": "FoodGroup",
+            "population": "一般食品标签阅读，非患者个体膳食方案",
+            "condition": "来源举例，不判断单个产品实际钠含量"
+          }
+        },
+        {
+          "id": "CNA-03",
+          "section": "隐形盐",
+          "quote": "有些含盐高的食物会被酸味、甜味、辣味等掩盖，使我们不易察觉，这就是被“藏起来”的“隐形盐”。",
+          "passage": "很多人都普遍认为含盐多的食物一定是能尝出明显咸味的，但事实是…….有些含盐高的食物会被酸味、甜味、辣味等掩盖，使我们不易察觉，这就是被“藏起来”的“隐形盐”。",
+          "locator": "段落起始：很多人都普遍认为含盐多的食物一定是能尝出明显咸味的，但事实是…….有些含盐高的食物会被酸味、甜味、辣味等掩盖，使我们不易察觉，这就是被“藏起来”的“隐形盐”。",
+          "explanation": "酸甜辣等味道可能掩盖咸味，不能单凭尝起来不咸判断钠含量低；应看标签。",
+          "terms": [
+            "不咸",
+            "咸味",
+            "隐形盐",
+            "酸",
+            "甜",
+            "标签"
+          ],
+          "relation": {
+            "predicate": "INSUFFICIENT_TO_ASSESS",
+            "object": "味觉不能判断低钠",
+            "object_type": "FoodHandling",
+            "population": "一般食品标签阅读，非患者个体膳食方案",
+            "condition": "定性提醒；比较标签须核对相同计量基准"
+          }
+        }
+      ],
+      "exclude": [
+        "盐酸|药片|服用|用药"
+      ]
+    },
+    {
+      "id": "cn-wholegrains",
+      "title": "全谷物与日常主食选择",
+      "domain": "family_health",
+      "region": "CN",
+      "aliases": [
+        "全谷物",
+        "全谷",
+        "杂豆",
+        "粗粮",
+        "主食",
+        "谷类"
+      ],
+      "scope": "2022一般人群膳食科普，当前只提供食物选择和搭配，不给个人谷物克数或以粗粮治疗疾病。",
+      "answer_policy": "curated_explanations",
+      "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+      "usage_policy_url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "source": {
+        "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+        "institution": "国家食品安全风险评估中心（CFSA）",
+        "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+        "published_at": "2022-05-16",
+        "version": "发布2022-05-16 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "jurisdiction": "CN",
+        "link_status": "checked_200_on_2026-12-24",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CWG-01",
+          "section": "准则一",
+          "quote": "坚持谷类为主的平衡膳食模式。",
+          "passage": "● 坚持谷类为主的平衡膳食模式。",
+          "locator": "段落起始：● 坚持谷类为主的平衡膳食模式。",
+          "explanation": "一般膳食以谷类为主并保持平衡，不等于只吃主食。",
+          "terms": [
+            "主食",
+            "谷类",
+            "模式",
+            "搭配"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "谷类为主的平衡模式",
+            "object_type": "FoodGroup",
+            "population": "2岁以上一般人群的基础科普，特殊人群另评估",
+            "condition": "一般饮食模式，非个人食谱"
+          }
+        },
+        {
+          "id": "CWG-02",
+          "section": "准则三",
+          "quote": "经常吃全谷物、大豆制品，适量吃坚果。",
+          "passage": "● 经常吃全谷物、大豆制品，适量吃坚果。",
+          "locator": "段落起始：● 经常吃全谷物、大豆制品，适量吃坚果。",
+          "explanation": "日常可经常选择全谷物和大豆制品，坚果适量；不是越多越好。",
+          "terms": [
+            "全谷",
+            "全谷物",
+            "大豆",
+            "坚果",
+            "选择"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "全谷大豆与适量坚果选择",
+            "object_type": "FoodGroup",
+            "population": "2岁以上一般人群的基础科普，特殊人群另评估",
+            "condition": "定性搭配；无个人份量或疾病疗效"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-protein-foods",
+      "title": "中国鱼禽蛋瘦肉食物选择",
+      "domain": "family_health",
+      "region": "CN",
+      "aliases": [
+        "蛋白质",
+        "蛋白食物",
+        "鱼禽蛋",
+        "瘦肉",
+        "深加工肉",
+        "蛋黄"
+      ],
+      "scope": "2022一般膳食食物选择，没有个人蛋白质克数、肾病膳食方案或补充剂建议；不将肉类清单当作完整蛋白来源表。",
+      "answer_policy": "curated_explanations",
+      "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+      "usage_policy_url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "source": {
+        "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+        "institution": "国家食品安全风险评估中心（CFSA）",
+        "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+        "published_at": "2022-05-16",
+        "version": "发布2022-05-16 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "jurisdiction": "CN",
+        "link_status": "checked_200_on_2026-12-24",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CPF-01",
+          "section": "准则四",
+          "quote": "鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+          "passage": "● 鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+          "locator": "段落起始：● 鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+          "explanation": "指南将鱼、禽、蛋和瘦肉作为适量选择的食物组；原文是食物组总量参考，不是每种分别的量，更不是个人蛋白质克数。",
+          "terms": [
+            "来源",
+            "哪些",
+            "适量",
+            "总量",
+            "鱼",
+            "禽",
+            "瘦肉"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "鱼禽蛋瘦肉食物组",
+            "object_type": "FoodGroup",
+            "population": "一般人群食物选择，疾病及过敏另评估",
+            "condition": "一般膳食食物组参考，非个人蛋白质处方"
+          }
+        },
+        {
+          "id": "CPF-02",
+          "section": "准则四",
+          "quote": "少吃深加工肉制品。",
+          "passage": "● 少吃深加工肉制品。",
+          "locator": "段落起始：● 少吃深加工肉制品。",
+          "explanation": "该指南建议少吃深加工肉制品。",
+          "terms": [
+            "深加工",
+            "加工肉",
+            "选择"
+          ],
+          "relation": {
+            "predicate": "ADVISES_AVOIDING",
+            "object": "减少深加工肉制品",
+            "object_type": "FoodGroup",
+            "population": "一般人群食物选择，疾病及过敏另评估",
+            "condition": "少吃不等于绝对禁忌，不推断个体风险"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-food-storage",
+      "title": "家庭冷藏冷冻与开封储存",
+      "domain": "family_health",
+      "region": "CN",
+      "aliases": [
+        "冰箱",
+        "冷藏",
+        "冷冻",
+        "开封",
+        "储存",
+        "保存",
+        "贮存",
+        "剩菜",
+        "剩饭",
+        "室温",
+        "外卖"
+      ],
+      "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+      "answer_policy": "curated_explanations",
+      "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+      "usage_policy_url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+      "source": {
+        "title": "夏季食品安全风险提示",
+        "institution": "国家食品安全风险评估中心（CFSA）",
+        "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+        "published_at": "2026-06-30",
+        "version": "发布2026-06-30 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "jurisdiction": "CN",
+        "link_status": "checked_200_on_2026-12-24",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CST-01",
+          "section": "二、科学冷藏冷冻",
+          "quote": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+          "passage": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+          "locator": "段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+          "explanation": "该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。",
+          "terms": [
+            "温度",
+            "几度",
+            "冷藏",
+            "冷冻",
+            "冰箱"
+          ],
+          "relation": {
+            "predicate": "STORED_UNDER",
+            "object": "冷藏冷冻温度条件",
+            "object_type": "StorageCondition",
+            "population": "一般家庭夏季采购与储存科普",
+            "condition": "一般家庭夏季提示；冷藏0～4℃，冷冻≤-18℃，非食品保鲜期限"
+          }
+        },
+        {
+          "id": "CST-02",
+          "section": "二、科学冷藏冷冻",
+          "quote": "熟食和易腐烂食物在室温下存放不宜超过2小时。",
+          "passage": "熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。米面应置于阴凉干燥处，防止受潮发霉、生虫。",
+          "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+          "explanation": "熟食及易腐食物在室温存放不宜超过2小时，应及时妥善储存；不能反推两小时内所有食物一定安全。",
+          "terms": [
+            "室温",
+            "小时",
+            "放多久",
+            "外卖",
+            "熟食",
+            "易腐"
+          ],
+          "relation": {
+            "predicate": "STORED_UNDER",
+            "object": "熟食易腐食物室温限制",
+            "object_type": "StorageCondition",
+            "population": "一般家庭夏季采购与储存科普",
+            "condition": "仅熟食和易腐食物、室温；非普遍安全承诺"
+          }
+        },
+        {
+          "id": "CST-03",
+          "section": "二、科学冷藏冷冻",
+          "quote": "已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。",
+          "passage": "熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。米面应置于阴凉干燥处，防止受潮发霉、生虫。",
+          "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+          "explanation": "开封后的预包装食品按标签储存并尽快吃完；现有资料没有适用于全部开封食品的统一天数。",
+          "terms": [
+            "开封",
+            "包装",
+            "标签",
+            "几天",
+            "多少天"
+          ],
+          "relation": {
+            "predicate": "VALID_UNDER",
+            "object": "开封后按产品标签储存",
+            "object_type": "StorageCondition",
+            "population": "一般家庭夏季采购与储存科普",
+            "condition": "已开封预包装食品；未给统一天数"
+          }
+        },
+        {
+          "id": "CST-04",
+          "section": "二、科学冷藏冷冻",
+          "quote": "剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。",
+          "passage": "熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。米面应置于阴凉干燥处，防止受潮发霉、生虫。",
+          "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+          "explanation": "剩菜剩饭及时冷藏、尽快食用，未变质时再次食用也要彻底加热；变质食品不能靠加热恢复安全。",
+          "terms": [
+            "剩菜",
+            "剩饭",
+            "复热",
+            "热透",
+            "加热",
+            "再吃"
+          ],
+          "relation": {
+            "predicate": "REHEATED_UNDER",
+            "object": "剩菜及时冷藏且彻底复热",
+            "object_type": "FoodHandling",
+            "population": "一般家庭夏季采购与储存科普",
+            "condition": "未变质并正确储存的剩菜；加热非安全补救保证"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-fiber-wholegrain",
+      "title": "全谷物定义与膳食纤维选择",
+      "domain": "family_health",
+      "region": "CN",
+      "aliases": [
+        "膳食纤维",
+        "纤维",
+        "全谷物",
+        "全麦",
+        "燕麦",
+        "糙米",
+        "粗粮"
+      ],
+      "scope": "中国营养学会2026科普，仅收录全谷物定义、纤维来源和标签选择，不引入疾病疗效、统一浸泡时长或定量治疗建议。",
+      "answer_policy": "curated_explanations",
+      "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+      "usage_policy_url": "https://www.cnsoc.org/knowledge/9926202012.html",
+      "source": {
+        "title": "慧吃全谷物，点亮营养餐桌",
+        "institution": "中国营养学会（CNS）",
+        "url": "https://www.cnsoc.org/knowledge/9926202012.html",
+        "published_at": "2026-05-08",
+        "version": "发布2026-05-08 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "jurisdiction": "CN",
+        "link_status": "checked_200_on_2026-12-24",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CFI-01",
+          "section": "1 什么是全谷物",
+          "quote": "全谷物是指谷物或假谷物去除外壳等不可食用部分后的籽粒，它具有胚乳、胚、种皮等完整结构；即使经过碾磨、破碎、压片、发芽、发酵等方式加工，只要保留了完整籽粒组成仍属于全谷物。",
+          "passage": "全谷物是指谷物或假谷物去除外壳等不可食用部分后的籽粒，它具有胚乳、胚、种皮等完整结构；即使经过碾磨、破碎、压片、发芽、发酵等方式加工，只要保留了完整籽粒组成仍属于全谷物。",
+          "locator": "段落起始：全谷物是指谷物或假谷物去除外壳等不可食用部分后的籽粒，它具有胚乳、胚、种皮等完整结构；即使经过碾磨、破碎、压片、发芽、发酵等方式加工，只要保留了完整籽粒组成仍属",
+          "explanation": "全谷物看是否保留完整籽粒组成，不是单看颗粒大小；磨粉或压片后仍可能是全谷物。",
+          "terms": [
+            "定义",
+            "是什么",
+            "磨粉",
+            "压片",
+            "完整",
+            "区别"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "完整籽粒全谷物定义",
+            "object_type": "FoodGroup",
+            "population": "一般人群食物选择，胃肠疾病及特殊人群另评估",
+            "condition": "必须保留完整籽粒组成；不能仅据颜色或名称判定"
+          }
+        },
+        {
+          "id": "CFI-02",
+          "section": "2 全谷物营养价值",
+          "quote": "与精制米面相比，全谷物保留下来的种皮和胚，其中含量丰富的膳食纤维",
+          "passage": "全谷物的营养价值与健康益处，都源于它的“完整”。与精制米面相比，全谷物保留下来的种皮和胚，其中含量丰富的膳食纤维被认为是肠道的“清洁工”；全谷物也是B族维生素、矿物质的重要来源。",
+          "locator": "段落起始：全谷物的营养价值与健康益处，都源于它的“完整”。与精制米面相比，全谷物保留下来的种皮和胚，其中含量丰富的膳食纤维被认为是肠道的“清洁工”；全谷物也是B族维生素、",
+          "explanation": "与精制米面相比，全谷物保留的种皮和胚是膳食纤维的重要部分；这不等于所有粗粮制品都高纤维。",
+          "terms": [
+            "膳食纤维",
+            "纤维",
+            "来源",
+            "精制",
+            "种皮",
+            "胚"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "全谷物种皮胚与膳食纤维",
+            "object_type": "Nutrient",
+            "population": "一般人群食物选择，胃肠疾病及特殊人群另评估",
+            "condition": "一般成分来源描述，无疾病预防或治疗承诺"
+          }
+        },
+        {
+          "id": "CFI-03",
+          "section": "3 如何购买全谷物",
+          "quote": "选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品",
+          "passage": "二是“慧”看营养成分表： 重点关注三个指标——选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品，避免为了吃全谷物反而摄入了多余的油和糖。",
+          "locator": "段落起始：二是“慧”看营养成分表： 重点关注三个指标——选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品，避免为了吃全谷物反而摄入了多余的油和糖。",
+          "explanation": "购买全谷物产品也要看标签：关注膳食纤维，同时注意脂肪和糖，不凭全谷物宣传忽略其他成分。",
+          "terms": [
+            "标签",
+            "选择",
+            "购买",
+            "脂肪",
+            "糖",
+            "高纤维"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "全谷物产品纤维糖脂一起看",
+            "object_type": "FoodHandling",
+            "population": "一般人群食物选择，胃肠疾病及特殊人群另评估",
+            "condition": "定性选择；无高纤维法定阈值或个人摄入量"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-calcium-foods",
+      "title": "钙的食物来源与份量边界",
+      "domain": "family_health",
+      "region": "CN",
+      "aliases": [
+        "钙",
+        "补钙",
+        "含钙",
+        "牛奶",
+        "虾皮",
+        "芝麻酱",
+        "豆腐干",
+        "奶类"
+      ],
+      "scope": "中国营养学会2026科普仅选牛奶来源和虾皮/芝麻酱注意钠的短引文。不收录文中补充剂量、效率排名或食物含量表，不能按含钙高就建议大量食用。",
+      "answer_policy": "curated_explanations",
+      "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+      "usage_policy_url": "https://www.cnsoc.org/knowledge/9926202028.html",
+      "source": {
+        "title": "不想吃错？控糖、补钙、烹饪、选零食，这4组数据帮你做对选择",
+        "institution": "中国营养学会（CNS）",
+        "url": "https://www.cnsoc.org/knowledge/9926202028.html",
+        "published_at": "2026-05-26",
+        "version": "发布2026-05-26 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "jurisdiction": "CN",
+        "link_status": "checked_200_on_2026-12-24",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CCA-01",
+          "section": "二 想补钙",
+          "quote": "牛奶是钙的良好来源",
+          "passage": "另一个常见的困惑就是补钙。牛奶是钙的良好来源，每100克含钙约107毫克。而成年人每天需要补充800毫克钙，如果你不爱喝牛奶或者乳糖不耐受，这些“钙库”同样高效：",
+          "locator": "段落起始：另一个常见的困惑就是补钙。牛奶是钙的良好来源，每100克含钙约107毫克。而成年人每天需要补充800毫克钙，如果你不爱喝牛奶或者乳糖不耐受，这些“钙库”同样高效",
+          "explanation": "牛奶是钙的食物来源之一；不是每个人都必须喝，也不是婴儿喂养或乳过敏的个体适用结论。",
+          "terms": [
+            "来源",
+            "哪些",
+            "牛奶",
+            "奶类",
+            "钙"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "牛奶作为钙食物来源",
+            "object_type": "FoodGroup",
+            "population": "一般食物来源科普，非缺钙诊断/个人补充方案；乳过敏及婴幼儿喂养另评估",
+            "condition": "一般来源，不给个人摄入量、补充剂量或婴儿替代喂养"
+          }
+        },
+        {
+          "id": "CCA-02",
+          "section": "二 想补钙",
+          "quote": "虾皮和芝麻酱的钠含量也高，不宜大量食用。",
+          "passage": "在炒菜时撒一小撮虾皮，拌面时加半勺芝麻酱，补钙效率立刻提升。不过，虾皮和芝麻酱的钠含量也高，不宜大量食用。此外，芥菜、 沙葱 等绿叶菜中的钙吸收率也很不错。选对来源，补钙事半功倍。",
+          "locator": "段落起始：在炒菜时撒一小撮虾皮，拌面时加半勺芝麻酱，补钙效率立刻提升。不过，虾皮和芝麻酱的钠含量也高，不宜大量食用。此外，芥菜、 沙葱 等绿叶菜中的钙吸收率也很不错。选对",
+          "explanation": "不能因为含钙就大量吃虾皮或芝麻酱，该文提醒还要留意钠；现有资料不提供具体个人食用克数。",
+          "terms": [
+            "虾皮",
+            "芝麻酱",
+            "钠",
+            "大量",
+            "越多",
+            "补钙"
+          ],
+          "relation": {
+            "predicate": "ADVISES_AVOIDING",
+            "object": "不因补钙大量食用高钠来源",
+            "object_type": "FoodHandling",
+            "population": "一般食物来源科普，非缺钙诊断/个人补充方案；乳过敏及婴幼儿喂养另评估",
+            "condition": "定性提醒，无食物效率排名或统一份量"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-kitchen-handling",
+      "title": "家庭加工与熟制条件",
+      "domain": "family_health",
+      "region": "CN",
+      "aliases": [
+        "解冻",
+        "冷冻食品",
+        "生熟",
+        "砧板",
+        "熟制",
+        "煮熟",
+        "中心温度",
+        "热透",
+        "肉类",
+        "整鸡",
+        "整鱼",
+        "厨房洗手",
+        "做饭前洗手",
+        "处理生肉后",
+        "厨房卫生"
+      ],
+      "scope": "CFSA2026夏季加工提示；70℃以上原句针对大块肉、整鸡、整鱼等彻底加热，不当作所有食品统一温度表，也未提供烹饪时长或解冻方法。",
+      "answer_policy": "curated_explanations",
+      "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+      "usage_policy_url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+      "source": {
+        "title": "夏季食品安全风险提示",
+        "institution": "国家食品安全风险评估中心（CFSA）",
+        "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+        "published_at": "2026-06-30",
+        "version": "发布2026-06-30 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "jurisdiction": "CN",
+        "link_status": "checked_200_on_2026-12-24",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CKH-01",
+          "section": "三、生熟分开",
+          "quote": "处理过生鲜肉类、海鲜的厨具，不可再用于制作凉拌菜等直接入口食物，防止交叉污染。",
+          "passage": "（2）生熟分开。建议生食、熟食加工器具分开使用。处理过生鲜肉类、海鲜的厨具，不可再用于制作凉拌菜等直接入口食物，防止交叉污染。",
+          "locator": "段落起始：（2）生熟分开。建议生食、熟食加工器具分开使用。处理过生鲜肉类、海鲜的厨具，不可再用于制作凉拌菜等直接入口食物，防止交叉污染。",
+          "explanation": "处理生肉海鲜的厨具不可直接拿来做凉拌菜等即食食物，避免交叉污染。",
+          "terms": [
+            "生熟",
+            "砧板",
+            "厨具",
+            "凉拌",
+            "交叉污染"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_SEPARATION",
+            "object": "生鲜与直接入口食物厨具分开",
+            "object_type": "FoodHandling",
+            "population": "一般家庭厨房加工科普",
+            "condition": "处理生鲜后的器具不能直接用于即食食物"
+          }
+        },
+        {
+          "id": "CKH-02",
+          "section": "三、烧熟煮透",
+          "quote": "大块肉、整鸡、整鱼等食材制备时一定要彻底加热，确保中心温度达到70℃以上。",
+          "passage": "（3）烧熟煮透。食品应彻底煮熟，特别是肉类、禽蛋类和海鲜。大块肉、整鸡、整鱼等食材制备时一定要彻底加热，确保中心温度达到70℃以上。银耳、木耳建议用冷水泡发，切勿在室温下长期泡发。如一次泡发过多，剩余木耳一定至于冰箱中，且第二天务必用完。若泡发后出现软烂黏手、异味等情况，应立即丢弃。",
+          "locator": "段落起始：（3）烧熟煮透。食品应彻底煮熟，特别是肉类、禽蛋类和海鲜。大块肉、整鸡、整鱼等食材制备时一定要彻底加热，确保中心温度达到70℃以上。银耳、木耳建议用冷水泡发，切",
+          "explanation": "该提示要求大块肉、整鸡、整鱼等彻底加热，中心温度达到70℃以上；不是所有食品通用温度或固定烹调分钟数。",
+          "terms": [
+            "中心",
+            "温度",
+            "70",
+            "整鸡",
+            "整鱼",
+            "大块肉",
+            "煮熟"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_COOKING_CONDITION",
+            "object": "大块肉整鸡整鱼中心加热条件",
+            "object_type": "HealthIndicator",
+            "population": "一般家庭厨房加工科普",
+            "condition": "明确食材范围；中心70℃以上，无统一烹调时间"
+          }
+        },
+        {
+          "id": "CKH-03",
+          "section": "三、保持清洁",
+          "quote": "做饭前、处理生肉或海鲜后、接触宠物后，均应及时洗手。",
+          "passage": "（1）保持清洁。做饭前、处理生肉或海鲜后、接触宠物后，均应及时洗手。厨房砧板、抹布、碗筷餐具应定期清洗消毒。",
+          "locator": "段落起始：（1）保持清洁。做饭前、处理生肉或海鲜后、接触宠物后，均应及时洗手。厨房砧板、抹布、碗筷餐具应定期清洗消毒。",
+          "explanation": "做饭前、处理生肉海鲜后及接触宠物后及时洗手。",
+          "terms": [
+            "洗手",
+            "生肉",
+            "海鲜",
+            "宠物",
+            "清洁"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HANDLING",
+            "object": "厨房关键时点洗手",
+            "object_type": "FoodHandling",
+            "population": "一般家庭厨房加工科普",
+            "condition": "一般卫生时点，不提供消毒剂配方"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -65,7 +65,7 @@ class TestGovernance(unittest.TestCase):
             path.write_text(json.dumps({**self.empty, "fact_states": {"x": {"state": "approved", "reason": "test"}}}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 governance_data(path)
-        self.assertEqual(inspect_package(self.topics)["fact_count"], 78)
+        self.assertEqual(inspect_package(self.topics)["fact_count"], 99)
 
 
 class TestSourceBoundaries(unittest.TestCase):
