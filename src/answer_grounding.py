@@ -29,11 +29,20 @@ def split_mixed_answer(answer: str) -> tuple[str, str, dict[str, Any]]:
     general = value["general_answer"].strip()
     # This is a conservative lexical boundary, not a semantic safety proof.
     health_terms = "营养|饮食|食品|食物|喝水|饮水|睡前|睡眠|运动|锻炼|减重|补钙|钠|蛋白质|全谷|蔬菜|水果|牛奶|奶类|虾皮|芝麻酱|多吃|少吃|冷藏|冷冻|剩菜|加热|复热|过期|保质期|摄入|处方|毫克|毫升|剂量|服用|健康|病|药|医院|医生|diet|dose|health|medical|symptom|treat|food|nutrition|calorie"
-    rejected = bool(_TAG.search(general) or has_medical_cue(general)
-                    or re.search(health_terms, general, re.IGNORECASE)
-                    or re.search(r"https?://|\[[^]]*来源", general))
-    return value["health_answer"], "" if rejected else general, {
-        "mixed_sections": "general_withheld" if rejected else "structured",
+    fragments = re.split(r"(?<=[。！？!?；;])|[\n]+", general)
+    clean = [part for part in fragments if part.strip() and not (
+        _TAG.search(part) or has_medical_cue(part)
+        or re.search(health_terms, part, re.IGNORECASE)
+        or re.search(r"https?://|\[[^]]*来源", part))]
+    removed = len(clean) != len([p for p in fragments if p.strip()])
+    general = "".join(clean).strip()
+    # A fragment after a removed health sentence needs its own concrete
+    # technical cue. Do not preserve dangling instructions such as '每天两次'.
+    if removed and not re.search(r"Excel|表格|筛选|时钟|闹钟|截图|按键|电源键|音量键|设置|应用|软件|代码|Python|文件|路由器|WiFi|菜单|按钮", general, re.IGNORECASE):
+        general = ""
+    return value["health_answer"], general, {
+        "mixed_sections": ("general_filtered" if general else "general_withheld") if removed else "structured",
+        "general_fragments_removed": len([p for p in fragments if p.strip()]) - len(clean),
         "general_semantic_support_checked": False,
     }
 

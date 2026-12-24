@@ -71,6 +71,13 @@ class TestMixedBoundaries(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(audit["mixed_sections"], "general_withheld")
                 self.assertNotIn("日常辅助", answer)
 
+    def test_health_preamble_does_not_discard_independent_technical_sentence(self) -> None:
+        raw = json.dumps({"health_answer": "", "general_answer": "健康部分请看上文。打开Excel，选择数据，再点击筛选按钮。"}, ensure_ascii=False)
+        answer, audit = constrain_answer(raw, topic_chunks("盐钠换算"), domain="mixed", strict=True)
+        self.assertEqual(audit["mixed_sections"], "general_filtered")
+        self.assertIn("打开Excel", answer)
+        self.assertNotIn("健康部分请看上文", answer)
+
     async def test_agent_actual_final_answer_keeps_both_parts_after_fallback(self) -> None:
         from src.agent import MedQAAgent
 
