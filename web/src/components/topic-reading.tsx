@@ -162,7 +162,7 @@ export function TopicReading({
                     <p className="text-sm">
                       原文 · {fact.section} · {fact.id}
                     </p>
-                    <blockquote className="mt-2 break-words" lang="en">
+                    <blockquote className="mt-2 break-words" lang={/[\u3400-\u9fff]/.test(fact.quote) ? "zh-CN" : "en"}>
                       {fact.quote}
                     </blockquote>
                   </div>
@@ -206,7 +206,7 @@ export function TopicReading({
                   : relation.relation === "INVOLVES_MECHANISM" ? "一般机制" : relation.relation}
               </summary>
               <p>{relation.meaning}</p>
-              <blockquote className="my-2 break-words" lang="en">
+              <blockquote className="my-2 break-words" lang={/[\u3400-\u9fff]/.test(relation.quote) ? "zh-CN" : "en"}>
                 {relation.quote}
               </blockquote>
               <p className="text-sm">
@@ -228,7 +228,7 @@ export function TopicReading({
         </div>
       ) : null}
       <p className="text-sm text-[var(--ink-soft)]">
-        来源机构见各专题。原文可通过出处链接免费查阅；中文解释由项目整理，非官方译文，未完成医学专业复核。引用不代表来源机构或美国政府认可本产品。
+        来源机构见各专题。原文可通过出处链接查阅；说明由项目整理，外文译文并非官方译文，未完成医学专业复核。引用不代表来源机构认可本产品。
       </p>
     </section>
   );

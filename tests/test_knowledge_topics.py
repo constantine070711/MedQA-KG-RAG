@@ -59,14 +59,14 @@ class TestKnowledgeTopics(unittest.TestCase):
 
     def test_installed_topics_have_complete_official_provenance(self) -> None:
         data = topic_data()
-        self.assertEqual(len(data["topics"]), 11)
+        self.assertEqual(len(data["topics"]), 24)
         facts = [fact for topic in data["topics"] for fact in topic["facts"]]
-        self.assertEqual(len(facts), 40)
-        self.assertEqual(len({f["id"] for f in facts}), 40)
+        self.assertEqual(len(facts), 78)
+        self.assertEqual(len({f["id"] for f in facts}), 78)
         for topic in data["topics"]:
             for key in ("institution", "url", "published_at", "version", "accessed_at"):
                 self.assertTrue(topic["source"][key])
-            self.assertTrue(topic["source"]["url"].startswith(("https://www.cdc.gov/", "https://www.fda.gov/")))
+            self.assertTrue(topic["source"]["url"].startswith(("https://www.cdc.gov/", "https://www.fda.gov/", "https://www.cfsa.net.cn/", "https://wjw.ah.gov.cn/", "https://www.gov.cn/")))
             self.assertTrue(topic["scope"])
         self.assertIn("No CDC", data["usage_conditions"])
 
@@ -90,7 +90,7 @@ class TestKnowledgeTopics(unittest.TestCase):
 
     def test_relations_keep_source_quote_and_never_assume_inevitability(self) -> None:
         records = topic_relations()
-        self.assertEqual(len(records), 36)
+        self.assertEqual(len(records), 74)
         self.assertEqual(records[0]["relation"], "INCREASES_RISK_OF")
         self.assertIn("不表示必然", records[0]["meaning"])
         for record in records:

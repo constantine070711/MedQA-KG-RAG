@@ -39,6 +39,7 @@ models/
 
 # ---------- LightRAG 索引缓存（由 scripts/index_docs.py 重建）----------
 lightrag_cache/
+lightrag_cache_v3/
 lightrag_cache_medkb/
 lightrag_cache_cblue/
 
@@ -94,6 +95,10 @@ logs/
 # ---------- 部署备份 ----------
 backups/
 *.tgz
+
+# Local anonymous review packs, arm keys and human responses.
+output/review-*/
+output/review-arm-*.json
 
 # ---------- IDE / OS ----------
 .vscode/

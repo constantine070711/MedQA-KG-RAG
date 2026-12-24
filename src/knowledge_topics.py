@@ -10,20 +10,22 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from src.knowledge_governance import apply_governance, governance_data
 from src.retrieval_prompt import escape_prompt_text
 
 PATH = Path(__file__).resolve().parents[1] / "data/topics/core-topics.json"
 FAMILY_PATH = PATH.with_name("family-topics.json")
 NUTRITION_PATH = PATH.with_name("nutrition-food-topics.json")
+EXTENDED_PATH = PATH.with_name("family-extended-topics.json")
 
 
 @lru_cache(maxsize=1)
 def topic_data() -> dict[str, Any]:
     """Load the installed source snapshot until restart."""
     value: dict[str, Any] = json.loads(PATH.read_text(encoding="utf-8"))
-    for path in (FAMILY_PATH, NUTRITION_PATH):
+    for path in (FAMILY_PATH, NUTRITION_PATH, EXTENDED_PATH):
         value["topics"].extend(json.loads(path.read_text(encoding="utf-8"))["topics"])
-    return value
+    return apply_governance(value, governance_data())
 
 
 def matches_term(text: str, term: str) -> bool:
@@ -38,6 +40,9 @@ def topic_selection(question: str) -> tuple[set[str], list[str]]:
     text = re.sub(r"\s+", "", question.lower())
     selected: set[str] = set()
     notes = []
+    for note in topic_data().get("governance_notes", []):
+        if any(matches_term(question, alias) for alias in note["aliases"]):
+            notes.append(note["note"])
     if "高血压" in text or re.search(r"\bhypertension\b", question, re.IGNORECASE):
         if re.search(
             r"肺动脉高血压|肺高血压|颅内高血压|妊娠.{0,4}高血压|高血压.{0,4}妊娠|pulmonary|intracranial|pregnan",
@@ -83,6 +88,16 @@ def topic_selection(question: str) -> tuple[set[str], list[str]]:
             notes.append(topic["scope"])
             continue
         selected.add(topic["id"])
+    # Prefer domestic sources for the same concrete topic unless a comparison
+    # or an explicit foreign jurisdiction is requested.
+    cn_groups = {t.get("exclusive_group") for t in topic_data()["topics"]
+                 if t["id"] in selected and t.get("region") == "CN" and t.get("exclusive_group")}
+    if cn_groups and not re.search(r"美国|FDA|%DV|use.by|best.before|United States", question, re.IGNORECASE):
+        foreign_groups = {"nutrition-label-us": "nutrition-label", "food-dates-spoilage": "food-dates"}
+        selected.difference_update(tid for tid, group in foreign_groups.items() if group in cn_groups)
+    elif re.search(r"美国|FDA|United States", question, re.IGNORECASE) and not re.search(r"中国|NRV|国标|比较|对比", question, re.IGNORECASE):
+        selected.difference_update(t["id"] for t in topic_data()["topics"]
+                                   if t.get("region") == "CN" and t.get("exclusive_group"))
     return selected, notes
 
 
@@ -116,6 +131,7 @@ def topic_chunks(question: str, *, rank_family: bool = True) -> list[dict[str, A
                     "section": fact["section"],
                     "locator": fact.get("locator"),
                     "passage": fact.get("passage"),
+                    "answer_policy": topic.get("answer_policy"),
                     **topic["source"],
                     "scope": topic["scope"],
                     "review_status": topic.get("review_status", data["review_status"]),
@@ -135,7 +151,22 @@ def topic_prompt(
 ) -> tuple[str, list[dict[str, Any]]]:
     """Render separate attributed excerpts; a source presence is not verification."""
     chunks = [c for c in topic_chunks(question, rank_family=rank_family)
-              if include_family or c["domain"] != "family_health"][:budget]
+              if include_family or c["domain"] != "family_health"]
+    if rank_family:
+        # Per-topic round-robin prevents a newly appended
+        # topic from being starved by earlier alias matches.
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for chunk in chunks:
+            groups.setdefault(chunk["topic_id"], []).append(chunk)
+        chunks = []
+        while groups and len(chunks) < budget:
+            for key in list(groups):
+                chunks.append(groups[key].pop(0))
+                if not groups[key]:
+                    del groups[key]
+                if len(chunks) == budget:
+                    break
+    chunks = chunks[:budget]
     _, notes = topic_selection(question)
     if not chunks:
         return escape_prompt_text(chr(10).join(notes)), []

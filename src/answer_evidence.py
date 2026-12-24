@@ -51,6 +51,10 @@ class SourceMetadata(TypedDict):
     review_status: NotRequired[str | None]
     link_status: NotRequired[str | None]
     provenance_method: NotRequired[str | None]
+    usage_conditions: NotRequired[str | None]
+    jurisdiction: NotRequired[str | None]
+    license_status: NotRequired[str | None]
+    accessed_at: NotRequired[str | None]
 
 
 class EvidenceSource(TypedDict):
@@ -286,6 +290,10 @@ def _sources(context: dict[str, Any]) -> tuple[list[EvidenceSource], int]:
                     "review_status": _text(payload.get("review_status")),
                     "link_status": _text(payload.get("link_status")),
                     "provenance_method": _text(payload.get("provenance_method")),
+                    "usage_conditions": _text(payload.get("usage_conditions")),
+                    "jurisdiction": _text(payload.get("jurisdiction")),
+                    "license_status": _text(payload.get("license_status")),
+                    "accessed_at": _text(payload.get("accessed_at")),
                 },
             }
         )

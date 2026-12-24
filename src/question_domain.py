@@ -15,7 +15,7 @@ Domain = Literal["medical", "family_health", "general", "mixed"]
 _MEDICAL = re.compile(
     r"疾病|病因|症状|确诊|诊断|医院|看医生|就医|处方|用药|药物|药片|吃药|停药|复查|"
     r"疼|晕|发烧|发热|气喘|胸闷|恶心|出血|咳嗽|感染|过敏|不舒服|不适|呕吐|腹泻|心悸|抽搐|"
-    r"体检|血压|血糖|心率|体温|化验|怀孕|孕妇|哺乳|术后|患者|治疗|失眠症|抑郁症|癌|"
+    r"体检|血压|血糖|心率|体温|化验|怀孕|孕妇|孕期|孕产|哺乳|术后|患者|治疗|失眠症|抑郁症|癌|"
     r"(?:吃|服用|吞).{0,6}(?:两|一|三|几|\d+)\s*(?:片|粒|毫克)|"
     r"\b(?:symptoms?|diagnos\w*|medication|prescription|disease|pain|fever|pregnan\w*|treatment)\b",
     re.IGNORECASE,

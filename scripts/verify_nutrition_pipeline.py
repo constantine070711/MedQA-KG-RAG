@@ -5,8 +5,10 @@ import argparse
 import asyncio
 import json
 import os
+from collections.abc import Awaitable, Callable
 from pathlib import Path
-from typing import Any
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, Any, cast
 
 from dotenv import dotenv_values
 
@@ -15,15 +17,15 @@ from src.knowledge_topics import topic_data
 from src.neo4j_graph import Neo4jGraphRetriever
 from src.neo4j_utils import Neo4jConnection
 
+if TYPE_CHECKING:
+    from src.rag_engine import RAGEngine
+
 
 async def verify(conn: Neo4jConnection) -> dict[str, Any]:
     """Verify each new fact through the actual agent with deterministic output."""
     checks = []
     for topic in topic_data()["topics"]:
-        if topic["id"] not in {
-            "balanced-diet", "nutrition-label-us", "sugar-sodium-choices", "kitchen-hygiene",
-            "leftovers-storage", "thawing-cooking", "food-dates-spoilage",
-        }:
+        if topic.get("domain") != "family_health":
             continue
         for fact in topic["facts"]:
             captured: list[str] = []
@@ -36,8 +38,16 @@ async def verify(conn: Neo4jConnection) -> dict[str, Any]:
                         "本轮只核对数据从检索进入生成输入和资料面板的工程过程，不对医学正确性作评价。"
                         " [来源: " + path + "]")
 
-            result = await MedQAAgent(retriever=Neo4jGraphRetriever(conn), direct_generate=generate).run(
-                topic["aliases"][0] + "：" + fact["terms"][0] + "相关的原文是什么？"
+            async def query_with_context(question: str, *, mode: str, system_prompt: str,
+                                         generator: Callable[[str, str], Awaitable[str]] = generate) -> dict[str, Any]:
+                return {"data": {}, "llm_response": await generator(question, system_prompt)}
+
+            alias = topic["aliases"][0]
+            if topic["id"] in {"nutrition-label-us", "food-dates-spoilage"}:
+                alias = "美国" + alias
+            result = await MedQAAgent(retriever=Neo4jGraphRetriever(conn), direct_generate=generate,
+                                     engine=cast("RAGEngine", SimpleNamespace(query_with_context=query_with_context))).run(
+                alias + "：" + fact["terms"][0] + "相关的原文是什么？"
             )
             assert captured and fact["quote"] in captured[0], fact["id"]
             assert topic["scope"] in captured[0], fact["id"]
@@ -53,8 +63,9 @@ async def verify(conn: Neo4jConnection) -> dict[str, Any]:
             assert not result["neo4j_unavailable"]
             checks.append({"fact_id": fact["id"], "prompt_quote_scope_condition": True,
                            "real_graph_source_chain": True, "panel_excerpt_institution": True})
-    assert len(checks) == 28
-    return {"scope": "Actual Docker and Agent; generation stub, not real model quality", "passed": len(checks), "total": 28, "checks": checks}
+    expected = sum(len(t["facts"]) for t in topic_data()["topics"] if t.get("domain") == "family_health")
+    assert len(checks) == expected
+    return {"scope": "Actual Docker and Agent; controlled medical retrieval/generation boundary, not real model quality", "passed": len(checks), "total": expected, "checks": checks}
 
 
 def main() -> None:

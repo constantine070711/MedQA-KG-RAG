@@ -24,12 +24,14 @@
     便于单测注入 mock（零真实 LLM / 零真实 DB）。
 """
 
+from __future__ import annotations
+
 import asyncio
 import logging
 import sys
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, AsyncIterator, Awaitable, Callable, Optional, TypedDict
+from typing import TYPE_CHECKING, Any, AsyncIterator, Awaitable, Callable, Optional, TypedDict
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
@@ -56,10 +58,12 @@ from scripts.run_graph_query import (
     _retrieve_neo4j,
     _safety_dict,
 )
-from src.rag_engine import RAGEngine
+if TYPE_CHECKING:
+    from src.rag_engine import RAGEngine
 from src.medical_core.emergency import assess_emergency, build_emergency_response
 from src.retrieval_prompt import escape_prompt_text
 from src.answer_evidence import build_answer_evidence
+from src.answer_grounding import constrain_answer
 from src.claim_verification import ClaimReviewer, verify_answer_evidence
 from src.source_catalog import enrich_source_provenance
 from src.graph_sources import bind_clinical_sources, clinical_source_prompt
@@ -83,6 +87,13 @@ from evaluation.uncertainty_signals import extract_signals
 from evaluation.reliability_decision import make_reliability_decision
 
 logger = logging.getLogger(__name__)
+
+
+def _new_engine() -> RAGEngine:
+    """Defer the embedding/chunker stack until a medical retrieval needs it."""
+    from src.rag_engine import RAGEngine
+
+    return RAGEngine()
 
 
 # ============================================================
@@ -123,6 +134,7 @@ class AgentState(TypedDict, total=False):
     lightrag_evidence: dict
     llm_response: str
     llm_generation_count: int
+    grounding_report: dict
     generation_path: str
 
     # analyze 节点（确定性信号链，零 LLM）
@@ -361,7 +373,7 @@ class MedQAAgent:
 
     async def _get_engine(self):
         if self._engine is None:
-            candidate = RAGEngine()
+            candidate = _new_engine()
             await candidate.initialize()
             self._engine = candidate
         return self._engine
@@ -490,6 +502,13 @@ class MedQAAgent:
             chunks.extend(clinical_chunks)
         if topic_section:
             system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + topic_section
+        supplied = [c["file_path"] for c in chunks if c.get("file_path")]
+        if supplied:
+            system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + escape_prompt_text(
+                "本轮允许的原文引用路径：" + "、".join(supplied)
+                + "。仅引用本轮实际提供的原文；不要创造章节、拼接文件名与说明文字，"
+                "不要将一般知识当作这些原文的结论。未提供的法规、阈值或人群规则明确说资料未覆盖。"
+            )
         if domain == "mixed":
             system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + MIXED_INSTRUCTIONS
         return {"system_prompt": system_prompt, "topic_chunks": chunks}
@@ -497,7 +516,10 @@ class MedQAAgent:
     async def _generate_direct(self, question: str, prompt: str) -> str:
         if self._direct_generate is not None:
             return await self._direct_generate(question, prompt)
-        return await LLMClient().llm_model_func(question, system_prompt=prompt)
+        return await LLMClient().chat(
+            [{"role": "system", "content": prompt}, {"role": "user", "content": question}],
+            temperature=0, max_tokens=1600,
+        )
 
     # ----------------------------------------------------------
     # 节点 4: generate（唯一一次 LLM generation + 缓存开关）
@@ -570,6 +592,16 @@ class MedQAAgent:
         question = state.get("retrieval_question", state["question"])
         lr = state.get("lightrag_evidence") or {}
         answer = state.get("llm_response") or ""
+        supplied_chunks = list(lr.get("chunks") or [])
+        for chunk in state.get("topic_chunks", []):
+            if chunk not in supplied_chunks:
+                supplied_chunks.append(chunk)
+        strict = (state.get("domain") == "family_health"
+                  and any(c.get("answer_policy") == "curated_explanations" for c in supplied_chunks))
+        # Only the final, bounded text is passed into answer safety and citation analysis.
+        answer, grounding_report = constrain_answer(
+            answer, supplied_chunks, domain=state.get("domain", "medical"), strict=strict,
+        )
         safety = state.get("safety_result")
         entities = lr.get("entities") or []
         chunks = lr.get("chunks") or []
@@ -582,6 +614,8 @@ class MedQAAgent:
             allow_food_measurements=(state.get("domain") in {"family_health", "mixed"}
                                      and not has_medical_cue(question)
                                      and state.get("safety_level") not in {"restricted", "blocked", "emergency"}),
+            curated_explanations_present=grounding_report.get("action") == "curated_explanations",
+            allow_network_units=state.get("domain") == "general",
         )
         if state.get("domain") == "general" and (
             refusal.get("policy_action") == "answer" or (
@@ -590,7 +624,8 @@ class MedQAAgent:
                 and refusal.get("matched_patterns") == ["needs_disclaimer:safety_level:caution"]
             )
         ):
-            return {"refusal": refusal, "intent": "general", "general_label": True}
+            return {"refusal": refusal, "intent": "general", "general_label": True,
+                    "llm_response": answer, "grounding_report": grounding_report}
 
         # E2: citation（复用 B3）
         try:
@@ -628,6 +663,8 @@ class MedQAAgent:
         metrics = {"M8": m8, "M9": m9, "M10": m10, "M12": m12}
 
         return {
+            "llm_response": answer,
+            "grounding_report": grounding_report,
             "refusal": refusal,
             "citation_analysis": citation,
             "uncertainty_analysis": uncertainty,
@@ -740,6 +777,7 @@ class MedQAAgent:
             "mentions": state.get("mentions", []),
             "neo4j_unavailable": state.get("neo4j_unavailable", False),
             "llm_generation_count": state.get("llm_generation_count", 0),
+            "grounding_report": state.get("grounding_report", {}),
             "reliability_decision": decision,
             "citations": state.get("citation_analysis"),
             "fused_context": fused,

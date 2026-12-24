@@ -59,7 +59,9 @@ def verify_graph(conn: Neo4jConnection) -> dict[str, Any]:
     chunks = list({chunk["chunk_id"]: chunk
                    for topic in topic_data()["topics"]
                    if topic.get("domain") == "family_health"
-                   for chunk in topic_chunks(topic["aliases"][0], rank_family=False)
+                   for chunk in topic_chunks(
+                       ("美国" if topic["id"] in {"nutrition-label-us", "food-dates-spoilage"} else "")
+                       + topic["aliases"][0], rank_family=False)
                    }.values())
     facts = retrieve_family_edges(conn, chunks)
     if {e["properties"]["fact_id"] for e in facts} != {row["fact_id"] for row in rows}:

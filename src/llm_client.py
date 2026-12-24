@@ -20,9 +20,8 @@ DeepSeek 优势:
 import logging
 from typing import Optional
 
-from lightrag.llm.openai import openai_complete_if_cache
-
 from .config import get_config
+from .model_usage import UsageReceipt
 
 logger = logging.getLogger(__name__)
 
@@ -88,16 +87,21 @@ class LLMClient:
         """
         if history_messages is None:
             history_messages = []
+        from lightrag.llm.openai import openai_complete_if_cache
 
-        return await openai_complete_if_cache(
-            model=self.model,
-            prompt=prompt,
-            system_prompt=system_prompt,
-            history_messages=history_messages,
-            api_key=self.api_key,
-            base_url=self.base_url,
-            **kwargs,
-        )
+        receipt = UsageReceipt(self.model, "keywords" if kwargs.get("keyword_extraction") else "completion",
+                               kwargs.pop("token_tracker", None))
+        success = False
+        try:
+            result = await openai_complete_if_cache(
+                model=self.model, prompt=prompt, system_prompt=system_prompt,
+                history_messages=history_messages, api_key=self.api_key,
+                base_url=self.base_url, token_tracker=receipt, **kwargs,
+            )
+            success = True
+            return result
+        finally:
+            receipt.finish(success)
 
     # ----------------------------------------------------------
     # 扩展接口（后续 Agent/UI 使用）
@@ -122,19 +126,19 @@ class LLMClient:
         """
         from openai import AsyncOpenAI
 
-        client = AsyncOpenAI(
-            api_key=self.api_key,
-            base_url=self.base_url,
-        )
-
-        response = await client.chat.completions.create(
-            model=self.model,
-            messages=messages,
-            temperature=temperature,
-            max_tokens=max_tokens,
-        )
-
-        return response.choices[0].message.content
+        receipt = UsageReceipt(self.model, "direct_completion")
+        success = False
+        try:
+            async with AsyncOpenAI(api_key=self.api_key, base_url=self.base_url) as client:
+                response = await client.chat.completions.create(
+                    model=self.model, messages=messages, temperature=temperature, max_tokens=max_tokens,
+                )
+            if response.usage:
+                receipt.add_usage(response.usage.model_dump())
+            success = True
+            return response.choices[0].message.content or ""
+        finally:
+            receipt.finish(success)
 
     # ----------------------------------------------------------
     # 信息查询

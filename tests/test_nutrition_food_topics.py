@@ -26,8 +26,8 @@ def test_food_questions_find_expected_fact(question: str, expected: str) -> None
 
 def test_source_package_offsets_types_and_unique_facts() -> None:
     _, rows = graph_snapshot()
-    assert len(rows) == 34
-    assert len({row["fact_id"] for row in rows}) == 34
+    assert len(rows) == 72
+    assert len({row["fact_id"] for row in rows}) == 72
     assert {"FoodGroup", "Nutrient", "LabelTerm", "FoodHandling", "StorageCondition"} <= {r["object_type"] for r in rows}
     for row in rows:
         assert row["passage"][row["start"]:row["end"]] == row["quote"]
@@ -44,7 +44,7 @@ def test_fda_attribution_and_real_comparison_topic() -> None:
     row = next(r for r in topic_catalog_rows() if r["id"] == "topic/nutrition-label-us")
     assert "Source: FDA" in row["usage_conditions"]
     assert "CDC" not in row["source_description"]
-    assert {r["topic_id"] for r in comparison_chunks("营养标签和睡眠")} == {"nutrition-label-us", "healthy-sleep"}
+    assert {r["topic_id"] for r in comparison_chunks("美国营养标签和睡眠")} == {"nutrition-label-us", "healthy-sleep"}
 
 
 @pytest.mark.asyncio

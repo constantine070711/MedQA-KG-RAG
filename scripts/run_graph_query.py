@@ -26,12 +26,15 @@
     python scripts/run_graph_query.py -q "高血压怎么治疗？" --output data/eval/f5_smoke_htn.json
 """
 
+from __future__ import annotations
+
 import argparse
 import asyncio
 import json
 import logging
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
@@ -40,7 +43,8 @@ if str(_PROJECT_ROOT) not in sys.path:
 from dataclasses import asdict
 
 from src.medical_core.safety import SafetyChecker, SafetyLevel, SYSTEM_PROMPT_SAFE
-from src.rag_engine import RAGEngine, get_rag_engine
+if TYPE_CHECKING:
+    from src.rag_engine import RAGEngine
 from src.neo4j_graph import Neo4jGraphRetriever
 from src.evidence_fusion import (
     FusionConfig,
@@ -62,6 +66,13 @@ from evaluation.uncertainty_signals import extract_signals
 from evaluation.reliability_decision import make_reliability_decision
 
 logger = logging.getLogger(__name__)
+
+
+async def get_rag_engine() -> RAGEngine:
+    """Load the heavyweight retrieval stack only for an actual query."""
+    from src.rag_engine import get_rag_engine as load
+
+    return await load()
 
 
 # ============================================================

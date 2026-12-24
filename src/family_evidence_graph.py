@@ -27,7 +27,7 @@ _PREDICATES = {
     "INSUFFICIENT_TO_ASSESS",
     "VALID_UNDER",
 }
-OBJECT_TYPES = {"Lifestyle", "Exercise", "FoodGroup", "Nutrient", "LabelTerm", "FoodHandling", "StorageCondition"}
+OBJECT_TYPES = {"Lifestyle", "Exercise", "FoodGroup", "Nutrient", "LabelTerm", "FoodHandling", "StorageCondition", "RiskFactor", "HealthIndicator", "Population"}
 
 
 def _digest(value: object) -> str:
@@ -42,8 +42,6 @@ def graph_snapshot() -> tuple[str, list[dict[str, Any]]]:
     rows = []
     seen: set[str] = set()
     topic_ids: set[str] = set()
-    if not topics:
-        raise ValueError("Empty family evidence package")
     for topic in topics:
         if topic["id"] in topic_ids or not topic["source"]["url"].startswith(
             "https://"
@@ -114,6 +112,7 @@ _IMPORT = """
 MERGE (dataset:MedqaFamilyDataset {dataset: $dataset})
 MERGE (release:MedqaFamilyRelease {version: $version})
 MERGE (dataset)-[:HAS_RELEASE]->(release)
+SET dataset.active_version = release.version
 WITH dataset, release
 UNWIND $rows AS row
 MERGE (subject:MedqaFamilyEntity:HealthTopic {id: row.subject_id})
@@ -128,6 +127,9 @@ FOREACH (_ IN CASE WHEN row.object_type = 'Nutrient' THEN [1] ELSE [] END | SET 
 FOREACH (_ IN CASE WHEN row.object_type = 'LabelTerm' THEN [1] ELSE [] END | SET object:LabelTerm)
 FOREACH (_ IN CASE WHEN row.object_type = 'FoodHandling' THEN [1] ELSE [] END | SET object:FoodHandling)
 FOREACH (_ IN CASE WHEN row.object_type = 'StorageCondition' THEN [1] ELSE [] END | SET object:StorageCondition)
+FOREACH (_ IN CASE WHEN row.object_type = 'RiskFactor' THEN [1] ELSE [] END | SET object:RiskFactor)
+FOREACH (_ IN CASE WHEN row.object_type = 'HealthIndicator' THEN [1] ELSE [] END | SET object:HealthIndicator)
+FOREACH (_ IN CASE WHEN row.object_type = 'Population' THEN [1] ELSE [] END | SET object:Population)
 MERGE (fact:MedqaFamilyFact:Fact {key: row.key})
 ON CREATE SET fact += {id: row.fact_id, topic_id: row.topic_id, terms: row.aliases,
     predicate: row.predicate, condition: row.condition, population: row.population,

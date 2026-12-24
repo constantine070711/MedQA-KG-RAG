@@ -16,10 +16,13 @@ LightRAG 要求:
     await embedder.embedding_func(["文本1", "文本2"])
 """
 
-import logging
-from typing import Optional
+from __future__ import annotations
 
-from sentence_transformers import SentenceTransformer
+import logging
+from typing import TYPE_CHECKING, Optional
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 from .config import get_config
 
@@ -75,6 +78,8 @@ class Embedder:
         is_local = self.model_path != self.model_name
         source = "本地预下载" if is_local else "HuggingFace 在线"
         logger.info(f"加载 Embedding 模型 ({source}): {self.model_path}")
+
+        from sentence_transformers import SentenceTransformer
 
         self._model = SentenceTransformer(self.model_path)
         logger.info(f"Embedding 模型加载成功 (维度: {self.dim})")

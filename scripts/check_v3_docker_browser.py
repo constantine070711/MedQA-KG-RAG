@@ -15,6 +15,7 @@ def main() -> None:
     parser.add_argument("--base", default="http://127.0.0.1:3321")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--food", action="store_true", help="Check new FDA nutrition and kitchen topics")
+    parser.add_argument("--domestic", action="store_true", help="Check domestic labels and life indicators")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a new output file")
@@ -28,6 +29,9 @@ def main() -> None:
                      if args.food else
                      [(1280, "高血压和脑卒中有什么关系？请说明来源。", "data/raw/diseases/hypertension.md#并发症"),
                       (390, "睡前用电子设备应该注意什么？", "topic/SLP-02.md")])
+            if args.domestic:
+                cases = [(1280, "中国营养标签NRV是什么？请引用原文。", "topic/CNL-01.md"),
+                         (390, "四大生命体征包含哪些指标？请引用原文。", "topic/IND-02.md")]
             for width, question, target in cases:
                 page = browser.new_page(viewport={"width": width, "height": 900})
                 page.set_default_timeout(135000)
@@ -55,7 +59,13 @@ def main() -> None:
                 dialog = page.get_by_role("dialog", name="结论与原文", exact=True)
                 expect(dialog).to_be_visible()
                 expect(dialog.locator("dd").filter(has_text=target)).to_be_visible()
-                if args.food:
+                if args.domestic:
+                    expect(dialog.get_by_text("国家卫生健康委", exact=False).first).to_be_visible()
+                    expected = "营养素参考值" if width == 1280 else "四大生命体征"
+                    expect(dialog.get_by_role("region", name="关联资料").locator("p").filter(has_text=expected).first).to_be_visible()
+                    assert any(e.get("payload", {}).get("properties", {}).get("source_file") == target
+                               for e in result.get("fused_context", {}).get("evidence", []) if e.get("kind") == "neo4j_triple")
+                elif args.food:
                     expect(dialog.get_by_text("Source: U.S. Food and Drug Administration (FDA)", exact=False)).to_be_visible()
                     expected = ("The serving size reflects" if width == 1280 else "Use one cutting board")
                     expect(dialog.get_by_role("region", name="关联资料").get_by_text(expected, exact=False)).to_be_visible()

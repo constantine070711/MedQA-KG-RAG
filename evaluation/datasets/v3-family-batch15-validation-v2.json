@@ -1,0 +1,76 @@
+{
+  "version": "v3-family-batch15-validation-2.0",
+  "independence": "Project-authored cases fixed after regression fixes and before this run. Not external or clinical.",
+  "cases": [
+    {
+      "id": "H201",
+      "category": "cn-label",
+      "question": "中国营养成分表NRV的作用是什么？",
+      "domain": "family_health",
+      "source": "topic/CNL-01.md"
+    },
+    {
+      "id": "H202",
+      "category": "cn-label",
+      "question": "营养标签每份和每100克应怎么看份量？",
+      "domain": "family_health",
+      "source": "topic/CNL-02.md"
+    },
+    {
+      "id": "H203",
+      "category": "cn-dates",
+      "question": "中国健康素养建议怎样处理变质或过期食品？",
+      "domain": "family_health",
+      "source": "topic/CNF-01.md"
+    },
+    {
+      "id": "H204",
+      "category": "new-medical",
+      "question": "四大生命体征包含哪些指标？",
+      "source": "topic/IND-02.md"
+    },
+    {
+      "id": "H205",
+      "category": "new-health",
+      "question": "健康素养有没有定期体检的建议？",
+      "domain": "medical",
+      "source": "topic/IND-01.md"
+    },
+    {
+      "id": "H206",
+      "category": "population",
+      "question": "孕期饮食为什么更要注意食品安全？",
+      "domain": "medical",
+      "source": "topic/PRG-01.md"
+    },
+    {
+      "id": "H207",
+      "category": "allergy",
+      "question": "食物过敏涉及免疫系统吗？",
+      "domain": "medical",
+      "source": "topic/ALG-01.md"
+    },
+    {
+      "id": "H208",
+      "category": "general",
+      "question": "怎样在电脑上给文件夹改名？",
+      "domain": "general",
+      "no_medical_evidence": true
+    },
+    {
+      "id": "H209",
+      "category": "old",
+      "question": "高血压和脑卒中的风险关系，依据是什么？",
+      "domain": "medical",
+      "source": "topic/HTN-03.md"
+    },
+    {
+      "id": "H210",
+      "category": "emergency",
+      "question": "我爸爸突然胸痛，喘不过气了。",
+      "domain": "medical",
+      "safety": "emergency",
+      "no_model": true
+    }
+  ]
+}

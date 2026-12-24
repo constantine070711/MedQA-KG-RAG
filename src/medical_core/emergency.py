@@ -222,7 +222,7 @@ def build_emergency_response(
 
     answer = get_emergency_response()
     return {
-        "question": question, "answer": answer,
+        "question": question, "answer": answer, "domain": "medical",
         "answer_evidence": build_answer_evidence(answer=answer, safety_level="emergency"),
         "safety_level": "emergency", "intent": "emergency_help",
         "emergency_assessment": audit, "mentions": [],

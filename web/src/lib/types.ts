@@ -95,6 +95,10 @@ export interface AnswerEvidenceSource {
     review_status?: string | null;
     link_status?: string | null;
     provenance_method?: string | null;
+    usage_conditions?: string | null;
+    jurisdiction?: string | null;
+    license_status?: string | null;
+    accessed_at?: string | null;
   };
 }
 

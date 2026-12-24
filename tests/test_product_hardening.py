@@ -196,7 +196,7 @@ class TestEngineRetry(unittest.IsolatedAsyncioTestCase):
             async def initialize(self) -> None:
                 raise RuntimeError("synthetic first-start failure")
 
-        with patch("src.agent.RAGEngine", return_value=Broken()) as factory:
+        with patch("src.agent._new_engine", return_value=Broken()) as factory:
             for _ in range(2):
                 with self.assertRaises(RuntimeError):
                     await agent._get_engine()

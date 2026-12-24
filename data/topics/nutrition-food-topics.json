@@ -236,7 +236,8 @@
             "condition": "美国 %DV；非中国 NRV 标准或个人需要量"
           }
         }
-      ]
+      ],
+      "answer_policy": "curated_explanations"
     },
     {
       "id": "sugar-sodium-choices",
@@ -843,7 +844,8 @@
             "condition": "美国该页面婴儿配方奶和部分婴儿食品；不构成过期食用许可"
           }
         }
-      ]
+      ],
+      "answer_policy": "curated_explanations"
     }
   ]
 }

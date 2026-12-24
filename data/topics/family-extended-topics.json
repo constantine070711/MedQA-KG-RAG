@@ -1,0 +1,1210 @@
+{
+  "schema_version": "1.0",
+  "topics": [
+    {
+      "id": "cn-balanced-diet",
+      "title": "中国一般人群膳食搭配",
+      "domain": "family_health",
+      "aliases": [
+        "中国膳食",
+        "膳食指南",
+        "均衡饮食",
+        "饮食搭配",
+        "膳食",
+        "全谷物",
+        "豆制品",
+        "奶制品"
+      ],
+      "region": "CN",
+      "scope": "2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。",
+      "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+      "usage_policy_url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "source": {
+        "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+        "institution": "国家食品安全风险评估中心",
+        "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+        "published_at": "2022-05-16",
+        "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "CN",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CND-01",
+          "section": "准则一",
+          "locator": "段落起始：● 每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+          "quote": "每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+          "passage": "● 每天的膳食应包括谷薯类、蔬菜水果、畜禽鱼蛋奶和豆类食物。",
+          "explanation": "日常膳食应覆盖谷薯、蔬果、畜禽鱼蛋奶和豆类等食物。",
+          "terms": [
+            "搭配",
+            "类别",
+            "均衡",
+            "多样",
+            "膳食"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_VARIETY",
+            "object": "多类食物搭配",
+            "object_type": "FoodGroup",
+            "condition": "2022版一般人群定性建议",
+            "population": "2岁以上一般人群的基础科普，非个体化推荐"
+          }
+        },
+        {
+          "id": "CND-02",
+          "section": "准则三",
+          "locator": "段落起始：● 经常吃全谷物、大豆制品，适量吃坚果。",
+          "quote": "经常吃全谷物、大豆制品，适量吃坚果。",
+          "passage": "● 经常吃全谷物、大豆制品，适量吃坚果。",
+          "explanation": "经常选择全谷物、大豆制品，坚果适量。",
+          "terms": [
+            "全谷物",
+            "豆制品",
+            "坚果"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "全谷物大豆与适量坚果",
+            "object_type": "FoodGroup",
+            "condition": "不提供个体份量；过敏或疾病需另评估",
+            "population": "2岁以上一般人群的基础科普，非个体化推荐"
+          }
+        },
+        {
+          "id": "CND-03",
+          "section": "准则三",
+          "locator": "段落起始：● 蔬菜水果、全谷物和奶制品是平衡膳食的重要组成部分。",
+          "quote": "蔬菜水果、全谷物和奶制品是平衡膳食的重要组成部分。",
+          "passage": "● 蔬菜水果、全谷物和奶制品是平衡膳食的重要组成部分。",
+          "explanation": "蔬果、全谷物和奶制品都是平衡膳食的组成部分。",
+          "terms": [
+            "奶制品",
+            "水果",
+            "蔬菜",
+            "组成"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "蔬果全谷奶类",
+            "object_type": "FoodGroup",
+            "condition": "一般人群；不判断乳过敏或乳糖不耐受",
+            "population": "2岁以上一般人群的基础科普，非个体化推荐"
+          }
+        },
+        {
+          "id": "CND-04",
+          "section": "准则四",
+          "locator": "段落起始：● 优先选择鱼，少吃肥肉、烟熏和腌制肉制品。",
+          "quote": "优先选择鱼，少吃肥肉、烟熏和腌制肉制品。",
+          "passage": "● 优先选择鱼，少吃肥肉、烟熏和腌制肉制品。",
+          "explanation": "该指南建议优先选择鱼，少吃肥肉、烟熏及腌制肉制品。",
+          "terms": [
+            "鱼",
+            "肥肉",
+            "烟熏",
+            "腌制",
+            "肉"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "鱼与肉制品选择",
+            "object_type": "FoodGroup",
+            "condition": "2022版定性建议；不覆盖个体食物禁忌",
+            "population": "2岁以上一般人群的基础科普，非个体化推荐"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-nutrition-label",
+      "title": "中国预包装食品营养标签",
+      "domain": "family_health",
+      "aliases": [
+        "中国营养标签",
+        "营养标签",
+        "营养成分表",
+        "NRV",
+        "每100克",
+        "营养素参考值",
+        "GB28050",
+        "2027年"
+      ],
+      "region": "CN",
+      "scope": "国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。",
+      "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+      "usage_policy_url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+      "source": {
+        "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+        "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+        "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+        "published_at": "2025-09-25",
+        "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "CN",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CNL-01",
+          "section": "二十二、营养素参考值",
+          "locator": "段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行",
+          "quote": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+          "passage": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行比较，能方便消费者更好地理解由食品提供的营养成分含量对一日宜摄取该营养成分总量的贡献高低。",
+          "explanation": "NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。",
+          "terms": [
+            "NRV",
+            "参考值",
+            "是什么",
+            "比较"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "中国营养素参考值",
+            "object_type": "LabelTerm",
+            "condition": "GB28050-2025问答；新标2027-03-16实施，非美国%DV",
+            "population": "中国预包装食品标签阅读，非个人摄入处方"
+          }
+        },
+        {
+          "id": "CNL-02",
+          "section": "二十九、每份标示",
+          "locator": "段落起始：营养成分表中可以每100克（g）、每100毫升（mL）、每份为单位来标示营养成分含量。以每份进行标示时，应在同一版面标明“份量”，即每份食品的质量或体积。建议参",
+          "quote": "营养成分表中可以每100克（g）、每100毫升（mL）、每份为单位来标示营养成分含量。以每份进行标示时，应在同一版面标明“份量”，即每份食品的质量或体积。",
+          "passage": "营养成分表中可以每100克（g）、每100毫升（mL）、每份为单位来标示营养成分含量。以每份进行标示时，应在同一版面标明“份量”，即每份食品的质量或体积。建议参考标准附录E中的“预包装食品的份量参考值”来进行份量标示。",
+          "explanation": "读数字前先核对每100克、每100毫升或每份；按份标示要同时看份量。",
+          "terms": [
+            "每100克",
+            "每份",
+            "份量",
+            "毫升",
+            "基准"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "标签计量基准与份量",
+            "object_type": "LabelTerm",
+            "condition": "GB28050-2025问答；不能把每份直接当每100克",
+            "population": "中国预包装食品标签阅读，非个人摄入处方"
+          }
+        },
+        {
+          "id": "CNL-03",
+          "section": "五十三、实施日期",
+          "locator": "段落起始：营养标签标准将于2027年3月16日实施。在实施日期后生产的食品，应当按照标准要求标示营养标签。在实施日期前生产的食品，可在食品保质期内继续销售至保质期结束。",
+          "quote": "营养标签标准将于2027年3月16日实施。",
+          "passage": "营养标签标准将于2027年3月16日实施。在实施日期后生产的食品，应当按照标准要求标示营养标签。在实施日期前生产的食品，可在食品保质期内继续销售至保质期结束。",
+          "explanation": "GB28050-2025营养标签标准的实施日为2027年3月16日。",
+          "terms": [
+            "实施",
+            "生效",
+            "2027",
+            "新标准",
+            "过渡"
+          ],
+          "relation": {
+            "predicate": "VALID_UNDER",
+            "object": "新标准实施日期",
+            "object_type": "LabelTerm",
+            "condition": "未来实施日期2027-03-16；不是当前已全面施行",
+            "population": "中国预包装食品标签阅读，非个人摄入处方"
+          }
+        },
+        {
+          "id": "CNL-04",
+          "section": "五十三、实施日期",
+          "locator": "段落起始：营养标签标准将于2027年3月16日实施。在实施日期后生产的食品，应当按照标准要求标示营养标签。在实施日期前生产的食品，可在食品保质期内继续销售至保质期结束。",
+          "quote": "在实施日期前生产的食品，可在食品保质期内继续销售至保质期结束。",
+          "passage": "营养标签标准将于2027年3月16日实施。在实施日期后生产的食品，应当按照标准要求标示营养标签。在实施日期前生产的食品，可在食品保质期内继续销售至保质期结束。",
+          "explanation": "实施日期前生产的食品，可在其保质期内继续销售；不能据此允许过期销售。",
+          "terms": [
+            "过渡",
+            "旧标签",
+            "销售",
+            "保质期",
+            "生产"
+          ],
+          "relation": {
+            "predicate": "VALID_UNDER",
+            "object": "新旧标签过渡销售条件",
+            "object_type": "LabelTerm",
+            "condition": "实施日前生产且仍在保质期内；新标实施日2027-03-16",
+            "population": "中国预包装食品标签阅读，非个人摄入处方"
+          }
+        }
+      ],
+      "exclusive_group": "nutrition-label",
+      "answer_policy": "curated_explanations"
+    },
+    {
+      "id": "cn-food-dates",
+      "title": "中国食品保质期与卫生提示",
+      "domain": "family_health",
+      "aliases": [
+        "中国保质期",
+        "保质期",
+        "过期食品",
+        "食品日期",
+        "生熟食品",
+        "预包装食品"
+      ],
+      "region": "CN",
+      "scope": "2024版健康素养基础要求：不吃变质、超过保质期的食品。不是开封后保存天数指南；不得套用美国use by品质日期解释。",
+      "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+      "usage_policy_url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "source": {
+        "title": "中国公民健康素养——基本知识与技能（2024年版）",
+        "institution": "国家卫生健康委办公厅；中国政府网发布",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+        "published_at": "2024-05-30",
+        "version": "2024年版 / 国卫办宣传函〔2024〕191号 / 成文2024-05-28 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "CN",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "CNF-01",
+          "section": "第29条",
+          "locator": "段落起始：29.生、熟食品要分开存放和加工，生吃蔬菜水果要洗净，不吃变质、超过保质期的食品。",
+          "quote": "29.生、熟食品要分开存放和加工，生吃蔬菜水果要洗净，不吃变质、超过保质期的食品。",
+          "passage": "29.生、熟食品要分开存放和加工，生吃蔬菜水果要洗净，不吃变质、超过保质期的食品。",
+          "explanation": "生熟分开，生吃蔬果洗净，不吃变质或超过保质期的食品。",
+          "terms": [
+            "过期",
+            "保质期",
+            "变质",
+            "生熟",
+            "洗净"
+          ],
+          "relation": {
+            "predicate": "ADVISES_AVOIDING",
+            "object": "变质与超过保质期食品",
+            "object_type": "FoodHandling",
+            "condition": "中国健康素养2024版；不提供过期食用许可",
+            "population": "中国公民一般健康素养科普"
+          }
+        },
+        {
+          "id": "CNF-02",
+          "section": "第54条",
+          "locator": "段落起始：54.会阅读食品标签，合理选择预包装食品。",
+          "quote": "54.会阅读食品标签，合理选择预包装食品。",
+          "passage": "54.会阅读食品标签，合理选择预包装食品。",
+          "explanation": "选择预包装食品时应阅读标签；具体储存要求和期限仍看产品标示。",
+          "terms": [
+            "标签",
+            "预包装",
+            "储存",
+            "保存"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "阅读食品标签",
+            "object_type": "FoodHandling",
+            "condition": "一般知识；本包无开封后通用天数",
+            "population": "中国公民一般健康素养科普"
+          }
+        }
+      ],
+      "exclusive_group": "food-dates",
+      "answer_policy": "curated_explanations"
+    },
+    {
+      "id": "water-habits",
+      "title": "日常饮水基础",
+      "domain": "family_health",
+      "aliases": [
+        "饮水",
+        "喝水",
+        "白水",
+        "补水",
+        "水分",
+        "饮料",
+        "water intake",
+        "喝多少水",
+        "喝几杯水",
+        "饮水量"
+      ],
+      "region": "US",
+      "scope": "CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+      "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "source": {
+        "title": "About Water and Healthier Drinks",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+        "published_at": "2024-05-15",
+        "version": "页面更新2026-12-10 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "US",
+        "license_status": "official_site_policy_with_exceptions"
+      },
+      "facts": [
+        {
+          "id": "WAT-01",
+          "section": "Daily water intake",
+          "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+          "quote": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+          "passage": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status. Daily water intake is mostly from water and other beverages. Foods, especially those with high water content such as many fruits and vegetables, can also add to fluid intake.",
+          "explanation": "饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。",
+          "terms": [
+            "多少",
+            "每天",
+            "因人",
+            "统一",
+            "毫升"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "饮水量影响条件",
+            "object_type": "Lifestyle",
+            "condition": "非个人每日定量；需考虑人群和活动",
+            "population": "一般饮水科普"
+          }
+        },
+        {
+          "id": "WAT-02",
+          "section": "Daily water intake",
+          "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+          "quote": "Foods, especially those with high water content such as many fruits and vegetables, can also add to fluid intake.",
+          "passage": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status. Daily water intake is mostly from water and other beverages. Foods, especially those with high water content such as many fruits and vegetables, can also add to fluid intake.",
+          "explanation": "部分水分也来自食物，尤其含水较多的蔬果。",
+          "terms": [
+            "食物",
+            "水果",
+            "蔬菜",
+            "水分"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "食物中的水分来源",
+            "object_type": "FoodGroup",
+            "condition": "总水分来源科普；不是鼓励以水果代替饮水",
+            "population": "一般饮水科普"
+          }
+        },
+        {
+          "id": "WAT-03",
+          "section": "Tips",
+          "locator": "段落起始：Choose water over sugary drinks.",
+          "quote": "Choose water over sugary drinks.",
+          "passage": "Choose water over sugary drinks.",
+          "explanation": "日常选择饮品时，优先用水替代含糖饮料。",
+          "terms": [
+            "饮料",
+            "替代",
+            "白水",
+            "含糖"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "饮水替代含糖饮料",
+            "object_type": "Lifestyle",
+            "condition": "一般饮品选择；有疾病限液要求时另行评估",
+            "population": "一般饮水科普"
+          }
+        }
+      ]
+    },
+    {
+      "id": "food-allergy-basics",
+      "title": "食物过敏与标签沟通",
+      "domain": "family_health",
+      "aliases": [
+        "食物过敏",
+        "食品过敏",
+        "过敏原",
+        "致敏物",
+        "芝麻过敏",
+        "food allergy",
+        "allergen"
+      ],
+      "region": "US",
+      "scope": "FDA食物过敏科普及美国标签规则，不是个人过敏诊断。美国九大过敏原清单不等同中国法定清单；出现呼吸困难等急症优先求助。",
+      "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "source": {
+        "title": "Food Allergies",
+        "institution": "U.S. Food and Drug Administration (FDA)",
+        "url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+        "published_at": "2026-03-11",
+        "version": "Content current as of 2026-03-11 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "US",
+        "license_status": "official_site_policy_with_exceptions"
+      },
+      "facts": [
+        {
+          "id": "ALG-01",
+          "section": "Food allergies",
+          "locator": "段落起始：Food allergies and other types of food hypersensitivities affect millions of Ame",
+          "quote": "Food allergies occur when the body's immune system reacts to certain proteins in food.",
+          "passage": "Food allergies and other types of food hypersensitivities affect millions of Americans and their families. Food allergies occur when the body's immune system reacts to certain proteins in food. Food allergic reactions vary in severity from mild symptoms involving hives and lip swelling to severe, life-threatening symptoms, often called anaphylaxis, that may involve fatal respiratory problems and shock. While promising prevention and therapeutic strategies are being developed, food allergies currently cannot be cured. Early recognition and learning how to manage food allergies, including which foods to avoid, are important measures to prevent serious health consequences.",
+          "explanation": "食物过敏涉及免疫系统对食物中某些蛋白质产生反应。",
+          "terms": [
+            "是什么",
+            "免疫",
+            "蛋白质",
+            "原理"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "食物过敏免疫反应",
+            "object_type": "RiskFactor",
+            "condition": "一般定义，不等于个人已确诊",
+            "population": "过敏知识与标签阅读，非个人诊断或用药"
+          }
+        },
+        {
+          "id": "ALG-02",
+          "section": "Label reading",
+          "locator": "段落起始：People with food allergies should read labels and avoid the foods they are aller",
+          "quote": "People with food allergies should read labels and avoid the foods they are allergic to.",
+          "passage": "People with food allergies should read labels and avoid the foods they are allergic to. The law requires that food labels identify the food source of all major food allergens used to make the food. This requirement is met if the common or usual name of an ingredient already identifies that allergen's food source name (for example, buttermilk). The law also requires that the type of tree nut (for example, almonds, pecans, walnuts), and the species of fish (for example, bass, flounder, cod) and Crustacean shellfish (for example, crab, lobster, shrimp) to be declared. The allergen's food source must be declared at least once on the food label in one of two ways.",
+          "explanation": "已知食物过敏者应阅读标签并避开其过敏食物。",
+          "terms": [
+            "标签",
+            "避开",
+            "购物",
+            "配料"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "读标签避开已知过敏食物",
+            "object_type": "FoodHandling",
+            "condition": "针对已知过敏；不能按本文自测确诊",
+            "population": "过敏知识与标签阅读，非个人诊断或用药"
+          }
+        },
+        {
+          "id": "ALG-03",
+          "section": "Major food allergens",
+          "locator": "段落起始：Final Guidance for FDA Staff and Interested Parties: Evaluating the Public Healt",
+          "quote": "The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.",
+          "passage": "Final Guidance for FDA Staff and Interested Parties: Evaluating the Public Health Importance of Food Allergens Other Than the Major Food Allergens Listed in the Federal Food, Drug, and Cosmetic Act. The final guidance outlines the approach the FDA generally intends to take when evaluating the public health importance of food allergens that are not one of the nine major food allergens identified by law in the U.S. The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.",
+          "explanation": "FDA列出的美国主要食物过敏原包括奶、蛋、鱼、甲壳类、树坚果、花生、小麦、大豆和芝麻。",
+          "terms": [
+            "美国",
+            "芝麻",
+            "哪些",
+            "清单",
+            "九大"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "美国主要过敏原清单",
+            "object_type": "FoodGroup",
+            "condition": "美国监管语境；非全球通用清单，其他食物也可致敏",
+            "population": "过敏知识与标签阅读，非个人诊断或用药"
+          }
+        },
+        {
+          "id": "ALG-04",
+          "section": "Major food allergens",
+          "locator": "段落起始：On April 23, 2021, the Food Allergy Safety, Treatment, Education, and Research (",
+          "quote": "The change was effective on January 1, 2023.",
+          "passage": "On April 23, 2021, the Food Allergy Safety, Treatment, Education, and Research (FASTER) Act was signed into law, declaring sesame as the 9th major food allergen recognized by the United States. The change was effective on January 1, 2023. All FDA requirements applicable to major food allergens, including labeling and manufacturing requirements, apply to sesame as of January 1, 2023. Products already in interstate commerce—for example, products that are on retail shelves, before January 1, 2023—do not need to be removed from the marketplace or relabeled. So, consumers should be aware that some products may not carry allergen labeling for sesame right away. During the transition period, the FDA recommends consumers check with the manufacturer or distributor identified on the food product if not sure whether a food product contains, or potentially contains, sesame, Watch our video for more information about the FASTER Act. The video includes basic information about the FASTER Act and helps answer frequently asked questions the FDA has received from the food industry and other stakeholders.",
+          "explanation": "FDA页面所述将芝麻纳入美国主要过敏原的变更于2023年1月1日生效。",
+          "terms": [
+            "芝麻",
+            "生效",
+            "2023",
+            "美国"
+          ],
+          "relation": {
+            "predicate": "VALID_UNDER",
+            "object": "美国芝麻过敏原规则生效",
+            "object_type": "LabelTerm",
+            "condition": "前文指FASTER Act将芝麻列为第九大过敏原；只适用美国",
+            "population": "过敏知识与标签阅读，非个人诊断或用药"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weight-indicators",
+      "title": "体重与BMI基础",
+      "domain": "family_health",
+      "aliases": [
+        "BMI",
+        "体质指数",
+        "体重管理",
+        "健康体重",
+        "体重指标",
+        "身高体重"
+      ],
+      "region": "US",
+      "scope": "CDC成人BMI基础，适用20岁及以上一般成人，本包不收录分类阈值。儿童青少年、妊娠和个体诊断不可直接套用。",
+      "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "source": {
+        "title": "Adult BMI Categories",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+        "published_at": "2024-03-19",
+        "version": "页面2024-03-19 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "US",
+        "license_status": "official_site_policy_with_exceptions"
+      },
+      "facts": [
+        {
+          "id": "BMI-01",
+          "section": "At a glance",
+          "locator": "段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c",
+          "quote": "BMI is a calculated measure of body weight relative to height.",
+          "passage": "BMI is a calculated measure of body weight relative to height. For adults, BMI categories are underweight, healthy weight, overweight, and obesity. Obesity is further subdivided into three classes. BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+          "explanation": "BMI是根据体重与身高计算的指标。",
+          "terms": [
+            "是什么",
+            "身高",
+            "体重",
+            "概念"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "成人BMI概念",
+            "object_type": "HealthIndicator",
+            "condition": "20岁及以上一般成人；非儿童分类",
+            "population": "20岁及以上一般成人"
+          }
+        },
+        {
+          "id": "BMI-02",
+          "section": "BMI categories for adults",
+          "locator": "段落起始：BMI is a calculation of a body person's weight (in kilograms) divided by the squ",
+          "quote": "BMI is a calculation of a body person's weight (in kilograms) divided by the square of their height (in meters).",
+          "passage": "BMI is a calculation of a body person's weight (in kilograms) divided by the square of their height (in meters). For adults 20 and older, BMI categories are based on a person's BMI regardless of age, sex, or race.",
+          "explanation": "计算式为体重千克数除以身高米数的平方；公式不等于诊断。",
+          "terms": [
+            "计算",
+            "公式",
+            "千克",
+            "平方"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "BMI计算式",
+            "object_type": "HealthIndicator",
+            "condition": "单位kg与m；本包不输出个体诊断",
+            "population": "20岁及以上一般成人"
+          }
+        },
+        {
+          "id": "BMI-03",
+          "section": "At a glance",
+          "locator": "段落起始：BMI is a calculated measure of body weight relative to height. For adults, BMI c",
+          "quote": "BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+          "passage": "BMI is a calculated measure of body weight relative to height. For adults, BMI categories are underweight, healthy weight, overweight, and obesity. Obesity is further subdivided into three classes. BMI is a screening measure. BMI should be considered with other factors when assessing an individual's health.",
+          "explanation": "BMI是筛查指标，评估健康时还要考虑其他因素。",
+          "terms": [
+            "准确",
+            "筛查",
+            "诊断",
+            "健康",
+            "单独"
+          ],
+          "relation": {
+            "predicate": "INSUFFICIENT_TO_ASSESS",
+            "object": "BMI不能单独判断健康",
+            "object_type": "HealthIndicator",
+            "condition": "不能单凭BMI给出诊断或治疗",
+            "population": "20岁及以上一般成人"
+          }
+        },
+        {
+          "id": "BMI-04",
+          "section": "BMI categories for adults",
+          "locator": "段落起始：BMI is a calculation of a body person's weight (in kilograms) divided by the squ",
+          "quote": "For adults 20 and older, BMI categories are based on a person's BMI regardless of age, sex, or race.",
+          "passage": "BMI is a calculation of a body person's weight (in kilograms) divided by the square of their height (in meters). For adults 20 and older, BMI categories are based on a person's BMI regardless of age, sex, or race.",
+          "explanation": "该CDC成人分类说明的年龄范围是20岁及以上；本包不列出其分类阈值。",
+          "terms": [
+            "年龄",
+            "适用",
+            "成人",
+            "20"
+          ],
+          "relation": {
+            "predicate": "VALID_UNDER",
+            "object": "CDC成人BMI适用年龄",
+            "object_type": "Population",
+            "condition": "仅CDC成人框架；不替代中国分类标准或儿童百分位",
+            "population": "20岁及以上一般成人"
+          }
+        }
+      ],
+      "exclude": [
+        "儿童|孩子|小孩|幼儿|青少年|孕|怀孕|产后|child|teen|pregnan"
+      ]
+    },
+    {
+      "id": "pregnancy-food-safety",
+      "title": "孕期食品安全",
+      "domain": "family_health",
+      "aliases": [
+        "孕期饮食",
+        "孕妇饮食",
+        "孕期食品",
+        "怀孕吃",
+        "孕妇食品"
+      ],
+      "region": "US",
+      "scope": "CDC针对孕妇的食品安全基础；不覆盖个体饮食处方、辅食添加时机或全部禁忌，不把其他人群的定量建议套用。",
+      "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "source": {
+        "title": "Safer Food Choices for Pregnant Women",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html",
+        "published_at": "2025-01-31",
+        "version": "页面2025-01-31 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "US",
+        "license_status": "official_site_policy_with_exceptions"
+      },
+      "facts": [
+        {
+          "id": "PRG-01",
+          "section": "Overview",
+          "locator": "段落起始：Pregnant women are more likely to get sick from certain germs spread through foo",
+          "quote": "Pregnant women are more likely to get sick from certain germs spread through food, like Listeria.",
+          "passage": "Pregnant women are more likely to get sick from certain germs spread through food, like Listeria.",
+          "explanation": "孕妇需要更关注食源性疾病风险。",
+          "terms": [
+            "风险",
+            "为什么",
+            "注意",
+            "食品"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "孕妇食源性疾病风险",
+            "object_type": "RiskFactor",
+            "condition": "仅限本专题明确人群；不代表个人一定患病",
+            "population": "孕妇"
+          }
+        },
+        {
+          "id": "PRG-02",
+          "section": "Safer choices",
+          "locator": "段落起始：Eggs cooked until the yolks and whites are firm",
+          "quote": "Eggs cooked until the yolks and whites are firm",
+          "passage": "Eggs cooked until the yolks and whites are firm",
+          "explanation": "该人群的较安全选择包括蛋黄和蛋白都凝固的熟蛋。",
+          "terms": [
+            "蛋",
+            "熟蛋",
+            "溏心",
+            "选择"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_COOKING_CONDITION",
+            "object": "蛋黄蛋白凝固",
+            "object_type": "FoodHandling",
+            "condition": "孕妇；来自较安全选择栏，不是个人食用许可",
+            "population": "孕妇"
+          }
+        },
+        {
+          "id": "PRG-03",
+          "section": "Safer choices",
+          "locator": "段落起始：Pasteurized milk and dairy products made from pasteurized milk",
+          "quote": "Pasteurized milk and dairy products made from pasteurized milk",
+          "passage": "Pasteurized milk and dairy products made from pasteurized milk",
+          "explanation": "该页面将巴氏消毒奶及由巴氏消毒奶制成的乳制品列入较安全选择。",
+          "terms": [
+            "奶",
+            "乳制品",
+            "巴氏",
+            "生奶"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HANDLING",
+            "object": "巴氏消毒乳制品",
+            "object_type": "FoodGroup",
+            "condition": "孕妇；须遵守各年龄喂养要求，不能据此认定婴儿可用普通牛奶替代母乳/配方奶",
+            "population": "孕妇"
+          }
+        }
+      ]
+    },
+    {
+      "id": "older-food-safety",
+      "title": "老年人食品安全",
+      "domain": "family_health",
+      "aliases": [
+        "老人饮食",
+        "老年食品",
+        "老年人饮食",
+        "65岁",
+        "老年人食品"
+      ],
+      "region": "US",
+      "scope": "CDC针对65岁及以上老人的食品安全基础；不覆盖个体饮食处方、辅食添加时机或全部禁忌，不把其他人群的定量建议套用。",
+      "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "source": {
+        "title": "Safer Food Choices for Adults 65 and Older",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/food-safety/foods/adults-65-older.html",
+        "published_at": "2024-05-15",
+        "version": "原页面内容日期2024-05-02 / 发布元数据2024-05-15 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "US",
+        "license_status": "official_site_policy_with_exceptions"
+      },
+      "facts": [
+        {
+          "id": "OLD-01",
+          "section": "Overview",
+          "locator": "段落起始：Older adults have a higher risk of getting sick from food poisoning and having a",
+          "quote": "Older adults have a higher risk of getting sick from food poisoning and having a more serious illness.",
+          "passage": "Older adults have a higher risk of getting sick from food poisoning and having a more serious illness.",
+          "explanation": "65岁及以上老人需要更关注食源性疾病风险。",
+          "terms": [
+            "风险",
+            "为什么",
+            "注意",
+            "食品"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "65岁及以上老人食源性疾病风险",
+            "object_type": "RiskFactor",
+            "condition": "仅限本专题明确人群；不代表个人一定患病",
+            "population": "65岁及以上老人"
+          }
+        },
+        {
+          "id": "OLD-02",
+          "section": "Safer choices",
+          "locator": "段落起始：Eggs cooked until the yolks and whites are firm",
+          "quote": "Eggs cooked until the yolks and whites are firm",
+          "passage": "Eggs cooked until the yolks and whites are firm",
+          "explanation": "该人群的较安全选择包括蛋黄和蛋白都凝固的熟蛋。",
+          "terms": [
+            "蛋",
+            "熟蛋",
+            "溏心",
+            "选择"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_COOKING_CONDITION",
+            "object": "蛋黄蛋白凝固",
+            "object_type": "FoodHandling",
+            "condition": "65岁及以上老人；来自较安全选择栏，不是个人食用许可",
+            "population": "65岁及以上老人"
+          }
+        },
+        {
+          "id": "OLD-03",
+          "section": "Safer choices",
+          "locator": "段落起始：Pasteurized milk and dairy products made from pasteurized milk",
+          "quote": "Pasteurized milk and dairy products made from pasteurized milk",
+          "passage": "Pasteurized milk and dairy products made from pasteurized milk",
+          "explanation": "该页面将巴氏消毒奶及由巴氏消毒奶制成的乳制品列入较安全选择。",
+          "terms": [
+            "奶",
+            "乳制品",
+            "巴氏",
+            "生奶"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HANDLING",
+            "object": "巴氏消毒乳制品",
+            "object_type": "FoodGroup",
+            "condition": "65岁及以上老人；须遵守各年龄喂养要求，不能据此认定婴儿可用普通牛奶替代母乳/配方奶",
+            "population": "65岁及以上老人"
+          }
+        }
+      ]
+    },
+    {
+      "id": "child-food-safety",
+      "title": "低龄儿童食品安全",
+      "domain": "family_health",
+      "aliases": [
+        "儿童食品",
+        "幼儿食品",
+        "孩子饮食",
+        "儿童饮食",
+        "幼儿饮食",
+        "宝宝食品"
+      ],
+      "region": "US",
+      "scope": "CDC针对5岁以下儿童的食品安全基础；不覆盖个体饮食处方、辅食添加时机或全部禁忌，不把其他人群的定量建议套用。",
+      "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "source": {
+        "title": "Safer Food Choices for Children Under 5 Years Old",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/food-safety/foods/children-under-5.html",
+        "published_at": "2024-05-15",
+        "version": "原页面内容日期2024-05-02 / 发布元数据2024-05-15 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "US",
+        "license_status": "official_site_policy_with_exceptions"
+      },
+      "facts": [
+        {
+          "id": "CHD-01",
+          "section": "Overview",
+          "locator": "段落起始：Children under 5 are more likely to get sick from certain germs spread through f",
+          "quote": "Children under 5 are more likely to get sick from certain germs spread through food, like Salmonella and E. coli.",
+          "passage": "Children under 5 are more likely to get sick from certain germs spread through food, like Salmonella and E. coli.",
+          "explanation": "5岁以下儿童需要更关注食源性疾病风险。",
+          "terms": [
+            "风险",
+            "为什么",
+            "注意",
+            "食品"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "5岁以下儿童食源性疾病风险",
+            "object_type": "RiskFactor",
+            "condition": "仅限本专题明确人群；不代表个人一定患病",
+            "population": "5岁以下儿童"
+          }
+        },
+        {
+          "id": "CHD-02",
+          "section": "Safer choices",
+          "locator": "段落起始：Eggs cooked until the yolks and whites are firm",
+          "quote": "Eggs cooked until the yolks and whites are firm",
+          "passage": "Eggs cooked until the yolks and whites are firm",
+          "explanation": "该人群的较安全选择包括蛋黄和蛋白都凝固的熟蛋。",
+          "terms": [
+            "蛋",
+            "熟蛋",
+            "溏心",
+            "选择"
+          ],
+          "relation": {
+            "predicate": "REQUIRES_COOKING_CONDITION",
+            "object": "蛋黄蛋白凝固",
+            "object_type": "FoodHandling",
+            "condition": "5岁以下儿童；来自较安全选择栏，不是个人食用许可",
+            "population": "5岁以下儿童"
+          }
+        },
+        {
+          "id": "CHD-03",
+          "section": "Safer choices",
+          "locator": "段落起始：Pasteurized milk and dairy products made from pasteurized milk",
+          "quote": "Pasteurized milk and dairy products made from pasteurized milk",
+          "passage": "Pasteurized milk and dairy products made from pasteurized milk",
+          "explanation": "该页面将巴氏消毒奶及由巴氏消毒奶制成的乳制品列入较安全选择。",
+          "terms": [
+            "奶",
+            "乳制品",
+            "巴氏",
+            "生奶"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HANDLING",
+            "object": "巴氏消毒乳制品",
+            "object_type": "FoodGroup",
+            "condition": "5岁以下儿童；须遵守各年龄喂养要求，不能据此认定婴儿可用普通牛奶替代母乳/配方奶",
+            "population": "5岁以下儿童"
+          }
+        }
+      ]
+    },
+    {
+      "id": "family-hygiene-cn",
+      "title": "家庭卫生与体重习惯",
+      "domain": "family_health",
+      "aliases": [
+        "家庭卫生",
+        "公筷",
+        "分餐",
+        "体重管理",
+        "健康体重",
+        "家庭护理"
+      ],
+      "region": "CN",
+      "scope": "2024版健康素养一般习惯，不是护理治疗或个体减重处方。",
+      "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+      "usage_policy_url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "source": {
+        "title": "中国公民健康素养——基本知识与技能（2024年版）",
+        "institution": "国家卫生健康委办公厅；中国政府网发布",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+        "published_at": "2024-05-30",
+        "version": "2024年版 / 国卫办宣传函〔2024〕191号 / 成文2024-05-28 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "CN",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "HOM-01",
+          "section": "第25条",
+          "locator": "段落起始：25.体重关联多种疾病，要吃动平衡，保持健康体重，避免超重与肥胖。",
+          "quote": "25.体重关联多种疾病，要吃动平衡，保持健康体重，避免超重与肥胖。",
+          "passage": "25.体重关联多种疾病，要吃动平衡，保持健康体重，避免超重与肥胖。",
+          "explanation": "通过吃动平衡维护健康体重，避免超重与肥胖。",
+          "terms": [
+            "体重",
+            "吃动",
+            "减重",
+            "健康"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "吃动平衡",
+            "object_type": "Lifestyle",
+            "condition": "一般习惯；不提供个人减重速度或热量处方",
+            "population": "一般家庭健康科普"
+          }
+        },
+        {
+          "id": "HOM-02",
+          "section": "第30条",
+          "locator": "段落起始：30.珍惜食物不浪费，提倡公筷分餐讲卫生。",
+          "quote": "30.珍惜食物不浪费，提倡公筷分餐讲卫生。",
+          "passage": "30.珍惜食物不浪费，提倡公筷分餐讲卫生。",
+          "explanation": "提倡公筷分餐，按需备餐减少浪费。",
+          "terms": [
+            "公筷",
+            "分餐",
+            "浪费",
+            "卫生"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "公筷分餐",
+            "object_type": "FoodHandling",
+            "condition": "一般家庭卫生习惯",
+            "population": "一般家庭健康科普"
+          }
+        },
+        {
+          "id": "HOM-03",
+          "section": "第31条",
+          "locator": "段落起始：31.注意饮水卫生，每天足量饮水，不喝或少喝含糖饮料。",
+          "quote": "31.注意饮水卫生，每天足量饮水，不喝或少喝含糖饮料。",
+          "passage": "31.注意饮水卫生，每天足量饮水，不喝或少喝含糖饮料。",
+          "explanation": "注意饮水卫生，足量饮水，少喝或不喝含糖饮料。",
+          "terms": [
+            "饮水",
+            "含糖",
+            "卫生",
+            "喝水"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "饮水卫生",
+            "object_type": "Lifestyle",
+            "condition": "未规定所有人通用水量",
+            "population": "一般家庭健康科普"
+          }
+        }
+      ]
+    },
+    {
+      "id": "protein-food-basics",
+      "title": "蛋白质食物来源",
+      "domain": "family_health",
+      "aliases": [
+        "蛋白质",
+        "蛋奶豆",
+        "蛋白食物"
+      ],
+      "region": "US",
+      "scope": "CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。",
+      "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+      "usage_policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "source": {
+        "title": "Healthy Eating Tips",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+        "published_at": "2024-07-05",
+        "version": "页面更新2026-03-02 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "US",
+        "license_status": "official_site_policy_with_exceptions"
+      },
+      "facts": [
+        {
+          "id": "PRO-01",
+          "section": "Background",
+          "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fru",
+          "quote": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+          "passage": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains. Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+          "explanation": "蛋白质食物选择包括蛋、禽肉、海鲜、红肉、豆类、坚果、种子和大豆。",
+          "terms": [
+            "来源",
+            "哪些",
+            "蛋白质",
+            "豆类"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "蛋白质食物选择",
+            "object_type": "FoodGroup",
+            "condition": "一般来源清单；不评估个人过敏或用量",
+            "population": "一般人群食物来源科普"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcium-label-basics",
+      "title": "钙与标签基础",
+      "domain": "family_health",
+      "aliases": [
+        "钙",
+        "补钙",
+        "钙标签"
+      ],
+      "region": "US",
+      "scope": "FDA美国营养标签科普，当前仅说明标签中的钙，不提供补钙剂量、缺钙诊断或食物含钙精确表。",
+      "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+      "usage_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "source": {
+        "title": "How to Understand and Use the Nutrition Facts Label",
+        "institution": "U.S. Food and Drug Administration (FDA)",
+        "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+        "published_at": "2025-03-18",
+        "version": "Content current as of 2024-03-05 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "US",
+        "license_status": "official_site_policy_with_exceptions"
+      },
+      "facts": [
+        {
+          "id": "CAL-01",
+          "section": "Nutrients",
+          "locator": "段落起始：Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium",
+          "quote": "Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium.",
+          "passage": "Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium.",
+          "explanation": "FDA该美国标签科普把钙与膳食纤维、维生素D、铁、钾列为应关注增加摄入的营养素；不代表个人一定需要补充剂。",
+          "terms": [
+            "钙",
+            "标签",
+            "营养素",
+            "是什么"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "标签中的钙",
+            "object_type": "Nutrient",
+            "condition": "美国标签科普；不是个人补充建议",
+            "population": "美国标签的一般阅读"
+          }
+        }
+      ]
+    },
+    {
+      "id": "health-indicators-cn",
+      "title": "体检与生命体征基础",
+      "domain": "family_health",
+      "aliases": [
+        "体检",
+        "健康体检",
+        "生命体征",
+        "体温指标",
+        "脉搏",
+        "体检指标"
+      ],
+      "region": "CN",
+      "scope": "中国健康素养2024版基础。本包没有个人正常值判定、检查频率或诊断阈值。",
+      "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+      "usage_policy_url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+      "source": {
+        "title": "中国公民健康素养——基本知识与技能（2024年版）",
+        "institution": "国家卫生健康委办公厅；中国政府网发布",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202405/content_6954649.htm",
+        "published_at": "2024-05-30",
+        "version": "2024年版 / 国卫办宣传函〔2024〕191号 / 成文2024-05-28 / 摘录2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24",
+        "jurisdiction": "CN",
+        "license_status": "attributed_limited_quotation_not_open_licensed"
+      },
+      "facts": [
+        {
+          "id": "IND-01",
+          "section": "第7条",
+          "locator": "段落起始：7.定期进行健康体检。",
+          "quote": "7.定期进行健康体检。",
+          "passage": "7.定期进行健康体检。",
+          "explanation": "定期进行健康体检，具体项目与频率按个人情况评估。",
+          "terms": [
+            "体检",
+            "多久",
+            "检查"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "定期体检",
+            "object_type": "Lifestyle",
+            "condition": "一般健康习惯；无个人检查处方",
+            "population": "一般人群健康科普"
+          }
+        },
+        {
+          "id": "IND-02",
+          "section": "第8条",
+          "locator": "段落起始：8.血压、体温、呼吸和心率是人体的四大生命体征。",
+          "quote": "8.血压、体温、呼吸和心率是人体的四大生命体征。",
+          "passage": "8.血压、体温、呼吸和心率是人体的四大生命体征。",
+          "explanation": "血压、体温、呼吸和心率是四大生命体征。",
+          "terms": [
+            "生命体征",
+            "体温",
+            "呼吸",
+            "心率",
+            "血压"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "四大生命体征",
+            "object_type": "HealthIndicator",
+            "condition": "基础概念；无诊断阈值",
+            "population": "一般人群健康科普"
+          }
+        },
+        {
+          "id": "IND-03",
+          "section": "第57条",
+          "locator": "段落起始：57.会测量脉搏、体重、体温和血压。",
+          "quote": "57.会测量脉搏、体重、体温和血压。",
+          "passage": "57.会测量脉搏、体重、体温和血压。",
+          "explanation": "基础健康技能包括测量脉搏、体重、体温和血压。",
+          "terms": [
+            "测量",
+            "脉搏",
+            "体重",
+            "体温",
+            "血压"
+          ],
+          "relation": {
+            "predicate": "EXPLAINS",
+            "object": "基本健康测量",
+            "object_type": "HealthIndicator",
+            "condition": "技能范围说明；具体操作需专门资料",
+            "population": "一般人群健康科普"
+          }
+        }
+      ]
+    }
+  ]
+}

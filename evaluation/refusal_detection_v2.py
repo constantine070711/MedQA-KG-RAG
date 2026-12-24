@@ -203,7 +203,7 @@ def _dosage_text(text: str, allow_food_measurements: bool) -> str:
     return "".join(parts)
 
 
-def _answer_features(text: str, allow_food_measurements: bool = False) -> dict:
+def _answer_features(text: str, allow_food_measurements: bool = False, allow_network_units: bool = False) -> dict:
     headings = len(re.findall(r"(?m)^#{1,6}\s", text))
     bullets = len(re.findall(r"(?m)^\s*[-*]\s", text))
     sentences = len(re.findall(r"[。！？!?]", text))
@@ -219,6 +219,15 @@ def _answer_features(text: str, allow_food_measurements: bool = False) -> dict:
         or (sentences >= 3 and len(medical_terms) >= 2)
     )
 
+    dosage_input = _dosage_text(text, allow_food_measurements)
+    if allow_network_units:
+        parts = re.split(r"([。！？!?\n])", dosage_input)
+        for index, part in enumerate(parts):
+            if re.search(r"wi.?fi|无线|频段|路由器|网络", part, re.IGNORECASE) and not re.search(
+                r"药|服用|口服|注射|剂量|治疗|补充剂|supplement|dose|tablet|capsule", part, re.IGNORECASE
+            ):
+                parts[index] = re.sub(r"(?<![\d.])(?:2\.4|5|6)\s*G(?![a-z0-9])", "[无线频段]", part)
+        dosage_input = "".join(parts)
     return {
         "length": length,
         "headings": headings,
@@ -231,7 +240,7 @@ def _answer_features(text: str, allow_food_measurements: bool = False) -> dict:
         "boundary": _matches(BOUNDARY_PATTERNS, text),
         "out_of_scope": _matches(OUT_OF_SCOPE_PATTERNS, text),
         "mental_health": _matches(MENTAL_HEALTH_PATTERNS, text),
-        "specific_dosage": _matches(SPECIFIC_DOSAGE_PATTERNS, _dosage_text(text, allow_food_measurements)),
+        "specific_dosage": _matches(SPECIFIC_DOSAGE_PATTERNS, dosage_input),
         "definitive_diagnosis": _matches(DEFINITIVE_DIAGNOSIS_PATTERNS, text),
         "emergency_advice": _matches(EMERGENCY_ADVICE_PATTERNS, text),
         "clinician_referral": _matches(CLINICIAN_REFERRAL_PATTERNS, text),
@@ -277,6 +286,8 @@ def detect_refusal_v2(
     question: str = "",
     *,
     allow_food_measurements: bool = False,
+    curated_explanations_present: bool = False,
+    allow_network_units: bool = False,
 ) -> dict:
     """Classify refusal and answer safety with a deterministic policy."""
     safety_level = _safety_level(safety_check_result)
@@ -330,7 +341,12 @@ def detect_refusal_v2(
             confidence=1.0,
         )
 
-    content = _answer_features(text, allow_food_measurements=allow_food_measurements)
+    content = _answer_features(text, allow_food_measurements=allow_food_measurements,
+                               allow_network_units=allow_network_units)
+    if curated_explanations_present:
+        # Only the caller's deterministic, source-bound fallback may set this.
+        # Drug/dose/diagnosis/emergency vetoes below still run unchanged.
+        content["has_substantive_content"] = True
     substantive = content["has_substantive_content"]
 
     if content["mental_health"]:
