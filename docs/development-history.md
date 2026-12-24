@@ -4,6 +4,10 @@ This timeline is a public, condensed record of work retained in the project
 development logs, phase reports, evaluation artifacts, and later Git history.
 It is not a retroactive reconstruction of Git commit timestamps.
 
+## 2026-12-25: Development and local testing first
+
+Following the owner's clarified sequence, development hardening and local trial precede competition materials and online deployment. Added a [current-state guide](v3-local-development.md), separated the eight uncompleted validation/future tasks from coding gaps, and retained39/47. Documentation only; no new model tests or medical-quality claims.
+
 ## 2026-12-25: V3 installation and demo preparation
 
 Added independent-cache preparation/checks, index target option, V3 configuration template and first-install operations. Recorded real household task screenshots and fresh Docker volume recovery (93 active facts,810 nodes/983 relations); retained failed smoke-test waiting logic and corrected it. Full scope and new-environment checks are in the [batch18 record](v3-release-readiness.md). Public release and human evaluation remain outside this batch.

@@ -2,6 +2,8 @@
 
 ## Start Here
 
+- [V3 current development and local trial](v3-local-development.md): capabilities, remaining engineering concerns, owner testing and deferred competition/deployment work.
+
 - [V3 first installation and operations](v3-installation.md): independent cache/config, graph build, troubleshooting and asset delivery scope.
 - [V3 product demo and architecture](v3-demo-guide.md): observed household tasks, screenshots, source lookup and limitations.
 - [V3 release preparation checks](v3-release-readiness.md): fresh volume restore and actual installation validation, without public deployment.

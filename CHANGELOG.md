@@ -2,6 +2,10 @@
 
 All notable changes to MedQA are documented here.
 
+## Planning update - 2026-12-25
+
+- Prioritized development hardening, owner-led local use and feedback fixes before competition materials or online deployment. Added a current capability/limitations guide; no application behavior or completion-count change.
+
 ## [Unreleased: v3 batch 18] - 2026-12-25
 
 - Added V3 first-install guidance, private graph configuration template, independent index target and prerequisite checker.
