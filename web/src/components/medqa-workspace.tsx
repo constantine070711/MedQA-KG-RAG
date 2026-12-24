@@ -710,8 +710,8 @@ export function MedQAWorkspace() {
                   }}
                   rows={2}
                   maxLength={2000}
-                  placeholder="请输入医疗知识问题…"
-                  aria-label="医疗知识问题"
+                  placeholder="可以问健康知识或日常问题…"
+                  aria-label="输入问题"
                   className="thin-scrollbar max-h-36 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-sm leading-6 text-[var(--ink)] outline-none placeholder:text-[var(--ink-faint)]"
                 />
                 <button
@@ -1052,10 +1052,10 @@ function AssistantMessage({
         {message.response && !message.streaming ? (
           <AnswerNotice response={message.response} />
         ) : null}
-        {message.response && !message.streaming && !emergency ? (
+        {message.response && !message.streaming && !emergency && message.response.domain !== "general" ? (
           <ClaimEvidence response={message.response} />
         ) : null}
-        {message.response && !message.streaming && !emergency ? (
+        {message.response && !message.streaming && !emergency && message.response.domain !== "general" ? (
           <button
             type="button"
             onClick={() => setChecklistOpen(true)}
@@ -1067,6 +1067,7 @@ function AssistantMessage({
         {message.response &&
         !message.streaming &&
         !emergency &&
+        message.response.domain !== "general" &&
         guidance.kind !== "boundary" &&
         guidance.kind !== "error" &&
         message.response.question ? (
@@ -1146,7 +1147,7 @@ function AssistantMessage({
               )}
               {copied ? "已复制" : "复制"}
             </button>
-            <button
+            {message.response?.domain !== "general" ? <button
               type="button"
               onClick={onOpenEvidence}
               aria-pressed={evidenceSelected}
@@ -1156,7 +1157,7 @@ function AssistantMessage({
             >
               <Database className="size-3" aria-hidden="true" />
               查看证据
-            </button>
+            </button> : null}
           </div>
         ) : null}
 

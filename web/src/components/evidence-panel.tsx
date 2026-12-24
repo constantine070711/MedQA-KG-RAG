@@ -29,6 +29,27 @@ import { answerGuidance, citationSummary, evidenceSummary } from "@/lib/answer-t
 import type { AgentResponse, ToolTrace } from "@/lib/types";
 import { claimCoverage } from "@/lib/claim-display";
 
+function GraphFactDetails({properties}: {properties: unknown}) {
+  if (!properties || typeof properties !== "object") return null;
+  const fact = properties as Record<string, unknown>;
+  if (typeof fact.quote !== "string" || typeof fact.fact_id !== "string") return null;
+  const text = (key: string) => typeof fact[key] === "string" ? fact[key] : null;
+  const url = text("url");
+  const location = [text("section"), text("locator")].filter(Boolean).join(" / ");
+  return (
+    <details className="mt-2 break-words text-xs leading-6">
+      <summary>查看图谱事实的原文与条件</summary>
+      <blockquote className="mt-2 rounded-lg bg-[var(--surface-muted)] p-3" lang="en">{fact.quote}</blockquote>
+      <p>{text("population")} · {text("condition")}</p>
+      <p>{text("institution")} · {text("version")}</p>
+      <p>{location}</p>
+      {url && /^https:\/\//i.test(url) ? (
+        <a href={url} target="_blank" rel="noreferrer" className="underline">打开来源网页</a>
+      ) : null}
+    </details>
+  );
+}
+
 type EvidenceTab = "evidence" | "graph" | "citations";
 
 interface EvidencePanelProps {
@@ -146,6 +167,8 @@ export function EvidencePanel({
             {response.llm_generation_count ?? 0} 次模型生成
           </p>
         </div>
+      ) : response.domain === "general" ? (
+        <p className="p-4 text-sm text-[var(--ink-soft)]">{materials.detail}</p>
       ) : (
         <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
           <div className="border-b border-[var(--line)] p-4">
@@ -353,8 +376,14 @@ export function EvidencePanel({
                         <p className="mt-2 max-h-96 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--surface-muted)] p-3 text-sm leading-7">{item.payload.content}</p>
                         <p className="mt-2 break-all">来源文件 · {typeof item.payload.file_path === "string" && !["unknown", "unknown_source"].includes(item.payload.file_path) ? item.payload.file_path : "未提供"}</p>
                         <p>机构 · {typeof item.payload.institution === "string" ? item.payload.institution : "未提供"} / 版本 · {typeof item.payload.version === "string" ? item.payload.version : "未提供"}</p>
+                        {typeof item.payload.locator === "string" ? <p>原文位置 · {String(item.payload.section ?? "")} / {item.payload.locator}</p> : null}
+                        {typeof item.payload.passage === "string" && item.payload.passage !== item.payload.content ? <p className="mt-2" lang="en">{item.payload.passage}</p> : null}
+                        {typeof item.payload.url === "string" && /^https:\/\//i.test(item.payload.url) ? (
+                          <a href={item.payload.url} target="_blank" rel="noreferrer" className="underline">打开来源网页</a>
+                        ) : null}
                         <p>这是本轮返回的文档片段，尚未确认来源权威性、完整上下文和个人适用性。</p>
                       </details> : null}
+                      {item.kind === "neo4j_triple" ? <GraphFactDetails properties={item.payload?.properties} /> : null}
                     </article>
                   ))
                 ) : (

@@ -154,6 +154,7 @@ export interface AgentResponse {
   status?: string;
   safety_level?: SafetyLevel | string;
   intent?: string;
+  domain?: "general" | "family_health" | "medical" | "mixed";
   mentions?: string[];
   neo4j_unavailable?: boolean;
   llm_generation_count?: number;

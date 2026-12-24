@@ -257,7 +257,7 @@ def _build_neo4j_items(
     entity_by_key: dict[str, int] = {}
     triple_index: dict[tuple, int] = {}
 
-    if neo4j_data.get(NEO4J_UNAVAILABLE_KEY):
+    if neo4j_data.get(NEO4J_UNAVAILABLE_KEY) and not neo4j_data.get("edges"):
         notes.append("Neo4j 容器不可用，未产生结构化图谱证据。")
         return items, triple_index, notes
 
@@ -270,15 +270,18 @@ def _build_neo4j_items(
         notes.append(str(neo4j_data["coverage_note"]))
 
     # ---- triples（priority 0）----
-    for s, r, o in triples:
+    for s, r, o, properties in _triples_with_properties(neo4j_data, triples):
         cs = _resolve(s, name_map)
         ct = _resolve(o, name_map)
         key = f"triple::{cs}::{r}::{ct}"
+        if properties.get("fact_id"):
+            key += "::" + str(properties["fact_id"])
         if key in entity_by_key:  # triples 用独立命名空间，不会与实体冲突
             continue
         idx = len(items)
         entity_by_key[key] = idx
-        triple_index[(cs, r.lower(), ct)] = idx
+        if not properties.get("fact_id"):
+            triple_index[(cs, r.lower(), ct)] = idx
         items.append(EvidenceItem(
             id=key,
             kind=KIND_NEO4J_TRIPLE,
@@ -289,6 +292,7 @@ def _build_neo4j_items(
                 "target": o,
                 "canonical_source": cs,
                 "canonical_target": ct,
+                "properties": properties,
             },
             sources=[SOURCE_NEO4J_GRAPH],
             priority=KIND_PRIORITY[KIND_NEO4J_TRIPLE],
@@ -443,7 +447,7 @@ def _build_lightrag_items(
             name=cid,
             payload=ch,
             sources=[SOURCE_LIGHTRAG_VECTOR],
-            priority=KIND_PRIORITY[KIND_LIGHTRAG_CHUNK],
+            priority=1 if ch.get("domain") == "family_health" else KIND_PRIORITY[KIND_LIGHTRAG_CHUNK],
         ))
 
     return items, relation_by_key, merged
@@ -508,11 +512,22 @@ def _render_neo4j_section(evidence_items: list, max_chars: int) -> str:
     ]
     for it in triples:
         p = it.payload
-        lines.append(
+        line = (
             f"- {p.get('canonical_source', p.get('source', ''))} "
             f"--{p.get('relation_type', '')}--> "
             f"{p.get('canonical_target', p.get('target', ''))}"
         )
+        props = p.get("properties") or {}
+        labels = {"condition": "条件", "population": "人群", "scope": "适用范围",
+                  "source": "来源", "source_file": "引用文件", "institution": "机构",
+                  "title": "文档", "version": "版本", "section": "章节", "locator": "位置",
+                  "url": "链接", "review_status": "审核", "quote": "原句"}
+        for key, label in labels.items():
+            if isinstance(props.get(key), str) and props[key]:
+                line += f" | {label}：{props[key]}"
+        if max_chars > 0 and len("\n".join([*lines, line])) > max_chars:
+            continue
+        lines.append(line)
     for it in nodes:
         nm = it.payload.get("name") if isinstance(it.payload, dict) else ""
         if nm:
@@ -539,7 +554,7 @@ def build_fusion_prompt(
     """
     cfg = config or FusionConfig()
     n4 = neo4j_result if isinstance(neo4j_result, dict) else {}
-    if n4.get(NEO4J_UNAVAILABLE_KEY):
+    if n4.get(NEO4J_UNAVAILABLE_KEY) and not n4.get("edges"):
         return base_prompt
 
     triples = _normalize_triples(n4)
@@ -547,7 +562,8 @@ def build_fusion_prompt(
     if not triples and not nodes:
         return base_prompt
 
-    items = _build_prompt_items(triples, nodes)
+    items = _build_prompt_items(_triples_with_properties(n4, triples), nodes)
+    items, _ = truncate_evidence(items, cfg)
     section = escape_prompt_text(_render_neo4j_section(items, cfg.max_prompt_chars))
 
     if base_prompt:
@@ -555,16 +571,27 @@ def build_fusion_prompt(
     return section
 
 
+def _triples_with_properties(data: dict, triples: list[list[str]]) -> list:
+    edges: dict[tuple, list[dict]] = {}
+    for edge in data.get("edges") or []:
+        key = (edge.get("source"), edge.get("relation_type"), edge.get("target"))
+        properties = edge.get("properties") or {}
+        if properties not in edges.setdefault(key, []):
+            edges[key].append(properties)
+    return [(*key, props) for key in dict.fromkeys(map(tuple, triples))
+            for props in edges.get(key, [{}])]
+
+
 def _build_prompt_items(triples: list, nodes: list) -> list:
     """把原始 triples/nodes 转成渲染用的临时 EvidenceItem 列表（不参与去重）。"""
     items: list = []
-    for s, r, o in triples:
+    for s, r, o, props in triples:
         items.append(EvidenceItem(
             id=f"triple::{s}::{r}::{o}",
             kind=KIND_NEO4J_TRIPLE,
             name=f"{s} -{r}-> {o}",
             payload={"source": s, "relation_type": r, "target": o,
-                     "canonical_source": s, "canonical_target": o},
+                     "canonical_source": s, "canonical_target": o, "properties": props},
             sources=[SOURCE_NEO4J_GRAPH],
             priority=0,
         ))
@@ -646,9 +673,9 @@ def fuse_evidence(
     n4_edges_raw = [e for e in (n4.get("edges") or []) if isinstance(e, dict)]
     n4_triples_raw = _normalize_triples(n4)
     neo4j_has_evidence = bool(
-        not n4.get(NEO4J_UNAVAILABLE_KEY) and (n4_triples_raw or n4_nodes_raw)
+        n4_triples_raw or n4_nodes_raw
     )
-    if n4.get(NEO4J_UNAVAILABLE_KEY):
+    if n4.get(NEO4J_UNAVAILABLE_KEY) and not n4_edges_raw:
         neo4j_has_evidence = False
 
     # ---- prompt_section（基于最终保留的 Neo4j 证据，先截断后渲染）----

@@ -104,7 +104,7 @@ export function HealthClaimChecker({
   return (
     <Modal title="核实一段健康说法" onClose={onClose}>
       <p>
-        先确认你要核实的话，再和高血压、2型糖尿病基础专题原文比较。只能核对资料是否支持说法，机器也可能误判。
+        先确认你要核实的话，再和已收录的专题原文比较，包括高血压、2 型糖尿病、睡眠习惯和成人身体活动。只能核对资料是否支持说法，机器也可能误判。
       </p>
       <label className="mt-3 block font-semibold">
         待核实文字

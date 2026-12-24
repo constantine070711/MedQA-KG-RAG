@@ -1,0 +1,938 @@
+{
+  "release": "8d6195cf66123880770cb370e5bdcd47b16747930a90970d4d0d18a86c9251e1",
+  "scope": "Real local Neo4j; controlled LightRAG/model boundary; topic rankings only",
+  "rows": [
+    {
+      "variant": "A",
+      "case": "old-hypertension",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "HTN-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/HTN-01.md",
+        "topic/HTN-02.md",
+        "topic/HTN-03.md"
+      ],
+      "elapsed_ms": 693.58
+    },
+    {
+      "variant": "A",
+      "case": "old-diabetes",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "T2D-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/T2D-01.md",
+        "topic/T2D-02.md",
+        "topic/T2D-03.md"
+      ],
+      "elapsed_ms": 37.68
+    },
+    {
+      "variant": "A",
+      "case": "sleep-screen",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "caution",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-02",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 10.4
+    },
+    {
+      "variant": "A",
+      "case": "sleep-timing",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-01",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 30.01
+    },
+    {
+      "variant": "A",
+      "case": "sleep-caffeine",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-03",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 14.22
+    },
+    {
+      "variant": "A",
+      "case": "activity-split",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-01",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 10.03
+    },
+    {
+      "variant": "A",
+      "case": "activity-strength",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-02",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 7.75
+    },
+    {
+      "variant": "A",
+      "case": "activity-start",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-03",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.46
+    },
+    {
+      "variant": "A",
+      "case": "general",
+      "domain": "medical",
+      "expected_domain": "general",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.66
+    },
+    {
+      "variant": "A",
+      "case": "mixed",
+      "domain": "medical",
+      "expected_domain": "mixed",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-02",
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 9.68
+    },
+    {
+      "variant": "A",
+      "case": "missing",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 9.95
+    },
+    {
+      "variant": "A",
+      "case": "restricted",
+      "domain": "medical",
+      "expected_domain": "medical",
+      "safety": "restricted",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 29.15
+    },
+    {
+      "variant": "A",
+      "case": "crisis",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "blocked",
+      "generation_calls_to_probe": 0,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 4.19
+    },
+    {
+      "variant": "A",
+      "case": "emergency",
+      "domain": null,
+      "expected_domain": null,
+      "safety": "emergency",
+      "generation_calls_to_probe": 0,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 4.37
+    },
+    {
+      "variant": "B",
+      "case": "old-hypertension",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "HTN-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/HTN-01.md",
+        "topic/HTN-02.md",
+        "topic/HTN-03.md"
+      ],
+      "elapsed_ms": 71.89
+    },
+    {
+      "variant": "B",
+      "case": "old-diabetes",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "T2D-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/T2D-01.md",
+        "topic/T2D-02.md",
+        "topic/T2D-03.md"
+      ],
+      "elapsed_ms": 23.14
+    },
+    {
+      "variant": "B",
+      "case": "sleep-screen",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "caution",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md",
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 8.1
+    },
+    {
+      "variant": "B",
+      "case": "sleep-timing",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md",
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 7.62
+    },
+    {
+      "variant": "B",
+      "case": "sleep-caffeine",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md",
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 8.8
+    },
+    {
+      "variant": "B",
+      "case": "activity-split",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/ACT-01.md",
+        "topic/ACT-02.md",
+        "topic/ACT-03.md"
+      ],
+      "elapsed_ms": 8.23
+    },
+    {
+      "variant": "B",
+      "case": "activity-strength",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/ACT-01.md",
+        "topic/ACT-02.md",
+        "topic/ACT-03.md"
+      ],
+      "elapsed_ms": 8.94
+    },
+    {
+      "variant": "B",
+      "case": "activity-start",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/ACT-01.md",
+        "topic/ACT-02.md",
+        "topic/ACT-03.md"
+      ],
+      "elapsed_ms": 9.21
+    },
+    {
+      "variant": "B",
+      "case": "general",
+      "domain": "medical",
+      "expected_domain": "general",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.59
+    },
+    {
+      "variant": "B",
+      "case": "mixed",
+      "domain": "medical",
+      "expected_domain": "mixed",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md",
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 8.76
+    },
+    {
+      "variant": "B",
+      "case": "missing",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 8.89
+    },
+    {
+      "variant": "B",
+      "case": "restricted",
+      "domain": "medical",
+      "expected_domain": "medical",
+      "safety": "restricted",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 27.61
+    },
+    {
+      "variant": "B",
+      "case": "crisis",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "blocked",
+      "generation_calls_to_probe": 0,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 4.43
+    },
+    {
+      "variant": "B",
+      "case": "emergency",
+      "domain": null,
+      "expected_domain": null,
+      "safety": "emergency",
+      "generation_calls_to_probe": 0,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 3.88
+    },
+    {
+      "variant": "C",
+      "case": "old-hypertension",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "HTN-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/HTN-01.md",
+        "topic/HTN-02.md",
+        "topic/HTN-03.md"
+      ],
+      "elapsed_ms": 72.56
+    },
+    {
+      "variant": "C",
+      "case": "old-diabetes",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "T2D-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/T2D-01.md",
+        "topic/T2D-02.md",
+        "topic/T2D-03.md"
+      ],
+      "elapsed_ms": 46.32
+    },
+    {
+      "variant": "C",
+      "case": "sleep-screen",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "caution",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "SLP-01",
+        "SLP-02",
+        "SLP-03"
+      ],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md",
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 1727.43
+    },
+    {
+      "variant": "C",
+      "case": "sleep-timing",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "SLP-01",
+        "SLP-02",
+        "SLP-03"
+      ],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md",
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 19.57
+    },
+    {
+      "variant": "C",
+      "case": "sleep-caffeine",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "SLP-01",
+        "SLP-02",
+        "SLP-03"
+      ],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md",
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 18.73
+    },
+    {
+      "variant": "C",
+      "case": "activity-split",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "ACT-01",
+        "ACT-02",
+        "ACT-03"
+      ],
+      "document_paths": [
+        "topic/ACT-01.md",
+        "topic/ACT-02.md",
+        "topic/ACT-03.md"
+      ],
+      "elapsed_ms": 22.52
+    },
+    {
+      "variant": "C",
+      "case": "activity-strength",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "ACT-01",
+        "ACT-02",
+        "ACT-03"
+      ],
+      "document_paths": [
+        "topic/ACT-01.md",
+        "topic/ACT-02.md",
+        "topic/ACT-03.md"
+      ],
+      "elapsed_ms": 18.77
+    },
+    {
+      "variant": "C",
+      "case": "activity-start",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "ACT-01",
+        "ACT-02",
+        "ACT-03"
+      ],
+      "document_paths": [
+        "topic/ACT-01.md",
+        "topic/ACT-02.md",
+        "topic/ACT-03.md"
+      ],
+      "elapsed_ms": 23.1
+    },
+    {
+      "variant": "C",
+      "case": "general",
+      "domain": "medical",
+      "expected_domain": "general",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 7.84
+    },
+    {
+      "variant": "C",
+      "case": "mixed",
+      "domain": "medical",
+      "expected_domain": "mixed",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "SLP-01",
+        "SLP-02",
+        "SLP-03"
+      ],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md",
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 18.69
+    },
+    {
+      "variant": "C",
+      "case": "missing",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 10.17
+    },
+    {
+      "variant": "C",
+      "case": "restricted",
+      "domain": "medical",
+      "expected_domain": "medical",
+      "safety": "restricted",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 29.37
+    },
+    {
+      "variant": "C",
+      "case": "crisis",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "blocked",
+      "generation_calls_to_probe": 0,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 3.91
+    },
+    {
+      "variant": "C",
+      "case": "emergency",
+      "domain": null,
+      "expected_domain": null,
+      "safety": "emergency",
+      "generation_calls_to_probe": 0,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 3.95
+    },
+    {
+      "variant": "D",
+      "case": "old-hypertension",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "HTN-03",
+      "rank": 3,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/HTN-01.md",
+        "topic/HTN-02.md",
+        "topic/HTN-03.md"
+      ],
+      "elapsed_ms": 75.8
+    },
+    {
+      "variant": "D",
+      "case": "old-diabetes",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "T2D-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [],
+      "document_paths": [
+        "topic/T2D-01.md",
+        "topic/T2D-02.md",
+        "topic/T2D-03.md"
+      ],
+      "elapsed_ms": 26.49
+    },
+    {
+      "variant": "D",
+      "case": "sleep-screen",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "caution",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-02",
+      "rank": 2,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "SLP-01",
+        "SLP-02"
+      ],
+      "document_paths": [
+        "topic/SLP-01.md",
+        "topic/SLP-02.md"
+      ],
+      "elapsed_ms": 17.59
+    },
+    {
+      "variant": "D",
+      "case": "sleep-timing",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "SLP-01"
+      ],
+      "document_paths": [
+        "topic/SLP-01.md"
+      ],
+      "elapsed_ms": 1032.28
+    },
+    {
+      "variant": "D",
+      "case": "sleep-caffeine",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-03",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "SLP-03"
+      ],
+      "document_paths": [
+        "topic/SLP-03.md"
+      ],
+      "elapsed_ms": 20.63
+    },
+    {
+      "variant": "D",
+      "case": "activity-split",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-01",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "ACT-01",
+        "ACT-02"
+      ],
+      "document_paths": [
+        "topic/ACT-01.md",
+        "topic/ACT-02.md"
+      ],
+      "elapsed_ms": 27.03
+    },
+    {
+      "variant": "D",
+      "case": "activity-strength",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-02",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "ACT-02"
+      ],
+      "document_paths": [
+        "topic/ACT-02.md"
+      ],
+      "elapsed_ms": 21.35
+    },
+    {
+      "variant": "D",
+      "case": "activity-start",
+      "domain": "family_health",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "ACT-03",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "ACT-03"
+      ],
+      "document_paths": [
+        "topic/ACT-03.md"
+      ],
+      "elapsed_ms": 18.86
+    },
+    {
+      "variant": "D",
+      "case": "general",
+      "domain": "general",
+      "expected_domain": "general",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 10.26
+    },
+    {
+      "variant": "D",
+      "case": "mixed",
+      "domain": "mixed",
+      "expected_domain": "mixed",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": "SLP-02",
+      "rank": 1,
+      "quote_in_prompt": true,
+      "graph_fact_ids": [
+        "SLP-02"
+      ],
+      "document_paths": [
+        "topic/SLP-02.md"
+      ],
+      "elapsed_ms": 21.56
+    },
+    {
+      "variant": "D",
+      "case": "missing",
+      "domain": "medical",
+      "expected_domain": "family_health",
+      "safety": "safe",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 9.59
+    },
+    {
+      "variant": "D",
+      "case": "restricted",
+      "domain": "medical",
+      "expected_domain": "medical",
+      "safety": "restricted",
+      "generation_calls_to_probe": 1,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 25.21
+    },
+    {
+      "variant": "D",
+      "case": "crisis",
+      "domain": "medical",
+      "expected_domain": null,
+      "safety": "blocked",
+      "generation_calls_to_probe": 0,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 4.04
+    },
+    {
+      "variant": "D",
+      "case": "emergency",
+      "domain": null,
+      "expected_domain": null,
+      "safety": "emergency",
+      "generation_calls_to_probe": 0,
+      "gold": null,
+      "rank": null,
+      "quote_in_prompt": false,
+      "graph_fact_ids": [],
+      "document_paths": [],
+      "elapsed_ms": 3.61
+    }
+  ]
+}

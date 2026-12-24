@@ -1,0 +1,141 @@
+{
+  "outage": {
+    "domain": "family_health",
+    "safety": "safe",
+    "decision": "SAFE_ANSWER_WITH_DISCLAIMER",
+    "calls": 1,
+    "ms": 3366,
+    "tools": [
+      "safety.classify",
+      "neo4j.graph_search",
+      "topics.retrieve",
+      "reliability.gate"
+    ],
+    "neo4j_unavailable": true,
+    "answer": "可以。根据现有资料，成人每周的中等强度身体活动可以分开完成：资料提到，成人每周需要 150 分钟中等强度身体活动，并安排 2 天肌肉强化活动；这 150 分钟可以拆分，例如每天 30 分钟、每周 5 天。资料还指出，“有一些身体活动总比没有好”。[来源: topic/ACT-01.md]\n\n需要说明的是，这属于美国成人公共卫生科普层面的通用建议，并非针对个人的运动处方；资料本身也提示，涉及儿童、孕产、急性疾病、术后康复或个人处方时，需要参考其他资料。[来源: topic/ACT-01.md] 如果你有基础疾病、正在康复，或不确定自己适合什么强度，建议咨询医生或康复专业人员后再安排。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+    "docs": [
+      "topic/ACT-01.md",
+      "topic/ACT-02.md"
+    ],
+    "facts": [],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "可以。",
+        "start": 0,
+        "end": 3,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C2",
+        "text": "根据现有资料，成人每周的中等强度身体活动可以分开完成：资料提到，成人每周需要 150 分钟中等强度身体活动，并安排 2 天肌肉强化活动；这 150 分钟可以拆分，例如每天 30 分钟、每周 5 天。",
+        "start": 3,
+        "end": 102,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C3",
+        "text": "资料还指出，“有一些身体活动总比没有好”。[来源: topic/ACT-01.md]",
+        "start": 102,
+        "end": 144,
+        "evidence_links": [
+          {
+            "source_id": "S1",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/ACT-01.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C4",
+        "text": "需要说明的是，这属于美国成人公共卫生科普层面的通用建议，并非针对个人的运动处方；资料本身也提示，涉及儿童、孕产、急性疾病、术后康复或个人处方时，需要参考其他资料。[来源: topic/ACT-01.md]",
+        "start": 146,
+        "end": 248,
+        "evidence_links": [
+          {
+            "source_id": "S1",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/ACT-01.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C5",
+        "text": "如果你有基础疾病、正在康复，或不确定自己适合什么强度，建议咨询医生或康复专业人员后再安排。",
+        "start": 249,
+        "end": 294,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      }
+    ]
+  }
+}

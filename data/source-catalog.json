@@ -345,6 +345,42 @@
       "review_status": "source_checked_not_clinically_reviewed",
       "content_sha256": "d6f78851d7d8f1c2e8b546258708116d590ac8150198c0972143ea85c17d8c31",
       "missing_fields": []
+    },
+    {
+      "id": "topic/healthy-sleep",
+      "title": "About Sleep",
+      "institution": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/sleep/about/index.html",
+      "published_at": "2024-05-15",
+      "version": "页面更新 2024-05-15 / 摘录 2026-12-24",
+      "accessed_at": "2026-12-24",
+      "link_status": "checked_200_on_2026-12-24",
+      "entity_type": "topic",
+      "source_description": "Source: CDC; unchanged short excerpts with project explanations",
+      "curated_updated_at": "2026-12-24",
+      "usage_conditions": "Source: CDC. Short unchanged text excerpts with attribution and direct links. Materials are freely available on CDC.gov. No CDC, HHS or US Government endorsement is implied. Third-party material and marks are excluded. International reuse and future commercial use require separate review.",
+      "applicability": "一般睡眠习惯。持续失眠、轮班、药物和个体化诊疗不在本专题范围。",
+      "review_status": "source_checked_not_clinically_reviewed",
+      "content_sha256": "4573738be20f84188a42b80a65bc4a42cb93bcfb42298e570e3ffb12007bd1f7",
+      "missing_fields": []
+    },
+    {
+      "id": "topic/adult-physical-activity",
+      "title": "Adding Physical Activity as an Adult",
+      "institution": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/physical-activity-basics/adding-adults/index.html",
+      "published_at": "2024-05-15",
+      "version": "页面更新 2025-12-04 / 摘录 2026-12-24",
+      "accessed_at": "2026-12-24",
+      "link_status": "checked_200_on_2026-12-24",
+      "entity_type": "topic",
+      "source_description": "Source: CDC; unchanged short excerpts with project explanations",
+      "curated_updated_at": "2026-12-24",
+      "usage_conditions": "Source: CDC. Short unchanged text excerpts with attribution and direct links. Materials are freely available on CDC.gov. No CDC, HHS or US Government endorsement is implied. Third-party material and marks are excluded. International reuse and future commercial use require separate review.",
+      "applicability": "美国成人公共卫生科普。涉及儿童、孕产、急性疾病、术后康复或个人处方时需要其他资料。",
+      "review_status": "source_checked_not_clinically_reviewed",
+      "content_sha256": "3be8a60cdb30cbbdc0d3d2d7680007588936fe901960b2de8a5a14fe7e44a008",
+      "missing_fields": []
     }
   ],
   "limitations": [

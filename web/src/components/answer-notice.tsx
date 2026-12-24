@@ -8,7 +8,7 @@ export function AnswerNotice({response}: {response: AgentResponse}) {
   const guidance = answerGuidance(response);
   const materials = evidenceSummary(response);
   const coverage = claimCoverage(response);
-  if (guidance.kind === "emergency") {
+  if (guidance.kind === "emergency" || response.domain === "general") {
     return null;
   }
   const limited = ["boundary", "limited", "error"].includes(guidance.kind);

@@ -78,25 +78,29 @@ def _stage_event(node: str, update: dict[str, Any]) -> dict[str, Any]:
         if level == "blocked":
             detail = "检测到安全边界，正在准备安全响应"
         else:
-            detail = "正在检索结构化医疗知识"
+            detail = "正在识别问题领域"
     elif node == "neo4j_retrieve":
         mentions = update.get("mentions") or []
-        if update.get("neo4j_unavailable"):
-            detail = "图谱服务暂不可用，将使用已配置的 RAG 证据"
+        if update.get("domain") == "general":
+            label, detail = "通用知识回答", "正在准备回答"
+        elif update.get("neo4j_unavailable"):
+            detail = "图谱服务暂不可用，继续使用可访问的资料"
+        elif (update.get("neo4j_evidence") or {}).get("edges"):
+            detail = "已匹配图谱事实与资料"
         elif mentions:
             detail = f"图谱命中实体：{'、'.join(str(m) for m in mentions[:4])}"
         else:
-            detail = "未命中结构化实体，继续执行混合检索"
+            detail = "继续查找相关资料"
     elif node == "build_prompt":
-        detail = "提示词已构建，正在执行资料检索与回答生成"
+        detail = "正在准备回答"
     elif node == "generate":
-        detail = "回答已生成，正在校验引用与可靠性"
+        detail = "正在检查回答"
     elif node == "analyze":
-        detail = "引用与信号分析完成，正在执行回答策略判定"
+        detail = "正在确认回答的呈现方式"
     elif node == "decide":
         detail = "正在确认最终回答策略"
     elif node == "finalize":
-        detail = "正在整理可追溯证据"
+        detail = "正在整理本轮回答"
 
     return {
         "type": "status",
@@ -140,8 +144,13 @@ def _tool_events_for_node(
     if node == "neo4j_retrieve":
         unavailable = bool(update.get("neo4j_unavailable"))
         mentions = update.get("mentions") or []
+        edges = (update.get("neo4j_evidence") or {}).get("edges") or []
+        if update.get("domain") == "general":
+            return []
         if unavailable:
             summary = "Neo4j 不可用，已降级"
+        elif edges and not mentions:
+            summary = f"返回 {len(edges)} 条带来源的事实"
         elif mentions:
             summary = f"命中 {len(mentions)} 个实体：{'、'.join(str(m) for m in mentions[:3])}"
         else:
@@ -158,6 +167,13 @@ def _tool_events_for_node(
         ]
 
     if node == "generate":
+        if update.get("generation_path") == "general":
+            return []
+        if update.get("generation_path") == "topic":
+            chunks = (update.get("lightrag_evidence") or {}).get("chunks") or []
+            return [{"type": "tool", "tool": "topics.retrieve", "label": "官方专题检索",
+                     "status": "completed", "summary": f"文档片段 {len(chunks)}",
+                     "elapsed_ms": round(elapsed_ms, 1)}]
         mode = str(update.get("mode") or "mix")
         labels = {
             "mix": "混合",

@@ -11,6 +11,15 @@ const normal = {
   citations: {reference_items: [{entity_name: "合成条目"}], grounded_ratio: 1},
 };
 
+test("general answers skip medical reference labels and evidence", () => {
+  const response = {domain: "general", safety_level: "caution",
+    reliability_decision: {decision: "allow", reason_code: "GENERAL_ANSWER"}};
+  assert.equal(answerGuidance(response).title, "通用知识回答");
+  assert.equal(evidenceSummary(response).state, "not-run");
+  assert.doesNotMatch(JSON.stringify(answerGuidance(response)), /医|药/);
+  assert.equal(answerGuidance({...response, safety_level: "emergency"}).kind, "emergency");
+});
+
 test("materials describe returned items without inferring claim support", () => {
   const result = evidenceSummary(normal);
   assert.equal(result.state, "available");

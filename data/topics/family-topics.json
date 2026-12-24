@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "topics": [
+    {
+      "id": "healthy-sleep",
+      "domain": "family_health",
+      "title": "日常睡眠习惯",
+      "aliases": [
+        "睡眠",
+        "入睡",
+        "睡不着",
+        "睡不好",
+        "失眠",
+        "作息",
+        "熬夜",
+        "睡前",
+        "sleep hygiene",
+        "sleep habits",
+        "healthy sleep"
+      ],
+      "source": {
+        "title": "About Sleep",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/sleep/about/index.html",
+        "published_at": "2024-05-15",
+        "version": "页面更新 2024-05-15 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "scope": "一般睡眠习惯。持续失眠、轮班、药物和个体化诊疗不在本专题范围。",
+      "facts": [
+        {
+          "id": "SLP-01",
+          "section": "What to do",
+          "locator": "习惯列表第 1 项",
+          "quote": "Going to bed and getting up at the same time every day.",
+          "explanation": "每天尽量在相同的时间上床和起床。",
+          "terms": [
+            "作息",
+            "规律",
+            "起床",
+            "同一时间",
+            "consistent",
+            "schedule"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "固定上床与起床时间",
+            "object_type": "Lifestyle",
+            "population": "一般人群",
+            "condition": "日常睡眠习惯"
+          },
+          "passage": "Going to bed and getting up at the same time every day."
+        },
+        {
+          "id": "SLP-02",
+          "section": "What to do",
+          "locator": "习惯列表第 3 项",
+          "quote": "Turning off electronic devices at least 30 minutes before bedtime.",
+          "explanation": "CDC 建议睡前至少 30 分钟关掉电子设备。",
+          "terms": [
+            "屏幕",
+            "电子设备",
+            "手机",
+            "平板",
+            "刷视频",
+            "screen",
+            "electronics"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_HABIT",
+            "object": "睡前关闭电子设备",
+            "object_type": "Lifestyle",
+            "population": "一般人群",
+            "condition": "睡前至少 30 分钟"
+          },
+          "passage": "Turning off electronic devices at least 30 minutes before bedtime."
+        },
+        {
+          "id": "SLP-03",
+          "section": "What to do",
+          "locator": "习惯列表第 5 项",
+          "quote": "Avoiding caffeine in the afternoon or evening.",
+          "explanation": "睡眠习惯建议包括避免在下午或晚上摄入咖啡因。",
+          "terms": [
+            "咖啡",
+            "咖啡因",
+            "茶",
+            "caffeine",
+            "coffee"
+          ],
+          "relation": {
+            "predicate": "ADVISES_AVOIDING",
+            "object": "下午或晚上摄入咖啡因",
+            "object_type": "Lifestyle",
+            "population": "一般人群",
+            "condition": "下午或晚上；睡眠习惯建议"
+          },
+          "passage": "Avoiding caffeine in the afternoon or evening."
+        }
+      ]
+    },
+    {
+      "id": "adult-physical-activity",
+      "domain": "family_health",
+      "title": "成人身体活动",
+      "exclude": [
+        "儿童|幼儿|青少年|小学生|孕妇|怀孕|孕期|产后|术后|康复|卧床",
+        "\\b(?:child(?:ren)?|teens?|pregnan\\w*|postpartum|rehabilitation)\\b"
+      ],
+      "aliases": [
+        "身体活动",
+        "运动",
+        "锻炼",
+        "健身",
+        "快走",
+        "有氧",
+        "力量训练",
+        "physical activity",
+        "exercise",
+        "workout"
+      ],
+      "source": {
+        "title": "Adding Physical Activity as an Adult",
+        "institution": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/physical-activity-basics/adding-adults/index.html",
+        "published_at": "2024-05-15",
+        "version": "页面更新 2025-12-04 / 摘录 2026-12-24",
+        "accessed_at": "2026-12-24",
+        "link_status": "checked_200_on_2026-12-24"
+      },
+      "scope": "美国成人公共卫生科普。涉及儿童、孕产、急性疾病、术后康复或个人处方时需要其他资料。",
+      "facts": [
+        {
+          "id": "ACT-01",
+          "section": "Overview",
+          "locator": "每周活动建议段，第 2 句",
+          "quote": "The 150 minutes can be broken up.",
+          "explanation": "CDC 介绍的成人每周 150 分钟中等强度活动可以分开完成。",
+          "terms": [
+            "分开",
+            "分段",
+            "分次",
+            "累计",
+            "一次完成",
+            "拆开",
+            "分几次",
+            "break up",
+            "split"
+          ],
+          "relation": {
+            "predicate": "MAY_DISTRIBUTE",
+            "object": "每周中等强度活动时间",
+            "object_type": "Exercise",
+            "population": "一般成人",
+            "condition": "成人每周 150 分钟中等强度身体活动建议"
+          },
+          "passage": "Each week adults need 150 minutes of moderate-intensity physical activity and 2 days of muscle strengthening activity, according to the current Physical Activity Guidelines for Americans. The 150 minutes can be broken up. For example, you can be physically active for 30 minutes a day, 5 days a week. Some physical activity is better than none."
+        },
+        {
+          "id": "ACT-02",
+          "section": "Moderate-intensity activity and muscle-strengthening activity",
+          "locator": "该示例的 Total 行",
+          "quote": "150 minutes moderate-intensity aerobic activity and 2 days muscle-strengthening activity",
+          "explanation": "CDC 的每周活动安排示例包含 150 分钟中等强度有氧和 2 天肌肉强化活动。",
+          "terms": [
+            "多久",
+            "一周",
+            "每周",
+            "150分钟",
+            "力量",
+            "有氧",
+            "分钟",
+            "minutes",
+            "strength"
+          ],
+          "relation": {
+            "predicate": "RECOMMENDS_WEEKLY_ACTIVITY",
+            "object": "中等强度有氧与肌肉强化",
+            "object_type": "Exercise",
+            "population": "一般成人",
+            "condition": "每周示例；150 分钟中等强度有氧与 2 天肌肉强化"
+          },
+          "passage": "150 minutes moderate-intensity aerobic activity and 2 days muscle-strengthening activity"
+        },
+        {
+          "id": "ACT-03",
+          "section": "Overview",
+          "locator": "每周活动建议段，末句",
+          "quote": "Some physical activity is better than none.",
+          "explanation": "对于一般成人，做一些身体活动比完全不做更好。",
+          "terms": [
+            "刚开始",
+            "一点",
+            "没时间",
+            "不够",
+            "起步",
+            "none",
+            "start"
+          ],
+          "relation": {
+            "predicate": "ENCOURAGES_ACTIVITY",
+            "object": "少量身体活动",
+            "object_type": "Exercise",
+            "population": "一般成人",
+            "condition": "一般成人科普；不可作为运动处方"
+          },
+          "passage": "Each week adults need 150 minutes of moderate-intensity physical activity and 2 days of muscle strengthening activity, according to the current Physical Activity Guidelines for Americans. The 150 minutes can be broken up. For example, you can be physically active for 30 minutes a day, 5 days a week. Some physical activity is better than none."
+        }
+      ]
+    }
+  ]
+}

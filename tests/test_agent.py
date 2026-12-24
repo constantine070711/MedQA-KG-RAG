@@ -125,6 +125,9 @@ class FakeRetriever:
 
 
 def make_agent(engine=None, retriever=None, **kwargs) -> MedQAAgent:
+    # These cases exercise the original medical retrieval contract. Dedicated
+    # expansion tests exercise the default domain routing and direct generator.
+    kwargs.setdefault("domain_routing", False)
     return MedQAAgent(
         engine=engine if engine is not None else FakeEngine(),
         retriever=retriever if retriever is not None else FakeRetriever(),

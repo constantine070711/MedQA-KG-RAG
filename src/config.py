@@ -200,6 +200,7 @@ def get_config(reload: bool = False) -> Config:
         vision_timeout_seconds=int(os.getenv("VISION_TIMEOUT_SECONDS", "60")),
         vision_max_image_mb=int(os.getenv("VISION_MAX_IMAGE_MB", "8")),
         neo4j_uri=os.getenv("NEO4J_URI", "bolt://localhost:7687"),
+        cache_dir=Path(os.getenv("MEDQA_RAG_CACHE_DIR", str(PROJECT_ROOT / "lightrag_cache"))),
         neo4j_user=os.getenv("NEO4J_USER", "neo4j"),
         neo4j_password=os.getenv("NEO4J_PASSWORD", ""),
         app_host=os.getenv("APP_HOST", "127.0.0.1"),

@@ -57,12 +57,12 @@ class TestKnowledgeTopics(unittest.TestCase):
         self.assertEqual(len(result[0]["affected_relations"]), 1)
         self.assertIn("v3-dev-hypertension", result[0]["required_checks"])
 
-    def test_two_topics_six_facts_have_complete_official_provenance(self) -> None:
+    def test_four_topics_twelve_facts_have_complete_official_provenance(self) -> None:
         data = topic_data()
-        self.assertEqual(len(data["topics"]), 2)
+        self.assertEqual(len(data["topics"]), 4)
         facts = [fact for topic in data["topics"] for fact in topic["facts"]]
-        self.assertEqual(len(facts), 6)
-        self.assertEqual(len({f["id"] for f in facts}), 6)
+        self.assertEqual(len(facts), 12)
+        self.assertEqual(len({f["id"] for f in facts}), 12)
         for topic in data["topics"]:
             for key in ("institution", "url", "published_at", "version", "accessed_at"):
                 self.assertTrue(topic["source"][key])
@@ -90,7 +90,7 @@ class TestKnowledgeTopics(unittest.TestCase):
 
     def test_relations_keep_source_quote_and_never_assume_inevitability(self) -> None:
         records = topic_relations()
-        self.assertEqual(len(records), 2)
+        self.assertEqual(len(records), 8)
         self.assertEqual(records[0]["relation"], "INCREASES_RISK_OF")
         self.assertIn("不表示必然", records[0]["meaning"])
         for record in records:

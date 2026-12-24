@@ -40,6 +40,16 @@ export function answerGuidance(response?: AgentResponse): AnswerGuidance {
       nextStep: "请带着具体问题向医生或药师确认。",
     };
   }
+  if (response?.domain === "general") {
+    if (code === "GENERAL_UNAVAILABLE") {
+      return {kind: "error", title: "回答未完成", detail: "本次未能生成回答。", nextStep: "请稍后重试。"};
+    }
+    return {kind: "general", title: "通用知识回答", detail: "本次回答由模型生成。", nextStep: ""};
+  }
+  if (code === "TOPIC_NOT_COVERED") {
+    return {kind: "limited", title: "当前专题未覆盖", detail: "本轮未匹配到适用的健康资料。",
+      nextStep: "可补充想了解的范围或查阅面向对应人群的资料。"};
+  }
   if (decision?.decision === "refuse" || decision?.is_final_refusal ||
       code === "OUT_OF_KB" || code === "RELIABILITY_LOW") {
     return {
@@ -68,7 +78,8 @@ export function answerGuidance(response?: AgentResponse): AnswerGuidance {
   }
   if (decision?.decision === "allow" || decision?.decision === "revise") {
     return {
-      kind: "general", title: "医学知识参考",
+      kind: "general", title: response?.domain === "family_health" ? "家庭健康参考" :
+        response?.domain === "mixed" ? "健康与通用知识" : "医学知识参考",
       detail: "这条回答用于理解医学知识，尚未判断它是否适用于你的个人情况。",
       nextStep: "先核对相关原文，个人诊疗和用药问题请向医生或药师确认。",
     };
@@ -104,6 +115,9 @@ export function evidenceSummary(response?: AgentResponse): EvidenceSummary {
     documents, graphItems, otherItems, partial,
     limitation: "尚未逐项核验这些资料是否支持回答中的每条结论。",
   };
+  if (response?.domain === "general") {
+    return {...base, state: "not-run", title: "本轮使用通用知识", detail: "本轮未检索资料。", limitation: ""};
+  }
   if (answerGuidance(response).kind === "emergency" || response?.safety_level === "blocked" ||
       response?.reliability_decision?.reason_code === "SAFETY_BLOCKED") {
     return {...base, state: "not-run", title: "本次直接提供求助提示", detail: "无需等待资料检索。"};

@@ -24,7 +24,7 @@ from evaluation.metrics import load_entity_name_map, resolve_entity_name
 logger = logging.getLogger(__name__)
 
 # ---- 白名单（受控常量，唯一允许进入 Cypher 的类型/方向）----
-VALID_LABELS = {t.value for t in EntityType} | {"Entity"}
+VALID_LABELS = {t.value for t in EntityType} | {"Entity", "HealthTopic", "Lifestyle", "Exercise"}
 VALID_REL_TYPES = {t.value for t in RelationType} | {"RELATED_TO"}
 VALID_DIRECTIONS = {"outgoing", "incoming", "both"}
 
@@ -198,7 +198,7 @@ class Neo4jGraphRetriever:
         if entity_type is not None and label is None:
             return _empty_result(qid, f"invalid entity_type={entity_type}")
 
-        label_clause = f" AND labels(n)[0] = '{label}'" if label else ""
+        label_clause = f" AND n:{label}" if label else ""
         cypher = (
             "MATCH (n) "
             "WHERE (n.name CONTAINS $q OR ANY(a IN n.aliases WHERE a CONTAINS $q)) "

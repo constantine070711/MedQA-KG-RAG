@@ -52,15 +52,15 @@ class ExactQuoteReviewer:
 
 def comparison_chunks(statement: str) -> list[dict[str, Any]]:
     """Group complete excerpts from the same page, reducing repeated model pairs."""
-    groups: dict[str, dict[str, Any]] = {}
-    for chunk in topic_chunks(statement):
-        key = str(chunk["url"])
+    groups: dict[tuple[str, str], dict[str, Any]] = {}
+    for chunk in topic_chunks(statement, rank_family=False):
+        key = (chunk["topic_id"], chunk["url"])
         if key not in groups:
             value = copy.deepcopy(chunk)
             value["content"] = chunk["section"] + chr(10) + chunk["content"]
             value["file_path"] = (
                 "topic/"
-                + ("hypertension" if "HTN" in chunk["chunk_id"] else "type2-diabetes")
+                + chunk["topic_id"]
                 + "-excerpts.md"
             )
             groups[key] = value

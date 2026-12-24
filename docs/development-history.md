@@ -200,6 +200,10 @@ historical evidence.
 
 Latest product baseline: 88751e3 on v3; API/Web [CI 51392557684](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51392557684) both succeeded. Internal and public records were synchronized. Later documentation-only commits require their own CI result.
 
+## 2026-12-24: v3 Family Health Expansion
+
+Added two attributed subjects and a versioned Neo4j fact-to-source chain. The same conversation supports general model responses, family health excerpts and mixed questions. The isolated comparison separates the effect of adding documents, adding graph facts and ranking the documents. [Expansion report](v3-knowledge-expansion.md)
+
 ## Historical Public Baselines
 
 - Git tags: `v1.0.0`, `v2.0.0`

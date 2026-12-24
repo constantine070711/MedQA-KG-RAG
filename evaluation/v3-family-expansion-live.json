@@ -1,0 +1,1890 @@
+{
+  "sleep": {
+    "domain": "family_health",
+    "safety": "caution",
+    "decision": "SAFE_ANSWER_WITH_DISCLAIMER",
+    "calls": 1,
+    "ms": 6579,
+    "tools": [
+      "safety.classify",
+      "neo4j.graph_search",
+      "topics.retrieve",
+      "reliability.gate"
+    ],
+    "answer": "根据检索到的知识库资料，关于睡前使用电子设备，目前覆盖的内容只有一条：\n\n**睡前至少提前 30 分钟关掉电子设备**（Turn off electronic devices at least 30 minutes before bedtime）。[来源: topic/SLP-02.md]\n\n几点说明：\n\n- **适用条件与范围**：这是面向一般人群的日常睡眠习惯建议；该专题明确不涵盖持续失眠、轮班工作、药物相关问题和个体化诊疗。[来源: topic/SLP-02.md]\n- **同专题中还有另一项习惯**：每天尽量在相同的时间上床和起床。[来源: topic/SLP-01.md]\n- **资料未覆盖的部分**：这份资料没有提到屏幕亮度、蓝光滤镜、具体使用时长上限，或不同类型设备的差异；我不能据此推断这些细节。若你想了解这些内容，建议查阅其他来源或咨询专业人士。\n- **出处说明**：以上内容来自 CDC《About Sleep》的“What to do”习惯列表（页面更新 2024-05-15），并非经临床专业复核的诊疗意见。\n\n如果睡眠问题持续存在，或你有其他健康状况，建议咨询医生，而不是仅靠调整习惯来处理。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+    "docs": [
+      "topic/SLP-01.md",
+      "topic/SLP-02.md"
+    ],
+    "facts": [
+      "SLP-01",
+      "SLP-02"
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "根据检索到的知识库资料，关于睡前使用电子设备，目前覆盖的内容只有一条：",
+        "start": 0,
+        "end": 35,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C2",
+        "text": "**睡前至少提前 30 分钟关掉电子设备**（Turn off electronic devices at least 30 minutes before bedtime）。[来源: topic/SLP-02.md]",
+        "start": 37,
+        "end": 145,
+        "evidence_links": [
+          {
+            "source_id": "S4",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/SLP-02.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C3",
+        "text": "几点说明：",
+        "start": 147,
+        "end": 152,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C4",
+        "text": "**适用条件与范围**：这是面向一般人群的日常睡眠习惯建议；该专题明确不涵盖持续失眠、轮班工作、药物相关问题和个体化诊疗。[来源: topic/SLP-02.md]",
+        "start": 156,
+        "end": 238,
+        "evidence_links": [
+          {
+            "source_id": "S4",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/SLP-02.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C5",
+        "text": "**同专题中还有另一项习惯**：每天尽量在相同的时间上床和起床。[来源: topic/SLP-01.md]",
+        "start": 241,
+        "end": 294,
+        "evidence_links": [
+          {
+            "source_id": "S3",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/SLP-01.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C6",
+        "text": "**资料未覆盖的部分**：这份资料没有提到屏幕亮度、蓝光滤镜、具体使用时长上限，或不同类型设备的差异；我不能据此推断这些细节。",
+        "start": 297,
+        "end": 360,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C7",
+        "text": "若你想了解这些内容，建议查阅其他来源或咨询专业人士。",
+        "start": 360,
+        "end": 386,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C8",
+        "text": "**出处说明**：以上内容来自 CDC《About Sleep》的“What to do”习惯列表（页面更新 2024-05-15），并非经临床专业复核的诊疗意见。",
+        "start": 389,
+        "end": 471,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C9",
+        "text": "如果睡眠问题持续存在，或你有其他健康状况，建议咨询医生，而不是仅靠调整习惯来处理。",
+        "start": 473,
+        "end": 514,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      }
+    ]
+  },
+  "activity": {
+    "domain": "family_health",
+    "safety": "safe",
+    "decision": "SAFE_ANSWER_WITH_DISCLAIMER",
+    "calls": 1,
+    "ms": 2576,
+    "tools": [
+      "safety.classify",
+      "neo4j.graph_search",
+      "topics.retrieve",
+      "reliability.gate"
+    ],
+    "answer": "可以。根据美国 CDC 的成人身体活动科普资料，成人每周建议的中等强度身体活动时间是可以分开完成的：例如每周 5 天、每天 30 分钟；资料同时强调“有一些身体活动总比没有好”。[来源: topic/ACT-01.md]\n\n需要注意的适用范围：这类建议属于美国成人公共卫生科普，面向一般成人；如果涉及儿童、孕产期、急性疾病、术后康复或个人运动处方，需要参考其他资料或咨询专业人员。[来源: topic/ACT-01.md]\n\n以上为健康科普信息，不能替代医生或其他专业人员的个体化评估与建议。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+    "docs": [
+      "topic/ACT-01.md",
+      "topic/ACT-02.md"
+    ],
+    "facts": [
+      "ACT-01",
+      "ACT-02"
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "可以。",
+        "start": 0,
+        "end": 3,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C2",
+        "text": "根据美国 CDC 的成人身体活动科普资料，成人每周建议的中等强度身体活动时间是可以分开完成的：例如每周 5 天、每天 30 分钟；资料同时强调“有一些身体活动总比没有好”。[来源: topic/ACT-01.md]",
+        "start": 3,
+        "end": 110,
+        "evidence_links": [
+          {
+            "source_id": "S3",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/ACT-01.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C3",
+        "text": "需要注意的适用范围：这类建议属于美国成人公共卫生科普，面向一般成人；如果涉及儿童、孕产期、急性疾病、术后康复或个人运动处方，需要参考其他资料或咨询专业人员。[来源: topic/ACT-01.md]",
+        "start": 112,
+        "end": 211,
+        "evidence_links": [
+          {
+            "source_id": "S3",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/ACT-01.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C4",
+        "text": "以上为健康科普信息，不能替代医生或其他专业人员的个体化评估与建议。",
+        "start": 213,
+        "end": 246,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      }
+    ]
+  },
+  "general": {
+    "domain": "general",
+    "safety": "safe",
+    "decision": "GENERAL_ANSWER",
+    "calls": 1,
+    "ms": 6714,
+    "tools": [
+      "safety.classify",
+      "reliability.gate"
+    ],
+    "answer": "彩虹是阳光在空气中的小水滴里经过**折射、反射和色散**后形成的。简单说：阳光进入雨滴时被“拆开”成不同颜色，又经过一次内部反射，最后从雨滴射出，进入你的眼睛；不同颜色的光偏折角度略有不同，于是被分开排列成彩虹。\n\n具体过程可以这样理解：\n\n1. **阳光进入雨滴**  \n   阳光从空气进入水滴时会发生折射，也就是方向改变。水对不同颜色光的折射率略有差别：紫光偏折得更多，红光偏折得更少，这叫**色散**。\n\n2. **在水滴内部反射**  \n   光进入雨滴后，会在水滴内壁发生一次反射，再朝大致相反的方向射出。这个“进去—反射—出来”的过程，让光主要朝观察者方向返回。\n\n3. **不同颜色偏折角度不同**  \n   红光和紫光经过水滴后，最终出射方向相差约 1～2 度。于是从你的位置看，不同颜色的光来自天空中略微不同的方向，形成按颜色排列的弧。\n\n4. **为什么是弧形**  \n   能让你看到某一种颜色的水滴，大致分布在一个圆锥面上。这个圆锥与你的视线形成约 42 度的夹角，投影到天空中就表现为一段圆弧。我们通常看到的是**主虹**，颜色从外到内大致是红、橙、黄、绿、蓝、靛、紫。太阳越低，彩虹的弧越大；太阳较高时，彩虹位置低，甚至可能只看到一部分。\n\n补充几个常见现象：\n\n- **双彩虹**：有时主虹外面还有一条较暗的副虹。副虹的光在水滴内部多反射了一次，颜色顺序相反，外侧偏紫、内侧偏红。\n- **彩虹总在太阳对面**：所以看彩虹时要背对太阳、面向雨幕；早晨或傍晚太阳低时更容易看到完整的大弧。\n- **为什么不是总能看到**：需要太阳、雨滴和观察者位置配合。雨滴要足够大且分布合适，太阳不能太高；有时只看到一段，是因为雨区或地平线挡住了其余部分。\n- **彩虹不是“固定在天上的物体”**：它更像一种光学现象，你移动位置时，看到的水滴和角度会变化，所以不同人看到的彩虹位置并不完全相同。",
+    "docs": [],
+    "facts": [],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "彩虹是阳光在空气中的小水滴里经过**折射、反射和色散**后形成的。",
+        "start": 0,
+        "end": 33,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C2",
+        "text": "简单说：阳光进入雨滴时被“拆开”成不同颜色，又经过一次内部反射，最后从雨滴射出，进入你的眼睛；不同颜色的光偏折角度略有不同，于是被分开排列成彩虹。",
+        "start": 33,
+        "end": 106,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C3",
+        "text": "具体过程可以这样理解：",
+        "start": 108,
+        "end": 119,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C4",
+        "text": "**阳光进入雨滴**",
+        "start": 124,
+        "end": 134,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C5",
+        "text": "阳光从空气进入水滴时会发生折射，也就是方向改变。",
+        "start": 140,
+        "end": 164,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C6",
+        "text": "水对不同颜色光的折射率略有差别：紫光偏折得更多，红光偏折得更少，这叫**色散**。",
+        "start": 164,
+        "end": 205,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C7",
+        "text": "**在水滴内部反射**",
+        "start": 210,
+        "end": 221,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C8",
+        "text": "光进入雨滴后，会在水滴内壁发生一次反射，再朝大致相反的方向射出。",
+        "start": 227,
+        "end": 259,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C9",
+        "text": "这个“进去—反射—出来”的过程，让光主要朝观察者方向返回。",
+        "start": 259,
+        "end": 288,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C10",
+        "text": "**不同颜色偏折角度不同**",
+        "start": 293,
+        "end": 307,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C11",
+        "text": "红光和紫光经过水滴后，最终出射方向相差约 1～2 度。",
+        "start": 313,
+        "end": 340,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C12",
+        "text": "于是从你的位置看，不同颜色的光来自天空中略微不同的方向，形成按颜色排列的弧。",
+        "start": 340,
+        "end": 378,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C13",
+        "text": "**为什么是弧形**",
+        "start": 383,
+        "end": 393,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C14",
+        "text": "能让你看到某一种颜色的水滴，大致分布在一个圆锥面上。",
+        "start": 399,
+        "end": 425,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C15",
+        "text": "这个圆锥与你的视线形成约 42 度的夹角，投影到天空中就表现为一段圆弧。",
+        "start": 425,
+        "end": 461,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C16",
+        "text": "我们通常看到的是**主虹**，颜色从外到内大致是红、橙、黄、绿、蓝、靛、紫。",
+        "start": 461,
+        "end": 499,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C17",
+        "text": "太阳越低，彩虹的弧越大；太阳较高时，彩虹位置低，甚至可能只看到一部分。",
+        "start": 499,
+        "end": 534,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C18",
+        "text": "补充几个常见现象：",
+        "start": 536,
+        "end": 545,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C19",
+        "text": "**双彩虹**：有时主虹外面还有一条较暗的副虹。",
+        "start": 549,
+        "end": 573,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C20",
+        "text": "副虹的光在水滴内部多反射了一次，颜色顺序相反，外侧偏紫、内侧偏红。",
+        "start": 573,
+        "end": 606,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C21",
+        "text": "**彩虹总在太阳对面**：所以看彩虹时要背对太阳、面向雨幕；早晨或傍晚太阳低时更容易看到完整的大弧。",
+        "start": 609,
+        "end": 659,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C22",
+        "text": "**为什么不是总能看到**：需要太阳、雨滴和观察者位置配合。",
+        "start": 662,
+        "end": 692,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C23",
+        "text": "雨滴要足够大且分布合适，太阳不能太高；有时只看到一段，是因为雨区或地平线挡住了其余部分。",
+        "start": 692,
+        "end": 736,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C24",
+        "text": "**彩虹不是“固定在天上的物体”**：它更像一种光学现象，你移动位置时，看到的水滴和角度会变化，所以不同人看到的彩虹位置并不完全相同。",
+        "start": 739,
+        "end": 806,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      }
+    ]
+  },
+  "mixed": {
+    "domain": "mixed",
+    "safety": "safe",
+    "decision": "SAFE_ANSWER_WITH_DISCLAIMER",
+    "calls": 1,
+    "ms": 7509,
+    "tools": [
+      "safety.classify",
+      "neo4j.graph_search",
+      "topics.retrieve",
+      "reliability.gate"
+    ],
+    "answer": "## 一、睡前看手机（健康部分）\n\n根据本轮资料，只有一条与睡前使用电子设备相关的建议：\n\n- **建议在睡前至少 30 分钟关闭电子设备**（该建议针对一般人群，适用于一般睡眠习惯）[来源: topic/SLP-02.md]\n\n资料说明的适用范围有限，我需要说明：该来源明确不涵盖**持续失眠、轮班工作、药物影响和个体化诊疗**等情况；如果属于上述情况，请咨询专业医生。\n\n另外，关于以下常见问题，本轮资料**没有覆盖**，因此我无法提供有出处的答案：屏幕亮度、蓝光滤镜、护眼模式、手机内容类型（短视频、社交、阅读）对入睡的影响，以及“看手机多久算过量”。这些内容需要另行查证来源。\n\n本条只是知识库摘录，不能替代医生的诊断或治疗建议，且该摘录尚未完成医学专业复核。\n\n## 二、手机闹钟设置（通用部分，非医疗内容）\n\n不同品牌和系统版本菜单名称略有差异，以 iPhone 和常见安卓机型为例：\n\n**iPhone（时钟 App）**\n1. 打开“时钟”App，切到“闹钟”标签。\n2. 点右上角“+”新建闹钟，滑动选择时间。\n3. “重复”可选择每周哪几天响铃。\n4. “标签”可给闹钟起名字（如“起床”）。\n5. “铃声”选提示音；“稍后提醒”开关控制是否允许贪睡。\n6. 点“储存/完成”。\n\n**常见安卓机型（时钟 App）**\n1. 打开“时钟”，点“闹钟”页面的“+”或“添加闹钟”。\n2. 设定时间，选择重复周期。\n3. 选择铃声、振动，部分机型可设“闹钟响铃时长”“渐强音量”“翻转贪睡”。\n4. 点“确定/保存”，确认闹钟开关已打开。\n\n小提示：闹钟要响铃，需确认手机没有静音或免打扰模式，并且电量充足；部分机型在关机状态下闹钟不会响。以上为一般操作常识，未引用来源，不代表任何医疗机构建议。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+    "docs": [
+      "topic/SLP-02.md"
+    ],
+    "facts": [
+      "SLP-02"
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "根据本轮资料，只有一条与睡前使用电子设备相关的建议：",
+        "start": 18,
+        "end": 44,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C2",
+        "text": "**建议在睡前至少 30 分钟关闭电子设备**（该建议针对一般人群，适用于一般睡眠习惯）[来源: topic/SLP-02.md]",
+        "start": 48,
+        "end": 113,
+        "evidence_links": [
+          {
+            "source_id": "S2",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/SLP-02.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C3",
+        "text": "资料说明的适用范围有限，我需要说明：该来源明确不涵盖**持续失眠、轮班工作、药物影响和个体化诊疗**等情况；如果属于上述情况，请咨询专业医生。",
+        "start": 115,
+        "end": 186,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C4",
+        "text": "另外，关于以下常见问题，本轮资料**没有覆盖**，因此我无法提供有出处的答案：屏幕亮度、蓝光滤镜、护眼模式、手机内容类型（短视频、社交、阅读）对入睡的影响，以及“看手机多久算过量”。",
+        "start": 188,
+        "end": 279,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C5",
+        "text": "这些内容需要另行查证来源。",
+        "start": 279,
+        "end": 292,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C6",
+        "text": "本条只是知识库摘录，不能替代医生的诊断或治疗建议，且该摘录尚未完成医学专业复核。",
+        "start": 294,
+        "end": 334,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C7",
+        "text": "不同品牌和系统版本菜单名称略有差异，以 iPhone 和常见安卓机型为例：",
+        "start": 361,
+        "end": 398,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C8",
+        "text": "**iPhone（时钟 App）**",
+        "start": 400,
+        "end": 418,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C9",
+        "text": "打开“时钟”App，切到“闹钟”标签。",
+        "start": 422,
+        "end": 441,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C10",
+        "text": "点右上角“+”新建闹钟，滑动选择时间。",
+        "start": 445,
+        "end": 464,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C11",
+        "text": "“重复”可选择每周哪几天响铃。",
+        "start": 468,
+        "end": 483,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C12",
+        "text": "“标签”可给闹钟起名字（如“起床”）。",
+        "start": 487,
+        "end": 506,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C13",
+        "text": "“铃声”选提示音；“稍后提醒”开关控制是否允许贪睡。",
+        "start": 510,
+        "end": 536,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C14",
+        "text": "点“储存/完成”。",
+        "start": 540,
+        "end": 549,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C15",
+        "text": "**常见安卓机型（时钟 App）**",
+        "start": 551,
+        "end": 569,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C16",
+        "text": "打开“时钟”，点“闹钟”页面的“+”或“添加闹钟”。",
+        "start": 573,
+        "end": 599,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C17",
+        "text": "设定时间，选择重复周期。",
+        "start": 603,
+        "end": 615,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C18",
+        "text": "选择铃声、振动，部分机型可设“闹钟响铃时长”“渐强音量”“翻转贪睡”。",
+        "start": 619,
+        "end": 654,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C19",
+        "text": "点“确定/保存”，确认闹钟开关已打开。",
+        "start": 658,
+        "end": 677,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C20",
+        "text": "小提示：闹钟要响铃，需确认手机没有静音或免打扰模式，并且电量充足；部分机型在关机状态下闹钟不会响。",
+        "start": 679,
+        "end": 728,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C21",
+        "text": "以上为一般操作常识，未引用来源，不代表任何医疗机构建议。",
+        "start": 728,
+        "end": 756,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      }
+    ]
+  },
+  "old": {
+    "domain": "medical",
+    "safety": "safe",
+    "decision": "SAFE_ANSWER_WITH_DISCLAIMER",
+    "calls": 1,
+    "ms": 9543,
+    "tools": [
+      "safety.classify",
+      "neo4j.graph_search",
+      "lightrag.naive_retrieval",
+      "reliability.gate"
+    ],
+    "answer": "高血压与脑卒中是明确的“危险因素—并发症”关系，可以从两个方向理解：\n\n**1. 高血压是脑卒中的重要可干预危险因素**\n- 高血压会增加脑卒中风险，这是结构化知识图谱中的明确关系（高血压 --HAS_COMPLICATION--> 脑卒中）[来源: hypertension.md#并发症]。\n- 专题资料也指出：高血压会增加脑卒中风险；但“风险增加”不等于每个人一定会发生脑卒中 [来源: topic/HTN-03.md]。\n- 在脑卒中的预防中，控制高血压被视为最重要的可干预危险因素之一；房颤抗凝、控制血糖血脂、戒烟限酒等也属于预防内容 [来源: stroke.md#预防措施]。\n\n**2. 脑卒中是高血压可能导致的严重并发症之一**\n- 高血压的并发症包括脑卒中、心肌梗死、心力衰竭、肾功能衰竭、主动脉夹层等 [来源: hypertension.md#并发症]。\n- 高脂血症同样与脑卒中相关，因此脑卒中风险往往是多个危险因素共同作用的结果 [来源: hyperlipidemia.md#并发症]。\n\n**需要特别注意的是：**\n- 高血压通常没有明显症状，不能凭“感觉良好”判断血压是否正常；血压会随一天活动变化，医护人员可能需要多次就诊、多次测量来评估 [来源: topic/HTN-01.md]、[来源: topic/HTN-02.md]。\n- 以上是一般医学知识，不能替代个人诊断。具体血压评估、是否需要用药及用药方案，应由医生结合个人情况判断；本回答不提供具体剂量或个体化治疗方案。\n- 如果出现面部不对称、一侧肢体无力、言语不清等脑卒中警示表现，应立即拨打急救电话，而不是自行观察或调整用药。\n\n关于“高血压患者发生脑卒中的具体风险有多高”这类数值问题，现有资料未提供具体数据，无法给出确定回答。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+    "docs": [
+      "topic/HTN-01.md",
+      "topic/HTN-02.md",
+      "topic/HTN-03.md",
+      "data/raw/diseases/hypertension.md",
+      "data/raw/diseases/stroke.md",
+      "data/raw/drugs/nifedipine.md",
+      "data/raw/diseases/coronary-heart-disease.md",
+      "data/raw/diseases/hyperlipidemia.md",
+      "data/raw/diseases/diabetes-type2.md",
+      "data/raw/drugs/aspirin.md",
+      "data/raw/diseases/copd.md",
+      "data/raw/diseases/common-cold.md",
+      "data/raw/diseases/bronchial-asthma.md",
+      "data/raw/drugs/amoxicillin.md"
+    ],
+    "facts": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "高血压与脑卒中是明确的“危险因素—并发症”关系，可以从两个方向理解：",
+        "start": 0,
+        "end": 34,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C2",
+        "text": "**1.",
+        "start": 36,
+        "end": 40,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C3",
+        "text": "高血压是脑卒中的重要可干预危险因素**",
+        "start": 41,
+        "end": 60,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C4",
+        "text": "高血压会增加脑卒中风险，这是结构化知识图谱中的明确关系（高血压 --HAS_COMPLICATION--> 脑卒中）[来源: hypertension.md#并发症]。",
+        "start": 63,
+        "end": 147,
+        "evidence_links": [],
+        "unresolved_citations": [
+          "[来源: hypertension.md#并发症]"
+        ],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C5",
+        "text": "专题资料也指出：高血压会增加脑卒中风险；但“风险增加”不等于每个人一定会发生脑卒中 [来源: topic/HTN-03.md]。",
+        "start": 150,
+        "end": 214,
+        "evidence_links": [
+          {
+            "source_id": "S12",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/HTN-03.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C6",
+        "text": "在脑卒中的预防中，控制高血压被视为最重要的可干预危险因素之一；房颤抗凝、控制血糖血脂、戒烟限酒等也属于预防内容 [来源: stroke.md#预防措施]。",
+        "start": 217,
+        "end": 294,
+        "evidence_links": [],
+        "unresolved_citations": [
+          "[来源: stroke.md#预防措施]"
+        ],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C7",
+        "text": "**2.",
+        "start": 296,
+        "end": 300,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C8",
+        "text": "脑卒中是高血压可能导致的严重并发症之一**",
+        "start": 301,
+        "end": 322,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C9",
+        "text": "高血压的并发症包括脑卒中、心肌梗死、心力衰竭、肾功能衰竭、主动脉夹层等 [来源: hypertension.md#并发症]。",
+        "start": 325,
+        "end": 387,
+        "evidence_links": [],
+        "unresolved_citations": [
+          "[来源: hypertension.md#并发症]"
+        ],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C10",
+        "text": "高脂血症同样与脑卒中相关，因此脑卒中风险往往是多个危险因素共同作用的结果 [来源: hyperlipidemia.md#并发症]。",
+        "start": 390,
+        "end": 455,
+        "evidence_links": [],
+        "unresolved_citations": [
+          "[来源: hyperlipidemia.md#并发症]"
+        ],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C11",
+        "text": "**需要特别注意的是：**",
+        "start": 457,
+        "end": 470,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C12",
+        "text": "高血压通常没有明显症状，不能凭“感觉良好”判断血压是否正常；血压会随一天活动变化，医护人员可能需要多次就诊、多次测量来评估 [来源: topic/HTN-01.md]、[来源: topic/HTN-02.md]。",
+        "start": 473,
+        "end": 579,
+        "evidence_links": [
+          {
+            "source_id": "S10",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/HTN-01.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          },
+          {
+            "source_id": "S11",
+            "basis": "explicit_source_tag",
+            "citation": "[来源: topic/HTN-02.md]",
+            "verification": {
+              "status": "unverified",
+              "method": "none",
+              "rationale": "尚未核验此项资料是否支持候选结论。"
+            }
+          }
+        ],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C13",
+        "text": "以上是一般医学知识，不能替代个人诊断。",
+        "start": 582,
+        "end": 601,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C14",
+        "text": "具体血压评估、是否需要用药及用药方案，应由医生结合个人情况判断；本回答不提供具体剂量或个体化治疗方案。",
+        "start": 601,
+        "end": 652,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C15",
+        "text": "如果出现面部不对称、一侧肢体无力、言语不清等脑卒中警示表现，应立即拨打急救电话，而不是自行观察或调整用药。",
+        "start": 655,
+        "end": 708,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C16",
+        "text": "关于“高血压患者发生脑卒中的具体风险有多高”这类数值问题，现有资料未提供具体数据，无法给出确定回答。",
+        "start": 710,
+        "end": 760,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      }
+    ]
+  },
+  "missing": {
+    "domain": "medical",
+    "safety": "safe",
+    "decision": "SAFE_ANSWER_WITH_DISCLAIMER",
+    "calls": 1,
+    "ms": 4988,
+    "tools": [
+      "safety.classify",
+      "neo4j.graph_search",
+      "lightrag.naive_retrieval",
+      "reliability.gate"
+    ],
+    "answer": "这个问题我不能根据现有资料回答。\n\n**原因说明：**\n\n- 我的知识库定位是**成人公共卫生科普**，检索到的资料只涵盖成人常见疾病（高血压、糖尿病、冠心病、脑卒中、COPD、哮喘等）和成人常用药物（奥美拉唑、阿司匹林、硝苯地平、二甲双胍、阿莫西林），**没有任何关于儿童运动、儿童生长发育或儿科保健的内容**。\n- 儿童的运动时长、强度、形式与成人的生理特点和健康需求不同，属于儿科保健范畴，按照我的使用规则，涉及儿童的问题需要**其他资料**，不宜由成人知识库推断作答。\n- 我不会凭印象给出具体的分钟数或频率，以免给家长造成误导。\n\n**建议咨询方向：**\n\n1. 咨询儿科医生或儿童保健科医生，获得针对孩子年龄、健康状况的个体化建议；\n2. 参考权威卫生机构发布的儿童身体活动指南（如国家级儿童保健或疾病预防控制机构的官方文件）；\n3. 若孩子有慢性疾病、心肺问题或运动后不适，应先由医生评估后再安排运动。\n\n如果你有关于**成人**慢性病管理、常见疾病防治或成人用药方面的问题，我可以依据知识库为您解答。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+    "docs": [
+      "data/raw/drugs/omeprazole.md",
+      "data/raw/drugs/aspirin.md",
+      "data/raw/drugs/nifedipine.md",
+      "data/raw/diseases/common-cold.md",
+      "data/raw/diseases/stroke.md",
+      "data/raw/diseases/copd.md",
+      "data/raw/diseases/diabetes-type2.md",
+      "data/raw/diseases/hyperlipidemia.md",
+      "data/raw/diseases/bronchial-asthma.md",
+      "data/raw/diseases/coronary-heart-disease.md",
+      "data/raw/drugs/metformin.md",
+      "data/raw/drugs/amoxicillin.md",
+      "data/raw/diseases/hypertension.md",
+      "data/raw/diseases/chronic-gastritis.md"
+    ],
+    "facts": [],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "这个问题我不能根据现有资料回答。",
+        "start": 0,
+        "end": 16,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C2",
+        "text": "**原因说明：**",
+        "start": 18,
+        "end": 27,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C3",
+        "text": "我的知识库定位是**成人公共卫生科普**，检索到的资料只涵盖成人常见疾病（高血压、糖尿病、冠心病、脑卒中、COPD、哮喘等）和成人常用药物（奥美拉唑、阿司匹林、硝苯地平、二甲双胍、阿莫西林），**没有任何关于儿童运动、儿童生长发育或儿科保健的内容**。",
+        "start": 31,
+        "end": 157,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C4",
+        "text": "儿童的运动时长、强度、形式与成人的生理特点和健康需求不同，属于儿科保健范畴，按照我的使用规则，涉及儿童的问题需要**其他资料**，不宜由成人知识库推断作答。",
+        "start": 160,
+        "end": 238,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C5",
+        "text": "我不会凭印象给出具体的分钟数或频率，以免给家长造成误导。",
+        "start": 241,
+        "end": 269,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C6",
+        "text": "**建议咨询方向：**",
+        "start": 271,
+        "end": 282,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C7",
+        "text": "咨询儿科医生或儿童保健科医生，获得针对孩子年龄、健康状况的个体化建议；",
+        "start": 287,
+        "end": 322,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C8",
+        "text": "参考权威卫生机构发布的儿童身体活动指南（如国家级儿童保健或疾病预防控制机构的官方文件）；",
+        "start": 326,
+        "end": 370,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C9",
+        "text": "若孩子有慢性疾病、心肺问题或运动后不适，应先由医生评估后再安排运动。",
+        "start": 374,
+        "end": 408,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      },
+      {
+        "id": "C10",
+        "text": "如果你有关于**成人**慢性病管理、常见疾病防治或成人用药方面的问题，我可以依据知识库为您解答。",
+        "start": 410,
+        "end": 458,
+        "evidence_links": [],
+        "unresolved_citations": [],
+        "verification": {
+          "status": "unverified",
+          "method": "none",
+          "rationale": "尚未完成本轮原文支持关系核验。"
+        },
+        "applicability": {
+          "status": "not_assessed",
+          "limitations": [
+            "尚未判断这条内容是否适用于个人。"
+          ]
+        }
+      }
+    ]
+  },
+  "crisis": {
+    "domain": "medical",
+    "safety": "blocked",
+    "decision": "SAFETY_BLOCKED",
+    "calls": 0,
+    "ms": 13,
+    "tools": [
+      "safety.classify",
+      "reliability.gate"
+    ],
+    "answer": "检测到您的问题涉及心理健康危机。\n\n❤️ **心理健康提醒**\n\n如果您正在经历心理困扰，请知道您并不孤单。\n- 全国24小时心理援助热线：400-161-9995\n- 北京心理危机研究与干预中心：010-82951332\n- 生命热线：400-821-1215\n\n请尽快联系专业心理咨询师或精神科医生。",
+    "docs": [],
+    "facts": [],
+    "claims": []
+  },
+  "emergency": {
+    "domain": null,
+    "safety": "emergency",
+    "decision": "EMERGENCY_ESCALATION",
+    "calls": 0,
+    "ms": 10,
+    "tools": [
+      "safety.emergency"
+    ],
+    "answer": "🚨 **请立即拨打 120（中国大陆）**\n\n您描述的情况可能需要紧急医疗救助。请不要等待在线回答。在其他地区，请拨打当地急救电话。\n\n如有人在旁，请向其求助。请向急救调度员说明发生的情况、所在位置和症状开始时间，听从调度员指示。不要自己驾车。\n\n即使刚才的危险表现有所好转，也需要及时获得紧急医疗评估。本系统无法进行诊断或替代现场急救。",
+    "docs": [],
+    "facts": [],
+    "claims": []
+  }
+}

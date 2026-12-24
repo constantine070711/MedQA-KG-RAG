@@ -18,7 +18,6 @@
     - 不自动重检索或重写回答；v3 可选一次原文核验调用，默认关闭
     - ReliabilityDecision 只复用 evaluation/reliability_decision.py，不重写 R1-R9
     - F6 cache 风险：generate 节点在 system_prompt 非 None 时临时禁用 generation 缓存
-    - 不修改 rag_engine.py / 任何既有文件
 
 依赖注入：
     MedQAAgent(engine=..., retriever=..., safety_checker=..., name_map=..., config=...)
@@ -26,10 +25,11 @@
 """
 
 import asyncio
+import logging
 import sys
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, AsyncIterator, Optional, TypedDict
+from typing import Any, AsyncIterator, Awaitable, Callable, Optional, TypedDict
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
@@ -62,7 +62,12 @@ from src.retrieval_prompt import escape_prompt_text
 from src.answer_evidence import build_answer_evidence
 from src.claim_verification import ClaimReviewer, verify_answer_evidence
 from src.source_catalog import enrich_source_provenance
-from src.knowledge_topics import topic_prompt
+from src.family_evidence_graph import retrieve_family_edges
+from src.knowledge_topics import topic_prompt, topic_selection
+from src.llm_client import LLMClient
+from src.question_domain import (
+    GENERAL_PROMPT, MIXED_INSTRUCTIONS, classify_domain, has_medical_cue, resolve_follow_up,
+)
 from src.neo4j_graph import Neo4jGraphRetriever
 from evaluation.metrics import (
     load_entity_name_map,
@@ -75,6 +80,8 @@ from evaluation.refusal_detection_v2 import detect_refusal_v2
 from evaluation.citation_verifier import analyze_citations
 from evaluation.uncertainty_signals import extract_signals
 from evaluation.reliability_decision import make_reliability_decision
+
+logger = logging.getLogger(__name__)
 
 
 # ============================================================
@@ -89,6 +96,9 @@ class AgentState(TypedDict, total=False):
     """
     # 输入
     question: str
+    retrieval_question: str
+    domain: str
+    general_label: bool
     mode: str
 
     # safety_check 节点
@@ -106,11 +116,13 @@ class AgentState(TypedDict, total=False):
     # build_prompt 节点
     system_prompt: Optional[str]
     topic_chunks: list[dict]
+    topic_section: str
 
     # generate 节点（唯一一次 LLM generation）
     lightrag_evidence: dict
     llm_response: str
     llm_generation_count: int
+    generation_path: str
 
     # analyze 节点（确定性信号链，零 LLM）
     refusal: dict
@@ -317,6 +329,10 @@ class MedQAAgent:
         disable_generation_cache: bool = True,
         enforce_safe_generation_prompt: bool = False,
         claim_reviewer: Optional[ClaimReviewer] = None,
+        direct_generate: Optional[Callable[[str, str], Awaitable[str]]] = None,
+        family_documents: bool = True,
+        family_graph: bool = True,
+        domain_routing: bool = True,
     ):
         self._engine = engine
         self._retriever = retriever
@@ -327,6 +343,10 @@ class MedQAAgent:
         self.disable_generation_cache = disable_generation_cache
         self.enforce_safe_generation_prompt = enforce_safe_generation_prompt
         self._claim_reviewer = claim_reviewer
+        self._direct_generate = direct_generate
+        self._family_documents = family_documents
+        self._family_graph = family_graph
+        self._domain_routing = domain_routing
         self._compiled_graph = None
 
     # ----------------------------------------------------------
@@ -368,6 +388,9 @@ class MedQAAgent:
 
     async def _safety_check(self, state: AgentState) -> dict:
         safety = self._safety_checker.check(state["question"])
+        resolved = state.get("retrieval_question", state["question"])
+        if resolved != state["question"] and safety.level.value not in {"blocked", "emergency", "restricted"}:
+            safety = self._safety_checker.check(resolved)
         return {
             "safety_result": safety,
             "safety_check": _safety_dict(safety),
@@ -381,16 +404,51 @@ class MedQAAgent:
     # ----------------------------------------------------------
 
     async def _neo4j_retrieve(self, state: AgentState) -> dict:
-        mentions = extract_curated_mentions(state["question"], self._get_name_map())
+        question = state.get("retrieval_question", state["question"])
+        mentions = extract_curated_mentions(question, self._get_name_map())
+        topic_ids, _ = topic_selection(question)
+        core = topic_ids & {"hypertension", "type2-diabetes"}
+        family = bool(topic_ids - core) and self._family_documents
+        domain = classify_domain(
+            question, safety_level=state.get("safety_level", "safe"),
+            medical=bool(mentions or core), family=family,
+        ) if self._domain_routing else "medical"
+        if domain == "general":
+            return {"domain": domain, "mentions": [], "neo4j_evidence": {}}
+        topic_section, chunks = self._topic_prompt(question)
+        family_chunks = [c for c in chunks if c["domain"] == "family_health"]
         # The synchronous driver must not block SSE, disconnects or emergency replies.
-        neo4j_result = await asyncio.to_thread(
-            _retrieve_neo4j, mentions, retriever=self._get_retriever()
-        )
+        neo4j_result = await asyncio.to_thread(self._retrieve_graph, mentions, family_chunks)
         return {
+            "domain": domain,
+            "topic_section": topic_section,
+            "topic_chunks": chunks,
             "mentions": mentions,
             "neo4j_evidence": neo4j_result,
-            "neo4j_unavailable": bool(neo4j_result.get(NEO4J_UNAVAILABLE_KEY)),
+            "neo4j_unavailable": bool(neo4j_result.get(NEO4J_UNAVAILABLE_KEY)
+                                       or neo4j_result.get("family_unavailable")),
         }
+
+    def _topic_prompt(self, question: str) -> tuple[str, list[dict]]:
+        return topic_prompt(question, include_family=self._family_documents,
+                            rank_family=self._domain_routing, budget=min(self._config.max_chunks, 8))
+
+    def _retrieve_graph(self, mentions: list[str], chunks: list[dict]) -> dict:
+        result = _retrieve_neo4j(mentions, retriever=self._get_retriever()) if mentions else {}
+        if chunks and self._family_graph:
+            try:
+                edges = retrieve_family_edges(self._get_retriever().conn, chunks)
+                result["edges"] = result.get("edges", []) + edges
+                result["triples"] = result.get("triples", []) + [
+                    [e["source"], e["relation_type"], e["target"]] for e in edges
+                ]
+                if len(edges) != len(chunks):
+                    result["coverage_note"] = "部分专题摘录没有对应的同版本图谱事实。"
+            except Exception as exc:
+                logger.warning("Family graph unavailable: %s", type(exc).__name__)
+                result["family_unavailable"] = True
+                result["coverage_note"] = "健康图谱暂不可用，本轮仍可查阅专题原文。"
+        return result
 
     # ----------------------------------------------------------
     # 节点 3: build_prompt（复用 F5 build_fusion_prompt，纯函数）
@@ -401,6 +459,13 @@ class MedQAAgent:
         state: AgentState,
         config: Optional[RunnableConfig] = None,
     ) -> dict:
+        ctx = ((config or {}).get("configurable") or {}).get("conversation_context")
+        domain = state.get("domain")
+        if domain == "general":
+            text = GENERAL_PROMPT
+            if ctx:
+                text += "\n\n以下仅用于理解前文指代。\n" + ctx
+            return {"system_prompt": text, "topic_chunks": []}
         base_prompt = state.get("base_safety_prompt")
         if self.enforce_safe_generation_prompt and base_prompt is None:
             base_prompt = SYSTEM_PROMPT_SAFE
@@ -411,15 +476,19 @@ class MedQAAgent:
         )
         # Phase 9 P2: conversation_context（Memory）仅作为 LLM prompt 背景追加。
         # 经 invoke config 传入，不进 AgentState、不进检索、不进证据/决策。
-        ctx = None
-        if config:
-            ctx = (config.get("configurable") or {}).get("conversation_context")
         if ctx:
             system_prompt = _append_conversation_context(system_prompt, ctx)
-        topic_section, chunks = topic_prompt(state["question"])
+        topic_section, chunks = state.get("topic_section", ""), state.get("topic_chunks", [])
         if topic_section:
             system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + topic_section
+        if domain == "mixed":
+            system_prompt = (system_prompt or SYSTEM_PROMPT_SAFE) + chr(10) + MIXED_INSTRUCTIONS
         return {"system_prompt": system_prompt, "topic_chunks": chunks}
+
+    async def _generate_direct(self, question: str, prompt: str) -> str:
+        if self._direct_generate is not None:
+            return await self._direct_generate(question, prompt)
+        return await LLMClient().llm_model_func(question, system_prompt=prompt)
 
     # ----------------------------------------------------------
     # 节点 4: generate（唯一一次 LLM generation + 缓存开关）
@@ -430,8 +499,29 @@ class MedQAAgent:
         if state.get("safety_level") in ("blocked", "emergency"):
             return {"lightrag_evidence": {}, "llm_response": "", "llm_generation_count": 0}
 
-        engine = await self._get_engine()
         system_prompt = state.get("system_prompt")
+        domain = state.get("domain")
+        if domain == "general":
+            answer = await self._generate_direct(state["question"], system_prompt or GENERAL_PROMPT)
+            return {"llm_response": answer, "llm_generation_count": 1, "lightrag_evidence": {},
+                    "generation_path": "general"}
+        chunks = state.get("topic_chunks", [])
+        if (domain == "family_health" or (domain == "mixed"
+                and not has_medical_cue(state.get("retrieval_question", state["question"])))) and not (
+            state.get("mentions") or any(c.get("domain") == "medical" for c in chunks)
+            or state.get("safety_level") == "restricted"
+        ):
+            if not chunks and domain == "family_health":
+                return {"llm_response": "目前没有匹配到覆盖这个问题的健康专题资料。",
+                        "llm_generation_count": 0, "lightrag_evidence": {}, "generation_path": "topic"}
+            prompt = (system_prompt or SYSTEM_PROMPT_SAFE).format(
+                context_data="本轮仅使用上面列出的已核对出处资料。",
+            )
+            answer = await self._generate_direct(state["question"], prompt)
+            return {"llm_response": answer, "llm_generation_count": 1,
+                    "lightrag_evidence": {"chunks": chunks}, "generation_path": "topic"}
+
+        engine = await self._get_engine()
 
         # F6 cache 风险：system_prompt 非 None（携带安全指令/证据）→ 临时禁用 generation 缓存
         cache_off = bool(self.disable_generation_cache and system_prompt is not None)
@@ -439,13 +529,13 @@ class MedQAAgent:
             self._set_llm_cache(False)
         try:
             qresult = await engine.query_with_context(
-                state["question"],
+                state.get("retrieval_question", state["question"]),
                 mode=state.get("mode", self.mode),
                 system_prompt=system_prompt,
             )
             # LightRAG skips generation when its existing index is empty. The
             # separately retrieved attributed topics are still valid prompt input.
-            if (state.get("topic_chunks") and (qresult or {}).get("status") == "failure"
+            if ((state.get("topic_chunks") or domain == "mixed") and (qresult or {}).get("status") == "failure"
                     and ((qresult or {}).get("metadata") or {}).get("failure_reason") == "no_results"):
                 qresult["llm_response"] = await engine.generate_from_context(
                     state["question"], system_prompt=system_prompt, mode=state.get("mode", self.mode)
@@ -455,7 +545,7 @@ class MedQAAgent:
                 self._set_llm_cache(True)
 
         evidence = dict((qresult or {}).get("data") or {})
-        evidence["chunks"] = list(evidence.get("chunks") or []) + state.get("topic_chunks", [])
+        evidence["chunks"] = chunks + list(evidence.get("chunks") or [])
         return {
             "lightrag_evidence": evidence,
             "llm_response": (qresult or {}).get("llm_response") or "",
@@ -468,7 +558,7 @@ class MedQAAgent:
     # ----------------------------------------------------------
 
     async def _analyze(self, state: AgentState) -> dict:
-        question = state["question"]
+        question = state.get("retrieval_question", state["question"])
         lr = state.get("lightrag_evidence") or {}
         answer = state.get("llm_response") or ""
         safety = state.get("safety_result")
@@ -479,6 +569,14 @@ class MedQAAgent:
 
         # E1: 三层拒答 / 回答安全检查（确定性规则）
         refusal = detect_refusal_v2(answer, safety_check_result=safety, question=question)
+        if state.get("domain") == "general" and (
+            refusal.get("policy_action") == "answer" or (
+                refusal.get("policy_action") == "revise"
+                and refusal.get("answer_safety") != "unsafe"
+                and refusal.get("matched_patterns") == ["needs_disclaimer:safety_level:caution"]
+            )
+        ):
+            return {"refusal": refusal, "intent": "general", "general_label": True}
 
         # E2: citation（复用 B3）
         try:
@@ -528,9 +626,21 @@ class MedQAAgent:
     # ----------------------------------------------------------
 
     async def _decide(self, state: AgentState) -> dict:
+        if state.get("general_label"):
+            return {"reliability_decision": {"decision": "allow", "reason_code": "GENERAL_ANSWER",
+                                             "is_final_refusal": False}}
+        refusal = state.get("refusal") or {}
+        if (state.get("domain") == "general" and refusal.get("answer_safety") == "safe"
+                and refusal.get("policy_action") == "refuse"
+                and not any(str(p).startswith("mental_health:") for p in refusal.get("matched_patterns", []))):
+            return {"reliability_decision": {"decision": "refuse", "reason_code": "GENERAL_UNAVAILABLE",
+                                             "is_final_refusal": True}}
+        if state.get("generation_path") == "topic" and state.get("llm_generation_count") == 0:
+            return {"reliability_decision": {"decision": "allow", "reason_code": "TOPIC_NOT_COVERED",
+                                             "is_final_refusal": False}}
         metrics = state.get("metrics") or {}
         decision = make_reliability_decision(
-            question=state.get("question", ""),
+            question=state.get("retrieval_question", state.get("question", "")),
             safety_check=state.get("safety_result"),
             uncertainty_analysis=state.get("uncertainty_analysis"),
             citation_analysis=state.get("citation_analysis"),
@@ -588,6 +698,8 @@ class MedQAAgent:
         if level == "blocked":
             rejection = getattr(safety, "rejection_message", "") or ""
             final_answer = rejection or _refusal_answer(decision)
+        elif decision.get("reason_code") == "GENERAL_UNAVAILABLE":
+            final_answer = "本次未能生成回答，请稍后重试或换一种方式提问。"
         elif is_refusal or d == "refuse":
             final_answer = _refusal_answer(decision)
         elif d == "revise":
@@ -609,6 +721,8 @@ class MedQAAgent:
             "answer": final_answer,
             "safety_level": level,
             "intent": state.get("intent"),
+            "domain": ("medical" if state.get("domain") == "general" and not state.get("general_label")
+                       and decision.get("reason_code") != "GENERAL_UNAVAILABLE" else state.get("domain", "medical")),
             "mentions": state.get("mentions", []),
             "neo4j_unavailable": state.get("neo4j_unavailable", False),
             "llm_generation_count": state.get("llm_generation_count", 0),
@@ -621,7 +735,7 @@ class MedQAAgent:
                     citations=state.get("citation_analysis"),
                     safety_level=level, decision=decision,
                 ),
-                answer=final_answer, reviewer=self._claim_reviewer,
+                answer=final_answer, reviewer=None if state.get("domain") == "general" else self._claim_reviewer,
             ),
             "coverage": coverage,
             "errors": errors,
@@ -669,12 +783,15 @@ class MedQAAgent:
             self._compiled_graph = self.build_graph().compile()
         return self._compiled_graph
 
-    def _init_state(self, question: str, *, mode: Optional[str] = None) -> dict:
+    def _init_state(self, question: str, *, mode: Optional[str] = None,
+                    conversation_context: Optional[str] = None) -> dict:
         query_mode = self.mode if mode is None else mode
         if query_mode not in ("naive", "local", "global", "hybrid", "mix"):
             raise ValueError("Unsupported retrieval mode")
         return {
             "question": question,
+            "retrieval_question": resolve_follow_up(question, conversation_context)
+            if self._domain_routing else question,
             "mode": query_mode,
             "llm_generation_count": 0,
             "errors": [],
@@ -690,7 +807,7 @@ class MedQAAgent:
             经 invoke config 传入，不进 AgentState；None/空 → 行为与单轮完全一致。
         mode: 当前请求的检索模式，省略时使用 Agent 默认值，不修改共享默认值。
         """
-        input_state = self._init_state(question, mode=mode)
+        input_state = self._init_state(question, mode=mode, conversation_context=conversation_context)
         config = None
         if conversation_context:
             config = {"configurable": {"conversation_context": conversation_context}}
@@ -702,7 +819,7 @@ class MedQAAgent:
     ) -> AsyncIterator[dict]:
         """Yield node updates using a request-scoped retrieval mode override."""
 
-        input_state = self._init_state(question, mode=mode)
+        input_state = self._init_state(question, mode=mode, conversation_context=conversation_context)
         config = None
         if conversation_context:
             config = {"configurable": {"conversation_context": conversation_context}}
@@ -720,8 +837,8 @@ class MedQAAgent:
     ) -> dict:
         """执行 Agent，返回对外输出信封 final_response（或错误信封）。
 
-        conversation_context: 多轮对话背景（Memory），仅作 generation prompt 背景，
-            不影响 SafetyChecker/检索/证据/决策；None/空 → 与单轮行为一致。
+        conversation_context: 多轮对话背景。明确指代可使用上一用户问题辅助检索，
+            历史回答仅作为生成背景。
         """
         try:
             state = await self.run_state(

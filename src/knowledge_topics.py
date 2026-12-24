@@ -13,13 +13,22 @@ from typing import Any
 from src.retrieval_prompt import escape_prompt_text
 
 PATH = Path(__file__).resolve().parents[1] / "data/topics/core-topics.json"
+FAMILY_PATH = PATH.with_name("family-topics.json")
 
 
 @lru_cache(maxsize=1)
 def topic_data() -> dict[str, Any]:
     """Load the installed source snapshot until restart."""
     value: dict[str, Any] = json.loads(PATH.read_text(encoding="utf-8"))
+    value["topics"].extend(json.loads(FAMILY_PATH.read_text(encoding="utf-8"))["topics"])
     return value
+
+
+def matches_term(text: str, term: str) -> bool:
+    """Match Chinese phrases literally and Latin aliases at word boundaries."""
+    if term.isascii():
+        return bool(re.search(r"" + re.escape(term) + r"", text, re.IGNORECASE))
+    return re.sub(r"s+", "", term).casefold() in re.sub(r"s+", "", text).casefold()
 
 
 def topic_selection(question: str) -> tuple[set[str], list[str]]:
@@ -63,10 +72,19 @@ def topic_selection(question: str) -> tuple[set[str], list[str]]:
         notes.append(
             "匹配到基础专题不表示已覆盖本题：目前仅有症状、基础评估与风险/机制短摘录；药物、诊断阈值和治疗方案未覆盖。"
         )
+    for topic in topic_data()["topics"]:
+        if topic.get("domain") != "family_health" or not any(
+            matches_term(question, term) for term in topic["aliases"]
+        ):
+            continue
+        if any(re.search(pattern, question, re.IGNORECASE) for pattern in topic.get("exclude", [])):
+            notes.append(topic["scope"])
+            continue
+        selected.add(topic["id"])
     return selected, notes
 
 
-def topic_chunks(question: str) -> list[dict[str, Any]]:
+def topic_chunks(question: str, *, rank_family: bool = True) -> list[dict[str, Any]]:
     """Retrieve only explicit topic aliases, preserving original source quotes."""
     data = topic_data()
     chunks: list[dict[str, Any]] = []
@@ -74,14 +92,28 @@ def topic_chunks(question: str) -> list[dict[str, Any]]:
     for topic in data["topics"]:
         if topic["id"] not in selected:
             continue
-        for fact in topic["facts"]:
+        facts = topic["facts"]
+        if rank_family and topic.get("domain") == "family_health":
+            # Topic aliases admit a document. The terms below select passages
+            # within it, so generic topic words cannot outrank a concrete facet.
+            ranked = sorted(
+                ((sum(matches_term(question, term) for term in f["terms"]), f) for f in facts),
+                key=lambda item: -item[0],
+            )
+            if ranked and ranked[0][0] > 0:
+                facts = [fact for score, fact in ranked if score == ranked[0][0]]
+        for fact in facts:
             chunks.append(
                 {
                     "chunk_id": "topic-" + fact["id"],
+                    "topic_id": topic["id"],
+                    "domain": topic.get("domain", "medical"),
                     "file_path": "topic/" + fact["id"] + ".md",
                     "content": fact["quote"],
                     "explanation": fact["explanation"],
                     "section": fact["section"],
+                    "locator": fact.get("locator"),
+                    "passage": fact.get("passage"),
                     **topic["source"],
                     "scope": topic["scope"],
                     "review_status": data["review_status"],
@@ -95,9 +127,13 @@ def topic_chunks(question: str) -> list[dict[str, Any]]:
     return chunks
 
 
-def topic_prompt(question: str) -> tuple[str, list[dict[str, Any]]]:
+def topic_prompt(
+    question: str, *, include_family: bool = True, rank_family: bool = True,
+    budget: int = 8,
+) -> tuple[str, list[dict[str, Any]]]:
     """Render separate attributed excerpts; a source presence is not verification."""
-    chunks = topic_chunks(question)
+    chunks = [c for c in topic_chunks(question, rank_family=rank_family)
+              if include_family or c["domain"] != "family_health"][:budget]
     _, notes = topic_selection(question)
     if not chunks:
         return escape_prompt_text(chr(10).join(notes)), []
@@ -109,8 +145,9 @@ def topic_prompt(question: str) -> tuple[str, list[dict[str, Any]]]:
     for chunk in chunks:
         lines.extend(
             [
-                f"[来源: {chunk['file_path']}] {chunk['title']} / {chunk['section']}",
-                chunk["content"],
+                f"[来源: {chunk['file_path']}] {chunk['title']} / {chunk['section']}"
+                + (f" / {chunk['locator']}" if chunk.get("locator") else ""),
+                chunk.get("passage") or chunk["content"],
                 "项目中文解释（非官方译文）：" + chunk["explanation"],
                 "适用限制：" + chunk["scope"],
             ]
@@ -119,7 +156,7 @@ def topic_prompt(question: str) -> tuple[str, list[dict[str, Any]]]:
 
 
 def topic_catalog_rows() -> list[dict[str, Any]]:
-    """Expose two topic-source records in the normal source inventory."""
+    """Expose attributed topic-source records in the normal source inventory."""
     data = topic_data()
     return [
         {
@@ -144,7 +181,13 @@ def topic_relations() -> list[dict[str, Any]]:
     """Each relationship retains exact quote, source version and conservative meaning."""
     result: list[dict[str, Any]] = []
     for topic in topic_data()["topics"]:
-        for relation in topic["relations"]:
+        relations = topic.get("relations", []) + [
+            {"subject": topic["title"], "relation": f["relation"]["predicate"],
+             "object": f["relation"]["object"], "fact_id": f["id"],
+             "meaning": f["relation"]["condition"], "population": f["relation"]["population"]}
+            for f in topic["facts"] if "relation" in f
+        ]
+        for relation in relations:
             fact = next(f for f in topic["facts"] if f["id"] == relation["fact_id"])
             result.append(
                 {
@@ -169,6 +212,8 @@ def source_change_impact(previous: dict[str, Any]) -> list[dict[str, Any]]:
         for fact in source.get("facts", [])
     }
     impact = []
+    relations = topic_relations()
+    installed_ids = {f["id"] for topic in topic_data()["topics"] for f in topic["facts"]}
     for topic in topic_data()["topics"]:
         previous_source = next(
             (
@@ -195,7 +240,7 @@ def source_change_impact(previous: dict[str, Any]) -> list[dict[str, Any]]:
                     "changed_or_new_fact_ids": changed,
                     "affected_relations": [
                         copy.deepcopy(r)
-                        for r in topic["relations"]
+                        for r in relations
                         if r["fact_id"] in changed
                     ],
                     "required_checks": [
@@ -206,6 +251,11 @@ def source_change_impact(previous: dict[str, Any]) -> list[dict[str, Any]]:
                     "action": "Recheck source, Chinese explanation, relationship meaning and examples; do not auto-approve.",
                 }
             )
+    for source in previous.get("sources", []):
+        removed = sorted(f["id"] for f in source.get("facts", []) if f["id"] not in installed_ids)
+        if removed:
+            impact.append({"topic_id": source.get("topic_id"), "removed_fact_ids": removed,
+                           "action": "Do not reuse retired facts without checking the new source."})
     return impact
 
 
@@ -224,7 +274,7 @@ def topic_reading(question: str) -> dict[str, Any]:
             "relations": [],
             "coverage_notes": [],
         }
-    paths = {c["file_path"] for c in topic_chunks(question)}
+    paths = {c["file_path"] for c in topic_chunks(question, rank_family=False)}
     topics = []
     for topic in topic_data()["topics"]:
         if not any("topic/" + f["id"] + ".md" in paths for f in topic["facts"]):
