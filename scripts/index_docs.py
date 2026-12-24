@@ -17,6 +17,7 @@
     --clear      清除现有缓存后重新索引
     --stats      仅显示数据目录统计，不索引
     --metadata   导出元数据索引到 data/metadata/index.json
+    --cache-dir  指定独立缓存目录（V3: lightrag_cache_v3）
     --type TYPE  仅索引指定类型 (diseases/drugs/symptoms/guidelines)
 """
 
@@ -45,9 +46,12 @@ async def main(
     stats_only: bool = False,
     export_metadata: bool = False,
     entity_type: str = None,
+    cache_dir: Path | None = None,
 ):
     """主流程"""
     cfg = get_config()
+    if cache_dir is not None:
+        cfg.cache_dir = cache_dir.resolve()
 
     # 验证配置
     errors = cfg.validate()
@@ -55,7 +59,7 @@ async def main(
         print("[ERROR] 配置验证失败:")
         for e in errors:
             print(f"  - {e}")
-        return
+        raise SystemExit(1)
 
     print(cfg.summary())
     print()
@@ -106,7 +110,7 @@ async def main(
 
     if not documents:
         print("[ERROR] 没有找到可索引的文档")
-        return
+        raise SystemExit(1)
 
     # --- 初始化引擎 ---
     engine = RAGEngine()
@@ -151,6 +155,7 @@ if __name__ == "__main__":
     parser.add_argument("--clear", action="store_true", help="清除现有缓存后重新索引")
     parser.add_argument("--stats", action="store_true", help="仅显示数据目录统计")
     parser.add_argument("--metadata", action="store_true", help="导出元数据索引到 data/metadata/index.json")
+    parser.add_argument("--cache-dir", type=Path, help="独立索引目录；V3 使用 lightrag_cache_v3，避免改写旧索引")
     parser.add_argument("--type", type=str, choices=["diseases", "drugs", "symptoms", "guidelines"],
                         help="仅索引指定类型的文档")
     args = parser.parse_args()
@@ -160,4 +165,5 @@ if __name__ == "__main__":
         stats_only=args.stats,
         export_metadata=args.metadata,
         entity_type=args.type,
+        cache_dir=args.cache_dir,
     ))

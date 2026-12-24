@@ -16,6 +16,8 @@
 
 ## 目录
 
+第十八批已完成产品演示和Windows本地安装交付准备，限定范围39/47；新venv安装/4条真实回答及新Docker卷恢复通过。见[首次安装](docs/v3-installation.md)、[演示材料](docs/v3-demo-guide.md)和[实际验证](docs/v3-release-readiness.md)。下方37/47为前批历史。
+
 最新工程验收：家庭健康＋日常辅助首屏已对齐，冷检索加载/编码移出事件循环，真实模型API对照、本机有界并发与综合验证完成。按本批限定范围37/47，匿名/普通用户测试暂停，无医学准确率或生产SLA结论。[验收与限制](docs/v3-engineering-acceptance.md)。
 
 最新家庭知识：第十六批新增国内8专题/21事实，当前官方32专题/99摘录、家庭30专题/93活动图事实；独立Docker与日常v3均已更新。盐钠、条件化饮水、全谷纤维、钙来源、储存/熟制条件，以及混合问题完整回答见[本批验收](docs/v3-batch16-practical.md)和[已有待增清单](docs/v3-family-knowledge-roadmap.md)。下文此前批次数字为历史。
@@ -388,6 +390,8 @@ MedQA-GitHub/
 ---
 
 ## 13. 环境要求
+
+V3 家庭健康综合版请从[首次安装与运行](docs/v3-installation.md)开始，包含独立配置模板、缓存准备、知识镜像编译和故障处理。下面保留旧版/通用安装说明；旧 Docker init 会清空旧缓存，不用于 V3 首次安装。产品操作示例见[演示指南](docs/v3-demo-guide.md)。
 
 - **Python 3.11**
 - **Node.js 20+**（v2 前端）

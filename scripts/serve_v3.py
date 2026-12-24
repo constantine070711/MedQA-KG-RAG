@@ -29,7 +29,7 @@ def main() -> None:
     cfg.neo4j_password = password
     cfg.cache_dir = ROOT / "lightrag_cache_v3"
     if not (cfg.cache_dir / "graph_chunk_entity_relation.graphml").exists():
-        parser.error("V3 cache missing. Initialize lightrag_cache_v3 from the existing project index first.")
+        parser.error("V3 cache missing. See docs/v3-installation.md for cache preparation or fresh indexing.")
     models = ROOT / "models/bge-small-zh-v1.5"
     if models.exists():
         cfg.embedding_local_path = str(models)

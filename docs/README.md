@@ -2,6 +2,10 @@
 
 ## Start Here
 
+- [V3 first installation and operations](v3-installation.md): independent cache/config, graph build, troubleshooting and asset delivery scope.
+- [V3 product demo and architecture](v3-demo-guide.md): observed household tasks, screenshots, source lookup and limitations.
+- [V3 release preparation checks](v3-release-readiness.md): fresh volume restore and actual installation validation, without public deployment.
+
 - [v3 local engineering acceptance](v3-engineering-acceptance.md): UX copy, API comparisons, cold responsiveness,37/47 scope and paused human evaluation.
 
 - [v3 batch16 domestic family knowledge](v3-batch16-practical.md):21 new facts, mixed answers, real failures, regression and Docker update; tasks1–4 only.

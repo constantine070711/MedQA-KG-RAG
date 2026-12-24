@@ -9,6 +9,8 @@
 
 ## v3 当前增量架构
 
+第十八批补齐首次安装边界：API依赖、私有图配置模板、独立V3索引目录、白名单缓存迁移与本地前置检查；模型响应缓存不随迁移复制。图镜像从新卷恢复与当前持久卷归档数量分别报告。[安装入口](docs/v3-installation.md)及[数据流图](docs/v3-demo-guide.md)为最新操作说明。
+
 第十七批冷检索构建使用asyncio工作线程及共享shield初始化task，成功保存/失败重试；Embedder线程内锁定共享模型编码，deepcopy资源共享兼容LightRAG。runtime普通请求继续串行保护，急症绕过，SSE final附queue/agent/节点耗时；家庭/通用仍懒加载。首屏对齐家庭与通用能力。知识包未增，[范围与失败](docs/v3-engineering-acceptance.md)。
 
 第十六批family-practical-topics.json加入统一加载/来源治理，官方32专题99摘录，家庭93活动事实。检索按不重复计数的要点词排序、保留中文储存/条件化饮水范围；混合生成同次返回health_answer/general_answer，来源回退只约束健康部分，技术段逐句保守过滤后拼接，再做原完整回答安全校验。无额外生成调用；词汇过滤非语义核验。当前规模、真实失败和Docker见[第十六批](docs/v3-batch16-practical.md)，下文此前规模为历史。

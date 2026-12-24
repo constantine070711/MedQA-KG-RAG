@@ -14,6 +14,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="http://127.0.0.1:3321")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--screenshots", type=Path, help="Save observed homepage, answer and source views")
     parser.add_argument("--food", action="store_true", help="Check new FDA nutrition and kitchen topics")
     parser.add_argument("--domestic", action="store_true", help="Check domestic labels and life indicators")
     parser.add_argument("--practical", action="store_true", help="Check Chinese kitchen facts and complete mixed answers")
@@ -51,6 +52,9 @@ def main() -> None:
                 errors: list[str] = []
                 page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
                 page.goto(args.base, wait_until="networkidle")
+                if args.screenshots:
+                    args.screenshots.mkdir(parents=True, exist_ok=True)
+                    page.screenshot(path=str(args.screenshots / f"home-{width}.png"), full_page=True)
                 page.get_by_role("textbox", name="输入问题", exact=True).fill(question)
                 with page.expect_response(lambda response: response.url.endswith("/api/chat/stream")) as captured:
                     page.get_by_role("button", name="发送问题", exact=True).click()
@@ -65,6 +69,8 @@ def main() -> None:
                 report["checks"].append({"name": f"{width} real Docker graph participates", "passed": True})
                 paths = {source["source_file"] for source in result["answer_evidence"]["sources"]}
                 assert target in paths, paths
+                if args.screenshots:
+                    page.screenshot(path=str(args.screenshots / f"answer-{width}.png"), full_page=True)
                 page.get_by_text("选择要核查的结论", exact=True).click()
                 linked = next((index for index, claim in enumerate(result["answer_evidence"]["claims"], 1)
                                if any(next(source for source in result["answer_evidence"]["sources"] if source["id"] == link["source_id"])["source_file"] == target
@@ -102,6 +108,8 @@ def main() -> None:
                 else:
                     expect(dialog.get_by_role("region", name="关联资料").get_by_text("Turning off electronic devices at least 30 minutes before bedtime.", exact=False)).to_be_visible()
                 report["checks"].append({"name": f"{width} generated claim opens exact source excerpt", "passed": True})
+                if args.screenshots:
+                    page.screenshot(path=str(args.screenshots / f"source-{width}.png"), full_page=True)
                 page.keyboard.press("Escape")
                 assert not errors, errors
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -13,6 +13,7 @@ __pycache__
 
 models
 lightrag_cache
+lightrag_cache_v3
 lightrag_cache_medkb
 lightrag_cache_cblue
 
@@ -26,3 +27,4 @@ docs
 tests
 *.log
 *.traineddata
+output

@@ -10,6 +10,7 @@ on:
       - "codex/v3-knowledge-expansion"
       - "codex/v3-family-practical"
       - "codex/v3-engineering-acceptance"
+      - "codex/v3-release-readiness"
   pull_request:
     branches:
       - v2
@@ -52,6 +53,7 @@ jobs:
       - run: python -m unittest tests.test_source_catalog tests.test_knowledge_topics tests.test_health_claims tests.test_v3_knowledge_expansion.TestExpansionContracts -v
       - run: python -m unittest tests.test_graph_sources.TestClinicalGraphSources -v
       - run: python -m unittest tests.test_family_maintenance -v
+      - run: python -m unittest tests.test_v3_install -v
       - run: python -m unittest tests.test_family_practical.TestPracticalRetrieval -v
       - run: python -m unittest tests.test_product_hardening.TestPopulationCoverage tests.test_product_hardening.TestOwnedRequestTasks -v
       - run: python -m unittest tests.test_claim_verification.TestClaimVerification tests.test_claim_verification.TestVerificationDataset -v

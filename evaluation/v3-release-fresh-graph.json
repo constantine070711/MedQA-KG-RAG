@@ -1,0 +1,27 @@
+{
+  "package": {
+    "family_version": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+    "medical_relationships": 422,
+    "family_facts": 93,
+    "curated_entities": 14,
+    "medical_entities": 380,
+    "curated_relationships": 9,
+    "fingerprint": "7a4fb37cb5b7c20bb65b8ceffd2abaaae7a205a57469d4bb8736eb817bf5daa6",
+    "id": "medqa-v3-combined"
+  },
+  "counts": {
+    "Entity": 380,
+    "Disease": 9,
+    "Drug": 5,
+    "Fact": 93,
+    "Quote": 93,
+    "Passage": 86,
+    "SourceDocument": 22
+  },
+  "totals": {
+    "nodes": 810,
+    "relationships": 983
+  },
+  "scope": "Fresh isolated Docker volumes restored from existing local image; not a fresh public download",
+  "family_fact_count": 93
+}

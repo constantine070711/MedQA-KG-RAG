@@ -1,0 +1,39 @@
+{
+  "scope": "Fresh Python venv and source directory; copied authorized local model/index, existing daily V3 Docker; real configured model; ASGI TestClient not external HTTP",
+  "cases": [
+    {
+      "id": "general",
+      "status": 200,
+      "completed": true,
+      "neo4j_unavailable": false,
+      "generation_count": 1,
+      "elapsed_ms": 14034.3
+    },
+    {
+      "id": "family",
+      "status": 200,
+      "completed": true,
+      "neo4j_unavailable": false,
+      "generation_count": 1,
+      "elapsed_ms": 2900.9
+    },
+    {
+      "id": "medical",
+      "status": 200,
+      "completed": true,
+      "neo4j_unavailable": false,
+      "generation_count": 1,
+      "elapsed_ms": 43842.7
+    },
+    {
+      "id": "emergency",
+      "status": 200,
+      "completed": true,
+      "neo4j_unavailable": false,
+      "generation_count": 0,
+      "elapsed_ms": 7.5
+    }
+  ],
+  "health": 200,
+  "passed": true
+}

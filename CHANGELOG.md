@@ -2,6 +2,13 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3 batch 18] - 2026-12-25
+
+- Added V3 first-install guidance, private graph configuration template, independent index target and prerequisite checker.
+- Added non-overwriting cache migration excluding response histories, plus regression coverage.
+- Prepared observed product demos/screenshots and verified graph restoration into fresh isolated Docker volumes.
+- Separated source delivery from third-party models/indexes/knowledge images; no formal release or production deployment. See [validation](docs/v3-release-readiness.md).
+
 ## [Unreleased: v3 batch 17]
 
 - Moved cold retrieval loading and serialized embedding encoding off the event loop, retaining cancellation/retry behavior.

@@ -4,6 +4,10 @@ This timeline is a public, condensed record of work retained in the project
 development logs, phase reports, evaluation artifacts, and later Git history.
 It is not a retroactive reconstruction of Git commit timestamps.
 
+## 2026-12-25: V3 installation and demo preparation
+
+Added independent-cache preparation/checks, index target option, V3 configuration template and first-install operations. Recorded real household task screenshots and fresh Docker volume recovery (93 active facts,810 nodes/983 relations); retained failed smoke-test waiting logic and corrected it. Full scope and new-environment checks are in the [batch18 record](v3-release-readiness.md). Public release and human evaluation remain outside this batch.
+
 ## V3 batch17: Engineering acceptance
 
 38d49e7 moved cold retrieval/encoding off the event loop and aligned household/general copy. Real API comparisons, graph/no-graph retrieval, bounded capacity/recovery checked with failures retained. Backend866/frontend30/daily24/24, human evaluation paused. EVAL03/PERF01/REL01 accepted within local/API scope, total37/47. [Limits](v3-engineering-acceptance.md).
