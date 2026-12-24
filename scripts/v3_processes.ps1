@@ -2,7 +2,7 @@ function Stop-MedqaProcessTree {
     param(
         [int]$ProcessId,
         [string]$ProjectRoot,
-        [string]$StartedAt = ''
+        $StartedAt = $null
     )
     $snapshot = @(Get-CimInstance Win32_Process)
     $rootProcess = $snapshot | Where-Object { $_.ProcessId -eq $ProcessId } | Select-Object -First 1
@@ -18,7 +18,7 @@ function Stop-MedqaProcessTree {
     if (-not (Test-MedqaOwner $rootProcess)) {
         throw "Process $ProcessId does not match this V3 entry point; preserved."
     }
-    if ($StartedAt -and $rootProcess.CreationDate.ToUniversalTime().ToString('o') -ne $StartedAt) {
+    if ($StartedAt -and [Math]::Abs(($rootProcess.CreationDate.ToUniversalTime() - ([datetime]$StartedAt).ToUniversalTime()).TotalMilliseconds) -ge 1) {
         throw "Process $ProcessId has a different creation time; preserved."
     }
     function Stop-MedqaSnapshotProcess($Candidate) {
