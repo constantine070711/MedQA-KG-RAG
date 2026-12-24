@@ -1,0 +1,1115 @@
+{
+  "scope": "Real browser/API/model/embeddings/Docker graph; no API interception",
+  "checks": [
+    {
+      "name": "1280 real Docker graph participates",
+      "passed": true
+    },
+    {
+      "name": "1280 generated claim opens exact source excerpt",
+      "passed": true
+    },
+    {
+      "name": "1280 no runtime error or overflow",
+      "passed": true
+    },
+    {
+      "name": "390 real Docker graph participates",
+      "passed": true
+    },
+    {
+      "name": "390 generated claim opens exact source excerpt",
+      "passed": true
+    },
+    {
+      "name": "390 no runtime error or overflow",
+      "passed": true
+    }
+  ],
+  "responses": [
+    {
+      "width": 1280,
+      "response": {
+        "question": "盐和钠怎么换算？顺便告诉我怎么在Excel表格给购物清单加筛选。",
+        "retrieval_mode": "mix",
+        "answer": "健康资料：\n以下健康部分采用可回查资料的项目说明：\n\n- 质量折算时，1克钠约相当于2.5克食盐；先统一质量单位，钠毫克数不能直接当食盐克数。 [来源: topic/CNA-01.md]\n\n资料范围：CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。\n\n日常辅助（一般知识）：\n在Excel里给购物清单加筛选有两种常见做法：1. 自动筛选（最常用）- 确保第一行是表头（如“物品、数量、是否购买”），下面每行是一条记录，中间不要留空行。- 选中数据区域中的任意单元格，点击“数据”选项卡 → “筛选”（或按 Ctrl+Shift+L）。- 表头会出现下拉箭头，点箭头即可按内容勾选、按文本/数字条件筛选。- 再次按 Ctrl+Shift+L 可取消筛选。2. 把清单变成表格（推荐用于持续维护）- 选中数据区域，按 Ctrl+T，勾选“表包含标题”，确定。- 表格自带筛选按钮，新增行时筛选和格式会自动扩展。- 可在“表设计”里给表格命名，方便后续引用。小提示：如果筛选箭头没出现，多半是选中了合并单元格或表头行有空白；先取消合并、补齐表头再试。想按“是否购买”快速看未买项，可在该列筛选下拉里只勾选“否”。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "mixed",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations",
+          "mixed_sections": "structured",
+          "general_fragments_removed": 0,
+          "general_semantic_support_checked": false
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "盐和钠怎么换算？顺便告诉我怎么在Excel表格给购物清单加筛选。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": 0,
+              "raw_text": "topic/CNA-01.md",
+              "entity_name": "topic/CNA-01.md",
+              "entity_type": null,
+              "source_file": "CNA-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CNA-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 1,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::中国食盐与钠标签基础::EXPLAINS::钠到食盐质量折算::CNA-01",
+              "kind": "neo4j_triple",
+              "name": "中国食盐与钠标签基础 -EXPLAINS-> 钠到食盐质量折算",
+              "payload": {
+                "source": "中国食盐与钠标签基础",
+                "relation_type": "EXPLAINS",
+                "target": "钠到食盐质量折算",
+                "canonical_source": "中国食盐与钠标签基础",
+                "canonical_target": "钠到食盐质量折算",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "375ddcf6ea11749c3bc35e9224eeb238845c54d8b80a63929f90e48167866179",
+                  "accessed_at": "2026-12-24",
+                  "title": "【会看标签】合理控制你的‘盐值’",
+                  "published_at": "2022-05-16",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2022-05-16 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+                  "fact_id": "CNA-01",
+                  "condition": "质量单位必须一致；食盐当量不是实际添加盐测量",
+                  "population": "一般食品标签阅读，非患者个体膳食方案",
+                  "scope": "CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。",
+                  "quote": "按照1克钠相当于2.5克盐进行折算",
+                  "quote_sha256": "414292b45eb1a579e03cee42984e110e3860994e3e094a3f7e91ec328f108fa7",
+                  "source_file": "topic/CNA-01.md",
+                  "section": "隐形盐示例",
+                  "locator": "段落起始：具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进",
+                  "passage_id": "ab2f463dffec67714cc759c688ec06075a448de591249d24b68a6fc5639fe483",
+                  "quote_start": 66,
+                  "quote_end": 83,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CNA-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CNA-01",
+              "payload": {
+                "chunk_id": "topic-CNA-01",
+                "topic_id": "cn-salt-sodium",
+                "domain": "family_health",
+                "file_path": "topic/CNA-01.md",
+                "content": "按照1克钠相当于2.5克盐进行折算",
+                "explanation": "质量折算时，1克钠约相当于2.5克食盐；先统一质量单位，钠毫克数不能直接当食盐克数。",
+                "section": "隐形盐示例",
+                "locator": "段落起始：具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进",
+                "passage": "具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进行折算，约为6.2克盐。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "换算",
+                  "相当",
+                  "1克",
+                  "2.5",
+                  "毫克",
+                  "等于",
+                  "多少"
+                ],
+                "region": "CN",
+                "title": "【会看标签】合理控制你的‘盐值’",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+                "published_at": "2022-05-16",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "414292b45eb1a579e03cee42984e110e3860994e3e094a3f7e91ec328f108fa7"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 中国食盐与钠标签基础 --EXPLAINS--> 钠到食盐质量折算 | 条件：质量单位必须一致；食盐当量不是实际添加盐测量 | 人群：一般食品标签阅读，非患者个体膳食方案 | 适用范围：CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。 | 引用文件：topic/CNA-01.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：【会看标签】合理控制你的‘盐值’ | 版本：发布2022-05-16 / 摘录2026-12-24 | 章节：隐形盐示例 | 位置：段落起始：具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进 | 链接：https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml | 审核：source_checked_not_clinically_reviewed | 原句：按照1克钠相当于2.5克盐进行折算"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "a6cb802c528ccafafa1e9f735f936da886799554e3fefaeabafcf3e919bd653e",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "健康资料：",
+              "start": 0,
+              "end": 5,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "以下健康部分采用可回查资料的项目说明：",
+              "start": 6,
+              "end": 25,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "质量折算时，1克钠约相当于2.5克食盐；先统一质量单位，钠毫克数不能直接当食盐克数。 [来源: topic/CNA-01.md]",
+              "start": 29,
+              "end": 93,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CNA-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "资料范围：CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。",
+              "start": 95,
+              "end": 150,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "不提供个人限盐处方；不导入旧低钠标签阈值。",
+              "start": 150,
+              "end": 171,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "日常辅助（一般知识）：",
+              "start": 173,
+              "end": 184,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "在Excel里给购物清单加筛选有两种常见做法：1.",
+              "start": 185,
+              "end": 210,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "自动筛选（最常用）- 确保第一行是表头（如“物品、数量、是否购买”），下面每行是一条记录，中间不要留空行。",
+              "start": 211,
+              "end": 264,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "- 选中数据区域中的任意单元格，点击“数据”选项卡 → “筛选”（或按 Ctrl+Shift+L）。",
+              "start": 264,
+              "end": 314,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "- 表头会出现下拉箭头，点箭头即可按内容勾选、按文本/数字条件筛选。",
+              "start": 314,
+              "end": 348,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C11",
+              "text": "- 再次按 Ctrl+Shift+L 可取消筛选。",
+              "start": 348,
+              "end": 373,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C12",
+              "text": "2.",
+              "start": 373,
+              "end": 375,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C13",
+              "text": "把清单变成表格（推荐用于持续维护）- 选中数据区域，按 Ctrl+T，勾选“表包含标题”，确定。",
+              "start": 376,
+              "end": 424,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C14",
+              "text": "- 表格自带筛选按钮，新增行时筛选和格式会自动扩展。",
+              "start": 424,
+              "end": 450,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C15",
+              "text": "- 可在“表设计”里给表格命名，方便后续引用。",
+              "start": 450,
+              "end": 473,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C16",
+              "text": "小提示：如果筛选箭头没出现，多半是选中了合并单元格或表头行有空白；先取消合并、补齐表头再试。",
+              "start": 473,
+              "end": 519,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C17",
+              "text": "想按“是否购买”快速看未买项，可在该列筛选下拉里只勾选“否”。",
+              "start": 519,
+              "end": 550,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::中国食盐与钠标签基础::EXPLAINS::钠到食盐质量折算::CNA-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-CNA-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "按照1克钠相当于2.5克盐进行折算",
+              "excerpt_truncated": false,
+              "source_file": "topic/CNA-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CNA-01",
+                "page": null,
+                "section": "隐形盐示例",
+                "start": 0,
+                "end": 17,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "【会看标签】合理控制你的‘盐值’",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "published_at": "2022-05-16",
+                "url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 17,
+            "returned_count": 17,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 1,
+            "eligible_pairs": 1,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 17
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      }
+    },
+    {
+      "width": 390,
+      "response": {
+        "question": "家庭冰箱冷藏和冷冻温度有什么建议？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。 [来源: topic/CST-01.md]\n\n资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "家庭冰箱冷藏和冷冻温度有什么建议？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": 0,
+              "raw_text": "topic/CST-01.md",
+              "entity_name": "topic/CST-01.md",
+              "entity_type": null,
+              "source_file": "CST-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CST-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 1,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::家庭冷藏冷冻与开封储存::STORED_UNDER::冷藏冷冻温度条件::CST-01",
+              "kind": "neo4j_triple",
+              "name": "家庭冷藏冷冻与开封储存 -STORED_UNDER-> 冷藏冷冻温度条件",
+              "payload": {
+                "source": "家庭冷藏冷冻与开封储存",
+                "relation_type": "STORED_UNDER",
+                "target": "冷藏冷冻温度条件",
+                "canonical_source": "家庭冷藏冷冻与开封储存",
+                "canonical_target": "冷藏冷冻温度条件",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "21c0f442c330c934aa5899bad8a472ef33d53efb7dbebe1247ac63dfff654192",
+                  "accessed_at": "2026-12-24",
+                  "title": "夏季食品安全风险提示",
+                  "published_at": "2026-06-30",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2026-06-30 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                  "fact_id": "CST-01",
+                  "condition": "一般家庭夏季提示；冷藏0～4℃，冷冻≤-18℃，非食品保鲜期限",
+                  "population": "一般家庭夏季采购与储存科普",
+                  "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                  "quote": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+                  "quote_sha256": "76b1ee98b22b849b5c4628f4cc67f4ccedb3dd8f7b27323e8a32ee3c6d5650fa",
+                  "source_file": "topic/CST-01.md",
+                  "section": "二、科学冷藏冷冻",
+                  "locator": "段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                  "passage_id": "2aea954600861e6f0d8c8d5ce9ce13239e7598a6098a365552e43f83a047c3ca",
+                  "quote_start": 0,
+                  "quote_end": 28,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CST-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CST-01",
+              "payload": {
+                "chunk_id": "topic-CST-01",
+                "topic_id": "cn-food-storage",
+                "domain": "family_health",
+                "file_path": "topic/CST-01.md",
+                "content": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+                "explanation": "该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。",
+                "section": "二、科学冷藏冷冻",
+                "locator": "段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                "passage": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "温度",
+                  "几度",
+                  "冷藏",
+                  "冷冻",
+                  "冰箱"
+                ],
+                "region": "CN",
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "published_at": "2026-06-30",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "76b1ee98b22b849b5c4628f4cc67f4ccedb3dd8f7b27323e8a32ee3c6d5650fa"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 家庭冷藏冷冻与开封储存 --STORED_UNDER--> 冷藏冷冻温度条件 | 条件：一般家庭夏季提示；冷藏0～4℃，冷冻≤-18℃，非食品保鲜期限 | 人群：一般家庭夏季采购与储存科普 | 适用范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。 | 引用文件：topic/CST-01.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：夏季食品安全风险提示 | 版本：发布2026-06-30 / 摘录2026-12-24 | 章节：二、科学冷藏冷冻 | 位置：段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。 | 链接：https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml | 审核：source_checked_not_clinically_reviewed | 原句：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "26cee91a6cba7c8e03065e083015cda0a44b2555d42077171188488dc2f51634",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。 [来源: topic/CST-01.md]",
+              "start": 20,
+              "end": 91,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CST-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+              "start": 93,
+              "end": 156,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::家庭冷藏冷冻与开封储存::STORED_UNDER::冷藏冷冻温度条件::CST-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-CST-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CST-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CST-01",
+                "page": null,
+                "section": "二、科学冷藏冷冻",
+                "start": 0,
+                "end": 28,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "published_at": "2026-06-30",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 3,
+            "returned_count": 3,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 1,
+            "eligible_pairs": 1,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 3
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      }
+    }
+  ],
+  "passed": true
+}

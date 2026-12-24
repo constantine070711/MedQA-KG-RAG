@@ -2,6 +2,13 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3 batch 16]
+
+- Added eight Chinese-source nutrition/kitchen topics and21 conditional facts;93 active family facts now served from the separate Docker graph.
+- Preserved technical answers when health citations fall back, using structured single-call mixed output and final safety checks.
+- Improved facet ranking and source/population scope; retained first-run failures and real API/browser regression results.
+- Limited this batch to user-selected tasks1–4; see [actual validation](docs/v3-batch16-practical.md).
+
 ## [Unreleased: v3 batch 15] - 2026-12-24
 
 - Added 13 official-source family topics and 38 facts; total 24 topics/78 excerpts and 72 active family graph facts, including Chinese label scope and population conditions.

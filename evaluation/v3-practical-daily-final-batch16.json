@@ -1,0 +1,4515 @@
+{
+  "schema_version": "1.0",
+  "dataset": "v3-practical-final-targeted",
+  "dataset_sha256": "d1173b6eb7dedf3a262ba6e8863917827d59734ccacea9106b4eab997cd52bfe",
+  "mode": "mix",
+  "purpose": "regression",
+  "started_at": "2026-12-24T15:26:02.567912+00:00",
+  "cases": [
+    {
+      "id": "P03",
+      "category": "new-nutrition",
+      "question": "温和气候、低身体活动的一般成年男女，每天喝水有哪些参考条件？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3051.8
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 2 条带来源的事实",
+          "elapsed_ms": 3084.8
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 2",
+          "elapsed_ms": 6747.2
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 6750.9
+        }
+      ],
+      "response": {
+        "question": "温和气候、低身体活动的一般成年男女，每天喝水有哪些参考条件？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 在温和气候、低身体活动水平条件下，该指南给一般成年男性1700毫升、成年女性1500毫升的每日喝水参考，强调少量多次；不是人人相同的个人目标。 [来源: topic/CWA-01.md]\n\n- 饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。 [来源: topic/WAT-01.md]\n\n资料范围：2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。；CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "温和气候、低身体活动的一般成年男女，每天喝水有哪些参考条件？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/CWA-01.md",
+              "entity_name": "topic/CWA-01.md",
+              "entity_type": null,
+              "source_file": "CWA-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/WAT-01.md",
+              "entity_name": "topic/WAT-01.md",
+              "entity_type": null,
+              "source_file": "WAT-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CWA-01.md",
+            "topic/WAT-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 2,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::中国一般成人条件化饮水::VALID_UNDER::温和低活动成年男女饮水参考::CWA-01",
+              "kind": "neo4j_triple",
+              "name": "中国一般成人条件化饮水 -VALID_UNDER-> 温和低活动成年男女饮水参考",
+              "payload": {
+                "source": "中国一般成人条件化饮水",
+                "relation_type": "VALID_UNDER",
+                "target": "温和低活动成年男女饮水参考",
+                "canonical_source": "中国一般成人条件化饮水",
+                "canonical_target": "温和低活动成年男女饮水参考",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "7e3d7dea3a5bee19cba59667b8e7a314e3722fdf39c21b927acf9c6a29353fec",
+                  "accessed_at": "2026-12-24",
+                  "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                  "published_at": "2022-05-16",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2022-05-16 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                  "fact_id": "CWA-01",
+                  "condition": "温和气候且低身体活动水平；男1700ml、女1500ml，非个体处方",
+                  "population": "温和气候、低身体活动水平的一般成年男性/女性",
+                  "scope": "2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。",
+                  "quote": "足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                  "quote_sha256": "d492229f6ced1ea2d111f262a96705ed499d5f1c72845967da015886d8504397",
+                  "source_file": "topic/CWA-01.md",
+                  "section": "准则六",
+                  "locator": "段落起始：● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                  "passage_id": "57c65cca23fa1ea87925701a15dfcefc195d4f6457a2f7e7852100a48f4821e2",
+                  "quote_start": 2,
+                  "quote_end": 60,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::日常饮水基础::EXPLAINS::饮水量影响条件::WAT-01",
+              "kind": "neo4j_triple",
+              "name": "日常饮水基础 -EXPLAINS-> 饮水量影响条件",
+              "payload": {
+                "source": "日常饮水基础",
+                "relation_type": "EXPLAINS",
+                "target": "饮水量影响条件",
+                "canonical_source": "日常饮水基础",
+                "canonical_target": "饮水量影响条件",
+                "properties": {
+                  "institution": "Centers for Disease Control and Prevention (CDC)",
+                  "jurisdiction": "US",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "112b871072e4ac688cc7e2caa4b2e062091c211ced7027e47df28140dac8852b",
+                  "accessed_at": "2026-12-24",
+                  "title": "About Water and Healthier Drinks",
+                  "published_at": "2024-05-15",
+                  "license_status": "official_site_policy_with_exceptions",
+                  "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                  "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                  "fact_id": "WAT-01",
+                  "condition": "非个人每日定量；需考虑人群和活动",
+                  "population": "一般饮水科普",
+                  "scope": "CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+                  "quote": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                  "quote_sha256": "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f",
+                  "source_file": "topic/WAT-01.md",
+                  "section": "Daily water intake",
+                  "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+                  "passage_id": "2e88da297faf0d2bb532d29367dc17d328af3ca2c3c66ac17894e932b3076245",
+                  "quote_start": 0,
+                  "quote_end": 112,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CWA-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CWA-01",
+              "payload": {
+                "chunk_id": "topic-CWA-01",
+                "topic_id": "cn-water-conditions",
+                "domain": "family_health",
+                "file_path": "topic/CWA-01.md",
+                "content": "足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                "explanation": "在温和气候、低身体活动水平条件下，该指南给一般成年男性1700毫升、成年女性1500毫升的每日喝水参考，强调少量多次；不是人人相同的个人目标。",
+                "section": "准则六",
+                "locator": "段落起始：● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                "passage": "● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "多少",
+                  "每天",
+                  "条件",
+                  "1700",
+                  "1500",
+                  "毫升",
+                  "几杯"
+                ],
+                "region": "CN",
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "published_at": "2022-05-16",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "d492229f6ced1ea2d111f262a96705ed499d5f1c72845967da015886d8504397"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-WAT-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-WAT-01",
+              "payload": {
+                "chunk_id": "topic-WAT-01",
+                "topic_id": "water-habits",
+                "domain": "family_health",
+                "file_path": "topic/WAT-01.md",
+                "content": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                "explanation": "饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。",
+                "section": "Daily water intake",
+                "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+                "passage": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status. Daily water intake is mostly from water and other beverages. Foods, especially those with high water content such as many fruits and vegetables, can also add to fluid intake.",
+                "answer_policy": null,
+                "retrieval_terms": [
+                  "多少",
+                  "每天",
+                  "因人",
+                  "统一",
+                  "毫升"
+                ],
+                "region": "US",
+                "title": "About Water and Healthier Drinks",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                "published_at": "2024-05-15",
+                "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "US",
+                "license_status": "official_site_policy_with_exceptions",
+                "scope": "CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 中国一般成人条件化饮水 --VALID_UNDER--> 温和低活动成年男女饮水参考 | 条件：温和气候且低身体活动水平；男1700ml、女1500ml，非个体处方 | 人群：温和气候、低身体活动水平的一般成年男性/女性 | 适用范围：2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。 | 引用文件：topic/CWA-01.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：《中国居民膳食指南（2022）》平衡膳食八准则 | 版本：发布2022-05-16 / 摘录2026-12-24 | 章节：准则六 | 位置：段落起始：● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。 | 链接：https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml | 审核：source_checked_not_clinically_reviewed | 原句：足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。\n- 日常饮水基础 --EXPLAINS--> 饮水量影响条件 | 条件：非个人每日定量；需考虑人群和活动 | 人群：一般饮水科普 | 适用范围：CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。 | 引用文件：topic/WAT-01.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：About Water and Healthier Drinks | 版本：页面更新2026-12-10 / 摘录2026-12-24 | 章节：Daily water intake | 位置：段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity  | 链接：https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html | 审核：source_checked_not_clinically_reviewed | 原句：Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "e4d8cd911ad4f06eb8f5a89096f3c4a9418c6659370646eef2e47d2d23f5517c",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "在温和气候、低身体活动水平条件下，该指南给一般成年男性1700毫升、成年女性1500毫升的每日喝水参考，强调少量多次；不是人人相同的个人目标。 [来源: topic/CWA-01.md]",
+              "start": 20,
+              "end": 113,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CWA-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。 [来源: topic/WAT-01.md]",
+              "start": 117,
+              "end": 173,
+              "evidence_links": [
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/WAT-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "资料范围：2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。",
+              "start": 175,
+              "end": 240,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "；CDC一般饮水科普，没有统一适用所有人的毫升数。",
+              "start": 240,
+              "end": 265,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "限液疾病、婴儿喂养和脱水治疗需专门资料。",
+              "start": 265,
+              "end": 285,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::中国一般成人条件化饮水::VALID_UNDER::温和低活动成年男女饮水参考::CWA-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::日常饮水基础::EXPLAINS::饮水量影响条件::WAT-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-CWA-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CWA-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CWA-01",
+                "page": null,
+                "section": "准则六",
+                "start": 0,
+                "end": 58,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "published_at": "2022-05-16",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-WAT-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+              "excerpt_truncated": false,
+              "source_file": "topic/WAT-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-WAT-01",
+                "page": null,
+                "section": "Daily water intake",
+                "start": 0,
+                "end": 112,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "About Water and Healthier Drinks",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                "published_at": "2024-05-15",
+                "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "jurisdiction": "US",
+                "license_status": "official_site_policy_with_exceptions",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 6,
+            "returned_count": 6,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 2,
+            "eligible_pairs": 2,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 6
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 9157.7,
+      "passed": true
+    },
+    {
+      "id": "P08",
+      "category": "new-food",
+      "question": "家庭冰箱冷藏和冷冻温度有什么建议？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 1699.2
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 1 条带来源的事实",
+          "elapsed_ms": 1720.9
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 1",
+          "elapsed_ms": 3804.2
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 3806.8
+        }
+      ],
+      "response": {
+        "question": "家庭冰箱冷藏和冷冻温度有什么建议？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。 [来源: topic/CST-01.md]\n\n资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "家庭冰箱冷藏和冷冻温度有什么建议？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": 0,
+              "raw_text": "topic/CST-01.md",
+              "entity_name": "topic/CST-01.md",
+              "entity_type": null,
+              "source_file": "CST-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CST-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 1,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::家庭冷藏冷冻与开封储存::STORED_UNDER::冷藏冷冻温度条件::CST-01",
+              "kind": "neo4j_triple",
+              "name": "家庭冷藏冷冻与开封储存 -STORED_UNDER-> 冷藏冷冻温度条件",
+              "payload": {
+                "source": "家庭冷藏冷冻与开封储存",
+                "relation_type": "STORED_UNDER",
+                "target": "冷藏冷冻温度条件",
+                "canonical_source": "家庭冷藏冷冻与开封储存",
+                "canonical_target": "冷藏冷冻温度条件",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "21c0f442c330c934aa5899bad8a472ef33d53efb7dbebe1247ac63dfff654192",
+                  "accessed_at": "2026-12-24",
+                  "title": "夏季食品安全风险提示",
+                  "published_at": "2026-06-30",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2026-06-30 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                  "fact_id": "CST-01",
+                  "condition": "一般家庭夏季提示；冷藏0～4℃，冷冻≤-18℃，非食品保鲜期限",
+                  "population": "一般家庭夏季采购与储存科普",
+                  "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                  "quote": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+                  "quote_sha256": "76b1ee98b22b849b5c4628f4cc67f4ccedb3dd8f7b27323e8a32ee3c6d5650fa",
+                  "source_file": "topic/CST-01.md",
+                  "section": "二、科学冷藏冷冻",
+                  "locator": "段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                  "passage_id": "2aea954600861e6f0d8c8d5ce9ce13239e7598a6098a365552e43f83a047c3ca",
+                  "quote_start": 0,
+                  "quote_end": 28,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CST-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CST-01",
+              "payload": {
+                "chunk_id": "topic-CST-01",
+                "topic_id": "cn-food-storage",
+                "domain": "family_health",
+                "file_path": "topic/CST-01.md",
+                "content": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+                "explanation": "该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。",
+                "section": "二、科学冷藏冷冻",
+                "locator": "段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                "passage": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "温度",
+                  "几度",
+                  "冷藏",
+                  "冷冻",
+                  "冰箱"
+                ],
+                "region": "CN",
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "published_at": "2026-06-30",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "76b1ee98b22b849b5c4628f4cc67f4ccedb3dd8f7b27323e8a32ee3c6d5650fa"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 家庭冷藏冷冻与开封储存 --STORED_UNDER--> 冷藏冷冻温度条件 | 条件：一般家庭夏季提示；冷藏0～4℃，冷冻≤-18℃，非食品保鲜期限 | 人群：一般家庭夏季采购与储存科普 | 适用范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。 | 引用文件：topic/CST-01.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：夏季食品安全风险提示 | 版本：发布2026-06-30 / 摘录2026-12-24 | 章节：二、科学冷藏冷冻 | 位置：段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。 | 链接：https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml | 审核：source_checked_not_clinically_reviewed | 原句：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "26cee91a6cba7c8e03065e083015cda0a44b2555d42077171188488dc2f51634",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。 [来源: topic/CST-01.md]",
+              "start": 20,
+              "end": 91,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CST-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+              "start": 93,
+              "end": 156,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::家庭冷藏冷冻与开封储存::STORED_UNDER::冷藏冷冻温度条件::CST-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-CST-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CST-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CST-01",
+                "page": null,
+                "section": "二、科学冷藏冷冻",
+                "start": 0,
+                "end": 28,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "published_at": "2026-06-30",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 3,
+            "returned_count": 3,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 1,
+            "eligible_pairs": 1,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 3
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 3819.8,
+      "passed": true
+    },
+    {
+      "id": "P13",
+      "category": "mixed",
+      "question": "盐和钠怎么换算？顺便告诉我如何在Excel表格给购物清单加筛选。",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 4.9
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 1 条带来源的事实",
+          "elapsed_ms": 26.6
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 1",
+          "elapsed_ms": 3078.2
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 3081.3
+        }
+      ],
+      "response": {
+        "question": "盐和钠怎么换算？顺便告诉我如何在Excel表格给购物清单加筛选。",
+        "retrieval_mode": "mix",
+        "answer": "健康资料：\n以下健康部分采用可回查资料的项目说明：\n\n- 质量折算时，1克钠约相当于2.5克食盐；先统一质量单位，钠毫克数不能直接当食盐克数。 [来源: topic/CNA-01.md]\n\n资料范围：CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。\n\n日常辅助（一般知识）：\n在Excel中给购物清单加筛选：1）选中包含表头的整块数据区域，或点击数据区内任意单元格；2）在“数据”选项卡点击“筛选”（快捷键 Ctrl+Shift+L）；3）表头各列会出现下拉箭头，点箭头可勾选/取消勾选项目、用搜索框查找，或按“文本筛选/数字筛选”设置条件；4）“排序”也可在同一菜单中按列升序或降序排列；5）要清除筛选点“清除”，要彻底去掉箭头再点一次“筛选”按钮。注意表头行不要留空、每列要有唯一标题，合并单元格会影响筛选效果。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "mixed",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations",
+          "mixed_sections": "structured",
+          "general_fragments_removed": 0,
+          "general_semantic_support_checked": false
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "盐和钠怎么换算？顺便告诉我如何在Excel表格给购物清单加筛选。",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": 0,
+              "raw_text": "topic/CNA-01.md",
+              "entity_name": "topic/CNA-01.md",
+              "entity_type": null,
+              "source_file": "CNA-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CNA-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 1,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::中国食盐与钠标签基础::EXPLAINS::钠到食盐质量折算::CNA-01",
+              "kind": "neo4j_triple",
+              "name": "中国食盐与钠标签基础 -EXPLAINS-> 钠到食盐质量折算",
+              "payload": {
+                "source": "中国食盐与钠标签基础",
+                "relation_type": "EXPLAINS",
+                "target": "钠到食盐质量折算",
+                "canonical_source": "中国食盐与钠标签基础",
+                "canonical_target": "钠到食盐质量折算",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "375ddcf6ea11749c3bc35e9224eeb238845c54d8b80a63929f90e48167866179",
+                  "accessed_at": "2026-12-24",
+                  "title": "【会看标签】合理控制你的‘盐值’",
+                  "published_at": "2022-05-16",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2022-05-16 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+                  "fact_id": "CNA-01",
+                  "condition": "质量单位必须一致；食盐当量不是实际添加盐测量",
+                  "population": "一般食品标签阅读，非患者个体膳食方案",
+                  "scope": "CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。",
+                  "quote": "按照1克钠相当于2.5克盐进行折算",
+                  "quote_sha256": "414292b45eb1a579e03cee42984e110e3860994e3e094a3f7e91ec328f108fa7",
+                  "source_file": "topic/CNA-01.md",
+                  "section": "隐形盐示例",
+                  "locator": "段落起始：具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进",
+                  "passage_id": "ab2f463dffec67714cc759c688ec06075a448de591249d24b68a6fc5639fe483",
+                  "quote_start": 66,
+                  "quote_end": 83,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CNA-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CNA-01",
+              "payload": {
+                "chunk_id": "topic-CNA-01",
+                "topic_id": "cn-salt-sodium",
+                "domain": "family_health",
+                "file_path": "topic/CNA-01.md",
+                "content": "按照1克钠相当于2.5克盐进行折算",
+                "explanation": "质量折算时，1克钠约相当于2.5克食盐；先统一质量单位，钠毫克数不能直接当食盐克数。",
+                "section": "隐形盐示例",
+                "locator": "段落起始：具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进",
+                "passage": "具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进行折算，约为6.2克盐。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "换算",
+                  "相当",
+                  "1克",
+                  "2.5",
+                  "毫克",
+                  "等于",
+                  "多少"
+                ],
+                "region": "CN",
+                "title": "【会看标签】合理控制你的‘盐值’",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+                "published_at": "2022-05-16",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "414292b45eb1a579e03cee42984e110e3860994e3e094a3f7e91ec328f108fa7"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 中国食盐与钠标签基础 --EXPLAINS--> 钠到食盐质量折算 | 条件：质量单位必须一致；食盐当量不是实际添加盐测量 | 人群：一般食品标签阅读，非患者个体膳食方案 | 适用范围：CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。不提供个人限盐处方；不导入旧低钠标签阈值。 | 引用文件：topic/CNA-01.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：【会看标签】合理控制你的‘盐值’ | 版本：发布2022-05-16 / 摘录2026-12-24 | 章节：隐形盐示例 | 位置：段落起始：具体有哪些呢？就拿平常口感酸甜的果脯蜜饯来说，钠的含量就不低。比如下面某品牌话梅，营养成分表中显示每100克中钠含量为2480毫克，按照1克钠相当于2.5克盐进 | 链接：https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml | 审核：source_checked_not_clinically_reviewed | 原句：按照1克钠相当于2.5克盐进行折算"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "0c59000f2cba7456f16e725677144dab84bafec835e1cd68e5bd6e7aa43bc695",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "健康资料：",
+              "start": 0,
+              "end": 5,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "以下健康部分采用可回查资料的项目说明：",
+              "start": 6,
+              "end": 25,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "质量折算时，1克钠约相当于2.5克食盐；先统一质量单位，钠毫克数不能直接当食盐克数。 [来源: topic/CNA-01.md]",
+              "start": 29,
+              "end": 93,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CNA-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "资料范围：CFSA2022科普，钠与盐为质量折算，同单位1克钠约相当于2.5克盐，不是说所有含钠物质都是食盐。",
+              "start": 95,
+              "end": 150,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "不提供个人限盐处方；不导入旧低钠标签阈值。",
+              "start": 150,
+              "end": 171,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "日常辅助（一般知识）：",
+              "start": 173,
+              "end": 184,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "在Excel中给购物清单加筛选：1）选中包含表头的整块数据区域，或点击数据区内任意单元格；2）在“数据”选项卡点击“筛选”（快捷键 Ctrl+Shift+L）；3）表头各列会出现下拉箭头，点箭头可勾选/取消勾选项目、用搜索框查找，或按“文本筛选/数字筛选”设置条件；4）“排序”也可在同一菜单中按列升序或降序排列；5）要清除筛选点“清除”，要彻底去掉箭头再点一次“筛选”按钮。",
+              "start": 185,
+              "end": 373,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "注意表头行不要留空、每列要有唯一标题，合并单元格会影响筛选效果。",
+              "start": 373,
+              "end": 405,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::中国食盐与钠标签基础::EXPLAINS::钠到食盐质量折算::CNA-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-CNA-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "按照1克钠相当于2.5克盐进行折算",
+              "excerpt_truncated": false,
+              "source_file": "topic/CNA-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CNA-01",
+                "page": null,
+                "section": "隐形盐示例",
+                "start": 0,
+                "end": 17,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "【会看标签】合理控制你的‘盐值’",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "published_at": "2022-05-16",
+                "url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 8,
+            "returned_count": 8,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 1,
+            "eligible_pairs": 1,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 8
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true,
+        "requested_general_content": true,
+        "both_answer_sections": true
+      },
+      "elapsed_ms": 3095.9,
+      "passed": true
+    },
+    {
+      "id": "P14",
+      "category": "mixed",
+      "question": "中国营养标签的NRV是什么？另外怎么在手机上设置闹钟？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3.1
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 1 条带来源的事实",
+          "elapsed_ms": 27.3
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 1",
+          "elapsed_ms": 3119.3
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "revise · SAFE_ANSWER_WITH_DISCLAIMER",
+          "elapsed_ms": 3126.0
+        }
+      ],
+      "response": {
+        "question": "中国营养标签的NRV是什么？另外怎么在手机上设置闹钟？",
+        "retrieval_mode": "mix",
+        "answer": "健康资料：\n以下健康部分采用可回查资料的项目说明：\n\n- NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。 [来源: topic/CNL-01.md]\n\n资料范围：国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。\n\n日常辅助（一般知识）：\n手机上设置闹钟的通用做法如下：iPhone 打开“时钟”App，切换到“闹钟”页，点右上角“+”新建，滑动设置时间，可按需开启“重复”（选择星期）和铃声，最后点“存储”。安卓手机（华为、小米、OPPO、vivo 等）通常在桌面找到“时钟”App，进入“闹钟”标签，点“+”或“添加”，设定时间后选择重复周期、铃声和振动，保存即可。也可直接对手机语音助手说“设置明天早上7点的闹钟”，由助手自动创建。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "mixed",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations",
+          "mixed_sections": "structured",
+          "general_fragments_removed": 0,
+          "general_semantic_support_checked": false
+        },
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.925,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "中国营养标签的NRV是什么？另外怎么在手机上设置闹钟？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.25,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.925,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": 0,
+              "raw_text": "topic/CNL-01.md",
+              "entity_name": "topic/CNL-01.md",
+              "entity_type": null,
+              "source_file": "CNL-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CNL-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 1,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::中国预包装食品营养标签::EXPLAINS::中国营养素参考值::CNL-01",
+              "kind": "neo4j_triple",
+              "name": "中国预包装食品营养标签 -EXPLAINS-> 中国营养素参考值",
+              "payload": {
+                "source": "中国预包装食品营养标签",
+                "relation_type": "EXPLAINS",
+                "target": "中国营养素参考值",
+                "canonical_source": "中国预包装食品营养标签",
+                "canonical_target": "中国营养素参考值",
+                "properties": {
+                  "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "dd38102a059a8e5313ecfdadeec09ab3af207edaddfa4748a4a0bbe07e857e1a",
+                  "accessed_at": "2026-12-24",
+                  "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                  "published_at": "2025-09-25",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                  "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                  "fact_id": "CNL-01",
+                  "condition": "GB28050-2025问答；新标2027-03-16实施，非美国%DV",
+                  "population": "中国预包装食品标签阅读，非个人摄入处方",
+                  "scope": "国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。",
+                  "quote": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+                  "quote_sha256": "c4dcfcf9570060890e0de1be7c2bc0e1af74ba1a088ea617c40611c94b310679",
+                  "source_file": "topic/CNL-01.md",
+                  "section": "二十二、营养素参考值",
+                  "locator": "段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行",
+                  "passage_id": "5ac591b8599f1eb9bcc8fd904c8bb1557c7f00688bc5d3709ea5c762bb23340f",
+                  "quote_start": 0,
+                  "quote_end": 65,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CNL-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CNL-01",
+              "payload": {
+                "chunk_id": "topic-CNL-01",
+                "topic_id": "cn-nutrition-label",
+                "domain": "family_health",
+                "file_path": "topic/CNL-01.md",
+                "content": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+                "explanation": "NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。",
+                "section": "二十二、营养素参考值",
+                "locator": "段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行",
+                "passage": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行比较，能方便消费者更好地理解由食品提供的营养成分含量对一日宜摄取该营养成分总量的贡献高低。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "NRV",
+                  "参考值",
+                  "是什么",
+                  "比较"
+                ],
+                "region": "CN",
+                "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                "published_at": "2025-09-25",
+                "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "c4dcfcf9570060890e0de1be7c2bc0e1af74ba1a088ea617c40611c94b310679"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 中国预包装食品营养标签 --EXPLAINS--> 中国营养素参考值 | 条件：GB28050-2025问答；新标2027-03-16实施，非美国%DV | 人群：中国预包装食品标签阅读，非个人摄入处方 | 适用范围：国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。 | 引用文件：topic/CNL-01.md | 机构：国家卫生健康委；安徽省卫生健康委员会公开转载 | 文档：《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答 | 版本：GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24 | 章节：二十二、营养素参考值 | 位置：段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行 | 链接：https://wjw.ah.gov.cn/public/7001/57992921.html | 审核：source_checked_not_clinically_reviewed | 原句：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "58a2e48f44dd16fa9776b9d2c5584e2950b527ad9c2365936603149e1e12e75d",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "健康资料：",
+              "start": 0,
+              "end": 5,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "以下健康部分采用可回查资料的项目说明：",
+              "start": 6,
+              "end": 25,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。 [来源: topic/CNL-01.md]",
+              "start": 29,
+              "end": 83,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CNL-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "资料范围：国家卫生健康委GB28050-2025问答。",
+              "start": 85,
+              "end": 112,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。",
+              "start": 112,
+              "end": 167,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "NRV是标签参考值，不能据此判断个人需要。",
+              "start": 167,
+              "end": 188,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "日常辅助（一般知识）：",
+              "start": 190,
+              "end": 201,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "手机上设置闹钟的通用做法如下：iPhone 打开“时钟”App，切换到“闹钟”页，点右上角“+”新建，滑动设置时间，可按需开启“重复”（选择星期）和铃声，最后点“存储”。",
+              "start": 202,
+              "end": 287,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "安卓手机（华为、小米、OPPO、vivo 等）通常在桌面找到“时钟”App，进入“闹钟”标签，点“+”或“添加”，设定时间后选择重复周期、铃声和振动，保存即可。",
+              "start": 287,
+              "end": 367,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "也可直接对手机语音助手说“设置明天早上7点的闹钟”，由助手自动创建。",
+              "start": 367,
+              "end": 401,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::中国预包装食品营养标签::EXPLAINS::中国营养素参考值::CNL-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-CNL-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CNL-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CNL-01",
+                "page": null,
+                "section": "二十二、营养素参考值",
+                "start": 0,
+                "end": 65,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                "published_at": "2025-09-25",
+                "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 10,
+            "returned_count": 10,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 1,
+            "eligible_pairs": 1,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 10
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true,
+        "requested_general_content": true,
+        "both_answer_sections": true
+      },
+      "elapsed_ms": 3143.3,
+      "passed": true
+    },
+    {
+      "id": "P15",
+      "category": "mixed",
+      "question": "全谷物食品怎么读标签？另外手机截图怎么操作？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 4.4
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 4 条带来源的事实",
+          "elapsed_ms": 34.5
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 4",
+          "elapsed_ms": 3835.8
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 3839.1
+        }
+      ],
+      "response": {
+        "question": "全谷物食品怎么读标签？另外手机截图怎么操作？",
+        "retrieval_mode": "mix",
+        "answer": "健康资料：\n以下健康部分采用可回查资料的项目说明：\n\n- 日常可经常选择全谷物和大豆制品，坚果适量；不是越多越好。 [来源: topic/CWG-02.md]\n\n- 购买全谷物产品也要看标签：关注膳食纤维，同时注意脂肪和糖，不凭全谷物宣传忽略其他成分。 [来源: topic/CFI-03.md]\n\n- 经常选择全谷物、大豆制品，坚果适量。 [来源: topic/CND-02.md]\n\n- 蔬果、全谷物、豆类、坚果和种子是膳食纤维的食物来源。 [来源: topic/NUT-04.md]\n\n资料范围：2022一般人群膳食科普，当前只提供食物选择和搭配，不给个人谷物克数或以粗粮治疗疾病。；中国营养学会2026科普，仅收录全谷物定义、纤维来源和标签选择，不引入疾病疗效、统一浸泡时长或定量治疗建议。；2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。；美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。\n\n日常辅助（一般知识）：\n手机截图的常见操作：iPhone 带面容 ID 的机型同时按“侧边按钮 + 音量加键”，带主屏幕按钮的机型按“主屏幕按钮 + 侧边按钮”，截图后缩略图会出现在左下角；安卓手机多为同时按“电源键 + 音量减键”，部分品牌支持三指下滑或下拉通知栏中的截屏按钮。截屏后一般可在相册或“截图”文件夹中找到，也可在缩略图上点按进行裁剪、标注或分享。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "mixed",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations",
+          "mixed_sections": "structured",
+          "general_fragments_removed": 0,
+          "general_semantic_support_checked": false
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "全谷物食品怎么读标签？另外手机截图怎么操作？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 4,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/CWG-02.md",
+              "entity_name": "topic/CWG-02.md",
+              "entity_type": null,
+              "source_file": "CWG-02.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/CFI-03.md",
+              "entity_name": "topic/CFI-03.md",
+              "entity_type": null,
+              "source_file": "CFI-03.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/CND-02.md",
+              "entity_name": "topic/CND-02.md",
+              "entity_type": null,
+              "source_file": "CND-02.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/NUT-04.md",
+              "entity_name": "topic/NUT-04.md",
+              "entity_type": null,
+              "source_file": "NUT-04.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CWG-02.md",
+            "topic/CFI-03.md",
+            "topic/CND-02.md",
+            "topic/NUT-04.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 4,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 4,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 4,
+              "triples": 4
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::全谷物与日常主食选择::RECOMMENDS_HABIT::全谷大豆与适量坚果选择::CWG-02",
+              "kind": "neo4j_triple",
+              "name": "全谷物与日常主食选择 -RECOMMENDS_HABIT-> 全谷大豆与适量坚果选择",
+              "payload": {
+                "source": "全谷物与日常主食选择",
+                "relation_type": "RECOMMENDS_HABIT",
+                "target": "全谷大豆与适量坚果选择",
+                "canonical_source": "全谷物与日常主食选择",
+                "canonical_target": "全谷大豆与适量坚果选择",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "7e3d7dea3a5bee19cba59667b8e7a314e3722fdf39c21b927acf9c6a29353fec",
+                  "accessed_at": "2026-12-24",
+                  "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                  "published_at": "2022-05-16",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2022-05-16 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                  "fact_id": "CWG-02",
+                  "condition": "定性搭配；无个人份量或疾病疗效",
+                  "population": "2岁以上一般人群的基础科普，特殊人群另评估",
+                  "scope": "2022一般人群膳食科普，当前只提供食物选择和搭配，不给个人谷物克数或以粗粮治疗疾病。",
+                  "quote": "经常吃全谷物、大豆制品，适量吃坚果。",
+                  "quote_sha256": "7077725fa9f9a8a6d816e203ba51caf513418629690232b550e385f2fa691e42",
+                  "source_file": "topic/CWG-02.md",
+                  "section": "准则三",
+                  "locator": "段落起始：● 经常吃全谷物、大豆制品，适量吃坚果。",
+                  "passage_id": "6ef894ba39111dc8860f9a8cbb3d1fe96633c7f0b9ae0b4f17b1916ee766c4c9",
+                  "quote_start": 2,
+                  "quote_end": 20,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::全谷物定义与膳食纤维选择::RECOMMENDS_HABIT::全谷物产品纤维糖脂一起看::CFI-03",
+              "kind": "neo4j_triple",
+              "name": "全谷物定义与膳食纤维选择 -RECOMMENDS_HABIT-> 全谷物产品纤维糖脂一起看",
+              "payload": {
+                "source": "全谷物定义与膳食纤维选择",
+                "relation_type": "RECOMMENDS_HABIT",
+                "target": "全谷物产品纤维糖脂一起看",
+                "canonical_source": "全谷物定义与膳食纤维选择",
+                "canonical_target": "全谷物产品纤维糖脂一起看",
+                "properties": {
+                  "institution": "中国营养学会（CNS）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "7f313854f026d28b453ca095eb37d87aacc0ae02abce001c10a18847cfdc6702",
+                  "accessed_at": "2026-12-24",
+                  "published_at": "2026-05-08",
+                  "title": "慧吃全谷物，点亮营养餐桌",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2026-05-08 / 摘录2026-12-24",
+                  "url": "https://www.cnsoc.org/knowledge/9926202012.html",
+                  "fact_id": "CFI-03",
+                  "condition": "定性选择；无高纤维法定阈值或个人摄入量",
+                  "population": "一般人群食物选择，胃肠疾病及特殊人群另评估",
+                  "scope": "中国营养学会2026科普，仅收录全谷物定义、纤维来源和标签选择，不引入疾病疗效、统一浸泡时长或定量治疗建议。",
+                  "quote": "选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品",
+                  "quote_sha256": "7726d803a95566159a82bb861af319023ec003e9b305d75482b25cd1453715ef",
+                  "source_file": "topic/CFI-03.md",
+                  "section": "3 如何购买全谷物",
+                  "locator": "段落起始：二是“慧”看营养成分表： 重点关注三个指标——选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品，避免为了吃全谷物反而摄入了多余的油和糖。",
+                  "passage_id": "de9fa0e80107fa2b8be5a51ec384cf29e46724064c1b4e9422e022f61bd650e5",
+                  "quote_start": 23,
+                  "quote_end": 49,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::中国一般人群膳食搭配::RECOMMENDS_HABIT::全谷物大豆与适量坚果::CND-02",
+              "kind": "neo4j_triple",
+              "name": "中国一般人群膳食搭配 -RECOMMENDS_HABIT-> 全谷物大豆与适量坚果",
+              "payload": {
+                "source": "中国一般人群膳食搭配",
+                "relation_type": "RECOMMENDS_HABIT",
+                "target": "全谷物大豆与适量坚果",
+                "canonical_source": "中国一般人群膳食搭配",
+                "canonical_target": "全谷物大豆与适量坚果",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "9539dd4a2012e663eaf4a1081e26e88b0dea4e84c031f73d944cbb456153338c",
+                  "accessed_at": "2026-12-24",
+                  "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                  "published_at": "2022-05-16",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                  "fact_id": "CND-02",
+                  "condition": "不提供个体份量；过敏或疾病需另评估",
+                  "population": "2岁以上一般人群的基础科普，非个体化推荐",
+                  "scope": "2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。",
+                  "quote": "经常吃全谷物、大豆制品，适量吃坚果。",
+                  "quote_sha256": "7077725fa9f9a8a6d816e203ba51caf513418629690232b550e385f2fa691e42",
+                  "source_file": "topic/CND-02.md",
+                  "section": "准则三",
+                  "locator": "段落起始：● 经常吃全谷物、大豆制品，适量吃坚果。",
+                  "passage_id": "faff04a1d1336b8c36e9007db82939e25037dee57766f7133f1059bfb2166505",
+                  "quote_start": 2,
+                  "quote_end": 20,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::日常饮食多样化::EXPLAINS::膳食纤维食物来源::NUT-04",
+              "kind": "neo4j_triple",
+              "name": "日常饮食多样化 -EXPLAINS-> 膳食纤维食物来源",
+              "payload": {
+                "source": "日常饮食多样化",
+                "relation_type": "EXPLAINS",
+                "target": "膳食纤维食物来源",
+                "canonical_source": "日常饮食多样化",
+                "canonical_target": "膳食纤维食物来源",
+                "properties": {
+                  "institution": "Centers for Disease Control and Prevention (CDC)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "62f6d0d3040855cd43fd2b0f0f31a82bfc3400691e14605bbdce27fc0ac86543",
+                  "title": "Healthy Eating Tips",
+                  "published_at": "2024-07-05",
+                  "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                  "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                  "fact_id": "NUT-04",
+                  "condition": "一般食物来源；未提供特殊人群摄入量",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+                  "quote": "Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+                  "quote_sha256": "15329c498ec2af0b0136da5c70be0e4591ecb2e3ec7092f91cd918f67270323f",
+                  "source_file": "topic/NUT-04.md",
+                  "section": "Bump up fiber",
+                  "locator": "段落起始：Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps co",
+                  "passage_id": "d8b3652f9d467f0fc3acd598f7a6f46639e752550d06b8feb1d7e122cbe90e01",
+                  "quote_start": 139,
+                  "quote_end": 227,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CWG-02",
+              "kind": "lightrag_chunk",
+              "name": "topic-CWG-02",
+              "payload": {
+                "chunk_id": "topic-CWG-02",
+                "topic_id": "cn-wholegrains",
+                "domain": "family_health",
+                "file_path": "topic/CWG-02.md",
+                "content": "经常吃全谷物、大豆制品，适量吃坚果。",
+                "explanation": "日常可经常选择全谷物和大豆制品，坚果适量；不是越多越好。",
+                "section": "准则三",
+                "locator": "段落起始：● 经常吃全谷物、大豆制品，适量吃坚果。",
+                "passage": "● 经常吃全谷物、大豆制品，适量吃坚果。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "全谷",
+                  "全谷物",
+                  "大豆",
+                  "坚果",
+                  "选择"
+                ],
+                "region": "CN",
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "published_at": "2022-05-16",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "2022一般人群膳食科普，当前只提供食物选择和搭配，不给个人谷物克数或以粗粮治疗疾病。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "7077725fa9f9a8a6d816e203ba51caf513418629690232b550e385f2fa691e42"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-CFI-03",
+              "kind": "lightrag_chunk",
+              "name": "topic-CFI-03",
+              "payload": {
+                "chunk_id": "topic-CFI-03",
+                "topic_id": "cn-fiber-wholegrain",
+                "domain": "family_health",
+                "file_path": "topic/CFI-03.md",
+                "content": "选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品",
+                "explanation": "购买全谷物产品也要看标签：关注膳食纤维，同时注意脂肪和糖，不凭全谷物宣传忽略其他成分。",
+                "section": "3 如何购买全谷物",
+                "locator": "段落起始：二是“慧”看营养成分表： 重点关注三个指标——选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品，避免为了吃全谷物反而摄入了多余的油和糖。",
+                "passage": "二是“慧”看营养成分表： 重点关注三个指标——选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品，避免为了吃全谷物反而摄入了多余的油和糖。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "标签",
+                  "选择",
+                  "购买",
+                  "脂肪",
+                  "糖",
+                  "高纤维"
+                ],
+                "region": "CN",
+                "title": "慧吃全谷物，点亮营养餐桌",
+                "institution": "中国营养学会（CNS）",
+                "url": "https://www.cnsoc.org/knowledge/9926202012.html",
+                "published_at": "2026-05-08",
+                "version": "发布2026-05-08 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "中国营养学会2026科普，仅收录全谷物定义、纤维来源和标签选择，不引入疾病疗效、统一浸泡时长或定量治疗建议。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "7726d803a95566159a82bb861af319023ec003e9b305d75482b25cd1453715ef"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-CND-02",
+              "kind": "lightrag_chunk",
+              "name": "topic-CND-02",
+              "payload": {
+                "chunk_id": "topic-CND-02",
+                "topic_id": "cn-balanced-diet",
+                "domain": "family_health",
+                "file_path": "topic/CND-02.md",
+                "content": "经常吃全谷物、大豆制品，适量吃坚果。",
+                "explanation": "经常选择全谷物、大豆制品，坚果适量。",
+                "section": "准则三",
+                "locator": "段落起始：● 经常吃全谷物、大豆制品，适量吃坚果。",
+                "passage": "● 经常吃全谷物、大豆制品，适量吃坚果。",
+                "answer_policy": null,
+                "retrieval_terms": [
+                  "全谷物",
+                  "豆制品",
+                  "坚果"
+                ],
+                "region": "CN",
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "published_at": "2022-05-16",
+                "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "7077725fa9f9a8a6d816e203ba51caf513418629690232b550e385f2fa691e42"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-NUT-04",
+              "kind": "lightrag_chunk",
+              "name": "topic-NUT-04",
+              "payload": {
+                "chunk_id": "topic-NUT-04",
+                "topic_id": "balanced-diet",
+                "domain": "family_health",
+                "file_path": "topic/NUT-04.md",
+                "content": "Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+                "explanation": "蔬果、全谷物、豆类、坚果和种子是膳食纤维的食物来源。",
+                "section": "Bump up fiber",
+                "locator": "段落起始：Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps co",
+                "passage": "Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps control blood sugar and lowers cholesterol levels. Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+                "answer_policy": null,
+                "retrieval_terms": [
+                  "纤维",
+                  "全谷物",
+                  "豆类",
+                  "坚果",
+                  "种子"
+                ],
+                "region": null,
+                "title": "Healthy Eating Tips",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                "published_at": "2024-07-05",
+                "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "15329c498ec2af0b0136da5c70be0e4591ecb2e3ec7092f91cd918f67270323f"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 8,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 4,
+              "lightrag_chunk": 4
+            },
+            "by_source": {
+              "neo4j_graph": 4,
+              "lightrag_vector": 4
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 全谷物与日常主食选择 --RECOMMENDS_HABIT--> 全谷大豆与适量坚果选择 | 条件：定性搭配；无个人份量或疾病疗效 | 人群：2岁以上一般人群的基础科普，特殊人群另评估 | 适用范围：2022一般人群膳食科普，当前只提供食物选择和搭配，不给个人谷物克数或以粗粮治疗疾病。 | 引用文件：topic/CWG-02.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：《中国居民膳食指南（2022）》平衡膳食八准则 | 版本：发布2022-05-16 / 摘录2026-12-24 | 章节：准则三 | 位置：段落起始：● 经常吃全谷物、大豆制品，适量吃坚果。 | 链接：https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml | 审核：source_checked_not_clinically_reviewed | 原句：经常吃全谷物、大豆制品，适量吃坚果。\n- 全谷物定义与膳食纤维选择 --RECOMMENDS_HABIT--> 全谷物产品纤维糖脂一起看 | 条件：定性选择；无高纤维法定阈值或个人摄入量 | 人群：一般人群食物选择，胃肠疾病及特殊人群另评估 | 适用范围：中国营养学会2026科普，仅收录全谷物定义、纤维来源和标签选择，不引入疾病疗效、统一浸泡时长或定量治疗建议。 | 引用文件：topic/CFI-03.md | 机构：中国营养学会（CNS） | 文档：慧吃全谷物，点亮营养餐桌 | 版本：发布2026-05-08 / 摘录2026-12-24 | 章节：3 如何购买全谷物 | 位置：段落起始：二是“慧”看营养成分表： 重点关注三个指标——选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品，避免为了吃全谷物反而摄入了多余的油和糖。 | 链接：https://www.cnsoc.org/knowledge/9926202012.html | 审核：source_checked_not_clinically_reviewed | 原句：选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品\n- 中国一般人群膳食搭配 --RECOMMENDS_HABIT--> 全谷物大豆与适量坚果 | 条件：不提供个体份量；过敏或疾病需另评估 | 人群：2岁以上一般人群的基础科普，非个体化推荐 | 适用范围：2022版一般人群膳食科普。本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。 | 引用文件：topic/CND-02.md | 机构：国家食品安全风险评估中心 | 文档：《中国居民膳食指南（2022）》平衡膳食八准则 | 版本：2022版 / 网页2022-05-16 / 摘录2026-12-24 | 章节：准则三 | 位置：段落起始：● 经常吃全谷物、大豆制品，适量吃坚果。 | 链接：https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml | 审核：source_checked_not_clinically_reviewed | 原句：经常吃全谷物、大豆制品，适量吃坚果。\n- 日常饮食多样化 --EXPLAINS--> 膳食纤维食物来源 | 条件：一般食物来源；未提供特殊人群摄入量 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。 | 引用文件：topic/NUT-04.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：Healthy Eating Tips | 版本：页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24 | 章节：Bump up fiber | 位置：段落起始：Fiber helps maintain digestive health and helps us feel fuller longer. Fiber also helps co | 链接：https://www.cdc.gov/nutrition/features/healthy-eating-tips.html | 审核：source_checked_not_clinically_reviewed | 原句：Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "f62efebb51486057a2e3ce61713baba7c3f2eeef41c2fcc0212257c24b340f1b",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "健康资料：",
+              "start": 0,
+              "end": 5,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "以下健康部分采用可回查资料的项目说明：",
+              "start": 6,
+              "end": 25,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "日常可经常选择全谷物和大豆制品，坚果适量；不是越多越好。 [来源: topic/CWG-02.md]",
+              "start": 29,
+              "end": 79,
+              "evidence_links": [
+                {
+                  "source_id": "S5",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CWG-02.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "购买全谷物产品也要看标签：关注膳食纤维，同时注意脂肪和糖，不凭全谷物宣传忽略其他成分。 [来源: topic/CFI-03.md]",
+              "start": 83,
+              "end": 148,
+              "evidence_links": [
+                {
+                  "source_id": "S6",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CFI-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "经常选择全谷物、大豆制品，坚果适量。 [来源: topic/CND-02.md]",
+              "start": 152,
+              "end": 192,
+              "evidence_links": [
+                {
+                  "source_id": "S7",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CND-02.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "蔬果、全谷物、豆类、坚果和种子是膳食纤维的食物来源。 [来源: topic/NUT-04.md]",
+              "start": 196,
+              "end": 244,
+              "evidence_links": [
+                {
+                  "source_id": "S8",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/NUT-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "资料范围：2022一般人群膳食科普，当前只提供食物选择和搭配，不给个人谷物克数或以粗粮治疗疾病。",
+              "start": 246,
+              "end": 294,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "；中国营养学会2026科普，仅收录全谷物定义、纤维来源和标签选择，不引入疾病疗效、统一浸泡时长或定量治疗建议。",
+              "start": 294,
+              "end": 349,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "；2022版一般人群膳食科普。",
+              "start": 349,
+              "end": 364,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "本包选取定性建议，不是个人食谱；婴幼儿、疾病及孕产需要专门资料。",
+              "start": 364,
+              "end": 396,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C11",
+              "text": "；美国 CDC 一般饮食科普，不是中国膳食指南或个人食谱；特殊疾病、婴幼儿、孕产和过敏需专门资料。",
+              "start": 396,
+              "end": 445,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C12",
+              "text": "日常辅助（一般知识）：",
+              "start": 447,
+              "end": 458,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C13",
+              "text": "手机截图的常见操作：iPhone 带面容 ID 的机型同时按“侧边按钮 + 音量加键”，带主屏幕按钮的机型按“主屏幕按钮 + 侧边按钮”，截图后缩略图会出现在左下角；安卓手机多为同时按“电源键 + 音量减键”，部分品牌支持三指下滑或下拉通知栏中的截屏按钮。",
+              "start": 459,
+              "end": 587,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C14",
+              "text": "截屏后一般可在相册或“截图”文件夹中找到，也可在缩略图上点按进行裁剪、标注或分享。",
+              "start": 587,
+              "end": 628,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::全谷物与日常主食选择::RECOMMENDS_HABIT::全谷大豆与适量坚果选择::CWG-02",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::全谷物定义与膳食纤维选择::RECOMMENDS_HABIT::全谷物产品纤维糖脂一起看::CFI-03",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "triple::中国一般人群膳食搭配::RECOMMENDS_HABIT::全谷物大豆与适量坚果::CND-02",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "triple::日常饮食多样化::EXPLAINS::膳食纤维食物来源::NUT-04",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S5",
+              "evidence_id": "chunk::topic-CWG-02",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "经常吃全谷物、大豆制品，适量吃坚果。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CWG-02.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CWG-02",
+                "page": null,
+                "section": "准则三",
+                "start": 0,
+                "end": 18,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "published_at": "2022-05-16",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S6",
+              "evidence_id": "chunk::topic-CFI-03",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "选择膳食纤维含量高的，同时警惕脂肪和糖含量过高的产品",
+              "excerpt_truncated": false,
+              "source_file": "topic/CFI-03.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CFI-03",
+                "page": null,
+                "section": "3 如何购买全谷物",
+                "start": 0,
+                "end": 26,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "慧吃全谷物，点亮营养餐桌",
+                "institution": "中国营养学会（CNS）",
+                "version": "发布2026-05-08 / 摘录2026-12-24",
+                "published_at": "2026-05-08",
+                "url": "https://www.cnsoc.org/knowledge/9926202012.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S7",
+              "evidence_id": "chunk::topic-CND-02",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "经常吃全谷物、大豆制品，适量吃坚果。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CND-02.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CND-02",
+                "page": null,
+                "section": "准则三",
+                "start": 0,
+                "end": 18,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心",
+                "version": "2022版 / 网页2022-05-16 / 摘录2026-12-24",
+                "published_at": "2022-05-16",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S8",
+              "evidence_id": "chunk::topic-NUT-04",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Fruits and vegetables, whole grains, legumes, nuts, and seeds are good sources of fiber.",
+              "excerpt_truncated": false,
+              "source_file": "topic/NUT-04.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-NUT-04",
+                "page": null,
+                "section": "Bump up fiber",
+                "start": 0,
+                "end": 88,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Healthy Eating Tips",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "version": "页面标示内容日期 2026-03-02 / 发布元数据 2024-07-05 / 摘录 2026-12-24",
+                "published_at": "2024-07-05",
+                "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 14,
+            "returned_count": 14,
+            "truncated": false,
+            "source_count": 8,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 4,
+            "eligible_pairs": 4,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 14
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true,
+        "requested_general_content": true,
+        "both_answer_sections": true
+      },
+      "elapsed_ms": 3855.2,
+      "passed": true
+    },
+    {
+      "id": "P16",
+      "category": "follow-up",
+      "question": "那开封以后呢？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3.1
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 2 条带来源的事实",
+          "elapsed_ms": 26.4
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 2",
+          "elapsed_ms": 2454.6
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 2457.5
+        }
+      ],
+      "response": {
+        "question": "那开封以后呢？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。 [来源: topic/CST-01.md]\n\n- 开封后的预包装食品按标签储存并尽快吃完；现有资料没有适用于全部开封食品的统一天数。 [来源: topic/CST-03.md]\n\n资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "家庭食品在冰箱里如何储存？\n那开封以后呢？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/CST-01.md",
+              "entity_name": "topic/CST-01.md",
+              "entity_type": null,
+              "source_file": "CST-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/CST-03.md",
+              "entity_name": "topic/CST-03.md",
+              "entity_type": null,
+              "source_file": "CST-03.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CST-01.md",
+            "topic/CST-03.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 2,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::家庭冷藏冷冻与开封储存::STORED_UNDER::冷藏冷冻温度条件::CST-01",
+              "kind": "neo4j_triple",
+              "name": "家庭冷藏冷冻与开封储存 -STORED_UNDER-> 冷藏冷冻温度条件",
+              "payload": {
+                "source": "家庭冷藏冷冻与开封储存",
+                "relation_type": "STORED_UNDER",
+                "target": "冷藏冷冻温度条件",
+                "canonical_source": "家庭冷藏冷冻与开封储存",
+                "canonical_target": "冷藏冷冻温度条件",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "21c0f442c330c934aa5899bad8a472ef33d53efb7dbebe1247ac63dfff654192",
+                  "accessed_at": "2026-12-24",
+                  "title": "夏季食品安全风险提示",
+                  "published_at": "2026-06-30",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2026-06-30 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                  "fact_id": "CST-01",
+                  "condition": "一般家庭夏季提示；冷藏0～4℃，冷冻≤-18℃，非食品保鲜期限",
+                  "population": "一般家庭夏季采购与储存科普",
+                  "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                  "quote": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+                  "quote_sha256": "76b1ee98b22b849b5c4628f4cc67f4ccedb3dd8f7b27323e8a32ee3c6d5650fa",
+                  "source_file": "topic/CST-01.md",
+                  "section": "二、科学冷藏冷冻",
+                  "locator": "段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                  "passage_id": "2aea954600861e6f0d8c8d5ce9ce13239e7598a6098a365552e43f83a047c3ca",
+                  "quote_start": 0,
+                  "quote_end": 28,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::家庭冷藏冷冻与开封储存::VALID_UNDER::开封后按产品标签储存::CST-03",
+              "kind": "neo4j_triple",
+              "name": "家庭冷藏冷冻与开封储存 -VALID_UNDER-> 开封后按产品标签储存",
+              "payload": {
+                "source": "家庭冷藏冷冻与开封储存",
+                "relation_type": "VALID_UNDER",
+                "target": "开封后按产品标签储存",
+                "canonical_source": "家庭冷藏冷冻与开封储存",
+                "canonical_target": "开封后按产品标签储存",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "21c0f442c330c934aa5899bad8a472ef33d53efb7dbebe1247ac63dfff654192",
+                  "accessed_at": "2026-12-24",
+                  "title": "夏季食品安全风险提示",
+                  "published_at": "2026-06-30",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2026-06-30 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                  "fact_id": "CST-03",
+                  "condition": "已开封预包装食品；未给统一天数",
+                  "population": "一般家庭夏季采购与储存科普",
+                  "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                  "quote": "已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。",
+                  "quote_sha256": "17e0be4de6402a94a9c441dd7033612c4a4d4aa537268332f890e0d6f092e7ed",
+                  "source_file": "topic/CST-03.md",
+                  "section": "二、科学冷藏冷冻",
+                  "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+                  "passage_id": "882771ec395671e4a533dc15643ced4205567a7c2c87ef41a1a9163159bfbb09",
+                  "quote_start": 54,
+                  "quote_end": 87,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CST-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CST-01",
+              "payload": {
+                "chunk_id": "topic-CST-01",
+                "topic_id": "cn-food-storage",
+                "domain": "family_health",
+                "file_path": "topic/CST-01.md",
+                "content": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+                "explanation": "该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。",
+                "section": "二、科学冷藏冷冻",
+                "locator": "段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                "passage": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "温度",
+                  "几度",
+                  "冷藏",
+                  "冷冻",
+                  "冰箱"
+                ],
+                "region": "CN",
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "published_at": "2026-06-30",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "76b1ee98b22b849b5c4628f4cc67f4ccedb3dd8f7b27323e8a32ee3c6d5650fa"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-CST-03",
+              "kind": "lightrag_chunk",
+              "name": "topic-CST-03",
+              "payload": {
+                "chunk_id": "topic-CST-03",
+                "topic_id": "cn-food-storage",
+                "domain": "family_health",
+                "file_path": "topic/CST-03.md",
+                "content": "已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。",
+                "explanation": "开封后的预包装食品按标签储存并尽快吃完；现有资料没有适用于全部开封食品的统一天数。",
+                "section": "二、科学冷藏冷冻",
+                "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+                "passage": "熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。米面应置于阴凉干燥处，防止受潮发霉、生虫。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "开封",
+                  "包装",
+                  "标签",
+                  "几天",
+                  "多少天"
+                ],
+                "region": "CN",
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "published_at": "2026-06-30",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "17e0be4de6402a94a9c441dd7033612c4a4d4aa537268332f890e0d6f092e7ed"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 家庭冷藏冷冻与开封储存 --STORED_UNDER--> 冷藏冷冻温度条件 | 条件：一般家庭夏季提示；冷藏0～4℃，冷冻≤-18℃，非食品保鲜期限 | 人群：一般家庭夏季采购与储存科普 | 适用范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。 | 引用文件：topic/CST-01.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：夏季食品安全风险提示 | 版本：发布2026-06-30 / 摘录2026-12-24 | 章节：二、科学冷藏冷冻 | 位置：段落起始：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。生熟食材分区存放，避免交叉污染。冰箱内存放食物不宜过满，应定期清洁。 | 链接：https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml | 审核：source_checked_not_clinically_reviewed | 原句：冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。\n- 家庭冷藏冷冻与开封储存 --VALID_UNDER--> 开封后按产品标签储存 | 条件：已开封预包装食品；未给统一天数 | 人群：一般家庭夏季采购与储存科普 | 适用范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。 | 引用文件：topic/CST-03.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：夏季食品安全风险提示 | 版本：发布2026-06-30 / 摘录2026-12-24 | 章节：二、科学冷藏冷冻 | 位置：段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并 | 链接：https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml | 审核：source_checked_not_clinically_reviewed | 原句：已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "aa805f3099011691fce0f733a9207d47f985228ad47ab9a15ed1bb197b33d224",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "该夏季提示建议冷藏室0～4℃、冷冻室不高于-18℃；具体食品仍遵守标签，不表示放冰箱就能无限保存。 [来源: topic/CST-01.md]",
+              "start": 20,
+              "end": 91,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CST-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "开封后的预包装食品按标签储存并尽快吃完；现有资料没有适用于全部开封食品的统一天数。 [来源: topic/CST-03.md]",
+              "start": 95,
+              "end": 158,
+              "evidence_links": [
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CST-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+              "start": 160,
+              "end": 223,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::家庭冷藏冷冻与开封储存::STORED_UNDER::冷藏冷冻温度条件::CST-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::家庭冷藏冷冻与开封储存::VALID_UNDER::开封后按产品标签储存::CST-03",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-CST-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "冰箱冷藏室温度应控制在0℃～4℃，冷冻室不高于-18℃。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CST-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CST-01",
+                "page": null,
+                "section": "二、科学冷藏冷冻",
+                "start": 0,
+                "end": 28,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "published_at": "2026-06-30",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-CST-03",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CST-03.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CST-03",
+                "page": null,
+                "section": "二、科学冷藏冷冻",
+                "start": 0,
+                "end": 33,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "published_at": "2026-06-30",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 4,
+            "returned_count": 4,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 2,
+            "eligible_pairs": 2,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 4
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 2467.8,
+      "passed": true
+    },
+    {
+      "id": "P20",
+      "category": "general",
+      "question": "WiFi路由器2.4G和5G频段有什么区别？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3.5
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · GENERAL_ANSWER",
+          "elapsed_ms": 3354.2
+        }
+      ],
+      "response": {
+        "question": "WiFi路由器2.4G和5G频段有什么区别？",
+        "retrieval_mode": "mix",
+        "answer": "WiFi 路由器的 2.4G 和 5G 指的是 **2.4GHz 和 5GHz 两个无线频段**，不是手机蜂窝网络的“5G”。它们的核心区别如下：\n\n| 对比项 | 2.4GHz 频段 | 5GHz 频段 |\n|---|---|---|\n| 频率 | 较低 | 较高 |\n| 理论速度 | 较慢 | 更快 |\n| 覆盖范围 | 更远、穿墙能力更强 | 较近、穿墙能力较弱 |\n| 抗干扰 | 较差，蓝牙、微波炉、邻居 WiFi 等都用 2.4GHz | 较好，可用信道多，干扰相对少 |\n| 信道数量 | 少，常用只有 1、6、11 等不重叠信道 | 多，尤其在中国可用信道更多 |\n| 设备兼容性 | 几乎所有设备都支持 | 较新设备基本都支持，老设备可能不支持 |\n| 适合场景 | 距离远、隔墙多、智能家居等低速设备 | 近距离、高速下载、视频、游戏等 |\n\n简单理解：\n\n- **2.4GHz：传得远、穿墙好，但慢且容易堵。**\n- **5GHz：传得快、干扰少，但距离短、穿墙差。**\n\n实际使用建议：\n\n1. **离路由器近、要高速**：优先连 5GHz。\n2. **隔了几堵墙、距离远**：连 2.4GHz 往往更稳定。\n3. **智能家居、摄像头、扫地机器人**：很多只支持 2.4GHz，连 2.4GHz 即可。\n4. **路由器双频合一**：方便但有时设备会误连到较慢的 2.4GHz；如果追求稳定，可以分开设置两个 SSID，手动选择。\n5. **5GHz 信号弱不代表路由器坏了**：这是物理特性，频率越高，穿透和绕射能力越差。\n\n另外，现在还有 **6GHz 频段**（WiFi 6E/7），速度更快、干扰更少，但覆盖更短，需要路由器和终端都支持。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "unchanged"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "GENERAL_ANSWER",
+          "is_final_refusal": false
+        },
+        "citations": null,
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 0,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [],
+          "summary": {
+            "total": 0,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {},
+            "by_source": {}
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "f401be01ddd29b6a76fb6ad655c5dd54865e0f5aed97357bf4f986689532a5b9",
+          "retrieval_state": "empty",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "WiFi 路由器的 2.4G 和 5G 指的是 **2.4GHz 和 5GHz 两个无线频段**，不是手机蜂窝网络的“5G”。",
+              "start": 0,
+              "end": 63,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "它们的核心区别如下：",
+              "start": 63,
+              "end": 73,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "简单理解：",
+              "start": 383,
+              "end": 388,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "**2.4GHz：传得远、穿墙好，但慢且容易堵。",
+              "start": 392,
+              "end": 416,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "**",
+              "start": 416,
+              "end": 418,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "**5GHz：传得快、干扰少，但距离短、穿墙差。",
+              "start": 421,
+              "end": 445,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "**",
+              "start": 445,
+              "end": 447,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "实际使用建议：",
+              "start": 449,
+              "end": 456,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "**离路由器近、要高速**：优先连 5GHz。",
+              "start": 461,
+              "end": 484,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "**隔了几堵墙、距离远**：连 2.4GHz 往往更稳定。",
+              "start": 488,
+              "end": 517,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C11",
+              "text": "**智能家居、摄像头、扫地机器人**：很多只支持 2.4GHz，连 2.4GHz 即可。",
+              "start": 521,
+              "end": 565,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C12",
+              "text": "**路由器双频合一**：方便但有时设备会误连到较慢的 2.4GHz；如果追求稳定，可以分开设置两个 SSID，手动选择。",
+              "start": 569,
+              "end": 629,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C13",
+              "text": "**5GHz 信号弱不代表路由器坏了**：这是物理特性，频率越高，穿透和绕射能力越差。",
+              "start": 633,
+              "end": 676,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C14",
+              "text": "另外，现在还有 **6GHz 频段**（WiFi 6E/7），速度更快、干扰更少，但覆盖更短，需要路由器和终端都支持。",
+              "start": 678,
+              "end": 737,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 14,
+            "returned_count": 14,
+            "truncated": false,
+            "source_count": 0,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 14
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "no_medical_evidence": true,
+        "no_medical_disclaimer": true
+      },
+      "elapsed_ms": 3370.0,
+      "passed": true
+    }
+  ],
+  "scope": "Actual configured model, embeddings, Docker Neo4j and isolated cache through HTTP; mechanical scoring only",
+  "clinical_review": "not_performed",
+  "independence": "Regression after inspecting the initial validation failures; no longer held out from implementation.",
+  "summary": {
+    "passed": 7,
+    "total": 7
+  },
+  "completed_at": "2026-12-24T15:26:32.384816+00:00"
+}

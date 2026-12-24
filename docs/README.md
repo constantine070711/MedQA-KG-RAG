@@ -2,6 +2,8 @@
 
 ## Start Here
 
+- [v3 batch16 domestic family knowledge](v3-batch16-practical.md):21 new facts, mixed answers, real failures, regression and Docker update; tasks1–4 only.
+
 - [v3 batch 15 family knowledge](v3-batch15-family.md) records 13 new topics, current 72 active graph facts, real checks, failures and remaining human review.
 - [Daily startup, source maintenance and anonymous review](v3-family-operations.md) provides reproducible commands and local evaluation steps.
 

@@ -1,0 +1,183 @@
+{
+  "accessed_at": "2026-12-24",
+  "sources": [
+    {
+      "topic_id": "cn-water-conditions",
+      "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "html_sha256": "391c4c1d59f2edbfd893236b12610a4ddaeb1bc1578592e3fdd8445ba817b3a2",
+      "source_published_at": "2022-05-16",
+      "facts": [
+        {
+          "id": "CWA-01",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CWA-02",
+          "quote_found": true,
+          "passage_found": true
+        }
+      ],
+      "professional_review": "not_performed"
+    },
+    {
+      "topic_id": "cn-salt-sodium",
+      "url": "https://www.cfsa.net.cn/yyyy/yyzs/2023/5575.shtml",
+      "html_sha256": "21c91f1893ec7edbdecbfa1f873fda31d018b3ddf8f6507455cb64ff17a1c904",
+      "source_published_at": "2022-05-16",
+      "facts": [
+        {
+          "id": "CNA-01",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CNA-02",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CNA-03",
+          "quote_found": true,
+          "passage_found": true
+        }
+      ],
+      "professional_review": "not_performed"
+    },
+    {
+      "topic_id": "cn-wholegrains",
+      "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "html_sha256": "391c4c1d59f2edbfd893236b12610a4ddaeb1bc1578592e3fdd8445ba817b3a2",
+      "source_published_at": "2022-05-16",
+      "facts": [
+        {
+          "id": "CWG-01",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CWG-02",
+          "quote_found": true,
+          "passage_found": true
+        }
+      ],
+      "professional_review": "not_performed"
+    },
+    {
+      "topic_id": "cn-protein-foods",
+      "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+      "html_sha256": "391c4c1d59f2edbfd893236b12610a4ddaeb1bc1578592e3fdd8445ba817b3a2",
+      "source_published_at": "2022-05-16",
+      "facts": [
+        {
+          "id": "CPF-01",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CPF-02",
+          "quote_found": true,
+          "passage_found": true
+        }
+      ],
+      "professional_review": "not_performed"
+    },
+    {
+      "topic_id": "cn-food-storage",
+      "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+      "html_sha256": "78bbdbce0fc4283c2308774ca54ce03f80458c902115d75e35fe3d1476f01569",
+      "source_published_at": "2026-06-30",
+      "facts": [
+        {
+          "id": "CST-01",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CST-02",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CST-03",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CST-04",
+          "quote_found": true,
+          "passage_found": true
+        }
+      ],
+      "professional_review": "not_performed"
+    },
+    {
+      "topic_id": "cn-fiber-wholegrain",
+      "url": "https://www.cnsoc.org/knowledge/9926202012.html",
+      "html_sha256": "ec9d9370c3eaf88497cbea3e12624cddb79ef847817127f4bcfc81fdfce1cb65",
+      "source_published_at": "2026-05-08",
+      "facts": [
+        {
+          "id": "CFI-01",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CFI-02",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CFI-03",
+          "quote_found": true,
+          "passage_found": true
+        }
+      ],
+      "professional_review": "not_performed"
+    },
+    {
+      "topic_id": "cn-calcium-foods",
+      "url": "https://www.cnsoc.org/knowledge/9926202028.html",
+      "html_sha256": "25ab213403e56745539039be7e4f90ce1202be28ad26dd9c61e11224170cc85b",
+      "source_published_at": "2026-05-26",
+      "facts": [
+        {
+          "id": "CCA-01",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CCA-02",
+          "quote_found": true,
+          "passage_found": true
+        }
+      ],
+      "professional_review": "not_performed"
+    },
+    {
+      "topic_id": "cn-kitchen-handling",
+      "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+      "html_sha256": "78bbdbce0fc4283c2308774ca54ce03f80458c902115d75e35fe3d1476f01569",
+      "source_published_at": "2026-06-30",
+      "facts": [
+        {
+          "id": "CKH-01",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CKH-02",
+          "quote_found": true,
+          "passage_found": true
+        },
+        {
+          "id": "CKH-03",
+          "quote_found": true,
+          "passage_found": true
+        }
+      ],
+      "professional_review": "not_performed"
+    }
+  ],
+  "scope": "Selected exact official short quotations, not clinical review or unrestricted redistribution permission"
+}

@@ -1,0 +1,390 @@
+{
+  "scope": "Actual V3 Docker and Agent; generation replaced only for input/evidence propagation",
+  "cases": [
+    {
+      "id": "CWA-01",
+      "question": "饮水 多少 每天 条件 1700 1500 毫升 几杯",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CWA-01",
+        "WAT-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CWA-02",
+      "question": "饮水 饮料 茶 白水 含糖 替代",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CWA-02",
+        "WAT-03",
+        "CHO-03"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CNA-01",
+      "question": "盐 换算 相当 1克 2.5 毫克 等于 多少",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CNA-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CNA-02",
+      "question": "盐 酱油 调味品 来源 添加剂 少放盐",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CNA-02"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CNA-03",
+      "question": "盐 不咸 咸味 隐形盐 酸 甜 标签",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CNA-03"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CWG-01",
+      "question": "全谷物 主食 谷类 模式 搭配",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CWG-01",
+        "CFI-01",
+        "CND-02",
+        "NUT-04",
+        "CWG-02",
+        "CFI-02",
+        "CND-01",
+        "NUT-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CWG-02",
+      "question": "全谷物 全谷 全谷物 大豆 坚果 选择",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CWG-02",
+        "CFI-03",
+        "CND-02",
+        "NUT-04"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CPF-01",
+      "question": "蛋白质 来源 哪些 适量 总量 鱼 禽 瘦肉",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CPF-01",
+        "PRO-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CPF-02",
+      "question": "蛋白质 深加工 加工肉 选择",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CPF-02",
+        "PRO-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CST-01",
+      "question": "冰箱 温度 几度 冷藏 冷冻 冰箱",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CST-01",
+        "STO-02"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CST-02",
+      "question": "冰箱 室温 小时 放多久 外卖 熟食 易腐",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CST-02",
+        "STO-01",
+        "CST-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CST-03",
+      "question": "冰箱 开封 包装 标签 几天 多少天",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CST-03",
+        "CST-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CST-04",
+      "question": "冰箱 剩菜 剩饭 复热 热透 加热 再吃",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CST-04",
+        "CKH-01",
+        "STO-04",
+        "CST-01",
+        "CKH-02",
+        "STO-01",
+        "CKH-03"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CFI-01",
+      "question": "膳食纤维 定义 是什么 磨粉 压片 完整 区别",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CFI-01",
+        "CND-01",
+        "NUT-04",
+        "CFI-02"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CFI-02",
+      "question": "膳食纤维 膳食纤维 纤维 来源 精制 种皮 胚",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CFI-02",
+        "CND-01",
+        "NUT-04"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CFI-03",
+      "question": "膳食纤维 标签 选择 购买 脂肪 糖 高纤维",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CFI-03",
+        "CND-01",
+        "NUT-04",
+        "CFI-02"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CCA-01",
+      "question": "钙 来源 哪些 牛奶 奶类 钙",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CCA-01",
+        "CAL-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CCA-02",
+      "question": "钙 虾皮 芝麻酱 钠 大量 越多 补钙",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CCA-02",
+        "CNA-01",
+        "CAL-01",
+        "CCA-01",
+        "CNA-02",
+        "CNA-03"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CKH-01",
+      "question": "解冻 生熟 砧板 厨具 凉拌 交叉污染",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CKH-01",
+        "HYG-02",
+        "THW-01",
+        "HYG-03"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CKH-02",
+      "question": "解冻 中心 温度 70 整鸡 整鱼 大块肉 煮熟",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CKH-02",
+        "THW-01"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    },
+    {
+      "id": "CKH-03",
+      "question": "解冻 洗手 生肉 海鲜 宠物 清洁",
+      "checks": {
+        "exact_quote_in_model_input": true,
+        "path_in_model_input": true,
+        "matching_version_graph_fact": true,
+        "quote_in_final_evidence": true
+      },
+      "passed": true,
+      "observed_graph_facts": [
+        "CKH-03",
+        "HYG-01",
+        "THW-01",
+        "HYG-02"
+      ],
+      "graph_unavailable": false,
+      "generation_path": "family_health"
+    }
+  ],
+  "passed": 21,
+  "total": 21,
+  "medical_quality_assessed": false
+}
