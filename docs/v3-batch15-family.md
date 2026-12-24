@@ -79,6 +79,8 @@
 
 功能提交2bf0915的[CI51571756410](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51571756410) API/Web均成功；后续提交的CI单独核对，不继承结果。
 
+收尾核对：交付提交146f0c3已推送扩容分支及日常v3，两远端引用与本地一致；该提交[日常CI51574916444](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51574916444)及[扩容CI51574870744](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51574870744)的API/Web均实际成功。14份变更Markdown/201个本地链接、24份JSON及Git diff检查通过。匿名最终包留原目录output/review-family-final-batch15，临时3321服务和治理测试容器已清理，日常3000/8000与新旧图保留。本段仅记录已存在提交；本段所在文档提交的CI另按实际结果核对。
+
 ## 性能、成本与剩余范围
 
 [最终测量](../evaluation/v3-family-runtime-final-batch15.json)为新API/Agent进程、已健康的真实Docker、实际模型/嵌入及隔离缓存，6个串行请求均满足工程条件。API就绪2.016秒；首家庭答案9.341秒（自进程启动11.356秒）；热家庭1.728秒；首次医学嵌入25.834秒、热医学7.286秒；通用5.425秒，无依据2.186秒。不是操作系统/网络缓存全冷结果。
