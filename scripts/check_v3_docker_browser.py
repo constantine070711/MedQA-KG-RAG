@@ -38,6 +38,15 @@ def main() -> None:
                          (390, "家庭冰箱冷藏和冷冻温度有什么建议？", "topic/CST-01.md")]
             for width, question, target in cases:
                 page = browser.new_page(viewport={"width": width, "height": 900})
+                # CDP may evict SSE response bodies. Observe a clone in-page;
+                # requests and responses still use the actual API unchanged.
+                page.add_init_script("""(() => { const original = window.fetch;
+                    window.__medqaStream = null;
+                    window.fetch = async (...args) => { const response = await original(...args);
+                        if (String(args[0]).endsWith('/api/chat/stream')) {
+                            response.clone().text().then(text => { window.__medqaStream = text; });
+                        } return response; };
+                })();""")
                 page.set_default_timeout(135000)
                 errors: list[str] = []
                 page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
@@ -45,7 +54,9 @@ def main() -> None:
                 page.get_by_role("textbox", name="输入问题", exact=True).fill(question)
                 with page.expect_response(lambda response: response.url.endswith("/api/chat/stream")) as captured:
                     page.get_by_role("button", name="发送问题", exact=True).click()
-                body = captured.value.text()
+                assert captured.value.status == 200
+                page.wait_for_function("typeof window.__medqaStream === 'string'", timeout=135000)
+                body = page.evaluate("window.__medqaStream")
                 events = [json.loads(line[6:]) for line in body.splitlines() if line.startswith("data: ")]
                 result = next(event["response"] for event in events if event["type"] == "final")
                 records.append({"width": width, "response": result})

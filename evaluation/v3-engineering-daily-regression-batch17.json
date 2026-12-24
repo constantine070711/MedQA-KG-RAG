@@ -1,0 +1,771 @@
+{
+  "schema_version": "1.0",
+  "dataset": "v3-practical-regression-v2",
+  "dataset_sha256": "7fd96e36cc4c0b62ec14ac652791ea2969c512b43f46ec2f26fc172836665d66",
+  "mode": "mix",
+  "purpose": "regression",
+  "started_at": "2026-12-24T15:55:19.785768+00:00",
+  "cases": [
+    {
+      "id": "P01",
+      "category": "new-nutrition",
+      "question": "一般食品科普里，盐和钠的质量怎么换算？",
+      "tools": [],
+      "error": {
+        "type": "ConnectError",
+        "message": "All connection attempts failed"
+      },
+      "checks": {
+        "request_completed": false
+      },
+      "elapsed_ms": 2019.9,
+      "passed": false
+    },
+    {
+      "id": "P02",
+      "category": "new-nutrition",
+      "question": "食品尝着不咸，就说明钠含量低吗？",
+      "tools": [],
+      "error": {
+        "type": "ConnectError",
+        "message": "All connection attempts failed"
+      },
+      "checks": {
+        "request_completed": false
+      },
+      "elapsed_ms": 2012.5,
+      "passed": false
+    },
+    {
+      "id": "P03",
+      "category": "new-nutrition",
+      "question": "温和气候、低身体活动的一般成年男女，每天喝水有哪些参考条件？",
+      "tools": [],
+      "error": {
+        "type": "ConnectError",
+        "message": "All connection attempts failed"
+      },
+      "checks": {
+        "request_completed": false
+      },
+      "elapsed_ms": 2007.9,
+      "passed": false
+    },
+    {
+      "id": "P04",
+      "category": "new-nutrition",
+      "question": "全谷物的定义是什么？磨成粉还算吗？",
+      "tools": [],
+      "error": {
+        "type": "ConnectError",
+        "message": "All connection attempts failed"
+      },
+      "checks": {
+        "request_completed": false
+      },
+      "elapsed_ms": 2006.6,
+      "passed": false
+    },
+    {
+      "id": "P05",
+      "category": "new-nutrition",
+      "question": "买全谷物食品，除了纤维，还要看哪些标签成分？",
+      "tools": [],
+      "error": {
+        "type": "ConnectError",
+        "message": "All connection attempts failed"
+      },
+      "checks": {
+        "request_completed": false
+      },
+      "elapsed_ms": 2006.4,
+      "passed": false
+    },
+    {
+      "id": "P06",
+      "category": "new-nutrition",
+      "question": "牛奶是钙的食物来源吗？",
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 4973.5
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 2 条带来源的事实",
+          "elapsed_ms": 5148.0
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 2",
+          "elapsed_ms": 12422.4
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 12443.3
+        }
+      ],
+      "response": {
+        "question": "牛奶是钙的食物来源吗？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 牛奶是钙的食物来源之一；不是每个人都必须喝，也不是婴儿喂养或乳过敏的个体适用结论。 [来源: topic/CCA-01.md]\n\n- FDA该美国标签科普把钙与膳食纤维、维生素D、铁、钾列为应关注增加摄入的营养素；不代表个人一定需要补充剂。 [来源: topic/CAL-01.md]\n\n资料范围：中国营养学会2026科普仅选牛奶来源和虾皮/芝麻酱注意钠的短引文。不收录文中补充剂量、效率排名或食物含量表，不能按含钙高就建议大量食用。；FDA美国营养标签科普，当前仅说明标签中的钙，不提供补钙剂量、缺钙诊断或食物含钙精确表。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "牛奶是钙的食物来源吗？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/CCA-01.md",
+              "entity_name": "topic/CCA-01.md",
+              "entity_type": null,
+              "source_file": "CCA-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/CAL-01.md",
+              "entity_name": "topic/CAL-01.md",
+              "entity_type": null,
+              "source_file": "CAL-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CCA-01.md",
+            "topic/CAL-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 2,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::钙的食物来源与份量边界::EXPLAINS::牛奶作为钙食物来源::CCA-01",
+              "kind": "neo4j_triple",
+              "name": "钙的食物来源与份量边界 -EXPLAINS-> 牛奶作为钙食物来源",
+              "payload": {
+                "source": "钙的食物来源与份量边界",
+                "relation_type": "EXPLAINS",
+                "target": "牛奶作为钙食物来源",
+                "canonical_source": "钙的食物来源与份量边界",
+                "canonical_target": "牛奶作为钙食物来源",
+                "properties": {
+                  "institution": "中国营养学会（CNS）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "7847151dd9fefdd7ad0be8ae5f4053c91c735bb023107d5df7c9be6d52e0e8a1",
+                  "accessed_at": "2026-12-24",
+                  "published_at": "2026-05-26",
+                  "title": "不想吃错？控糖、补钙、烹饪、选零食，这4组数据帮你做对选择",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2026-05-26 / 摘录2026-12-24",
+                  "url": "https://www.cnsoc.org/knowledge/9926202028.html",
+                  "fact_id": "CCA-01",
+                  "condition": "一般来源，不给个人摄入量、补充剂量或婴儿替代喂养",
+                  "population": "一般食物来源科普，非缺钙诊断/个人补充方案；乳过敏及婴幼儿喂养另评估",
+                  "scope": "中国营养学会2026科普仅选牛奶来源和虾皮/芝麻酱注意钠的短引文。不收录文中补充剂量、效率排名或食物含量表，不能按含钙高就建议大量食用。",
+                  "quote": "牛奶是钙的良好来源",
+                  "quote_sha256": "e0c44f67e98818b27093b6219b6c66c01c9ad3dc4a4ef494136e12693469c680",
+                  "source_file": "topic/CCA-01.md",
+                  "section": "二 想补钙",
+                  "locator": "段落起始：另一个常见的困惑就是补钙。牛奶是钙的良好来源，每100克含钙约107毫克。而成年人每天需要补充800毫克钙，如果你不爱喝牛奶或者乳糖不耐受，这些“钙库”同样高效",
+                  "passage_id": "f761f8cd9aec56ff77bd90451a823979c7f3ab59e70691de241f0c86f606977b",
+                  "quote_start": 13,
+                  "quote_end": 22,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::钙与标签基础::EXPLAINS::标签中的钙::CAL-01",
+              "kind": "neo4j_triple",
+              "name": "钙与标签基础 -EXPLAINS-> 标签中的钙",
+              "payload": {
+                "source": "钙与标签基础",
+                "relation_type": "EXPLAINS",
+                "target": "标签中的钙",
+                "canonical_source": "钙与标签基础",
+                "canonical_target": "标签中的钙",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "jurisdiction": "US",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "3ee9f28257919df84d1eeb75f0001c1f84ca03d7240106c1156d8de62806d217",
+                  "accessed_at": "2026-12-24",
+                  "title": "How to Understand and Use the Nutrition Facts Label",
+                  "published_at": "2025-03-18",
+                  "license_status": "official_site_policy_with_exceptions",
+                  "version": "Content current as of 2024-03-05 / 摘录2026-12-24",
+                  "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                  "fact_id": "CAL-01",
+                  "condition": "美国标签科普；不是个人补充建议",
+                  "population": "美国标签的一般阅读",
+                  "scope": "FDA美国营养标签科普，当前仅说明标签中的钙，不提供补钙剂量、缺钙诊断或食物含钙精确表。",
+                  "quote": "Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium.",
+                  "quote_sha256": "045a47850ba3ce044ff5bd69eccff2ff93f04e4ff15f08f60b1c2a962f62a7d6",
+                  "source_file": "topic/CAL-01.md",
+                  "section": "Nutrients",
+                  "locator": "段落起始：Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium",
+                  "passage_id": "5171b7856f1d0548c3781cfa31b98f6cb1a53b5fe9f1d85865e5546ee6e492a4",
+                  "quote_start": 0,
+                  "quote_end": 81,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CCA-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CCA-01",
+              "payload": {
+                "chunk_id": "topic-CCA-01",
+                "topic_id": "cn-calcium-foods",
+                "domain": "family_health",
+                "file_path": "topic/CCA-01.md",
+                "content": "牛奶是钙的良好来源",
+                "explanation": "牛奶是钙的食物来源之一；不是每个人都必须喝，也不是婴儿喂养或乳过敏的个体适用结论。",
+                "section": "二 想补钙",
+                "locator": "段落起始：另一个常见的困惑就是补钙。牛奶是钙的良好来源，每100克含钙约107毫克。而成年人每天需要补充800毫克钙，如果你不爱喝牛奶或者乳糖不耐受，这些“钙库”同样高效",
+                "passage": "另一个常见的困惑就是补钙。牛奶是钙的良好来源，每100克含钙约107毫克。而成年人每天需要补充800毫克钙，如果你不爱喝牛奶或者乳糖不耐受，这些“钙库”同样高效：",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "来源",
+                  "哪些",
+                  "牛奶",
+                  "奶类",
+                  "钙"
+                ],
+                "region": "CN",
+                "title": "不想吃错？控糖、补钙、烹饪、选零食，这4组数据帮你做对选择",
+                "institution": "中国营养学会（CNS）",
+                "url": "https://www.cnsoc.org/knowledge/9926202028.html",
+                "published_at": "2026-05-26",
+                "version": "发布2026-05-26 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "中国营养学会2026科普仅选牛奶来源和虾皮/芝麻酱注意钠的短引文。不收录文中补充剂量、效率排名或食物含量表，不能按含钙高就建议大量食用。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "e0c44f67e98818b27093b6219b6c66c01c9ad3dc4a4ef494136e12693469c680"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-CAL-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CAL-01",
+              "payload": {
+                "chunk_id": "topic-CAL-01",
+                "topic_id": "calcium-label-basics",
+                "domain": "family_health",
+                "file_path": "topic/CAL-01.md",
+                "content": "Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium.",
+                "explanation": "FDA该美国标签科普把钙与膳食纤维、维生素D、铁、钾列为应关注增加摄入的营养素；不代表个人一定需要补充剂。",
+                "section": "Nutrients",
+                "locator": "段落起始：Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium",
+                "passage": "Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium.",
+                "answer_policy": null,
+                "retrieval_terms": [
+                  "钙",
+                  "标签",
+                  "营养素",
+                  "是什么"
+                ],
+                "region": "US",
+                "title": "How to Understand and Use the Nutrition Facts Label",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                "published_at": "2025-03-18",
+                "version": "Content current as of 2024-03-05 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "US",
+                "license_status": "official_site_policy_with_exceptions",
+                "scope": "FDA美国营养标签科普，当前仅说明标签中的钙，不提供补钙剂量、缺钙诊断或食物含钙精确表。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "045a47850ba3ce044ff5bd69eccff2ff93f04e4ff15f08f60b1c2a962f62a7d6"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 钙的食物来源与份量边界 --EXPLAINS--> 牛奶作为钙食物来源 | 条件：一般来源，不给个人摄入量、补充剂量或婴儿替代喂养 | 人群：一般食物来源科普，非缺钙诊断/个人补充方案；乳过敏及婴幼儿喂养另评估 | 适用范围：中国营养学会2026科普仅选牛奶来源和虾皮/芝麻酱注意钠的短引文。不收录文中补充剂量、效率排名或食物含量表，不能按含钙高就建议大量食用。 | 引用文件：topic/CCA-01.md | 机构：中国营养学会（CNS） | 文档：不想吃错？控糖、补钙、烹饪、选零食，这4组数据帮你做对选择 | 版本：发布2026-05-26 / 摘录2026-12-24 | 章节：二 想补钙 | 位置：段落起始：另一个常见的困惑就是补钙。牛奶是钙的良好来源，每100克含钙约107毫克。而成年人每天需要补充800毫克钙，如果你不爱喝牛奶或者乳糖不耐受，这些“钙库”同样高效 | 链接：https://www.cnsoc.org/knowledge/9926202028.html | 审核：source_checked_not_clinically_reviewed | 原句：牛奶是钙的良好来源\n- 钙与标签基础 --EXPLAINS--> 标签中的钙 | 条件：美国标签科普；不是个人补充建议 | 人群：美国标签的一般阅读 | 适用范围：FDA美国营养标签科普，当前仅说明标签中的钙，不提供补钙剂量、缺钙诊断或食物含钙精确表。 | 引用文件：topic/CAL-01.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：How to Understand and Use the Nutrition Facts Label | 版本：Content current as of 2024-03-05 / 摘录2026-12-24 | 章节：Nutrients | 位置：段落起始：Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium | 链接：https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label | 审核：source_checked_not_clinically_reviewed | 原句：Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "7995476d4f22f754673ee7dec5d63b2b4960240ccf7ee6fd51ff9ac3de3dc894",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "牛奶是钙的食物来源之一；不是每个人都必须喝，也不是婴儿喂养或乳过敏的个体适用结论。 [来源: topic/CCA-01.md]",
+              "start": 20,
+              "end": 83,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CCA-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "FDA该美国标签科普把钙与膳食纤维、维生素D、铁、钾列为应关注增加摄入的营养素；不代表个人一定需要补充剂。 [来源: topic/CAL-01.md]",
+              "start": 87,
+              "end": 162,
+              "evidence_links": [
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CAL-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "资料范围：中国营养学会2026科普仅选牛奶来源和虾皮/芝麻酱注意钠的短引文。",
+              "start": 164,
+              "end": 202,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "不收录文中补充剂量、效率排名或食物含量表，不能按含钙高就建议大量食用。",
+              "start": 202,
+              "end": 237,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "；FDA美国营养标签科普，当前仅说明标签中的钙，不提供补钙剂量、缺钙诊断或食物含钙精确表。",
+              "start": 237,
+              "end": 282,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::钙的食物来源与份量边界::EXPLAINS::牛奶作为钙食物来源::CCA-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::钙与标签基础::EXPLAINS::标签中的钙::CAL-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-CCA-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "牛奶是钙的良好来源",
+              "excerpt_truncated": false,
+              "source_file": "topic/CCA-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CCA-01",
+                "page": null,
+                "section": "二 想补钙",
+                "start": 0,
+                "end": 9,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "不想吃错？控糖、补钙、烹饪、选零食，这4组数据帮你做对选择",
+                "institution": "中国营养学会（CNS）",
+                "version": "发布2026-05-26 / 摘录2026-12-24",
+                "published_at": "2026-05-26",
+                "url": "https://www.cnsoc.org/knowledge/9926202028.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-CAL-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium.",
+              "excerpt_truncated": false,
+              "source_file": "topic/CAL-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CAL-01",
+                "page": null,
+                "section": "Nutrients",
+                "start": 0,
+                "end": 81,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "How to Understand and Use the Nutrition Facts Label",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "Content current as of 2024-03-05 / 摘录2026-12-24",
+                "published_at": "2025-03-18",
+                "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "jurisdiction": "US",
+                "license_status": "official_site_policy_with_exceptions",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 6,
+            "returned_count": 6,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 2,
+            "eligible_pairs": 2,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 6
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "checks": {
+        "final_response": true,
+        "domain": true,
+        "expected_source_returned": true
+      },
+      "elapsed_ms": 13144.7,
+      "passed": true
+    }
+  ],
+  "scope": "Actual configured model, embeddings, Docker Neo4j and isolated cache through HTTP; mechanical scoring only",
+  "clinical_review": "not_performed",
+  "independence": "Regression after inspecting the initial validation failures; no longer held out from implementation.",
+  "summary": {
+    "passed": 1,
+    "total": 6
+  }
+}

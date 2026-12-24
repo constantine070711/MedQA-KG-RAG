@@ -78,7 +78,7 @@ class ProbeEngine:
         }
 
 
-async def run(conn: Neo4jConnection, *, nutrition: bool = False) -> dict[str, Any]:
+async def run(conn: Neo4jConnection, *, nutrition: bool = False, practical: bool = False) -> dict[str, Any]:
     data = topic_data()
     quotes = {
         fact["id"]: fact["quote"]
@@ -93,6 +93,9 @@ async def run(conn: Neo4jConnection, *, nutrition: bool = False) -> dict[str, An
         "D": (True, True, True),
     }
     cases: tuple[tuple[str, str, str | None, str | None], ...] = CASES
+    if practical:
+        dataset = json.loads((Path(__file__).resolve().parents[1] / "evaluation/datasets/v3-practical-regression-v2.json").read_text(encoding="utf-8"))
+        cases = tuple((c["id"], c["question"], c["source"].removeprefix("topic/").removesuffix(".md"), c["domain"]) for c in dataset["cases"][:12])
     if nutrition:
         dataset = json.loads((Path(__file__).resolve().parents[1] / "evaluation/datasets/v3-nutrition-validation-v1.json").read_text(encoding="utf-8"))
         cases = tuple((case["id"], case["question"], case["source"].removeprefix("topic/").removesuffix(".md"), case["domain"])
@@ -162,13 +165,14 @@ def main() -> None:
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--nutrition", action="store_true", help="Compare this batch against the previous four-topic package")
+    parser.add_argument("--practical", action="store_true", help="Run the twelve domestic practical retrieval cases")
     args = parser.parse_args()
     if args.port in (7473, 7474, 7687) or args.output.exists():
         parser.error("Choose an isolated Bolt port and a new output file")
     with Neo4jConnection(
         uri=f"bolt://127.0.0.1:{args.port}", user="neo4j", password=os.getenv("MEDQA_FAMILY_GRAPH_PASSWORD", "")
     ) as conn:
-        result = asyncio.run(run(conn, nutrition=args.nutrition))
+        result = asyncio.run(run(conn, nutrition=args.nutrition, practical=args.practical))
     args.output.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

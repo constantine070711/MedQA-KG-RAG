@@ -4,6 +4,10 @@ This timeline is a public, condensed record of work retained in the project
 development logs, phase reports, evaluation artifacts, and later Git history.
 It is not a retroactive reconstruction of Git commit timestamps.
 
+## V3 batch17: Engineering acceptance
+
+38d49e7 moved cold retrieval/encoding off the event loop and aligned household/general copy. Real API comparisons, graph/no-graph retrieval, bounded capacity/recovery checked with failures retained. Backend866/frontend30/daily24/24, human evaluation paused. EVAL03/PERF01/REL01 accepted within local/API scope, total37/47. [Limits](v3-engineering-acceptance.md).
+
 ## V3 batch16: Domestic family knowledge and mixed answers
 
 23d018a added8 topics/21 facts and structured single-call mixed answering;9bdd26f retained independent technical sentences after a browser failure. Daily v3 and the isolated Docker now serve93 family facts. Scope is user-selected tasks1–4;863 backend/evaluation checks, real regression24/24, final daily7/7 and browser6 assertions are separated from clinical evaluation. [Report](v3-batch16-practical.md).

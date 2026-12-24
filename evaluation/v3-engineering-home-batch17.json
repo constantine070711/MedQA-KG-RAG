@@ -1,0 +1,20 @@
+{
+  "scope": "Automated browser checks, no human understanding test",
+  "checks": [
+    {
+      "width": 1280,
+      "positioning_copy": true,
+      "four_current_examples": true,
+      "safety_boundary": true,
+      "no_errors_or_overflow": true
+    },
+    {
+      "width": 390,
+      "positioning_copy": true,
+      "four_current_examples": true,
+      "safety_boundary": true,
+      "no_errors_or_overflow": true
+    }
+  ],
+  "human_participants": 0
+}

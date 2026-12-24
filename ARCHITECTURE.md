@@ -9,6 +9,8 @@
 
 ## v3 当前增量架构
 
+第十七批冷检索构建使用asyncio工作线程及共享shield初始化task，成功保存/失败重试；Embedder线程内锁定共享模型编码，deepcopy资源共享兼容LightRAG。runtime普通请求继续串行保护，急症绕过，SSE final附queue/agent/节点耗时；家庭/通用仍懒加载。首屏对齐家庭与通用能力。知识包未增，[范围与失败](docs/v3-engineering-acceptance.md)。
+
 第十六批family-practical-topics.json加入统一加载/来源治理，官方32专题99摘录，家庭93活动事实。检索按不重复计数的要点词排序、保留中文储存/条件化饮水范围；混合生成同次返回health_answer/general_answer，来源回退只约束健康部分，技术段逐句保守过滤后拼接，再做原完整回答安全校验。无额外生成调用；词汇过滤非语义核验。当前规模、真实失败和Docker见[第十六批](docs/v3-batch16-practical.md)，下文此前规模为历史。
 
 第十五批以family-extended-topics.json扩至24官方专题/78摘录、72条活动家庭事实；中文/地区/人群过滤及专题轮转预算进入同一入口。answer_grounding约束来源标签和标签/日期专题回答边界；普通有效引用不等于语义核验。knowledge_governance统一暂停文档/关系/家庭图中的待审、撤回及冲突事实，重建镜像与应用重启后生效，归档和活动版本继续对齐。独立缓存及start/stop脚本已接原日常v3。新图总949节点/1438关系含归档，通用问答仍走模型。详见[第十五批](docs/v3-batch15-family.md)及[运行维护](docs/v3-family-operations.md)。下方逐批和旧Phase说明为历史，规模以本段为准。

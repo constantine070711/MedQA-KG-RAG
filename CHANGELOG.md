@@ -2,6 +2,14 @@
 
 All notable changes to MedQA are documented here.
 
+## [Unreleased: v3 batch 17]
+
+- Moved cold retrieval loading and serialized embedding encoding off the event loop, retaining cancellation/retry behavior.
+- Added queue/node timing and real bounded concurrency, cold-load emergency and disconnect recovery measurements.
+- Updated household/general homepage examples; fixed Latin device names next to Chinese text.
+- Preserved model API comparisons, graph gains/no-gains, empty answers and failures. Human reviews/user tests paused; no medical accuracy claim.
+- Consolidated local engineering acceptance in the [report](docs/v3-engineering-acceptance.md).
+
 ## [Unreleased: v3 batch 16]
 
 - Added eight Chinese-source nutrition/kitchen topics and21 conditional facts;93 active family facts now served from the separate Docker graph.

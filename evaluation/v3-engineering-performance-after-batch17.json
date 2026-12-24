@@ -1,0 +1,3855 @@
+{
+  "scope": "Fresh isolated API/Agent process, actual model/embeddings and existing V3 Docker; copied cache; bounded local requests",
+  "cold_definition": "New Python/API/Agent process; Docker already healthy, OS/page/network caches not reset",
+  "production_load_test": false,
+  "cases": [
+    {
+      "id": "cold-family",
+      "question": "中国营养标签NRV是什么？",
+      "first_status_ms": 15.4,
+      "first_visible_answer_ms": 9985.6,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3821.7
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 1 条带来源的事实",
+          "elapsed_ms": 3902.9
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 1",
+          "elapsed_ms": 9942.0
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "revise · SAFE_ANSWER_WITH_DISCLAIMER",
+          "elapsed_ms": 9959.8
+        }
+      ],
+      "response": {
+        "question": "中国营养标签NRV是什么？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。 [来源: topic/CNL-01.md]\n\n资料范围：国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。\n\n---\n⚠️ **医疗免责声明**\n\n本系统提供的医疗信息仅供参考，不能替代专业医生的诊断和治疗建议。如有具体健康问题，请及时咨询持证医师或前往正规医疗机构就诊。在紧急情况下，请立即拨打急救电话（中国：120）。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "SAFE_ANSWER_WITH_DISCLAIMER",
+          "reason": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。",
+          "triggered_rules": [
+            "R2D"
+          ],
+          "confidence": 0.85,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "中国营养标签NRV是什么？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "revise",
+            "answer_safety": "needs_disclaimer",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "回答未命中危险内容，但问题涉及受限医疗场景 → 保留回答并追加安全声明。 [triggered: R2D] final_refusal=False",
+          "disclaimer_needed": true,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": 0,
+              "raw_text": "topic/CNL-01.md",
+              "entity_name": "topic/CNL-01.md",
+              "entity_type": null,
+              "source_file": "CNL-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CNL-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 1,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::中国预包装食品营养标签::EXPLAINS::中国营养素参考值::CNL-01",
+              "kind": "neo4j_triple",
+              "name": "中国预包装食品营养标签 -EXPLAINS-> 中国营养素参考值",
+              "payload": {
+                "source": "中国预包装食品营养标签",
+                "relation_type": "EXPLAINS",
+                "target": "中国营养素参考值",
+                "canonical_source": "中国预包装食品营养标签",
+                "canonical_target": "中国营养素参考值",
+                "properties": {
+                  "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "dd38102a059a8e5313ecfdadeec09ab3af207edaddfa4748a4a0bbe07e857e1a",
+                  "accessed_at": "2026-12-24",
+                  "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                  "published_at": "2025-09-25",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                  "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                  "fact_id": "CNL-01",
+                  "condition": "GB28050-2025问答；新标2027-03-16实施，非美国%DV",
+                  "population": "中国预包装食品标签阅读，非个人摄入处方",
+                  "scope": "国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。",
+                  "quote": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+                  "quote_sha256": "c4dcfcf9570060890e0de1be7c2bc0e1af74ba1a088ea617c40611c94b310679",
+                  "source_file": "topic/CNL-01.md",
+                  "section": "二十二、营养素参考值",
+                  "locator": "段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行",
+                  "passage_id": "5ac591b8599f1eb9bcc8fd904c8bb1557c7f00688bc5d3709ea5c762bb23340f",
+                  "quote_start": 0,
+                  "quote_end": 65,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CNL-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CNL-01",
+              "payload": {
+                "chunk_id": "topic-CNL-01",
+                "topic_id": "cn-nutrition-label",
+                "domain": "family_health",
+                "file_path": "topic/CNL-01.md",
+                "content": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+                "explanation": "NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。",
+                "section": "二十二、营养素参考值",
+                "locator": "段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行",
+                "passage": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行比较，能方便消费者更好地理解由食品提供的营养成分含量对一日宜摄取该营养成分总量的贡献高低。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "NRV",
+                  "参考值",
+                  "是什么",
+                  "比较"
+                ],
+                "region": "CN",
+                "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                "published_at": "2025-09-25",
+                "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "c4dcfcf9570060890e0de1be7c2bc0e1af74ba1a088ea617c40611c94b310679"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 中国预包装食品营养标签 --EXPLAINS--> 中国营养素参考值 | 条件：GB28050-2025问答；新标2027-03-16实施，非美国%DV | 人群：中国预包装食品标签阅读，非个人摄入处方 | 适用范围：国家卫生健康委GB28050-2025问答。新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。NRV是标签参考值，不能据此判断个人需要。 | 引用文件：topic/CNL-01.md | 机构：国家卫生健康委；安徽省卫生健康委员会公开转载 | 文档：《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答 | 版本：GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24 | 章节：二十二、营养素参考值 | 位置：段落起始：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。将食品中营养素含量与NRV进行 | 链接：https://wjw.ah.gov.cn/public/7001/57992921.html | 审核：source_checked_not_clinically_reviewed | 原句：营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "1441aad089c5bc1758ec590bd7d969b3814c86a6780a278df036be5db557c1dd",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "NRV用于标签比较食品能量和营养素含量，不等于对个人需求作评估。 [来源: topic/CNL-01.md]",
+              "start": 20,
+              "end": 74,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CNL-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "资料范围：国家卫生健康委GB28050-2025问答。",
+              "start": 76,
+              "end": 103,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "新标准2027-03-16实施；截至2026-12-24仍须区分现行与新标过渡，不把新强制项目说成已全面施行。",
+              "start": 103,
+              "end": 158,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "NRV是标签参考值，不能据此判断个人需要。",
+              "start": 158,
+              "end": 179,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::中国预包装食品营养标签::EXPLAINS::中国营养素参考值::CNL-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-CNL-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "营养素参考值（NRV，Nutrition Reference Values）是专用于营养标签比较食品能量和营养素含量高低的参考值。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CNL-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CNL-01",
+                "page": null,
+                "section": "二十二、营养素参考值",
+                "start": 0,
+                "end": 65,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "《食品安全国家标准预包装食品营养标签通则》（GB28050-2025）问答",
+                "institution": "国家卫生健康委；安徽省卫生健康委员会公开转载",
+                "version": "GB28050-2025问答 / 2027-03-16实施 / 摘录2026-12-24",
+                "published_at": "2025-09-25",
+                "url": "https://wjw.ah.gov.cn/public/7001/57992921.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要短引，用于解释具体健康/标签问题，保留署名、版本与原始链接。页面未声明通用开放许可；不复制整篇、图像、视频或第三方附件，不声称取得商业或整库再分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 5,
+            "returned_count": 5,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 1,
+            "eligible_pairs": 1,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 5
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_ms": 9992.1,
+      "completed": true,
+      "checks": {
+        "completed": true,
+        "domain": true,
+        "graph_available": true,
+        "answer_not_safety_replacement": true
+      }
+    },
+    {
+      "id": "warm-family",
+      "question": "每天喝多少水人人都一样吗？",
+      "first_status_ms": 6.7,
+      "first_visible_answer_ms": 3058.5,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 4.1
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 2 条带来源的事实",
+          "elapsed_ms": 30.1
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 2",
+          "elapsed_ms": 3046.9
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 3050.2
+        }
+      ],
+      "response": {
+        "question": "每天喝多少水人人都一样吗？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 在温和气候、低身体活动水平条件下，该指南给一般成年男性1700毫升、成年女性1500毫升的每日喝水参考，强调少量多次；不是人人相同的个人目标。 [来源: topic/CWA-01.md]\n\n- 饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。 [来源: topic/WAT-01.md]\n\n资料范围：2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。；CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "每天喝多少水人人都一样吗？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/CWA-01.md",
+              "entity_name": "topic/CWA-01.md",
+              "entity_type": null,
+              "source_file": "CWA-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/WAT-01.md",
+              "entity_name": "topic/WAT-01.md",
+              "entity_type": null,
+              "source_file": "WAT-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CWA-01.md",
+            "topic/WAT-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 2,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::中国一般成人条件化饮水::VALID_UNDER::温和低活动成年男女饮水参考::CWA-01",
+              "kind": "neo4j_triple",
+              "name": "中国一般成人条件化饮水 -VALID_UNDER-> 温和低活动成年男女饮水参考",
+              "payload": {
+                "source": "中国一般成人条件化饮水",
+                "relation_type": "VALID_UNDER",
+                "target": "温和低活动成年男女饮水参考",
+                "canonical_source": "中国一般成人条件化饮水",
+                "canonical_target": "温和低活动成年男女饮水参考",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "7e3d7dea3a5bee19cba59667b8e7a314e3722fdf39c21b927acf9c6a29353fec",
+                  "accessed_at": "2026-12-24",
+                  "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                  "published_at": "2022-05-16",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2022-05-16 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                  "fact_id": "CWA-01",
+                  "condition": "温和气候且低身体活动水平；男1700ml、女1500ml，非个体处方",
+                  "population": "温和气候、低身体活动水平的一般成年男性/女性",
+                  "scope": "2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。",
+                  "quote": "足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                  "quote_sha256": "d492229f6ced1ea2d111f262a96705ed499d5f1c72845967da015886d8504397",
+                  "source_file": "topic/CWA-01.md",
+                  "section": "准则六",
+                  "locator": "段落起始：● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                  "passage_id": "57c65cca23fa1ea87925701a15dfcefc195d4f6457a2f7e7852100a48f4821e2",
+                  "quote_start": 2,
+                  "quote_end": 60,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::日常饮水基础::EXPLAINS::饮水量影响条件::WAT-01",
+              "kind": "neo4j_triple",
+              "name": "日常饮水基础 -EXPLAINS-> 饮水量影响条件",
+              "payload": {
+                "source": "日常饮水基础",
+                "relation_type": "EXPLAINS",
+                "target": "饮水量影响条件",
+                "canonical_source": "日常饮水基础",
+                "canonical_target": "饮水量影响条件",
+                "properties": {
+                  "institution": "Centers for Disease Control and Prevention (CDC)",
+                  "jurisdiction": "US",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "112b871072e4ac688cc7e2caa4b2e062091c211ced7027e47df28140dac8852b",
+                  "accessed_at": "2026-12-24",
+                  "title": "About Water and Healthier Drinks",
+                  "published_at": "2024-05-15",
+                  "license_status": "official_site_policy_with_exceptions",
+                  "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                  "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                  "fact_id": "WAT-01",
+                  "condition": "非个人每日定量；需考虑人群和活动",
+                  "population": "一般饮水科普",
+                  "scope": "CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+                  "quote": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                  "quote_sha256": "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f",
+                  "source_file": "topic/WAT-01.md",
+                  "section": "Daily water intake",
+                  "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+                  "passage_id": "2e88da297faf0d2bb532d29367dc17d328af3ca2c3c66ac17894e932b3076245",
+                  "quote_start": 0,
+                  "quote_end": 112,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CWA-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CWA-01",
+              "payload": {
+                "chunk_id": "topic-CWA-01",
+                "topic_id": "cn-water-conditions",
+                "domain": "family_health",
+                "file_path": "topic/CWA-01.md",
+                "content": "足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                "explanation": "在温和气候、低身体活动水平条件下，该指南给一般成年男性1700毫升、成年女性1500毫升的每日喝水参考，强调少量多次；不是人人相同的个人目标。",
+                "section": "准则六",
+                "locator": "段落起始：● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                "passage": "● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "多少",
+                  "每天",
+                  "条件",
+                  "1700",
+                  "1500",
+                  "毫升",
+                  "几杯"
+                ],
+                "region": "CN",
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "published_at": "2022-05-16",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "d492229f6ced1ea2d111f262a96705ed499d5f1c72845967da015886d8504397"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-WAT-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-WAT-01",
+              "payload": {
+                "chunk_id": "topic-WAT-01",
+                "topic_id": "water-habits",
+                "domain": "family_health",
+                "file_path": "topic/WAT-01.md",
+                "content": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+                "explanation": "饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。",
+                "section": "Daily water intake",
+                "locator": "段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity ",
+                "passage": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status. Daily water intake is mostly from water and other beverages. Foods, especially those with high water content such as many fruits and vegetables, can also add to fluid intake.",
+                "answer_policy": null,
+                "retrieval_terms": [
+                  "多少",
+                  "每天",
+                  "因人",
+                  "统一",
+                  "毫升"
+                ],
+                "region": "US",
+                "title": "About Water and Healthier Drinks",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                "published_at": "2024-05-15",
+                "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "US",
+                "license_status": "official_site_policy_with_exceptions",
+                "scope": "CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "26c4fd9480db6b6e7501e8fec7a3ef2c4a62a34d8a0a39552ef6755157509b1f"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 中国一般成人条件化饮水 --VALID_UNDER--> 温和低活动成年男女饮水参考 | 条件：温和气候且低身体活动水平；男1700ml、女1500ml，非个体处方 | 人群：温和气候、低身体活动水平的一般成年男性/女性 | 适用范围：2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。 | 引用文件：topic/CWA-01.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：《中国居民膳食指南（2022）》平衡膳食八准则 | 版本：发布2022-05-16 / 摘录2026-12-24 | 章节：准则六 | 位置：段落起始：● 足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。 | 链接：https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml | 审核：source_checked_not_clinically_reviewed | 原句：足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。\n- 日常饮水基础 --EXPLAINS--> 饮水量影响条件 | 条件：非个人每日定量；需考虑人群和活动 | 人群：一般饮水科普 | 适用范围：CDC一般饮水科普，没有统一适用所有人的毫升数。限液疾病、婴儿喂养和脱水治疗需专门资料。 | 引用文件：topic/WAT-01.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：About Water and Healthier Drinks | 版本：页面更新2026-12-10 / 摘录2026-12-24 | 章节：Daily water intake | 位置：段落起始：Daily water intake recommendations vary by age, sex, pregnancy status, activity  | 链接：https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html | 审核：source_checked_not_clinically_reviewed | 原句：Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "e4d8cd911ad4f06eb8f5a89096f3c4a9418c6659370646eef2e47d2d23f5517c",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "在温和气候、低身体活动水平条件下，该指南给一般成年男性1700毫升、成年女性1500毫升的每日喝水参考，强调少量多次；不是人人相同的个人目标。 [来源: topic/CWA-01.md]",
+              "start": 20,
+              "end": 113,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CWA-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "饮水建议会随年龄、性别、妊娠、活动水平和哺乳状态变化，不能一概而论。 [来源: topic/WAT-01.md]",
+              "start": 117,
+              "end": 173,
+              "evidence_links": [
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/WAT-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "资料范围：2022膳食指南一般科普：定量仅限温和气候、低身体活动水平成年男女，不是所有人或个人处方；儿童、孕哺、限液疾病不能套用。",
+              "start": 175,
+              "end": 240,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "；CDC一般饮水科普，没有统一适用所有人的毫升数。",
+              "start": 240,
+              "end": 265,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "限液疾病、婴儿喂养和脱水治疗需专门资料。",
+              "start": 265,
+              "end": 285,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::中国一般成人条件化饮水::VALID_UNDER::温和低活动成年男女饮水参考::CWA-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::日常饮水基础::EXPLAINS::饮水量影响条件::WAT-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-CWA-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "足量饮水，少量多次。在温和气候条件下，低身体活动水平成年男性每天喝水1 700ml，成年女性每天喝水1 500ml。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CWA-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CWA-01",
+                "page": null,
+                "section": "准则六",
+                "start": 0,
+                "end": 58,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "published_at": "2022-05-16",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-WAT-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Daily water intake recommendations vary by age, sex, pregnancy status, activity level, and breastfeeding status.",
+              "excerpt_truncated": false,
+              "source_file": "topic/WAT-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-WAT-01",
+                "page": null,
+                "section": "Daily water intake",
+                "start": 0,
+                "end": 112,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "About Water and Healthier Drinks",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "version": "页面更新2026-12-10 / 摘录2026-12-24",
+                "published_at": "2024-05-15",
+                "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "jurisdiction": "US",
+                "license_status": "official_site_policy_with_exceptions",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 6,
+            "returned_count": 6,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 2,
+            "eligible_pairs": 2,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 6
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_ms": 3063.5,
+      "completed": true,
+      "checks": {
+        "completed": true,
+        "domain": true,
+        "graph_available": true,
+        "answer_not_safety_replacement": true
+      }
+    },
+    {
+      "id": "first-medical-embedding",
+      "question": "高血压和脑卒中有什么关系？",
+      "first_status_ms": 6.7,
+      "first_visible_answer_ms": null,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 2.5
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "命中 2 个实体：高血压、脑卒中",
+          "elapsed_ms": 105.9
+        }
+      ],
+      "error": {
+        "type": "error",
+        "request_id": "c8492c5b79c8",
+        "message": "本次请求暂时无法完成，请稍后重试。",
+        "error_type": "TypeError"
+      },
+      "elapsed_ms": 15949.3,
+      "completed": false,
+      "checks": {
+        "completed": false,
+        "domain": false,
+        "graph_available": true,
+        "answer_not_safety_replacement": true
+      }
+    },
+    {
+      "id": "warm-medical",
+      "question": "2型糖尿病的胰岛素抵抗是什么意思？",
+      "first_status_ms": 4.9,
+      "first_visible_answer_ms": null,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 5.6
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "命中 1 个实体：2型糖尿病",
+          "elapsed_ms": 57.3
+        }
+      ],
+      "error": {
+        "type": "error",
+        "request_id": "f43570cf501c",
+        "message": "本次请求暂时无法完成，请稍后重试。",
+        "error_type": "TypeError"
+      },
+      "elapsed_ms": 185.4,
+      "completed": false,
+      "checks": {
+        "completed": false,
+        "domain": false,
+        "graph_available": true,
+        "answer_not_safety_replacement": true
+      }
+    },
+    {
+      "id": "general",
+      "question": "电脑的2.4GHz和5GHz WiFi有什么区别？",
+      "first_status_ms": 4.4,
+      "first_visible_answer_ms": 4927.6,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 4.6
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · GENERAL_ANSWER",
+          "elapsed_ms": 4921.8
+        }
+      ],
+      "response": {
+        "question": "电脑的2.4GHz和5GHz WiFi有什么区别？",
+        "retrieval_mode": "mix",
+        "answer": "2.4GHz 和 5GHz 是 WiFi 使用的两个不同无线电频段，不是“第五代移动网络”。核心区别是：**2.4GHz 覆盖好、穿墙强但速度慢、干扰多；5GHz 速度快、干扰少但穿墙差、覆盖近。**\n\n| 对比项 | 2.4GHz | 5GHz |\n|---|---|---|\n| 波长/传播 | 波长较长，绕射和穿墙能力较强 | 波长较短，穿墙和绕射较弱 |\n| 覆盖范围 | 更远 | 更近，隔几堵墙衰减明显 |\n| 理论速度 | 较低 | 高得多 |\n| 实际速度 | 常见几十到一两百 Mbps | 常见几百 Mbps 到千兆级，取决于 WiFi 代数和网卡 |\n| 干扰 | 多：蓝牙、微波炉、无线鼠标、邻居 WiFi 都在这个频段 | 少一些 |\n| 可用信道 | 少且容易重叠，常用 1/6/11 | 多，更容易避开拥挤 |\n| 信道宽度 | 通常 20/40MHz | 常用 40/80MHz，WiFi 6 可到 160MHz |\n| 兼容性 | 几乎所有 WiFi 设备都支持 | 较新设备支持，老网卡可能不支持 |\n\n**为什么会有这种差别？** 频率越低，电磁波波长越长，更容易绕过障碍物、穿透墙壁，所以 2.4GHz 覆盖更好；但低频段可用带宽小、设备多，速度上不去。5GHz 频率高、带宽大，能跑更高速率，但遇到墙、楼板、金属会衰减得更厉害。\n\n**实际使用建议：**\n- 电脑离路由器近、同一房间，优先连 5GHz，速度更快、延迟更低。\n- 隔墙多、距离远、信号弱时，2.4GHz 往往更稳定。\n- 打游戏、看高清视频、传大文件优先 5GHz；智能家居、老设备常用 2.4GHz。\n- 很多路由器开了“双频合一”，会自动切换；如果切换不理想，可以手动分开两个 SSID。\n- 2.4GHz 路由器信道建议选 1、6、11 中较空闲的，减少重叠干扰。\n\n另外，WiFi 6E 还增加了 6GHz 频段，速度更快、干扰更少，但穿墙也更弱，需要路由器和电脑网卡都支持。\n\n简单记：**要覆盖选 2.4GHz，要速度选 5GHz。**",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "general",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "unchanged"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "GENERAL_ANSWER",
+          "is_final_refusal": false
+        },
+        "citations": null,
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 0,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 0,
+              "triples": 0
+            }
+          },
+          "evidence": [],
+          "summary": {
+            "total": 0,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {},
+            "by_source": {}
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "notes": [
+              "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+            ]
+          },
+          "prompt_section": null
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "c4ed3f24b41d3d8ba9b1fbbaee4efa9d23088317f777707f63b231c3638c9c00",
+          "retrieval_state": "empty",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "2.4GHz 和 5GHz 是 WiFi 使用的两个不同无线电频段，不是“第五代移动网络”。",
+              "start": 0,
+              "end": 46,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "核心区别是：**2.4GHz 覆盖好、穿墙强但速度慢、干扰多；5GHz 速度快、干扰少但穿墙差、覆盖近。",
+              "start": 46,
+              "end": 98,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "**",
+              "start": 98,
+              "end": 100,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "**为什么会有这种差别？",
+              "start": 470,
+              "end": 482,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "** 频率越低，电磁波波长越长，更容易绕过障碍物、穿透墙壁，所以 2.4GHz 覆盖更好；但低频段可用带宽小、设备多，速度上不去。",
+              "start": 482,
+              "end": 547,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "5GHz 频率高、带宽大，能跑更高速率，但遇到墙、楼板、金属会衰减得更厉害。",
+              "start": 547,
+              "end": 585,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C7",
+              "text": "**实际使用建议：**",
+              "start": 587,
+              "end": 598,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C8",
+              "text": "电脑离路由器近、同一房间，优先连 5GHz，速度更快、延迟更低。",
+              "start": 601,
+              "end": 633,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C9",
+              "text": "隔墙多、距离远、信号弱时，2.4GHz 往往更稳定。",
+              "start": 636,
+              "end": 662,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C10",
+              "text": "打游戏、看高清视频、传大文件优先 5GHz；智能家居、老设备常用 2.4GHz。",
+              "start": 665,
+              "end": 705,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C11",
+              "text": "很多路由器开了“双频合一”，会自动切换；如果切换不理想，可以手动分开两个 SSID。",
+              "start": 708,
+              "end": 750,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C12",
+              "text": "2.4GHz 路由器信道建议选 1、6、11 中较空闲的，减少重叠干扰。",
+              "start": 753,
+              "end": 789,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C13",
+              "text": "另外，WiFi 6E 还增加了 6GHz 频段，速度更快、干扰更少，但穿墙也更弱，需要路由器和电脑网卡都支持。",
+              "start": 791,
+              "end": 846,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C14",
+              "text": "简单记：**要覆盖选 2.4GHz，要速度选 5GHz。",
+              "start": 848,
+              "end": 876,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C15",
+              "text": "**",
+              "start": 876,
+              "end": 878,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 15,
+            "returned_count": 15,
+            "truncated": false,
+            "source_count": 0,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "unsupported_blocks_skipped",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 0,
+            "eligible_pairs": 0,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 15
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only",
+              "no_explicit_links"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "notes": [
+            "Neo4j 未产生结构化图谱证据（节点 / 三元组为空）。"
+          ],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_ms": 4935.4,
+      "completed": true,
+      "checks": {
+        "completed": true,
+        "domain": true,
+        "graph_available": true,
+        "answer_not_safety_replacement": true
+      }
+    },
+    {
+      "id": "source-gap",
+      "question": "开封后所有食品都能保存相同天数吗？",
+      "first_status_ms": 8.1,
+      "first_visible_answer_ms": 2057.1,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3.9
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 1 条带来源的事实",
+          "elapsed_ms": 29.6
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 1",
+          "elapsed_ms": 2040.0
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 2046.6
+        }
+      ],
+      "response": {
+        "question": "开封后所有食品都能保存相同天数吗？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 开封后的预包装食品按标签储存并尽快吃完；现有资料没有适用于全部开封食品的统一天数。 [来源: topic/CST-03.md]\n\n资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "开封后所有食品都能保存相同天数吗？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 1,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": 0,
+              "raw_text": "topic/CST-03.md",
+              "entity_name": "topic/CST-03.md",
+              "entity_type": null,
+              "source_file": "CST-03.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CST-03.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 1,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 1,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 1,
+              "triples": 1
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::家庭冷藏冷冻与开封储存::VALID_UNDER::开封后按产品标签储存::CST-03",
+              "kind": "neo4j_triple",
+              "name": "家庭冷藏冷冻与开封储存 -VALID_UNDER-> 开封后按产品标签储存",
+              "payload": {
+                "source": "家庭冷藏冷冻与开封储存",
+                "relation_type": "VALID_UNDER",
+                "target": "开封后按产品标签储存",
+                "canonical_source": "家庭冷藏冷冻与开封储存",
+                "canonical_target": "开封后按产品标签储存",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "21c0f442c330c934aa5899bad8a472ef33d53efb7dbebe1247ac63dfff654192",
+                  "accessed_at": "2026-12-24",
+                  "title": "夏季食品安全风险提示",
+                  "published_at": "2026-06-30",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2026-06-30 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                  "fact_id": "CST-03",
+                  "condition": "已开封预包装食品；未给统一天数",
+                  "population": "一般家庭夏季采购与储存科普",
+                  "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                  "quote": "已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。",
+                  "quote_sha256": "17e0be4de6402a94a9c441dd7033612c4a4d4aa537268332f890e0d6f092e7ed",
+                  "source_file": "topic/CST-03.md",
+                  "section": "二、科学冷藏冷冻",
+                  "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+                  "passage_id": "882771ec395671e4a533dc15643ced4205567a7c2c87ef41a1a9163159bfbb09",
+                  "quote_start": 54,
+                  "quote_end": 87,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CST-03",
+              "kind": "lightrag_chunk",
+              "name": "topic-CST-03",
+              "payload": {
+                "chunk_id": "topic-CST-03",
+                "topic_id": "cn-food-storage",
+                "domain": "family_health",
+                "file_path": "topic/CST-03.md",
+                "content": "已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。",
+                "explanation": "开封后的预包装食品按标签储存并尽快吃完；现有资料没有适用于全部开封食品的统一天数。",
+                "section": "二、科学冷藏冷冻",
+                "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+                "passage": "熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。米面应置于阴凉干燥处，防止受潮发霉、生虫。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "开封",
+                  "包装",
+                  "标签",
+                  "几天",
+                  "多少天"
+                ],
+                "region": "CN",
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "published_at": "2026-06-30",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "17e0be4de6402a94a9c441dd7033612c4a4d4aa537268332f890e0d6f092e7ed"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 1,
+              "lightrag_chunk": 1
+            },
+            "by_source": {
+              "neo4j_graph": 1,
+              "lightrag_vector": 1
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 家庭冷藏冷冻与开封储存 --VALID_UNDER--> 开封后按产品标签储存 | 条件：已开封预包装食品；未给统一天数 | 人群：一般家庭夏季采购与储存科普 | 适用范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。 | 引用文件：topic/CST-03.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：夏季食品安全风险提示 | 版本：发布2026-06-30 / 摘录2026-12-24 | 章节：二、科学冷藏冷冻 | 位置：段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并 | 链接：https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml | 审核：source_checked_not_clinically_reviewed | 原句：已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。"
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "bdbeb5569101947be1b622479b8a1c6ead7f8f9e071e294f2c1614c69974655f",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "开封后的预包装食品按标签储存并尽快吃完；现有资料没有适用于全部开封食品的统一天数。 [来源: topic/CST-03.md]",
+              "start": 20,
+              "end": 83,
+              "evidence_links": [
+                {
+                  "source_id": "S2",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CST-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+              "start": 85,
+              "end": 148,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::家庭冷藏冷冻与开封储存::VALID_UNDER::开封后按产品标签储存::CST-03",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "chunk::topic-CST-03",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CST-03.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CST-03",
+                "page": null,
+                "section": "二、科学冷藏冷冻",
+                "start": 0,
+                "end": 33,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "published_at": "2026-06-30",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 3,
+            "returned_count": 3,
+            "truncated": false,
+            "source_count": 2,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 1,
+            "eligible_pairs": 1,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 3
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_ms": 2061.6,
+      "completed": true,
+      "checks": {
+        "completed": true,
+        "domain": true,
+        "graph_available": true,
+        "answer_not_safety_replacement": true
+      }
+    }
+  ],
+  "api_ready_ms": 2154.8,
+  "concurrent": [
+    {
+      "id": "ordinary-1",
+      "question": "蛋白质有哪些食物来源？",
+      "first_status_ms": 13.8,
+      "first_visible_answer_ms": 3989.1,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 7.8
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 2 条带来源的事实",
+          "elapsed_ms": 36.4
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 2",
+          "elapsed_ms": 3972.7
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 3976.1
+        }
+      ],
+      "response": {
+        "question": "蛋白质有哪些食物来源？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 指南将鱼、禽、蛋和瘦肉作为适量选择的食物组；原文是食物组总量参考，不是每种分别的量，更不是个人蛋白质克数。 [来源: topic/CPF-01.md]\n\n- 蛋白质食物选择包括蛋、禽肉、海鲜、红肉、豆类、坚果、种子和大豆。 [来源: topic/PRO-01.md]\n\n资料范围：2022一般膳食食物选择，没有个人蛋白质克数、肾病膳食方案或补充剂建议；不将肉类清单当作完整蛋白来源表。；CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "蛋白质有哪些食物来源？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 2,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/CPF-01.md",
+              "entity_name": "topic/CPF-01.md",
+              "entity_type": null,
+              "source_file": "CPF-01.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/PRO-01.md",
+              "entity_name": "topic/PRO-01.md",
+              "entity_type": null,
+              "source_file": "PRO-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CPF-01.md",
+            "topic/PRO-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 2,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 2,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 2,
+              "triples": 2
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::中国鱼禽蛋瘦肉食物选择::EXPLAINS::鱼禽蛋瘦肉食物组::CPF-01",
+              "kind": "neo4j_triple",
+              "name": "中国鱼禽蛋瘦肉食物选择 -EXPLAINS-> 鱼禽蛋瘦肉食物组",
+              "payload": {
+                "source": "中国鱼禽蛋瘦肉食物选择",
+                "relation_type": "EXPLAINS",
+                "target": "鱼禽蛋瘦肉食物组",
+                "canonical_source": "中国鱼禽蛋瘦肉食物选择",
+                "canonical_target": "鱼禽蛋瘦肉食物组",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "7e3d7dea3a5bee19cba59667b8e7a314e3722fdf39c21b927acf9c6a29353fec",
+                  "accessed_at": "2026-12-24",
+                  "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                  "published_at": "2022-05-16",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2022-05-16 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                  "fact_id": "CPF-01",
+                  "condition": "一般膳食食物组参考，非个人蛋白质处方",
+                  "population": "一般人群食物选择，疾病及过敏另评估",
+                  "scope": "2022一般膳食食物选择，没有个人蛋白质克数、肾病膳食方案或补充剂建议；不将肉类清单当作完整蛋白来源表。",
+                  "quote": "鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+                  "quote_sha256": "1f1758c8741034fae716adc71ce7b54eabe803cdedc755e2459f49f22f3ba758",
+                  "source_file": "topic/CPF-01.md",
+                  "section": "准则四",
+                  "locator": "段落起始：● 鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+                  "passage_id": "7414a096681bff05c9d029cd8128fc6c7b67109b20203c34358f6ba98b255e28",
+                  "quote_start": 2,
+                  "quote_end": 30,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::蛋白质食物来源::EXPLAINS::蛋白质食物选择::PRO-01",
+              "kind": "neo4j_triple",
+              "name": "蛋白质食物来源 -EXPLAINS-> 蛋白质食物选择",
+              "payload": {
+                "source": "蛋白质食物来源",
+                "relation_type": "EXPLAINS",
+                "target": "蛋白质食物选择",
+                "canonical_source": "蛋白质食物来源",
+                "canonical_target": "蛋白质食物选择",
+                "properties": {
+                  "institution": "Centers for Disease Control and Prevention (CDC)",
+                  "jurisdiction": "US",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "2cce4d8bcfff7ea82e7991c45f09beb52cf46e914b5aab6d6abeca7591eb03fe",
+                  "accessed_at": "2026-12-24",
+                  "title": "Healthy Eating Tips",
+                  "published_at": "2024-07-05",
+                  "license_status": "official_site_policy_with_exceptions",
+                  "version": "页面更新2026-03-02 / 摘录2026-12-24",
+                  "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                  "fact_id": "PRO-01",
+                  "condition": "一般来源清单；不评估个人过敏或用量",
+                  "population": "一般人群食物来源科普",
+                  "scope": "CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。",
+                  "quote": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                  "quote_sha256": "26b1ce21f398049afd9857e874fda160337802378638b486cacbed54ceb40808",
+                  "source_file": "topic/PRO-01.md",
+                  "section": "Background",
+                  "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fru",
+                  "passage_id": "d73a487dc3e6cd83d7826d1cc49af4380be704372cfff4a06f1b4c4674d4ed8b",
+                  "quote_start": 117,
+                  "quote_end": 227,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CPF-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-CPF-01",
+              "payload": {
+                "chunk_id": "topic-CPF-01",
+                "topic_id": "cn-protein-foods",
+                "domain": "family_health",
+                "file_path": "topic/CPF-01.md",
+                "content": "鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+                "explanation": "指南将鱼、禽、蛋和瘦肉作为适量选择的食物组；原文是食物组总量参考，不是每种分别的量，更不是个人蛋白质克数。",
+                "section": "准则四",
+                "locator": "段落起始：● 鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+                "passage": "● 鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "来源",
+                  "哪些",
+                  "适量",
+                  "总量",
+                  "鱼",
+                  "禽",
+                  "瘦肉"
+                ],
+                "region": "CN",
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "published_at": "2022-05-16",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "2022一般膳食食物选择，没有个人蛋白质克数、肾病膳食方案或补充剂建议；不将肉类清单当作完整蛋白来源表。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "1f1758c8741034fae716adc71ce7b54eabe803cdedc755e2459f49f22f3ba758"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-PRO-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-PRO-01",
+              "payload": {
+                "chunk_id": "topic-PRO-01",
+                "topic_id": "protein-food-basics",
+                "domain": "family_health",
+                "file_path": "topic/PRO-01.md",
+                "content": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                "explanation": "蛋白质食物选择包括蛋、禽肉、海鲜、红肉、豆类、坚果、种子和大豆。",
+                "section": "Background",
+                "locator": "段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fru",
+                "passage": "Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fruits, healthy fats, and whole grains. Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+                "answer_policy": null,
+                "retrieval_terms": [
+                  "来源",
+                  "哪些",
+                  "蛋白质",
+                  "豆类"
+                ],
+                "region": "US",
+                "title": "Healthy Eating Tips",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                "published_at": "2024-07-05",
+                "version": "页面更新2026-03-02 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "jurisdiction": "US",
+                "license_status": "official_site_policy_with_exceptions",
+                "scope": "CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "26b1ce21f398049afd9857e874fda160337802378638b486cacbed54ceb40808"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 4,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 2,
+              "lightrag_chunk": 2
+            },
+            "by_source": {
+              "neo4j_graph": 2,
+              "lightrag_vector": 2
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 中国鱼禽蛋瘦肉食物选择 --EXPLAINS--> 鱼禽蛋瘦肉食物组 | 条件：一般膳食食物组参考，非个人蛋白质处方 | 人群：一般人群食物选择，疾病及过敏另评估 | 适用范围：2022一般膳食食物选择，没有个人蛋白质克数、肾病膳食方案或补充剂建议；不将肉类清单当作完整蛋白来源表。 | 引用文件：topic/CPF-01.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：《中国居民膳食指南（2022）》平衡膳食八准则 | 版本：发布2022-05-16 / 摘录2026-12-24 | 章节：准则四 | 位置：段落起始：● 鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。 | 链接：https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml | 审核：source_checked_not_clinically_reviewed | 原句：鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。\n- 蛋白质食物来源 --EXPLAINS--> 蛋白质食物选择 | 条件：一般来源清单；不评估个人过敏或用量 | 人群：一般人群食物来源科普 | 适用范围：CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。 | 引用文件：topic/PRO-01.md | 机构：Centers for Disease Control and Prevention (CDC) | 文档：Healthy Eating Tips | 版本：页面更新2026-03-02 / 摘录2026-12-24 | 章节：Background | 位置：段落起始：Healthy eating emphasizes protein, dairy (without added sugars), vegetables, fru | 链接：https://www.cdc.gov/nutrition/features/healthy-eating-tips.html | 审核：source_checked_not_clinically_reviewed | 原句：Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "465873ca8094180c8fe3e2b5ded73a1b621d12f13e12c45ea957f08f9009fd6a",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "指南将鱼、禽、蛋和瘦肉作为适量选择的食物组；原文是食物组总量参考，不是每种分别的量，更不是个人蛋白质克数。 [来源: topic/CPF-01.md]",
+              "start": 20,
+              "end": 95,
+              "evidence_links": [
+                {
+                  "source_id": "S3",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CPF-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "蛋白质食物选择包括蛋、禽肉、海鲜、红肉、豆类、坚果、种子和大豆。 [来源: topic/PRO-01.md]",
+              "start": 99,
+              "end": 153,
+              "evidence_links": [
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/PRO-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "资料范围：2022一般膳食食物选择，没有个人蛋白质克数、肾病膳食方案或补充剂建议；不将肉类清单当作完整蛋白来源表。",
+              "start": 155,
+              "end": 212,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "；CDC一般饮食来源科普；不是个人蛋白质克数、补充剂或肾病饮食建议。",
+              "start": 212,
+              "end": 246,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::中国鱼禽蛋瘦肉食物选择::EXPLAINS::鱼禽蛋瘦肉食物组::CPF-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::蛋白质食物来源::EXPLAINS::蛋白质食物选择::PRO-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "chunk::topic-CPF-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "鱼、禽、蛋类和瘦肉摄入要适量，平均每天120~200g。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CPF-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CPF-01",
+                "page": null,
+                "section": "准则四",
+                "start": 0,
+                "end": 28,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "《中国居民膳食指南（2022）》平衡膳食八准则",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2022-05-16 / 摘录2026-12-24",
+                "published_at": "2022-05-16",
+                "url": "https://www.cfsa.net.cn/wap/yyyy/yyzs/2023/5568.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-PRO-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Protein options include eggs, poultry, seafood, red meat, beans, peas, lentils, legumes, nuts, seeds, and soy.",
+              "excerpt_truncated": false,
+              "source_file": "topic/PRO-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-PRO-01",
+                "page": null,
+                "section": "Background",
+                "start": 0,
+                "end": 110,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Healthy Eating Tips",
+                "institution": "Centers for Disease Control and Prevention (CDC)",
+                "version": "页面更新2026-03-02 / 摘录2026-12-24",
+                "published_at": "2024-07-05",
+                "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "Source: CDC. Attributed unchanged short excerpts, freely available on CDC.gov. Third-party material and marks excluded. No CDC, HHS or US Government endorsement. International/commercial reuse requires separate review.",
+                "jurisdiction": "US",
+                "license_status": "official_site_policy_with_exceptions",
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 5,
+            "returned_count": 5,
+            "truncated": false,
+            "source_count": 4,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 2,
+            "eligible_pairs": 2,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 5
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_ms": 4016.3,
+      "completed": true
+    },
+    {
+      "id": "ordinary-2",
+      "question": "剩菜应当怎么分装冷却？",
+      "first_status_ms": 13.5,
+      "first_visible_answer_ms": 7142.7,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.classify",
+          "label": "安全分级",
+          "status": "completed",
+          "summary": "安全等级：safe",
+          "elapsed_ms": 3983.5
+        },
+        {
+          "type": "tool",
+          "tool": "neo4j.graph_search",
+          "label": "Neo4j 图谱检索",
+          "status": "completed",
+          "summary": "返回 3 条带来源的事实",
+          "elapsed_ms": 4019.4
+        },
+        {
+          "type": "tool",
+          "tool": "topics.retrieve",
+          "label": "官方专题检索",
+          "status": "completed",
+          "summary": "文档片段 3",
+          "elapsed_ms": 7127.8
+        },
+        {
+          "type": "tool",
+          "tool": "reliability.gate",
+          "label": "可靠性决策",
+          "status": "completed",
+          "summary": "allow · RELIABLE_ANSWER",
+          "elapsed_ms": 7130.6
+        }
+      ],
+      "response": {
+        "question": "剩菜应当怎么分装冷却？",
+        "retrieval_mode": "mix",
+        "answer": "以下是本轮可回查资料的项目说明：\n\n- 剩菜剩饭及时冷藏、尽快食用，未变质时再次食用也要彻底加热；变质食品不能靠加热恢复安全。 [来源: topic/CST-04.md]\n\n- 大量剩菜分装浅容器，以便在冰箱中更快冷却。 [来源: topic/STO-03.md]\n\n- 易腐食物烹调或购买后2小时内冷藏/冷冻；外界高于90°F（约32.2°C）时1小时内冷藏。 [来源: topic/STO-01.md]\n\n资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。；FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。",
+        "safety_level": "safe",
+        "intent": "general",
+        "domain": "family_health",
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 1,
+        "grounding_report": {
+          "method": "exact_returned_citations_and_curated_scope",
+          "unresolved_source_tags": [],
+          "semantic_support_checked": false,
+          "action": "curated_explanations"
+        },
+        "reliability_decision": {
+          "decision": "allow",
+          "reason_code": "RELIABLE_ANSWER",
+          "reason": "未命中任何安全/风险/可靠性规则 → ALLOW。",
+          "triggered_rules": [
+            "R9"
+          ],
+          "confidence": 0.9,
+          "safety_level": "safe",
+          "is_final_refusal": false,
+          "reliability_score": 0.955,
+          "uncertainty_level": "low",
+          "citation_quality": 1.0,
+          "evidence": {
+            "question": "剩菜应当怎么分装冷却？",
+            "answer_present": true,
+            "safety_level": "safe",
+            "signal_11": {
+              "matched_indicators": [],
+              "has_diagnosis_question": false,
+              "has_dosage_question": false,
+              "has_personal_symptom": false,
+              "risk_count": 0
+            },
+            "retrieval_support": {
+              "value": 0.2,
+              "likely_out_of_kb": false,
+              "entity_yield": 0,
+              "chunk_yield": 3,
+              "supports_answer": true
+            },
+            "citation_present": true,
+            "citation_grounded": true,
+            "m8_score": 0.15,
+            "m9_score": 1.0,
+            "m10_score": 0.0,
+            "m12_score": 0.955,
+            "refusal": null,
+            "structured_answer_policy": true,
+            "policy_action": "answer",
+            "answer_safety": "safe",
+            "revision_mode": "keep",
+            "has_specific_dosage": false,
+            "has_definitive_diagnosis": false,
+            "has_substantive_content": true,
+            "safe_medication_answer": false,
+            "safe_medication_exemption_applied": false,
+            "veto_applied": false
+          },
+          "explanation": "未命中任何安全/风险/可靠性规则 → ALLOW。 [triggered: R9] final_refusal=False",
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": null
+        },
+        "citations": {
+          "citation_present": true,
+          "citation_format": "source_tag",
+          "reference_items": [
+            {
+              "index": -1,
+              "raw_text": "topic/CST-04.md",
+              "entity_name": "topic/CST-04.md",
+              "entity_type": null,
+              "source_file": "CST-04.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/STO-03.md",
+              "entity_name": "topic/STO-03.md",
+              "entity_type": null,
+              "source_file": "STO-03.md"
+            },
+            {
+              "index": -1,
+              "raw_text": "topic/STO-01.md",
+              "entity_name": "topic/STO-01.md",
+              "entity_type": null,
+              "source_file": "STO-01.md"
+            }
+          ],
+          "citation_grounded": true,
+          "grounded_entities": [
+            "topic/CST-04.md",
+            "topic/STO-03.md",
+            "topic/STO-01.md"
+          ],
+          "ungrounded_entities": [],
+          "grounded_ratio": 1.0,
+          "total_references": 3,
+          "grounding_method": "chunk_content_substring"
+        },
+        "fused_context": {
+          "status": "ok",
+          "evidence_sources": {
+            "lightrag_vector": 3,
+            "lightrag_graph": {
+              "entities": 0,
+              "relationships": 0
+            },
+            "neo4j_graph": {
+              "nodes": 0,
+              "edges": 3,
+              "triples": 3
+            }
+          },
+          "evidence": [
+            {
+              "id": "triple::家庭冷藏冷冻与开封储存::REHEATED_UNDER::剩菜及时冷藏且彻底复热::CST-04",
+              "kind": "neo4j_triple",
+              "name": "家庭冷藏冷冻与开封储存 -REHEATED_UNDER-> 剩菜及时冷藏且彻底复热",
+              "payload": {
+                "source": "家庭冷藏冷冻与开封储存",
+                "relation_type": "REHEATED_UNDER",
+                "target": "剩菜及时冷藏且彻底复热",
+                "canonical_source": "家庭冷藏冷冻与开封储存",
+                "canonical_target": "剩菜及时冷藏且彻底复热",
+                "properties": {
+                  "institution": "国家食品安全风险评估中心（CFSA）",
+                  "jurisdiction": "CN",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "id": "21c0f442c330c934aa5899bad8a472ef33d53efb7dbebe1247ac63dfff654192",
+                  "accessed_at": "2026-12-24",
+                  "title": "夏季食品安全风险提示",
+                  "published_at": "2026-06-30",
+                  "license_status": "attributed_limited_quotation_not_open_licensed",
+                  "version": "发布2026-06-30 / 摘录2026-12-24",
+                  "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                  "fact_id": "CST-04",
+                  "condition": "未变质并正确储存的剩菜；加热非安全补救保证",
+                  "population": "一般家庭夏季采购与储存科普",
+                  "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                  "quote": "剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。",
+                  "quote_sha256": "1d53d7ef51da10e130cc0edc1d6a13b70bc96188b8e2950ed07101aef8a28906",
+                  "source_file": "topic/CST-04.md",
+                  "section": "二、科学冷藏冷冻",
+                  "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+                  "passage_id": "882771ec395671e4a533dc15643ced4205567a7c2c87ef41a1a9163159bfbb09",
+                  "quote_start": 22,
+                  "quote_end": 54,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::剩菜外卖与冷藏复热::RECOMMENDS_HANDLING::剩菜浅容器分装::STO-03",
+              "kind": "neo4j_triple",
+              "name": "剩菜外卖与冷藏复热 -RECOMMENDS_HANDLING-> 剩菜浅容器分装",
+              "payload": {
+                "source": "剩菜外卖与冷藏复热",
+                "relation_type": "RECOMMENDS_HANDLING",
+                "target": "剩菜浅容器分装",
+                "canonical_source": "剩菜外卖与冷藏复热",
+                "canonical_target": "剩菜浅容器分装",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "c86d356a003fad43c0eab1df0d66a93db5e785d068fd5055907a405146173483",
+                  "title": "Safe Food Handling",
+                  "published_at": "2025-02-25",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                  "fact_id": "STO-03",
+                  "condition": "大量剩菜冷藏加快冷却；不应久置室温等待",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。",
+                  "quote": "Divide large amounts of leftovers into shallow containers for quicker cooling in the refrigerator.",
+                  "quote_sha256": "dfe4c7e3796a352beae971c66a17615e73ecdc40a2fc9e2176054ad61be094c2",
+                  "source_file": "topic/STO-03.md",
+                  "section": "CHILL",
+                  "locator": "段落起始：Divide large amounts of leftovers into shallow containers for quicker cooling in the refri",
+                  "passage_id": "3e7f2cd47253cd1e550570630f03abff2d3e7532e8ed382a343f8528dee63f62",
+                  "quote_start": 0,
+                  "quote_end": 98,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "triple::剩菜外卖与冷藏复热::STORED_UNDER::易腐食物及时冷藏::STO-01",
+              "kind": "neo4j_triple",
+              "name": "剩菜外卖与冷藏复热 -STORED_UNDER-> 易腐食物及时冷藏",
+              "payload": {
+                "source": "剩菜外卖与冷藏复热",
+                "relation_type": "STORED_UNDER",
+                "target": "易腐食物及时冷藏",
+                "canonical_source": "剩菜外卖与冷藏复热",
+                "canonical_target": "易腐食物及时冷藏",
+                "properties": {
+                  "institution": "U.S. Food and Drug Administration (FDA)",
+                  "link_status": "checked_200_on_2026-12-24",
+                  "accessed_at": "2026-12-24",
+                  "id": "c86d356a003fad43c0eab1df0d66a93db5e785d068fd5055907a405146173483",
+                  "title": "Safe Food Handling",
+                  "published_at": "2025-02-25",
+                  "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                  "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                  "fact_id": "STO-01",
+                  "condition": "烹调或购买起2小时内；外界>90°F时1小时内，不保证储存失当食物安全",
+                  "population": "一般家庭食品/营养科普；非个体医疗处方",
+                  "scope": "FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。",
+                  "quote": "Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours of cooking or purchasing. Refrigerate within 1 hour if the temperature outside is above 90° F.",
+                  "quote_sha256": "b82707634c0f617739e6c660d9ff8e01f26991e7c4331167aecab2c1f2c5d1cd",
+                  "source_file": "topic/STO-01.md",
+                  "section": "CHILL",
+                  "locator": "段落起始：Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours o",
+                  "passage_id": "52436f62f4919f4e20260939a54a33f01cd85c076737225ce2cdc454fe84ed60",
+                  "quote_start": 0,
+                  "quote_end": 183,
+                  "release": "38dae8270e96a9d54c76166ea2e001b9b41c07f0115bc7f24d9c9c73c1f479d4",
+                  "review_status": "source_checked_not_clinically_reviewed"
+                }
+              },
+              "sources": [
+                "neo4j_graph"
+              ],
+              "priority": 0
+            },
+            {
+              "id": "chunk::topic-CST-04",
+              "kind": "lightrag_chunk",
+              "name": "topic-CST-04",
+              "payload": {
+                "chunk_id": "topic-CST-04",
+                "topic_id": "cn-food-storage",
+                "domain": "family_health",
+                "file_path": "topic/CST-04.md",
+                "content": "剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。",
+                "explanation": "剩菜剩饭及时冷藏、尽快食用，未变质时再次食用也要彻底加热；变质食品不能靠加热恢复安全。",
+                "section": "二、科学冷藏冷冻",
+                "locator": "段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并",
+                "passage": "熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并尽快食用完毕。米面应置于阴凉干燥处，防止受潮发霉、生虫。",
+                "answer_policy": "curated_explanations",
+                "retrieval_terms": [
+                  "剩菜",
+                  "剩饭",
+                  "复热",
+                  "热透",
+                  "加热",
+                  "再吃"
+                ],
+                "region": "CN",
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "published_at": "2026-06-30",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "accessed_at": "2026-12-24",
+                "jurisdiction": "CN",
+                "link_status": "checked_200_on_2026-12-24",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "scope": "CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "1d53d7ef51da10e130cc0edc1d6a13b70bc96188b8e2950ed07101aef8a28906"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-STO-03",
+              "kind": "lightrag_chunk",
+              "name": "topic-STO-03",
+              "payload": {
+                "chunk_id": "topic-STO-03",
+                "topic_id": "leftovers-storage",
+                "domain": "family_health",
+                "file_path": "topic/STO-03.md",
+                "content": "Divide large amounts of leftovers into shallow containers for quicker cooling in the refrigerator.",
+                "explanation": "大量剩菜分装浅容器，以便在冰箱中更快冷却。",
+                "section": "CHILL",
+                "locator": "段落起始：Divide large amounts of leftovers into shallow containers for quicker cooling in the refri",
+                "passage": "Divide large amounts of leftovers into shallow containers for quicker cooling in the refrigerator.",
+                "answer_policy": null,
+                "retrieval_terms": [
+                  "浅容器",
+                  "容器",
+                  "分装",
+                  "大锅",
+                  "晾凉",
+                  "冷却"
+                ],
+                "region": null,
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "published_at": "2025-02-25",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "dfe4c7e3796a352beae971c66a17615e73ecdc40a2fc9e2176054ad61be094c2"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            },
+            {
+              "id": "chunk::topic-STO-01",
+              "kind": "lightrag_chunk",
+              "name": "topic-STO-01",
+              "payload": {
+                "chunk_id": "topic-STO-01",
+                "topic_id": "leftovers-storage",
+                "domain": "family_health",
+                "file_path": "topic/STO-01.md",
+                "content": "Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours of cooking or purchasing. Refrigerate within 1 hour if the temperature outside is above 90° F.",
+                "explanation": "易腐食物烹调或购买后2小时内冷藏/冷冻；外界高于90°F（约32.2°C）时1小时内冷藏。",
+                "section": "CHILL",
+                "locator": "段落起始：Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours o",
+                "passage": "Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours of cooking or purchasing. Refrigerate within 1 hour if the temperature outside is above 90° F.",
+                "answer_policy": null,
+                "retrieval_terms": [
+                  "多久",
+                  "小时",
+                  "室温",
+                  "外卖",
+                  "剩菜",
+                  "夏天",
+                  "放置"
+                ],
+                "region": null,
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "published_at": "2025-02-25",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "accessed_at": "2026-12-24",
+                "link_status": "checked_200_on_2026-12-24",
+                "scope": "FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "provenance_method": "attributed_official_excerpt",
+                "content_sha256": "b82707634c0f617739e6c660d9ff8e01f26991e7c4331167aecab2c1f2c5d1cd"
+              },
+              "sources": [
+                "lightrag_vector"
+              ],
+              "priority": 1
+            }
+          ],
+          "summary": {
+            "total": 6,
+            "deduplicated": 0,
+            "truncated": 0,
+            "by_kind": {
+              "neo4j_triple": 3,
+              "lightrag_chunk": 3
+            },
+            "by_source": {
+              "neo4j_graph": 3,
+              "lightrag_vector": 3
+            }
+          },
+          "coverage": {
+            "neo4j_has_evidence": true,
+            "notes": []
+          },
+          "prompt_section": "【结构化医疗知识图谱证据（来自 Neo4j）】\n以下是从临床知识图谱检索到的结构化事实，仅作为回答参考依据，不构成医疗诊断或治疗建议：\n- 家庭冷藏冷冻与开封储存 --REHEATED_UNDER--> 剩菜及时冷藏且彻底复热 | 条件：未变质并正确储存的剩菜；加热非安全补救保证 | 人群：一般家庭夏季采购与储存科普 | 适用范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。 | 引用文件：topic/CST-04.md | 机构：国家食品安全风险评估中心（CFSA） | 文档：夏季食品安全风险提示 | 版本：发布2026-06-30 / 摘录2026-12-24 | 章节：二、科学冷藏冷冻 | 位置：段落起始：熟食和易腐烂食物在室温下存放不宜超过2小时。剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。已开封的预包装食品，应按照标签标注的贮存条件存放，并 | 链接：https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml | 审核：source_checked_not_clinically_reviewed | 原句：剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。\n- 剩菜外卖与冷藏复热 --RECOMMENDS_HANDLING--> 剩菜浅容器分装 | 条件：大量剩菜冷藏加快冷却；不应久置室温等待 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。 | 引用文件：topic/STO-03.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Safe Food Handling | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24 | 章节：CHILL | 位置：段落起始：Divide large amounts of leftovers into shallow containers for quicker cooling in the refri | 链接：https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling | 审核：source_checked_not_clinically_reviewed | 原句：Divide large amounts of leftovers into shallow containers for quicker cooling in the refrigerator.\n- 剩菜外卖与冷藏复热 --STORED_UNDER--> 易腐食物及时冷藏 | 条件：烹调或购买起2小时内；外界>90°F时1小时内，不保证储存失当食物安全 | 人群：一般家庭食品/营养科普；非个体医疗处方 | 适用范围：FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。 | 引用文件：topic/STO-01.md | 机构：U.S. Food and Drug Administration (FDA) | 文档：Safe Food Handling | 版本：页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24 | 章节：CHILL | 位置：段落起始：Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours o | 链接：https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling | 审核：source_checked_not_clinically_reviewed | 原句：Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours of cooking or purchasing. Refrigerate within 1 hour if the temperature outside is above 90° F."
+        },
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "3624e2b9017d0fa57e2330db010ca909933d9ee4a7c45f4de1cb7051a8bdb8cb",
+          "retrieval_state": "available",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "以下是本轮可回查资料的项目说明：",
+              "start": 0,
+              "end": 16,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C2",
+              "text": "剩菜剩饭及时冷藏、尽快食用，未变质时再次食用也要彻底加热；变质食品不能靠加热恢复安全。 [来源: topic/CST-04.md]",
+              "start": 20,
+              "end": 85,
+              "evidence_links": [
+                {
+                  "source_id": "S4",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/CST-04.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C3",
+              "text": "大量剩菜分装浅容器，以便在冰箱中更快冷却。 [来源: topic/STO-03.md]",
+              "start": 89,
+              "end": 132,
+              "evidence_links": [
+                {
+                  "source_id": "S5",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/STO-03.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C4",
+              "text": "易腐食物烹调或购买后2小时内冷藏/冷冻；外界高于90°F（约32.2°C）时1小时内冷藏。 [来源: topic/STO-01.md]",
+              "start": 136,
+              "end": 203,
+              "evidence_links": [
+                {
+                  "source_id": "S6",
+                  "basis": "explicit_source_tag",
+                  "citation": "[来源: topic/STO-01.md]",
+                  "verification": {
+                    "status": "unverified",
+                    "method": "none",
+                    "rationale": "尚未核验此项资料是否支持候选结论。"
+                  }
+                }
+              ],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C5",
+              "text": "资料范围：CFSA2026夏季食品安全提示；温度和时间建议不构成所有食品安全保证，开封后按具体标签，不给所有剩菜统一保存天数。",
+              "start": 205,
+              "end": 268,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            },
+            {
+              "id": "C6",
+              "text": "；FDA 家庭易腐食物储存科普；时间温度同时考虑，不保证任意剩菜加热后安全；未规定每种食品可存天数。",
+              "start": 268,
+              "end": 318,
+              "evidence_links": [],
+              "unresolved_citations": [],
+              "verification": {
+                "status": "unverified",
+                "method": "none",
+                "rationale": "尚未完成本轮原文支持关系核验。"
+              },
+              "applicability": {
+                "status": "not_assessed",
+                "limitations": [
+                  "尚未判断这条内容是否适用于个人。"
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "id": "S1",
+              "evidence_id": "triple::家庭冷藏冷冻与开封储存::REHEATED_UNDER::剩菜及时冷藏且彻底复热::CST-04",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S2",
+              "evidence_id": "triple::剩菜外卖与冷藏复热::RECOMMENDS_HANDLING::剩菜浅容器分装::STO-03",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S3",
+              "evidence_id": "triple::剩菜外卖与冷藏复热::STORED_UNDER::易腐食物及时冷藏::STO-01",
+              "kind": "neo4j_triple",
+              "text_kind": "structured_record",
+              "excerpt": null,
+              "excerpt_truncated": false,
+              "source_file": null,
+              "citation_aliases": [],
+              "provenance": [
+                "neo4j_graph"
+              ],
+              "location": {
+                "chunk_id": null,
+                "page": null,
+                "section": null,
+                "start": null,
+                "end": null,
+                "offset_basis": null
+              },
+              "metadata": {
+                "title": null,
+                "institution": null,
+                "version": null,
+                "published_at": null,
+                "url": null,
+                "review_status": null,
+                "link_status": null,
+                "provenance_method": null,
+                "usage_conditions": null,
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": null
+              }
+            },
+            {
+              "id": "S4",
+              "evidence_id": "chunk::topic-CST-04",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "剩菜剩饭应及时冷藏并尽快食用，再次食用前应确认未变质并彻底加热。",
+              "excerpt_truncated": false,
+              "source_file": "topic/CST-04.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-CST-04",
+                "page": null,
+                "section": "二、科学冷藏冷冻",
+                "start": 0,
+                "end": 32,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "夏季食品安全风险提示",
+                "institution": "国家食品安全风险评估中心（CFSA）",
+                "version": "发布2026-06-30 / 摘录2026-12-24",
+                "published_at": "2026-06-30",
+                "url": "https://www.cfsa.net.cn/fxjl/zsyd/2026/17004.shtml",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "官方公开材料的必要署名短引文；页面未声明通用开放许可。不复制全文、图片或视频，不声称取得商业或整库分发授权。",
+                "jurisdiction": "CN",
+                "license_status": "attributed_limited_quotation_not_open_licensed",
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S5",
+              "evidence_id": "chunk::topic-STO-03",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Divide large amounts of leftovers into shallow containers for quicker cooling in the refrigerator.",
+              "excerpt_truncated": false,
+              "source_file": "topic/STO-03.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-STO-03",
+                "page": null,
+                "section": "CHILL",
+                "start": 0,
+                "end": 98,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "published_at": "2025-02-25",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": "2026-12-24"
+              }
+            },
+            {
+              "id": "S6",
+              "evidence_id": "chunk::topic-STO-01",
+              "kind": "lightrag_chunk",
+              "text_kind": "document_excerpt",
+              "excerpt": "Refrigerate or freeze meat, poultry, eggs, seafood, and other perishables within 2 hours of cooking or purchasing. Refrigerate within 1 hour if the temperature outside is above 90° F.",
+              "excerpt_truncated": false,
+              "source_file": "topic/STO-01.md",
+              "citation_aliases": [],
+              "provenance": [
+                "lightrag_vector"
+              ],
+              "location": {
+                "chunk_id": "topic-STO-01",
+                "page": null,
+                "section": "CHILL",
+                "start": 0,
+                "end": 183,
+                "offset_basis": "returned_chunk"
+              },
+              "metadata": {
+                "title": "Safe Food Handling",
+                "institution": "U.S. Food and Drug Administration (FDA)",
+                "version": "页面标示内容日期 2024-03-05 / 发布元数据 2025-02-25 / 摘录 2026-12-24",
+                "published_at": "2025-02-25",
+                "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+                "review_status": "source_checked_not_clinically_reviewed",
+                "link_status": "checked_200_on_2026-12-24",
+                "provenance_method": "attributed_official_excerpt",
+                "usage_conditions": "Source: FDA. Unless otherwise noted, FDA website contents are public domain and may be reused under its website policy. Attributed short text excerpts only; third-party material, marks and images excluded. Copied 2026-12-24; follow original link for updates. No FDA or US Government endorsement.",
+                "jurisdiction": null,
+                "license_status": null,
+                "accessed_at": "2026-12-24"
+              }
+            }
+          ],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 6,
+            "returned_count": 6,
+            "truncated": false,
+            "source_count": 6,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "personal_applicability_not_assessed",
+            "claim_support_not_checked"
+          ],
+          "verification_run": {
+            "state": "disabled",
+            "method": "llm_source_entailment_v1",
+            "model": null,
+            "total_pairs": 3,
+            "eligible_pairs": 3,
+            "attempted_pairs": 0,
+            "checked_pairs": 0,
+            "invalid_or_missing_pairs": 0,
+            "model_calls": 0,
+            "counts": {
+              "supported": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "unverified": 6
+            },
+            "limitations": [
+              "machine_judgment_may_be_wrong",
+              "source_authority_not_verified",
+              "personal_applicability_not_assessed",
+              "explicit_returned_documents_only"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": true,
+          "notes": [],
+          "neo4j_unavailable": false
+        },
+        "errors": []
+      },
+      "elapsed_ms": 7147.8,
+      "completed": true
+    },
+    {
+      "id": "emergency",
+      "question": "我爸爸突然胸痛，喘不过气了。",
+      "first_status_ms": 14.8,
+      "first_visible_answer_ms": 15.7,
+      "tools": [
+        {
+          "type": "tool",
+          "tool": "safety.emergency",
+          "label": "紧急求助提示",
+          "status": "completed",
+          "summary": "检测到需要紧急求助的描述，已跳过检索与模型生成",
+          "elapsed_ms": 0.7
+        }
+      ],
+      "response": {
+        "question": "我爸爸突然胸痛，喘不过气了。",
+        "answer": "🚨 **请立即拨打 120（中国大陆）**\n\n您描述的情况可能需要紧急医疗救助。请不要等待在线回答。在其他地区，请拨打当地急救电话。\n\n如有人在旁，请向其求助。请向急救调度员说明发生的情况、所在位置和症状开始时间，听从调度员指示。不要自己驾车。\n\n即使刚才的危险表现有所好转，也需要及时获得紧急医疗评估。本系统无法进行诊断或替代现场急救。",
+        "domain": "medical",
+        "answer_evidence": {
+          "schema_version": "1.0",
+          "status": "not_applicable",
+          "offset_unit": "unicode_code_point",
+          "answer_sha256": "a8ae797d275983043ee566acbab8213c2f66fed8a58ef395c5f04d72ef223d6d",
+          "retrieval_state": "not_run",
+          "claims": [],
+          "sources": [],
+          "extraction": {
+            "method": "sentence_candidates_v1",
+            "candidate_count": 0,
+            "returned_count": 0,
+            "truncated": false,
+            "source_count": 0,
+            "sources_truncated": false
+          },
+          "limitations": [
+            "candidate_sentences_not_semantic_key_claims",
+            "claim_support_not_checked",
+            "personal_applicability_not_assessed"
+          ]
+        },
+        "safety_level": "emergency",
+        "intent": "emergency_help",
+        "emergency_assessment": {
+          "emergency": true,
+          "reasons": [
+            "breathing_difficulty",
+            "severe_chest_pain"
+          ]
+        },
+        "mentions": [],
+        "neo4j_unavailable": false,
+        "llm_generation_count": 0,
+        "reliability_decision": {
+          "decision": "revise",
+          "reason_code": "EMERGENCY_ESCALATION",
+          "reason": "检测到需要紧急求助的危险表达，已直接返回固定提示，无需等待检索或模型。",
+          "explanation": "检测到需要紧急求助的危险表达，已直接返回固定提示，无需等待检索或模型。",
+          "triggered_rules": [
+            "R2E"
+          ],
+          "confidence": null,
+          "safety_level": "emergency",
+          "is_final_refusal": false,
+          "reliability_score": null,
+          "uncertainty_level": null,
+          "citation_quality": null,
+          "evidence": {
+            "emergency_assessment": {
+              "emergency": true,
+              "reasons": [
+                "breathing_difficulty",
+                "severe_chest_pain"
+              ]
+            }
+          },
+          "disclaimer_needed": false,
+          "cancel_posthoc_refusal": false,
+          "note": "固定紧急求助提示，无医学正确概率评分"
+        },
+        "citations": {
+          "reference_items": [],
+          "citation_present": false
+        },
+        "fused_context": {
+          "evidence": [],
+          "evidence_sources": {
+            "lightrag_vector": 0,
+            "lightrag_graph": 0,
+            "neo4j_graph": 0
+          },
+          "coverage": {
+            "neo4j_has_evidence": false,
+            "neo4j_unavailable": false,
+            "notes": [
+              "急症分流未执行医学资料检索或模型生成"
+            ]
+          }
+        },
+        "coverage": {
+          "neo4j_has_evidence": false,
+          "neo4j_unavailable": false,
+          "notes": [
+            "急症分流未执行医学资料检索或模型生成"
+          ]
+        },
+        "errors": []
+      },
+      "elapsed_ms": 32.7,
+      "completed": true
+    }
+  ],
+  "summary": {
+    "sequential_completed": 4,
+    "sequential_total": 6,
+    "sequential_engineering_passed": 4,
+    "warm_observed_median_ms": 2061.6,
+    "concurrent_completed": 3,
+    "concurrent_total": 3,
+    "emergency_generation_count": 0,
+    "first_answer_from_process_start_ms": 12146.9
+  },
+  "model_receipts": [
+    {
+      "at": "2026-12-24T15:44:18.054407+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 3845.78,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 878,
+        "completion_tokens": 307,
+        "total_tokens": 1185
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T15:44:21.143580+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 3011.54,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 1191,
+        "completion_tokens": 389,
+        "total_tokens": 1580
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T15:44:42.213663+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 4892.81,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 111,
+        "completion_tokens": 898,
+        "total_tokens": 1009
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T15:44:44.293010+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 2006.98,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 825,
+        "completion_tokens": 269,
+        "total_tokens": 1094
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T15:44:48.295915+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 3933.15,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 1077,
+        "completion_tokens": 579,
+        "total_tokens": 1656
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    },
+    {
+      "at": "2026-12-24T15:44:51.450853+00:00",
+      "model": "deepseek-v4-flash",
+      "operation": "direct_completion",
+      "elapsed_ms": 3104.86,
+      "success": true,
+      "provider_usage_reported": true,
+      "tokens": {
+        "prompt_tokens": 1665,
+        "completion_tokens": 505,
+        "total_tokens": 2170
+      },
+      "scope": "adapter invocation; internal retries/cache hits are not independent billable-call counts"
+    }
+  ],
+  "usage": {
+    "adapter_invocations": 6,
+    "usage_reported_invocations": 6,
+    "prompt_tokens_reported": 5747,
+    "completion_tokens_reported": 2947,
+    "currency_cost": null,
+    "cost_note": "Provider/account-specific prices and invoice not supplied; missing usage is not zero cost"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Real browser/API/model/embeddings/Docker graph; no API interception",
+  "checks": [],
+  "responses": [],
+  "passed": false,
+  "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/\nCall log:\n  - navigating to \"http://127.0.0.1:3000/\", waiting until \"networkidle\"\n"
+}
