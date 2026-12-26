@@ -2,7 +2,7 @@
 
 ## 2026-12-27 · Development branch names
 
-Development branches follow the existing `feat/`, `fix/` and `docs/` conventions. Local and remote references, workflow filters and documentation use the updated names. Branch tips retain their existing commits. Application behavior is unchanged.
+Development branches follow the existing `feat/`, `fix/` and `docs/` conventions. Local and remote references, workflow filters and documentation use the updated names. Renaming preserves existing history. Follow-up commits update the references in retained development snapshots, and the current branch includes those maintenance commits. Application behavior is unchanged.
 
 ## 2026-12-27 · Historical branch maintenance
 
