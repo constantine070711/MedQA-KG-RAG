@@ -146,7 +146,7 @@ merges, CI runs, and release tags.
   dependency audit and browser flows (6036ef2).
 - Moved emergency routing before normal generation queue/initialization, shared
   Agent/API behavior and removed misleading urgent-answer labels (209d21d).
-- The [checklist](v3-execution-checklist.md),
+- The [engineering acceptance](v3-engineering-acceptance.md),
   [dependency report](v3-dependency-security.md), and
   [emergency report](v3-emergency-routing.md) preserve per-batch counts and limits.
 
@@ -173,16 +173,6 @@ users, independent medical review, controlled architecture comparisons and
 mainstream-AI comparisons remain pending; six reserved validation tasks were not
 executed. No main merge or production deployment was performed in these batches.
 
-## 2026-12-23: Management Record Consolidation
-
-- Backfilled the local log, status, handoff and ADR 050–057 from existing commits,
-  reports and artifacts. Backfill dates are explicit; historical records remain.
-- Updated public changelog, architecture, checklist and document index.
-- Added [project-management responsibilities](project-management.md) and root
-  AGENTS.md so future batches update both public and local records.
-- This batch changes documentation only. Link/consistency/diff checks apply;
-  previous application/model results are cited, not rerun or relabeled.
-
 ## 2026-12-24: Explicit Source Checks and Curated Reading
 
 - Added user-confirmed health-statement checking for two existing attributed
@@ -195,7 +185,6 @@ executed. No main merge or production deployment was performed in these batches.
 - Local acceptance: 624 related backend/evaluation checks, 27 frontend tests and
   243 browser checks. Four feature tasks completed (34/47); full performance and
   release acceptance remain in progress. [Review](v3-batch10-review.md).
-- Updated local log/status/handoff and ADR058–060 alongside public records.
 
 ## Public Evidence
 
@@ -211,10 +200,9 @@ historical evidence.
   slow first responses and classification variability; no clinical scoring.
 - 634 related backend/evaluation checks, 29 frontend and 258 synthetic browser
   checks passed; 9 real-browser assertions plus one recorded model display.
-- Updated local records, ADR061–063 and public documentation. Product-first scope;
-  competition material deferred. [Batch 11 review](v3-batch11-review.md).
+  [Batch 11 review](v3-batch11-review.md).
 
-Latest product baseline: 88751e3 on v3; API/Web [CI 51392557684](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51392557684) both succeeded. Internal and public records were synchronized. Later documentation-only commits require their own CI result.
+Latest product baseline: 88751e3 on v3; API/Web [CI 51392557684](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51392557684) both succeeded. Later documentation-only commits require their own CI result.
 
 ## 2026-12-24: v3 Family Health Expansion
 
@@ -236,7 +224,6 @@ Bound clinical graph citations to the current document sections and retained sup
 - Evaluation outputs: historical `data/eval/`; versioned v3 artifacts: `evaluation/`
 - Current product baseline: `9000ce0`
 - Product CI: [51362146652](https://github.com/constantine070711/MedQA-KG-RAG/actions/runs/51362146652)
-- Current plan: [v3 checklist](v3-execution-checklist.md); [management guide](project-management.md)
 
 
 本批产品提交：后端ddb25f9、前端a4d671b；验证与文档提交在其后记录。远端CI以当前推送的实际运行结果为准。
