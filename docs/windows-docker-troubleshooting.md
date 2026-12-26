@@ -9,7 +9,7 @@ Docker Desktop closes with an error similar to:
 
 ```text
 starting services: initializing Ingest server: listening on
-unix://C:/Users/<user>/AppData/Local/Docker/run/sailor-ingest.sock:
+unix://%LOCALAPPDATA%/Docker/run/sailor-ingest.sock:
 The file cannot be accessed by the system.
 ```
 
