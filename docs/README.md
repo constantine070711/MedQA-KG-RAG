@@ -31,9 +31,3 @@
 - Evaluation outputs: `data/eval/`
 - API contract tests: `tests/test_api_v2.py`
 - Tool and MCP tests: `tests/test_v2_tools.py`
-
-## Internal Development Records
-
-`PROJECT_STATUS.md`, `PROJECT_HANDOFF.md`, `PROJECT_LOG.md`, and `DECISIONS.md`
-are local development records and are intentionally excluded from the public
-repository. Public-facing summaries live under `docs/`.
