@@ -37,9 +37,11 @@ try {
             }
             npm.cmd run build
             if ($LASTEXITCODE -ne 0) { throw 'Web build failed.' }
-            Copy-Item -LiteralPath '.next/static' -Destination '.next/standalone/.next/static' -Recurse -Force
+            New-Item -ItemType Directory -Force -Path '.next/standalone/.next/static' | Out-Null
+            Copy-Item -Path '.next/static/*' -Destination '.next/standalone/.next/static' -Recurse -Force
             if (Test-Path -LiteralPath 'public') {
-                Copy-Item -LiteralPath 'public' -Destination '.next/standalone/public' -Recurse -Force
+                New-Item -ItemType Directory -Force -Path '.next/standalone/public' | Out-Null
+                Copy-Item -Path 'public/*' -Destination '.next/standalone/public' -Recurse -Force
             }
             Set-Content -LiteralPath $marker -Value $buildKey -Encoding utf8
         } finally { Pop-Location }

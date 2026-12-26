@@ -1,6 +1,75 @@
 # Changelog
 
+## Unreleased — 2026-12-27 · v3 review
+
+- Keep package specifications visible in medication overviews while checking the rest of the answer for dosage instructions and diagnoses. Restore crisis handling for explicit intent.
+- Show evidence gaps in both the API response and reading view. Reuse question recovery after interrupted requests.
+- Update desktop and mobile smoke checks, exercise safety rules in CI, and run the same workflow on pushes to main. Refresh the project introduction and screenshots.
+
+## Unreleased — 2026-12-26 · Kept direct OCR package text available
+
+- Recognized direct OCR submissions containing multiple package fields such as OTC, indication, manufacturer, and package specification as medication overviews. Background specifications remain visible with a disclaimer.
+- Added a regression for the 406 OTC Ganmao Keli OCR text. Explicit dose questions continue to use the protected response.
+
+## Unreleased — 2026-12-26 · Narrowed refusal boundaries
+
+- Changed out-of-knowledge-base and low-reliability signals to a revised response with an evidence limitation, so they no longer create a final refusal for ordinary questions.
+- Ordinary empty, boundary-only, and model out-of-scope responses now remain retryable revisions. BLOCKED self-harm, emergency, personal diagnosis, and direct dosage protections remain in place.
+- Removed the broad `怎么死` safety substring that could classify “癌细胞是怎么死的” as a psychological crisis. Added narrow blocking for explicit dangerous-operation steps such as making explosives or poisoning, while keeping definition and risk questions answerable. Added regression coverage for benign package questions and explicit self-harm methods.
+
 All notable changes to MedQA are documented here.
+
+## Unreleased — 2026-12-26 · Kept medication overview answers available
+
+- Prevented OCR medication entity lookups from being replaced by a refusal merely because retrieved background text contains a dosage value.
+- Medication overview questions now keep the general answer and add a safety disclaimer. Direct dosage and personal treatment requests keep the existing protected response.
+
+## Unreleased — 2026-12-26 · Fixed applicability follow-up context
+
+- Fixed the suggested applicability follow-up losing the previous topic when it began with “这条结论”. The follow-up now keeps the prior salt-and-sodium topic and its source evidence.
+- Changed the suggested wording to “这个结论适用于什么人群？” and added regression coverage for the resolved topic path.
+
+## Unreleased — 2026-12-26 · Balanced first-screen proportions
+
+- Restyled the three value cues as readable, lightweight columns with a title and supporting line for each cue.
+- Tightened the home composer’s internal vertical padding and reduced the gap before the example shelf, while keeping the examples lower in the overall first-screen rhythm.
+
+## Unreleased — 2026-12-26 · Tightened first-screen hierarchy
+
+- Reduced the first-screen value explanation from a full card to a compact one-line aid while retaining plain-language explanation, original evidence, and applicability limits.
+- Removed the duplicate demonstration sentence above the examples and restored the original example heading spacing, so the composer remains the primary visual focus.
+
+## Unreleased — 2026-12-26 · Product review
+
+- Completed a judge-style and product-manager-style review. The next priority is exposing the existing evidence and safety strengths in the first-screen story and demo flow, with no new backend feature scope added.
+
+## Unreleased — 2026-12-26 · Frontend review upgrades
+
+- Added first-screen cues for plain-language explanation, original evidence, and applicability limits.
+- Added suggested follow-up questions and page-local answer feedback after completed responses.
+- Clarified the example-question area as a complete explanation-to-evidence demonstration path.
+
+## Unreleased — 2026-12-26 · Refined MedQA brand mark
+
+- Replaced the flower-shaped header mark with a compact rounded open-book mark that matches the reading desk palette. No answer, retrieval, SSE, or safety behavior changed.
+
+## Unreleased — 2026-12-26 · Stop streaming reliably
+
+- Fixed the Web stop action when an SSE response is already open but no new event is arriving. The client now cancels the pending stream reader on abort, checks cancellation around event processing, and ignores queued events after the request is stopped.
+- Added regression coverage for pending-reader cancellation and stale terminal frames. Backend request and disconnect behavior are unchanged.
+- Fixed the follow-up click race that could stop one request and immediately submit the same question again. The stopped question can still be edited or retried after the guard expires.
+- Re-ran the V3 API contract suite with 187 tests passing. The repository-wide pytest run remains limited by a pre-existing test stdout teardown error, and the standalone Playwright script remains unavailable without its root dependency.
+
+## Unreleased — 2026-12-26 · Question pages and excerpts
+
+The question page now opens with a single composer and direct image and claim tools. Each turn has its own reading view. Readers can compare a topic explanation with its original text, collect excerpts with their scope and source, and ask about a specific sentence. Returning to an earlier turn restores its context. Reloading the page clears the notebook. Drafts are kept separately for each question. Notebook entries link back to the original sentence. Each source now shows readable material first. Internal identifiers remain in expandable retrieval details.
+
+## [Unreleased: answer reading hierarchy] - 2026-12-26
+
+- Put the matched topic's plain-language explanation and original-source controls before the generated answer, with a reserved loading card while topic data is fetched.
+- Bring the latest completed answer back to its opening after streaming, so the topic card remains the first thing to read.
+- Kept vector, entity/relation, and graph-hit retrieval counts visible at the top of the evidence panel and clarified that counts do not establish correctness or personal suitability.
+- Widened the reading column and refined the warm, paper-like workspace palette. This changes presentation only; retrieval and medical behavior are unchanged.
 
 ## Planning update - 2026-12-25
 
@@ -253,3 +322,31 @@ See the [checklist](docs/v3-execution-checklist.md),
 - LightRAG hybrid retrieval, Neo4j graph evidence, LangGraph workflow.
 - Safety classification, reliability decisions, citations, and monitoring.
 - Streamlit interface and knowledge-graph visualization.
+## Unreleased — 2026-12-25
+
+### Changed
+
+- Reworked the V3 web workspace around a content-first hierarchy. The home screen now uses a quieter background and a shorter primary path, the answer body leads with a clear evidence action, and the evidence panel opens with a concise materials summary.
+- Re-separated the empty home state from the answer workspace. The home page now hides empty sidebars, uses a wide editorial entry with numbered examples, and only shows conversation/evidence columns after an answer exists.
+- Restored the v2 workspace visual baseline for the V3 shell. The three-column layout, grid canvas, compact hero, example cards, retrieval mode control, and evidence inspector remain the familiar v2 surfaces. V3 additions are carried by the updated family/general examples, evidence content, source details, OCR, privacy disclosure, and safety flows.
+- Aligned the input placeholder, medical disclaimer, and privacy disclosure to the same left edge below the composer.
+- Collapsed the privacy explanation into a low-distraction disclosure and kept general-knowledge answers visually separate from medical evidence messaging.
+- Fixed the Windows standalone start path so `.next/static` and `public` contents are copied at the correct level. This prevents a production preview from rendering as unstyled HTML after a rebuild.
+
+### Verification
+
+- `web` lint passed, 30 frontend tests passed, and the production standalone build completed. Browser structure checks confirmed the new home copy, privacy disclosure, and evidence-panel labels. No user study or medical review was performed.
+
+## [Unreleased: v3 UI correction] - 2026-12-26
+
+- Placed the expandable privacy disclosure at the left side of the input footer row while keeping the medical disclaimer centered in its existing position.
+- Removed the extra vertical space caused by stacking these two notices.
+
+## [Unreleased: v3 UI correction] - 2026-12-26
+
+- Restored the main question input to the v2 single-row height while preserving V3 wording and input actions.
+
+
+## [Unreleased: session handoff] - 2026-12-26
+
+- Added a current local development handoff covering the v2-based UI baseline, the compact single-row question input and the local service checks.

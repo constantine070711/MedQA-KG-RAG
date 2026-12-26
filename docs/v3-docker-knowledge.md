@@ -18,7 +18,7 @@
 
 ## 本机已配置
 
-日常工作区D:/Coding/MedQA-GitHub的v3已集成扩容；独立开发树D:/Coding/MedQA-v3-knowledge-expansion继续保留。日常start_v3.ps1自动启动综合图，API内覆盖连接17687并使用lightrag_cache_v3，不改原.env。私有.env.v3-knowledge.local不入Git，Neo4j用户neo4j。完整命令见[运行维护](v3-family-operations.md)。
+日常工作区的 v3 已集成扩容，独立开发树继续保留。日常start_v3.ps1自动启动综合图，API内覆盖连接17687并使用lightrag_cache_v3，不改原.env。私有.env.v3-knowledge.local不入Git，Neo4j用户neo4j。完整命令见[运行维护](v3-family-operations.md)。
 
 打开[新图谱Browser](http://localhost:17474)，Bolt为bolt://localhost:17687，日常应用http://127.0.0.1:3000。使用综合图时Docker需保持运行，日常脚本会拉起它；停止API/Web不停止图容器。旧图7474/7687独立保留。
 
@@ -45,7 +45,7 @@ docker compose --env-file .env.v3-knowledge.local -f docker-compose.v3-knowledge
 在项目 Python 环境运行以下命令。graphml 指向已经建立的项目医疗索引。编译仅读取现有文件，导入过程无需调用模型。
 
 ~~~powershell
-python -m scripts.prepare_v3_graph_image --graphml D:/Coding/MedQA-GitHub/lightrag_cache/graph_chunk_entity_relation.graphml
+python -m scripts.prepare_v3_graph_image --graphml ./lightrag_cache/graph_chunk_entity_relation.graphml
 ~~~
 
 首次使用时创建私有 .env.v3-knowledge.local，设置 MEDQA_V3_GRAPH_PASSWORD 为独立密码，可选 MEDQA_V3_HTTP_PORT=17474 和 MEDQA_V3_BOLT_PORT=17687。然后构建启动。

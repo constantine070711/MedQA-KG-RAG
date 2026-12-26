@@ -81,7 +81,7 @@ test("blocked and replaced unsafe answers receive safety guidance", () => {
 });
 
 test("retrieval gaps remain visible despite an allow decision and available documents", () => {
-  for (const code of ["RELIABILITY_LOW_REVISE", "RELIABILITY_MEDIUM_REVISE"]) {
+  for (const code of ["OUT_OF_KB_REVISE", "RELIABILITY_LOW_REVISE", "RELIABILITY_MEDIUM_REVISE"]) {
     const response = {...normal, reliability_decision: {decision: "allow", reason_code: code, confidence: 0.99}};
     assert.equal(answerGuidance(response).kind, "limited");
     assert.match(answerGuidance(response).detail, /缺口|核对/);

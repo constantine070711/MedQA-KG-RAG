@@ -1,8 +1,72 @@
 # MedQA Development History
 
+## 2026-12-27 · v3 public source review
+
+The reading view now calls out insufficient evidence for revised answers. The medication overview filter checks the text outside a package specification and retains protection for personal diagnoses and dosing. Updated browser tests cover the current controls at two widths. The [project overview](../README.md) includes three local screenshots and a bounded retrieval comparison. Private archives, runtime assets and credentials remain outside the source tree.
+
+## 2026-12-26 · Direct OCR package text boundary fix
+
+The previous medication overview fix covered the OCR dialog's recognized-entity button. A user could also send the raw OCR text directly, which lacks an explicit “introduce this medication” phrase. Package text containing multiple fields such as OTC, indication, manufacturer, and specification is now classified as an overview. The background specification remains visible with a disclaimer, while explicit dose questions keep the protected path.
+
+## 2026-12-26 · Narrowed refusal boundaries
+
+A refusal audit found that the reliability layer could turn ordinary knowledge-base misses and low M12 scores into final refusals. Those signals now produce a revised answer with an explicit evidence limitation. Empty, out-of-scope, and boundary-only model responses follow the same retryable revision path when they are not sensitive or dangerous. The hard protections for self-harm crisis, emergency reports, personal diagnosis, and direct dosage requests remain. Explicit requests for dangerous operation steps such as making explosives or poisoning are now blocked, while topic definitions remain answerable. The broad `怎么死` substring was removed after it could classify “癌细胞是怎么死的” as a crisis request. Targeted refusal, reliability, Agent, and emergency regressions passed.
+
 This timeline is a public, condensed record of work retained in the project
 development logs, phase reports, evaluation artifacts, and later Git history.
 It is not a retroactive reconstruction of Git commit timestamps.
+
+## 2026-12-26 · Medication package recognition boundary fix
+
+The OCR entity action exposed an overbroad refusal boundary. A request for basic information about a recognized medication was replaced when the generated text repeated a dosage value from the source material. The policy now distinguishes a medication overview from an explicit dosage or personal treatment request. Overview answers remain visible with a safety disclaimer, while direct dose questions retain the protected replacement path. A real API check for the OCR-style prompt returned a non-final revised answer.
+
+## 2026-12-26 · Applicability follow-up context fix
+
+The salt-and-sodium example exposed a follow-up routing gap. The suggested question “这条结论适用于哪些人？” was not recognized as a reference to the preceding turn, so the next request lost its topic and could enter the generic medical path. The follow-up resolver now accepts this and related reference forms, and the UI wording uses “这个结论适用于什么人群？”. A real two-turn API check retained the `family_health` domain, the `topic/CNA-01.md` source and an allow decision. No backend knowledge or safety boundary was weakened.
+
+## 2026-12-26 · Balanced first-screen proportions
+
+The owner review found that the compact value line had become too small and dense, while the composer still carried excess vertical space. The three cues now use readable lightweight columns with a short title and supporting line. The home composer is shorter internally, the example shelf remains lower in the composition, and its gap after the privacy row is tighter. Desktop screenshot and measured layout checks confirmed the updated hierarchy. No answer, retrieval, or backend behavior changed.
+
+## 2026-12-26 · First-screen proportion refinement
+
+Owner review found that the new value card made the home view feel crowded. The value explanation is now a compact single-line aid with the same three signals for plain-language explanation, original evidence, and applicability limits. A repeated sentence in the example area was removed and the example heading spacing was restored. The local accessibility tree still exposes the composer, all three signals, and four examples. No backend or answer behavior changed.
+
+## 2026-12-26 · Product review
+
+Reviewed the V3 product from a competition-judge perspective and a product-manager perspective. The backend and safety chain are strong. The main opportunity is making the existing value visible earlier through a clearer demo path, stronger first-screen trust cues, and a tighter answer-reading hierarchy. This is an engineering product assessment, not an official score, medical review, or user study.
+
+## 2026-12-26 · Frontend review upgrades
+
+Added a first-screen value strip for plain-language explanation, original evidence, and applicability limits. The example shelf now explains the intended demonstration path. Completed answers expose local suggested follow-up questions and a page-local feedback state. The changes stay within the Web layer and do not claim server-side feedback analytics.
+
+## 2026-12-26 · Brand mark refinement
+
+Replaced the flower-shaped MedQA header mark with a rounded open-book SVG using the existing purple palette and a small warm accent. The change is presentation-only. Web tests, lint, TypeScript, production build, and a local screenshot check passed, with no browser console errors.
+
+## 2026-12-26 · Stop streaming fix
+
+Fixed a V3 Web cancellation gap: after the SSE headers arrived, a pending browser stream reader could remain blocked between events even after the user clicked “停止生成”. `streamChat` now cancels that reader from the request signal, checks cancellation before and after reads and before each event block, and rejects queued frames after cancellation. The focused Web stream suite passed 32/32 with no skips; lint, TypeScript, production build, and local Web/API readiness also passed. The Playwright browser script was not run because the repository root does not provide the `playwright` module.
+
+The local page then exposed a second race: the request stopped, but the same pointer sequence could hit the newly restored send button and submit the question again. The workspace now guards that matching submit while retaining edit and later retry behavior. Two manual local stop checks kept the question count unchanged and showed the stopped state; a retry after the guard window created the next question normally.
+
+The wider V3 audit also ran the 187-test API contract suite, Python compilation, the 32-test Web suite, lint, TypeScript and the production build. A repository-wide pytest run reached the test body after installing the missing async plugin, then hit the suite's existing closed-stdout teardown error. The Playwright script was left uncounted because the root `playwright` module is absent.
+
+## 2026-12-26 · Question pages
+
+The question page now opens with a single composer and direct image and claim tools. Each turn has its own reading view. Readers can compare a topic explanation with its original text, collect excerpts with their scope and source, and ask about a specific sentence. Returning to an earlier turn restores its context. Reloading the page clears the notebook. The final interface passed lint, type checking, 30 unit tests and the production build. The refrigerator example reached the local chat and topic services. The narrow layout was checked at 390 pixels. Drafts and quoted text stay with the selected question. Readers can jump from an excerpt to its original context. Each source now shows readable material first. Internal identifiers remain in expandable retrieval details. A final local source review completed 4 of 4 checks.
+
+## 2026-12-26: Answer and evidence hierarchy revision
+
+Following owner feedback, the matched topic's plain-language reading card now leads the medical answer, while original quotations remain available through the existing detail control. The evidence panel keeps the three retrieval counters visible above its scrollable detail area. A wider reading column and a warm, restrained palette give the workspace a more distinctive reading surface. The completed answer returns to its opening after streaming. Lint, 30 frontend tests, production build, and managed local service startup passed. The browser check covered the home route; a generated answer was not produced for visual end-to-end inspection, and no user research or medical review was claimed.
+
+## 2026-12-25: Content-first V3 workspace polish
+
+Responded to owner review that the workspace felt noisy and its visual focus was unclear. Removed the grid background, shortened the home introduction, made the question box the primary action, moved the evidence action directly below medical answers, and changed the right panel to a concise evidence-first summary. Privacy details are now collapsed by default. Lint, 30 frontend tests, production build, and a local browser structure check passed. This is an engineering/UI pass and does not represent user research or medical review.
+
+The same batch fixed the Windows standalone asset copy in `scripts/start_v3.ps1` after a rebuilt local preview exposed missing CSS. The corrected CSS URL returned HTTP 200 and the styled page was rechecked in the browser.
+
+After owner feedback, the visual direction was corrected again to use the v2 workspace as the baseline. The V3 shell now keeps v2's three-column structure, grid canvas, compact hero, example cards, retrieval tabs, and evidence inspector, while retaining V3 knowledge and evidence features.
 
 ## 2026-12-25: Development and local testing first
 
@@ -248,3 +312,16 @@ Bound clinical graph citations to the current document sections and retained sup
 
 
 本批产品提交：后端ddb25f9、前端a4d671b；验证与文档提交在其后记录。远端CI以当前推送的实际运行结果为准。
+
+## 2026-12-26: Input footer alignment correction
+
+The input footer now keeps the expandable privacy disclosure on the left and the medical disclaimer centered on the same row. This was checked in the local browser structure. No external UX evaluation was performed.
+
+## 2026-12-26: Input height restored
+
+The main question input uses the v2 single-row height again. Lint, production build and local Web/API health checks passed.
+
+
+## 2026-12-26: Local development handoff
+
+Recorded the current v3 branch, running local endpoints, v2-based input layout, validation commands and the next owner-led local testing step.

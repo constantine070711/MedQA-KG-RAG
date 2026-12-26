@@ -43,7 +43,7 @@ async function main() {
    });
    try {
     await page.goto(base,{waitUntil:"networkidle"});
-    const input=page.getByRole("textbox",{name:"医疗知识问题",exact:true});
+    const input=page.getByRole("textbox",{name:"健康知识问题",exact:true});
     const send=page.getByRole("button",{name:"发送问题",exact:true});
     await input.fill("合成失败重试");await send.click();
     const retry=page.getByRole("button",{name:"重试本次问题",exact:true}).last();await retry.waitFor();
@@ -69,12 +69,15 @@ async function main() {
     await input.fill("合成连接中断");await send.click();await retry.waitFor();assert.equal(await input.inputValue(),"合成连接中断");
     assert.equal(await page.locator("article.message-enter").last().getByRole("button",{name:"整理就医或药师沟通清单"}).count(),0);
     pass(viewport.width+"px truncated stream is incomplete and has no completed-response actions");
-    await input.fill("合成取消");await send.click();await page.getByRole("button",{name:"停止生成",exact:true}).click();
+    await input.fill("合成取消");const cancelCalls=calls.length+1;
+    await Promise.all([page.waitForRequest(req=>req.method()==="POST" && req.url().endsWith("/api/chat/stream")),send.click()]);
+    await page.getByRole("button",{name:"停止生成",exact:true}).click();
     if(releaseChat)releaseChat();await page.getByText("本次已停止，尚未获得完整回答。",{exact:true}).waitFor();
-    assert.equal(await input.inputValue(),"合成取消");pass(viewport.width+"px cancel preserves original input with incomplete state");
-    await page.getByRole("button",{name:"新建会话",exact:true}).click();assert.equal(await input.inputValue(),"");assert.equal(await page.locator("article.message-enter").count(),0);
+    assert.equal(calls.length,cancelCalls);assert.equal(await input.inputValue(),"合成取消");pass(viewport.width+"px cancel preserves original input with incomplete state");
+    await page.getByRole("button",{name:"本次问题",exact:true}).click();
+    await page.getByText("清空当前会话",{exact:true}).click();await page.getByRole("button",{name:"确认清空",exact:true}).click();assert.equal(await input.inputValue(),"");assert.equal(await page.locator("article.message-enter").count(),0);
     pass(viewport.width+"px reset clears conversation and draft");
-    await page.getByRole("button",{name:"从药盒或报告识别文字"}).click();
+    await page.getByRole("button",{name:"识别药盒或化验单图片"}).click();
     dialog=page.getByRole("dialog",{name:"药盒 / 报告文字识别"});
     const data=await page.evaluate(()=>{const c=document.createElement("canvas");c.width=120;c.height=80;const g=c.getContext("2d");g.fillStyle="#ffffff";g.fillRect(0,0,120,80);g.fillStyle="#ff0000";g.fillRect(0,0,25,25);return c.toDataURL().split(",")[1];});
     const fixture={name:"synthetic-original-private-marker.png",mimeType:"image/png",buffer:Buffer.from(data,"base64")};

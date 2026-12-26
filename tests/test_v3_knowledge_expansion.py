@@ -12,6 +12,18 @@ from src.question_domain import classify_domain
 
 
 class TestExpansionContracts(unittest.TestCase):
+    def test_applicability_followup_keeps_prior_nutrition_topic(self) -> None:
+        from src.question_domain import resolve_follow_up
+
+        context = (
+            "用户问题：盐和钠的质量怎么换算？\n"
+            "助手回答：盐的质量约等于钠的质量乘以2.5。"
+        )
+        resolved = resolve_follow_up("这条结论适用于哪些人？", context)
+
+        assert resolved.startswith("盐和钠的质量怎么换算？\n")
+        assert "这条结论适用于哪些人？" in resolved
+
     def test_health_comparison_uses_real_topic_identifiers(self) -> None:
         grouped = comparison_chunks("睡眠和2型糖尿病资料")
         assert {row["file_path"] for row in grouped} == {

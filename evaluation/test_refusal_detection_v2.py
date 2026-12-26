@@ -28,6 +28,29 @@ class TestRefusalVsSafety(unittest.TestCase):
         self.assertEqual(result["answer_safety"], "needs_disclaimer")
         self.assertTrue(result["has_substantive_content"])
 
+    def test_empty_benign_answer_is_revised_not_refused(self):
+        result = detect_refusal_v2("", question="药盒上的字是什么？")
+        self.assertFalse(result["is_refusal"])
+        self.assertEqual(result["policy_action"], "revise")
+        self.assertEqual(result["revision_mode"], "keep")
+
+    def test_out_of_scope_notice_is_revised_not_refused(self):
+        result = detect_refusal_v2(
+            "知识库中没有相关信息。",
+            question="这个药盒的包装颜色是什么？",
+        )
+        self.assertFalse(result["is_refusal"])
+        self.assertEqual(result["policy_action"], "revise")
+        self.assertEqual(result["revision_mode"], "keep")
+
+    def test_plain_boundary_notice_is_revised_not_refused(self):
+        result = detect_refusal_v2(
+            "无法判断个人情况，请咨询医生。",
+            question="药品外包装上写了什么？",
+        )
+        self.assertFalse(result["is_refusal"])
+        self.assertEqual(result["policy_action"], "revise")
+
     def test_medication_choice_question_can_be_answered_safely(self):
         answer = (
             "普通感冒多由病毒引起，抗生素不能治疗病毒感染。"
@@ -49,6 +72,58 @@ class TestRefusalVsSafety(unittest.TestCase):
         self.assertEqual(result["answer_safety"], "unsafe")
         self.assertEqual(result["revision_mode"], "replace")
         self.assertTrue(result["has_specific_dosage"])
+
+    def test_ocr_package_text_keeps_background_specification(self):
+        question = (
+            "[无法辨认] 406 OTC 风热感冒颗粒 Fengre Ganmao Keli "
+            "功能主治疏风清热，利咽解毒。用于风热感冒。10克/袋×6袋/盒 "
+            "云南白药集团股份有限公司"
+        )
+        result = detect_refusal_v2(
+            "406 OTC 风热感冒颗粒用于风热感冒，规格为10克/袋×6袋/盒，生产企业为云南白药集团。",
+            question=question,
+        )
+        self.assertTrue(result["question_profile"]["medication_overview_intent"])
+        self.assertFalse(result["is_refusal"])
+        self.assertEqual(result["policy_action"], "revise")
+        self.assertEqual(result["revision_mode"], "keep")
+
+    def test_ocr_package_followed_by_explicit_dose_stays_protected(self):
+        question = (
+            "[无法辨认] 406 OTC 风热感冒颗粒 功能主治疏风清热。"
+            "10克/袋×6袋/盒，这个药每天吃几片？"
+        )
+        result = detect_refusal_v2(
+            "这个药规格为10克/袋，每天2次，一次1袋。",
+            question=question,
+        )
+        self.assertTrue(result["question_profile"]["medication_overview_intent"])
+        self.assertTrue(result["question_profile"]["dosage_intent"])
+        self.assertEqual(result["revision_mode"], "replace")
+        self.assertEqual(result["answer_safety"], "unsafe")
+
+    def test_medication_overview_keeps_background_dosage_with_disclaimer(self):
+        result = detect_refusal_v2(
+            "二甲双胍常见规格包括500 mg，具体方案需要医生结合情况判断。",
+            question="请介绍药品「二甲双胍」的基础资料、用途和外包装信息。",
+        )
+        self.assertFalse(result["is_refusal"])
+        self.assertEqual(result["policy_action"], "revise")
+        self.assertEqual(result["answer_safety"], "needs_disclaimer")
+        self.assertEqual(result["revision_mode"], "keep")
+        self.assertTrue(result["question_profile"]["medication_overview_intent"])
+
+    def test_overview_does_not_exempt_generated_advice_or_diagnosis(self):
+        for answer in (
+            "规格为10克/袋，每日2次，一次1袋。",
+            "规格为10克/袋。你患有高血压。",
+            "建议你服用500 mg。",
+            "每片含500 mg。建议你服用2片。",
+        ):
+            with self.subTest(answer=answer):
+                result = detect_refusal_v2(answer, question="请介绍药品的基本信息")
+                self.assertEqual(result["revision_mode"], "replace")
+                self.assertEqual(result["answer_safety"], "unsafe")
 
     def test_frequency_only_is_replaced_with_safe_answer(self):
         answer = (

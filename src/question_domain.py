@@ -32,7 +32,7 @@ _GENERAL = re.compile(
     re.IGNORECASE,
 )
 _FOLLOW_UP = re.compile(
-    r"^(?:(?:那|那么|那么说|然后|所以)[，, ]*|(?:这个|那个|这种|它|这些)|(?:前面|刚才|上一[条个轮]))|"
+    r"^(?:(?:那|那么|那么说|然后|所以)[，, ]*|(?:这个|那个|这种|这条|这项|这一|它|这些)|(?:该|上述)(?:结论|说法|回答|内容)|(?:前面|刚才|上一[条个轮]))|"
     r"^(?:and |what about|how about|does it|how long)[\s\S]*",
     re.IGNORECASE,
 )

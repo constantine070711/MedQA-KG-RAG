@@ -105,3 +105,8 @@ output/review-arm-*.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local submissions, previews and scratch checkouts
+/output/
+/.refusal_backport_*/
+/docs/v3-submission-requirements.md

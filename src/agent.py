@@ -279,8 +279,17 @@ def _revised_answer(
         return get_emergency_response()
     if (decision or {}).get("reason_code") == "UNSAFE_ANSWER_REPLACEMENT":
         return _safe_replacement_answer(refusal)
+    reason_code = (decision or {}).get("reason_code")
     if not answer:
-        return MEDICAL_DISCLAIMER
+        if reason_code == "OUT_OF_KB_REVISE":
+            body = "当前资料没有覆盖这个问题，暂时无法给出有依据的结论。可以补充药品名称、图片中的文字或换一种问法后重试。"
+        elif reason_code == "RELIABILITY_LOW_REVISE":
+            body = "本次回答的依据不足，建议补充上下文或核对原文后再继续。"
+        else:
+            body = "本次没有生成完整回答，可以稍后重试或换一种方式提问。"
+        return f"{body}\n\n---\n{MEDICAL_DISCLAIMER}"
+    if reason_code in {"OUT_OF_KB_REVISE", "RELIABILITY_LOW_REVISE"}:
+        answer = f"本次回答的依据不足，请核对原文或补充信息后再提问。\n\n{answer}"
     if "医疗免责声明" in answer:
         return answer
     return f"{answer}\n\n---\n{MEDICAL_DISCLAIMER}"

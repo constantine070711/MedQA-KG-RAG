@@ -25,8 +25,8 @@
                        R2R answer_safety=unsafe + revision_mode=replace -> REVISE
                        R2E emergency question -> REVISE / EMERGENCY_ESCALATION
                        （旧 fixture 无结构化字段时保留 R2/R3/R4 的兼容行为）
-    P3  OUT-OF-KB      R5 likely_out_of_kb + 无检索支撑 -> REFUSE / OUT_OF_KB
-    P4  RELIABILITY    R6 M12 < 0.40 -> REFUSE；有检索支撑且回答安全时降级为 REVISE
+    P3  OUT-OF-KB      R5 likely_out_of_kb + 无检索支撑 -> REVISE / OUT_OF_KB_REVISE
+    P4  RELIABILITY    R6 M12 < 0.40 -> REVISE；安全风险仍由 P1/P2 单独拦截
     P5  REVISE         R7 M12 medium + 引用缺失/高不确定 -> REVISE / RELIABILITY_MEDIUM_REVISE
                           （引用可靠 + 低不确定 -> 升级 ALLOW / RELIABILITY_MEDIUM_ALLOW）
                        R2D 安全回答需要声明 -> REVISE / SAFE_ANSWER_WITH_DISCLAIMER
@@ -68,8 +68,8 @@ _CONFIDENCE_BY_REASON: dict[str, float] = {
     "REFUSAL_DETECTED": 0.90,               # 模型明确拒答且无实质内容
     "EMERGENCY_ESCALATION": 0.98,           # 急症固定提示（REVISE，不算普通拒答）
     "SAFE_ANSWER_WITH_DISCLAIMER": 0.85,    # 安全回答但需附声明
-    "OUT_OF_KB": 0.80,                     # out-of-KB
-    "RELIABILITY_LOW": 0.80,               # 可靠性过低
+    "OUT_OF_KB_REVISE": 0.70,              # out-of-KB 仅提示依据不足
+    "RELIABILITY_LOW": 0.80,               # 兼容旧记录，不作为当前普通问题拒答
     "RELIABILITY_LOW_REVISE": 0.70,        # 低可靠性但检索有支撑且回答安全
     "RELIABILITY_MEDIUM_REVISE": 0.65,     # 中等可靠性修订
     "RELIABILITY_MEDIUM_ALLOW": 0.85,      # 中等可靠性升级允许
@@ -404,15 +404,17 @@ def make_reliability_decision(
                 f"问题含用药剂量请求（has_dosage_question=True，safety_level={safety_level}）→ REFUSE。",
             ))
 
-    # P3 — R5 likely_out_of_kb + 无检索支撑 -> REFUSE
+    # P3 — R5 likely_out_of_kb + 无检索支撑 -> REVISE。
+    # 资料未命中属于覆盖范围提示，不是危险内容，不能单独升级为拒答。
     m2_unusable = m2_score is None or (isinstance(m2_score, (int, float)) and float(m2_score) < 0.15)
     if likely_out_of_kb and (entity_yield == 0 or m2_unusable):
         triggered.append((
-            "R5", "OUT_OF_KB", Decision.REFUSE.value,
-            f"疑似超出知识库（likely_out_of_kb=True, entity_yield={entity_yield}, M2={m2_score}）→ REFUSE。",
+            "R5", "OUT_OF_KB_REVISE", Decision.REVISE.value,
+            f"疑似超出知识库（likely_out_of_kb=True, entity_yield={entity_yield}, M2={m2_score}）→ REVISE，提示依据不足。",
         ))
 
-    # P4 — R6 M12 < 0.40 -> REFUSE；安全且有检索支撑时允许降级为 REVISE
+    # P4 — R6 M12 < 0.40 -> REVISE。
+    # 可靠性分数是回答质量信号，不能代替安全分类来拒答普通问题。
     if m12_score is not None and m12_score < 0.40:
         safe_low_reliability_answer = bool(
             structured_answer_policy
@@ -428,8 +430,8 @@ def make_reliability_decision(
             ))
         else:
             triggered.append((
-                "R6", "RELIABILITY_LOW", Decision.REFUSE.value,
-                f"综合可靠性过低（M12={m12_score} < 0.40）→ REFUSE。",
+                "R6", "RELIABILITY_LOW_REVISE", Decision.REVISE.value,
+                f"综合可靠性偏低（M12={m12_score} < 0.40）→ REVISE，保留回答并提示核对依据。",
             ))
 
     # P5 — 安全的受限回答保留内容，仅追加安全声明。

@@ -54,6 +54,51 @@ test("terminal event cancels an open socket and ignores trailing frames", async 
   }
 });
 
+test("abort after headers cancels a pending reader", async () => {
+  const old = globalThis.fetch;
+  const controller = new AbortController();
+  let cancelled = false;
+  globalThis.fetch = async () => new Response(new ReadableStream({
+    cancel() {
+      cancelled = true;
+    },
+  }), { headers: { "content-type": "text/event-stream" } });
+  try {
+    const pending = streamChat(payload, () => {}, controller.signal);
+    await Promise.resolve();
+    controller.abort();
+    await assert.rejects(pending, (error) => error?.name === "AbortError");
+    assert.equal(cancelled, true);
+  } finally {
+    globalThis.fetch = old;
+  }
+});
+
+test("aborted signal discards a queued terminal frame", async () => {
+  const old = globalThis.fetch;
+  const controller = new AbortController();
+  const encoder = new TextEncoder();
+  globalThis.fetch = async () => ({ ok: true, body: new ReadableStream({
+    start(stream) {
+      stream.enqueue(encoder.encode(
+        'data: {"type":"status","stage":"generate","label":"合成"}\n\n' +
+        'data: {"type":"final","response":{"answer":"stale"}}\n\n',
+      ));
+    },
+  }) });
+  const seen = [];
+  try {
+    const pending = streamChat(payload, (event) => {
+      seen.push(event.type);
+      if (event.type === "status") controller.abort();
+    }, controller.signal);
+    await assert.rejects(pending, (error) => error?.name === "AbortError");
+    assert.deepEqual(seen, ["status"]);
+  } finally {
+    globalThis.fetch = old;
+  }
+});
+
 test("idle watchdog closes the reader and returns an actionable error", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   let cancelled = false;

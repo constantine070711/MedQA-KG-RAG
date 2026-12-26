@@ -1,32 +1,13 @@
 "use client";
 
 import {
-  Activity,
-  Bot,
-  Check,
-  ChevronRight,
-  CircleAlert,
-  Copy,
-  Database,
-  ImagePlus,
-  Mic,
-  MicOff,
-  PanelRightOpen,
-  Plus,
-  Search,
-  Send,
-  Settings2,
-  Square,
-  Stethoscope,
-  Trash2,
-  UserRound,
-  Volume2,
-  VolumeX,
+  Check, CircleAlert, Copy, ImagePlus, Mic, MicOff, Plus, Settings2, Square, Trash2, Volume2, VolumeX, ArrowUp, ArrowLeft, ArrowRight, BookOpen, Bookmark, List, SearchCheck, X
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { DeskDialog, DeskIllustration, DeskMark, Notebook, QuestionShelf, type Excerpt } from "./reading-desk";
 import { EvidencePanel } from "@/components/evidence-panel";
 import { AnswerNotice } from "@/components/answer-notice";
 import { ClaimEvidence } from "@/components/claim-evidence";
@@ -48,6 +29,7 @@ import { API_BASE, streamChat } from "@/lib/api";
 import { isEmergencyResponse } from "@/lib/format";
 import { answerGuidance } from "@/lib/answer-trust";
 import type {
+  AgentResponse,
   ChatMessage,
   HistoryTurn,
   RetrievalMode,
@@ -72,6 +54,37 @@ const EXAMPLES = [
     keyPoint: "疾病关系 · 了解相关知识",
   },
 ] as const;
+
+const HOME_PROOF = [
+  { index: "01", title: "通俗解释", detail: "先把问题讲明白" },
+  { index: "02", title: "原文依据", detail: "再带你查到出处" },
+  { index: "03", title: "适用边界", detail: "说明什么情况要谨慎" },
+] as const;
+
+function HomeProof() {
+  return (
+    <section className="desk-proof" aria-label="MedQA 的回答方式">
+      <span className="desk-proof-intro">回答会</span>
+      <div className="desk-proof-items">
+        {HOME_PROOF.map((item) => (
+          <div key={item.index}>
+            <b>{item.index}</b>
+            <strong>{item.title}</strong>
+            <span>{item.detail}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function suggestedFollowUps(response: AgentResponse) {
+  if (isEmergencyResponse(response)) return [];
+  if (response.domain === "general") {
+    return ["能用更简单的话解释吗？", "给我一个具体例子", "还有哪些注意事项？"];
+  }
+  return ["这个结论适用于什么人群？", "哪些情况需要进一步咨询？", "可以查看对应原文吗？"];
+}
 
 type ApiStatus = "checking" | "online" | "offline";
 
@@ -170,7 +183,19 @@ export function MedQAWorkspace() {
     null,
   );
   const abortRef = useRef<AbortController | null>(null);
-  const bottomRef = useRef<HTMLDivElement | null>(null);
+  // A stop click can finish the request before the browser completes its
+  // pointer sequence. Ignore the matching submit caused by that same click.
+  const stopGuardRef = useRef<string | null>(null);
+  const [fresh, setFresh] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [excerpts, setExcerpts] = useState<Excerpt[]>([]);
+  const [focusText, setFocusText] = useState("");
+  const contexts = useRef(new Map<string, HistoryTurn[]>());
+  const drafts = useRef(new Map<string, { input: string; focus: string }>());
+  const composingTurn = useRef("");
+  const excerptTarget = useRef<string | null>(null);
+  const readingRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const speechInput = useSpeechInput((text) => setInput(text));
   const speechOutput = useSpeechOutput(() => setSpeakingMessageId(null));
@@ -187,10 +212,64 @@ export function MedQAWorkspace() {
     return undefined;
   }, [messages, evidenceMessageId]);
 
-  function openEvidence(messageId: string) {
-    setEvidenceMessageId(messageId);
-    if (window.innerWidth < 1280) setDrawerOpen(true);
+  const home = fresh || messages.length === 0;
+  const turns = messages.filter(m => m.role === "assistant");
+  const active = home ? undefined : evidenceMessage;
+  const currentResponse = active?.response;
+  const hasResources = Boolean(currentResponse && !isEmergencyResponse(currentResponse) &&
+    currentResponse.domain !== "general" && currentResponse.safety_level !== "blocked" &&
+    currentResponse.reliability_decision?.reason_code !== "SAFETY_BLOCKED");
+  const anchor = focusText ? "关于「"+focusText+"」，" : "";
+  const draftLimit = Math.max(0, 2000 - anchor.length);
+  const activeId = active?.id;
+  const complete = Boolean(currentResponse);
+  const urgent = isEmergencyResponse(currentResponse) || (active?.streaming && stage?.stage === "emergency");
+
+  function toggleExcerpt(item: Excerpt) {
+    setExcerpts(prev => prev.some(entry => entry.key === item.key)
+      ? prev.filter(entry => entry.key !== item.key) : [...prev, item]);
   }
+
+  function goToTurn(id: string | null) {
+    speechOutput.stop();
+    speechInput.stop();
+    setSpeakingMessageId(null);
+    setHistoryOpen(false);
+    setDrawerOpen(false);
+    setCopied(false);
+    drafts.current.set(activeId ?? "", { input, focus: focusText });
+    composingTurn.current = id ?? "";
+    const draft = drafts.current.get(composingTurn.current);
+    setFocusText(draft?.focus ?? "");
+    setInput(draft?.input ?? "");
+    setFresh(id === null);
+    setEvidenceMessageId(id);
+  }
+
+  function openEvidence() {
+    if (!window.matchMedia("(min-width: 64rem)").matches) setDrawerOpen(true);
+    else {
+      const panel = document.querySelector<HTMLElement>(".desk-rail [role=region]");
+      panel?.focus({preventScroll:true});
+      panel?.querySelector(".desk-resources")?.scrollTo({top:0});
+    }
+  }
+
+  useEffect(() => {
+    readingRef.current?.scrollTo({top: 0, behavior: "instant"});
+  }, [activeId, complete, urgent]);
+
+  useEffect(() => {
+    if (notesOpen || !excerptTarget.current) return;
+    const target = Array.from(
+      readingRef.current?.querySelectorAll<HTMLElement>(".desk-turn:not([hidden]) [data-excerpt-key]") ?? []
+    ).find(node => node.dataset.excerptKey === excerptTarget.current);
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    excerptTarget.current = null;
+  }, [activeId, notesOpen]);
 
   useEffect(() => {
     let active = true;
@@ -217,13 +296,6 @@ export function MedQAWorkspace() {
   }, []);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({
-      behavior: isStreaming ? "auto" : "smooth",
-      block: "end",
-    });
-  }, [messages, stage, isStreaming]);
-
-  useEffect(() => {
     if (!copied) {
       return;
     }
@@ -246,12 +318,33 @@ export function MedQAWorkspace() {
     questionOverride?: string,
     retry?: ChatMessage["retry"],
   ) {
-    const question = (questionOverride ?? input).trim();
+    const question = (questionOverride ?? (input.trim() ? anchor+input : "")).trim();
+    if (!questionOverride && !retry) {
+      const stopGuard = stopGuardRef.current;
+      if (stopGuard) {
+        stopGuardRef.current = null;
+        if (stopGuard === question) {
+          return;
+        }
+      }
+    } else {
+      stopGuardRef.current = null;
+    }
     if (!question || isStreaming) {
       return;
     }
 
-    const history = retry?.history ?? buildHistory(messages);
+    if (question.length > 2000) return;
+    // Each response owns the exact six-turn context used for its request.
+    const index = active ? messages.indexOf(active) : -1;
+    const history = retry?.history ?? (active && index > 0
+      ? [...(contexts.current.get(active.id) ?? []), ...buildHistory(messages.slice(index-1, index+1))].slice(-6)
+      : []);
+    setFresh(false);
+    setFocusText("");
+    setDrawerOpen(false);
+    setCopied(false);
+    setSpeakingMessageId(null);
     const requestMode = retry?.mode ?? mode;
     speechInput.stop();
     speechOutput.stop();
@@ -261,6 +354,10 @@ export function MedQAWorkspace() {
       content: question,
     };
     const assistantId = createId();
+    contexts.current.set(assistantId, history);
+    drafts.current.delete(activeId ?? "");
+    composingTurn.current = assistantId;
+    if (window.matchMedia("(pointer: coarse)").matches) textareaRef.current?.blur();
     const assistantMessage: ChatMessage = {
       id: assistantId,
       role: "assistant",
@@ -282,12 +379,30 @@ export function MedQAWorkspace() {
     const controller = new AbortController();
     abortRef.current = controller;
 
+    function restoreQuestion() {
+      if (composingTurn.current === assistantId) {
+        setInput((current) => current || question);
+      } else if (!drafts.current.get(assistantId)?.input) {
+        drafts.current.set(assistantId, { input: question, focus: "" });
+      }
+    }
+
     try {
       await streamChat(
         { question, mode: requestMode, history },
         (event: StreamEvent) => {
           if (abortRef.current !== controller) {
             return;
+          }
+          if ((event.type === "status" && event.stage === "emergency") ||
+              (event.type === "final" && isEmergencyResponse(event.response))) {
+            setHistoryOpen(false);
+            setNotesOpen(false);
+            setAdvancedOpen(false);
+            setCatalogOpen(false);
+            setDrawerOpen(false);
+            setEvidenceMessageId(assistantId);
+            speechOutput.stop();
           }
           if (event.type === "status") {
             setStage({
@@ -342,7 +457,7 @@ export function MedQAWorkspace() {
             error: event.message,
           }));
           setStage(null);
-          setInput((current) => current || question);
+          restoreQuestion();
         },
         controller.signal,
       );
@@ -366,26 +481,51 @@ export function MedQAWorkspace() {
             "本次请求未完成，可能是网络或服务暂时不可用。可以重试，或稍后再问。",
         }));
       }
-      setInput((current) => current || question);
+      restoreQuestion();
     } finally {
       if (abortRef.current === controller) {
         abortRef.current = null;
         setIsStreaming(false);
         setStage(null);
-        window.setTimeout(() => textareaRef.current?.focus(), 0);
+        if (composingTurn.current === assistantId && window.matchMedia("(pointer: fine)").matches) {
+          textareaRef.current?.focus({ preventScroll: true });
+        }
       }
     }
   }
 
-  function stopStreaming() {
+  function stopStreaming(event?: { preventDefault: () => void; stopPropagation: () => void }) {
+    event?.preventDefault();
+    event?.stopPropagation();
+    const pending = [...messages].reverse().find(
+      (message) => message.role === "assistant" && message.streaming,
+    );
+    const question = pending?.retry?.question ?? "";
+    if (question) {
+      stopGuardRef.current = question;
+      window.setTimeout(() => {
+        if (stopGuardRef.current === question) stopGuardRef.current = null;
+      }, 1000);
+    }
     abortRef.current?.abort();
   }
 
   function resetConversation() {
     abortRef.current?.abort();
     abortRef.current = null;
+    stopGuardRef.current = null;
     speechInput.stop();
     speechOutput.stop();
+    contexts.current.clear();
+    drafts.current.clear();
+    composingTurn.current = "";
+    excerptTarget.current = null;
+    setFresh(false);
+    setHistoryOpen(false);
+    setNotesOpen(false);
+    setFocusText("");
+    setExcerpts([]);
+    setSpeakingMessageId(null);
     setMessages([]);
     setStage(null);
     setIsStreaming(false);
@@ -396,7 +536,9 @@ export function MedQAWorkspace() {
     setHealthCheckOpen(false);
     setHealthDraft(null);
     setImageForCheck(false);
-    window.setTimeout(() => textareaRef.current?.focus(), 0);
+    if (window.matchMedia("(pointer: fine)").matches) {
+          textareaRef.current?.focus({ preventScroll: true });
+        }
   }
 
   async function copyAnswer(answer?: string) {
@@ -414,228 +556,43 @@ export function MedQAWorkspace() {
   return (
     <div
       style={{ "--reading-font-size": readingSize } as React.CSSProperties}
-      className="flex h-dvh min-h-0 flex-col overflow-hidden"
+      className="desk-root flex h-dvh min-h-0 flex-col overflow-hidden"
     >
-      <header className="relative z-20 flex h-16 shrink-0 items-center border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_94%,transparent)] px-3 backdrop-blur sm:px-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-white shadow-sm">
-            <Stethoscope className="size-5" aria-hidden="true" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <p className="truncate text-sm font-[750] tracking-normal">
-                MedQA
-              </p>
-              <span className="rounded bg-[var(--primary-soft)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--primary-strong)]">
-                开发预览
-              </span>
-            </div>
-            <p className="hidden text-[10px] text-[var(--ink-faint)] sm:block">
-              看懂健康知识，查阅回答依据
-            </p>
-          </div>
-        </div>
-
-        <div className="ml-2 flex min-w-0 items-center gap-2 md:ml-4">
-          <ApiStatusBadge status={apiStatus} />
-        </div>
-
-        <div className="ml-auto flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setAdvancedOpen(true)}
-            aria-label="高级设置"
-            className="flex size-11 items-center justify-center rounded-lg text-[var(--ink-soft)] hover:bg-[var(--surface-muted)]"
-          >
-            <Settings2 className="size-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={resetConversation}
-            title="新建会话"
-            aria-label="新建会话"
-            className="flex size-10 items-center justify-center rounded-lg text-[var(--ink-soft)] transition hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]"
-          >
-            <Plus className="size-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            disabled={!evidenceMessage?.response}
-            title="打开证据检查器"
-            aria-label="打开证据检查器"
-            className="flex size-10 items-center justify-center rounded-lg text-[var(--ink-soft)] transition hover:bg-[var(--surface-muted)] hover:text-[var(--ink)] disabled:opacity-35 xl:hidden"
-          >
-            <PanelRightOpen className="size-5" aria-hidden="true" />
-          </button>
+      <header className="desk-header">
+        <div className="desk-header-inner">
+          <div className="desk-brand"><DeskMark/>MedQA</div>
+          {apiStatus !== "online" && <ApiStatusBadge status={apiStatus}/>}
+          <nav aria-label="工作区">
+            {turns.length > 0 && <button type="button" aria-label="本次问题" title="本次问题" onClick={() => setHistoryOpen(true)}><List size={18}/><span>本次问题</span><b>{turns.length}</b></button>}
+            <button type="button" aria-label="资料目录" title="资料目录" onClick={() => setCatalogOpen(true)}><BookOpen size={18}/><span>资料目录</span></button>
+            <button type="button" aria-label="我的摘记" title="我的摘记" onClick={() => setNotesOpen(true)}><Bookmark size={18}/><span>我的摘记</span>{excerpts.length>0 && <b>{excerpts.length}</b>}</button>
+            <button type="button" aria-label="高级设置" title="字号与检索模式" onClick={() => setAdvancedOpen(true)}><Settings2 size={18}/></button>
+            {!home && <button type="button" aria-label="新建问题" title="新问题，不带入之前的对话" disabled={isStreaming} className="desk-accent" onClick={() => goToTurn(null)}><Plus size={17}/><span>新问题</span></button>}
+          </nav>
         </div>
       </header>
-
-      <main className="grid min-h-0 flex-1 lg:grid-cols-[236px_minmax(0,1fr)] xl:grid-cols-[236px_minmax(0,1fr)_400px]">
-        <aside className="hidden min-h-0 flex-col border-r border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_78%,transparent)] lg:flex">
-          <div className="flex min-h-0 flex-1 flex-col p-3">
-            <button
-              type="button"
-              onClick={resetConversation}
-              className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-3 text-xs font-semibold text-white transition hover:bg-[var(--primary-strong)]"
-            >
-              <Plus className="size-4" aria-hidden="true" />
-              新建问题
-            </button>
-
-            <div className="mt-6 flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-normal text-[var(--ink-faint)]">
-                问题示例
-              </p>
+      <main className={home ? "desk-home thin-scrollbar" : "desk-reading"+(hasResources ? " with-rail" : "")}>
+        <section className="desk-column">
+          {home && <div className="desk-welcome">
+            <div>
+              <h1>今天想<span>弄懂<svg viewBox="0 0 118 14" aria-hidden="true"><path d="M4 10Q57 -1 114 7" stroke="#ff925b" strokeWidth="6" fill="none" strokeLinecap="round"/></svg></span>什么？</h1>
+              <p>问问饮食、用药和日常小事。读通俗解释，也能随时查原文。</p>
             </div>
-            <div className="mt-2 space-y-1.5">
-              {EXAMPLES.map((example) => (
-                <button
-                  key={example.question}
-                  type="button"
-                  disabled={isStreaming}
-                  onClick={() => handleSubmit(example.question)}
-                  className="group flex min-h-10 w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs text-[var(--ink-soft)] transition hover:bg-[var(--surface-muted)] hover:text-[var(--ink)] disabled:opacity-45"
-                >
-                  <Search
-                    className="size-3.5 shrink-0 text-[var(--ink-faint)] group-hover:text-[var(--primary)]"
-                    aria-hidden="true"
-                  />
-                  <span className="line-clamp-2 min-w-0 flex-1 text-[11px] leading-4">
-                    {example.question}
-                  </span>
-                  <ChevronRight
-                    className="size-3.5 shrink-0 opacity-0 transition group-hover:opacity-100"
-                    aria-hidden="true"
-                  />
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-auto space-y-2 pt-6">
-              {messages.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={resetConversation}
-                  className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2.5 text-xs text-[var(--ink-soft)] transition hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
-                >
-                  <Trash2 className="size-4" aria-hidden="true" />
-                  清空当前会话
-                </button>
-              ) : null}
-              <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] px-3 py-2.5">
-                <div className="flex items-center justify-between text-[10px] text-[var(--ink-faint)]">
-                  <span>当前版本</span>
-                  <span className="font-semibold text-[var(--primary)]">
-                    v3 开发预览
-                  </span>
+            <DeskIllustration/>
+          </div>}
+          {home && <HomeProof />}
+          <div hidden={home} ref={readingRef} className="desk-page thin-scrollbar">
+            {turns.map((message, i) => (
+              <div className="desk-turn" key={message.id} hidden={message.id !== activeId}>
+                <div className="desk-turn-bar">
+                  <button type="button" aria-label="上一问" disabled={i===0} onClick={() => goToTurn(turns[i-1].id)}><ArrowLeft size={17}/></button>
+                  <button type="button" onClick={() => setHistoryOpen(true)}>第 {String(i+1).padStart(2,"0")} 问</button>
+                  <button type="button" aria-label="下一问" disabled={i===turns.length-1} onClick={() => goToTurn(turns[i+1].id)}><ArrowRight size={17}/></button>
+                  {isStreaming && !message.streaming && <button type="button" onClick={() => goToTurn(turns[turns.length-1].id)}>查看正在回答的问题</button>}
+                  {hasResources && <button type="button" className="desk-open" onClick={openEvidence}><BookOpen size={17}/>查看本次依据</button>}
                 </div>
-              </div>
-            </div>
-          </div>
-        </aside>
-
-        <section className="flex min-h-0 min-w-0 flex-col">
-          <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
-            <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 sm:px-6">
-              {messages.length === 0 ? (
-                <div className="flex flex-1 flex-col justify-center py-10 sm:py-16">
-                  <div className="max-w-2xl">
-                    <div className="flex items-center gap-2 text-[var(--primary)]">
-                      <span className="flex size-8 items-center justify-center rounded-lg bg-[var(--primary-soft)]">
-                        <Activity className="size-4" aria-hidden="true" />
-                      </span>
-                      <span className="text-xs font-semibold">
-                        MedQA 健康知识助手
-                      </span>
-                    </div>
-                    <h1 className="mt-5 max-w-xl text-2xl font-[780] leading-tight tracking-normal text-[var(--ink)] sm:text-3xl">
-                      看懂健康知识，查到回答依据
-                    </h1>
-                    <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--ink-soft)]">
-                      了解饮食营养、食品安全、疾病常识和药物用途，也可以问学习与日常操作。健康回答可查看关联原文和适用条件；普通知识回答会说明资料限制。
-                    </p>
-                    <p className="mt-3 text-sm leading-6 text-[var(--ink-soft)]">
-                      用于知识学习，不能诊断病情或决定个人用药。出现急症请立即拨打
-                      120（中国大陆）。
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          speechOutput.stop();
-                          setHealthCheckOpen(true);
-                        }}
-                        className="min-h-11 rounded-lg border border-[var(--line-strong)] px-3 text-sm text-[var(--primary)]"
-                      >
-                        核实一段健康说法
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setImageDialogOpen(true)}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--primary-strong)]"
-                      >
-                        <ImagePlus className="size-4" aria-hidden="true" />
-                        从药盒或报告识别文字
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setCatalogOpen(true)}
-                        className="min-h-11 rounded-lg border border-[var(--line-strong)] px-3 text-sm text-[var(--primary)] hover:bg-[var(--primary-soft)]"
-                      >
-                        查看资料来源与范围
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="mt-8 grid gap-2 sm:grid-cols-2">
-                    {EXAMPLES.map((example) => (
-                      <button
-                        key={example.question}
-                        type="button"
-                        onClick={() => handleSubmit(example.question)}
-                        disabled={isStreaming}
-                        className="group min-h-20 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:shadow-sm disabled:opacity-50"
-                      >
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="text-xs font-semibold text-[var(--primary)]">
-                            {example.keyPoint.split(" · ")[0]}
-                          </span>
-                          <ChevronRight
-                            className="size-4 text-[var(--ink-faint)] transition group-hover:translate-x-0.5 group-hover:text-[var(--primary)]"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <p className="mt-3 text-sm font-semibold leading-6 text-[var(--ink)]">
-                          {example.question}
-                        </p>
-                        <p className="mt-1 text-[10px] text-[var(--ink-faint)]">
-                          {example.keyPoint}
-                        </p>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div
-                  className="flex-1 space-y-8 py-6 sm:py-8"
-                  aria-live="polite"
-                >
-                  {messages.map((message) =>
-                    message.role === "user" ? (
-                      <article
-                        key={message.id}
-                        className="message-enter flex justify-end gap-3"
-                      >
-                        <div className="max-w-[86%] rounded-2xl rounded-tr-md bg-[var(--primary)] px-4 py-3 text-sm leading-6 text-white shadow-sm">
-                          {message.content}
-                        </div>
-                        <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)]">
-                          <UserRound className="size-4" aria-hidden="true" />
-                        </div>
-                      </article>
-                    ) : (
-                      <AssistantMessage
+                {!urgent && <h1>{messages[i*2].content}</h1>}
+                <AssistantMessage
                         key={message.id}
                         message={message}
                         stage={stage}
@@ -646,7 +603,7 @@ export function MedQAWorkspace() {
                           )
                         }
                         copied={copied}
-                        onOpenEvidence={() => openEvidence(message.id)}
+                        onOpenEvidence={openEvidence}
                         onRetry={() => {
                           if (message.retry)
                             void handleSubmit(
@@ -654,13 +611,24 @@ export function MedQAWorkspace() {
                               message.retry,
                             );
                         }}
-                        evidenceSelected={evidenceMessage?.id === message.id}
+                        excerpts={excerpts}
+                        onExcerpt={item => toggleExcerpt({ ...item, turnId: message.id })}
+                        onAsk={(text) => {
+                          setFocusText(text);
+                          textareaRef.current?.focus({preventScroll:true});
+                        }}
+                         onFollowUp={(text) => {
+                           stopGuardRef.current = null;
+                           setFocusText("");
+                           setInput(text);
+                           window.setTimeout(() => textareaRef.current?.focus({preventScroll:true}), 0);
+                         }}
                         speechSupported={speechOutput.supported}
                         speechPlaying={speakingMessageId === message.id}
                         speechVoices={speechOutput.voices}
                         speechVoiceURI={speechOutput.voiceURI}
                         onSpeechVoiceChange={speechOutput.setVoiceURI}
-                        onStopSpeech={speechOutput.stop}
+                        onStopSpeech={() => { speechOutput.stop(); setSpeakingMessageId(null); }}
                         onSpeakText={(text) => {
                           speechOutput.speak(text);
                           setSpeakingMessageId(message.id);
@@ -677,27 +645,27 @@ export function MedQAWorkspace() {
                           }
                         }}
                       />
-                    ),
-                  )}
-                  <div ref={bottomRef} />
-                </div>
-              )}
-            </div>
+              </div>
+            ))}
           </div>
-
-          <div className="shrink-0 border-t border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] px-4 pb-3 pt-3 backdrop-blur sm:px-6">
+          <div className="desk-dock">
             <form
-              className="mx-auto w-full max-w-3xl"
+              className="desk-composer"
               onSubmit={(event) => {
                 event.preventDefault();
                 void handleSubmit();
               }}
             >
-              <div className="flex items-end gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] p-2 shadow-sm transition focus-within:border-[var(--primary)] focus-within:ring-3 focus-within:ring-[color-mix(in_srgb,var(--primary)_12%,transparent)]">
+              {focusText && <div className="desk-anchor"><span title={focusText}>追问 · {focusText}</span><button type="button" aria-label="取消引用" onClick={() => setFocusText("")}><X size={16}/></button></div>}
+              {input.length > draftLimit && <p role="alert">引用和问题共超过 2000 字，请缩短问题或取消引用。</p>}
+              <div className="desk-input">
                 <textarea
                   ref={textareaRef}
                   value={input}
-                  onChange={(event) => setInput(event.target.value)}
+                  onChange={(event) => {
+                    stopGuardRef.current = null;
+                    setInput(event.target.value);
+                  }}
                   onKeyDown={(event) => {
                     if (
                       event.key === "Enter" &&
@@ -708,10 +676,10 @@ export function MedQAWorkspace() {
                       void handleSubmit();
                     }
                   }}
-                  rows={2}
-                  maxLength={2000}
-                  placeholder="可以问健康知识或日常问题…"
-                  aria-label="输入问题"
+                  rows={1}
+                  maxLength={draftLimit}
+                  placeholder={home ? "写下你的问题，或粘贴一段想看懂的文字…" : focusText ? "想进一步了解这句话的哪一点？" : "继续追问当前问题…"}
+                  aria-label="健康知识问题"
                   className="thin-scrollbar max-h-36 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-sm leading-6 text-[var(--ink)] outline-none placeholder:text-[var(--ink-faint)]"
                 />
                 <button
@@ -722,11 +690,14 @@ export function MedQAWorkspace() {
                   aria-label="识别药盒或化验单图片"
                   className="flex size-10 shrink-0 items-center justify-center rounded-lg text-[var(--ink-soft)] transition hover:bg-[var(--surface-muted)] hover:text-[var(--ink)] disabled:opacity-35"
                 >
-                  <ImagePlus className="size-4" aria-hidden="true" />
+                  <ImagePlus size={18} aria-hidden="true" /><span>识别图片</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={speechInput.toggle}
+                <button type="button" className="desk-check" disabled={isStreaming}
+                  onClick={() => { speechOutput.stop(); setHealthDraft(input.trim() || null); setHealthCheckOpen(true); }}
+                  aria-label="核实一段健康说法" title="核实一段健康说法">
+                  <SearchCheck size={18}/><span>核实说法</span>
+                </button>
+                <button type="button" onClick={speechInput.toggle}
                   disabled={!speechInput.supported || isStreaming}
                   title={
                     speechInput.supported
@@ -767,12 +738,12 @@ export function MedQAWorkspace() {
                 ) : (
                   <button
                     type="submit"
-                    disabled={!input.trim()}
+                    disabled={!input.trim() || input.length > draftLimit}
                     title="发送问题"
                     aria-label="发送问题"
                     className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)] text-white transition hover:bg-[var(--primary-strong)] disabled:bg-[var(--line)] disabled:text-[var(--ink-faint)]"
                   >
-                    <Send className="size-4" aria-hidden="true" />
+                    <ArrowUp size={21} aria-hidden="true"/>
                   </button>
                 )}
               </div>
@@ -789,32 +760,45 @@ export function MedQAWorkspace() {
                   {speechInput.error}
                 </p>
               ) : null}
-              <p className="mt-2 text-center text-xs leading-5 text-[var(--ink-soft)]">
-                医疗知识辅助，不替代医生诊断或处方。
-              </p>
-              <PrivacyNotice />
+              <div className="desk-privacy">
+                <PrivacyNotice className="shrink-0" />
+                <p className="min-w-0 flex-1 text-center text-[11px] leading-5 text-[var(--ink-faint)]">
+                  医疗知识辅助，不替代医生诊断或处方。
+                </p>
+              </div>
             </form>
           </div>
+          {home && <QuestionShelf examples={EXAMPLES} disabled={isStreaming || Boolean(input.trim())} onAsk={q => void handleSubmit(q)}/>}
         </section>
-
-        <aside className="hidden min-h-0 border-l border-[var(--line)] xl:block">
-          <EvidencePanel
-            key={evidenceMessage?.id ?? "empty"}
-            response={evidenceMessage?.response}
-            tools={evidenceMessage?.response ? evidenceMessage.tools : []}
-          />
-        </aside>
+        {hasResources && <aside className="desk-rail">
+          <EvidencePanel key={activeId} response={currentResponse} tools={active?.tools}/>
+        </aside>}
       </main>
+      {drawerOpen && hasResources && <DeskDialog title="本题资料" sheet onClose={() => setDrawerOpen(false)}>
+        <EvidencePanel key={activeId} response={currentResponse} tools={active?.tools} drawer onClose={() => setDrawerOpen(false)}/>
+      </DeskDialog>}
+      {notesOpen && <DeskDialog title="我的摘记" onClose={() => setNotesOpen(false)}>
+        <Notebook items={excerpts} onRemove={toggleExcerpt} onReturn={item => {
+          if (!item.turnId) return;
+          excerptTarget.current = item.key;
+          setNotesOpen(false);
+          goToTurn(item.turnId);
+        }}/>
+      </DeskDialog>}
+      {historyOpen && <DeskDialog title="本次问题" onClose={() => setHistoryOpen(false)}>
+        <div className="desk-history">
+          <p>选中任意一问，接着它的上下文追问。刷新页面后记录消失。</p>
+          {turns.map((turn,i) => <button key={turn.id} type="button" aria-current={activeId===turn.id ? "page" : undefined} onClick={() => goToTurn(turn.id)}>
+            <b>{String(i+1).padStart(2,"0")}</b><span>{messages[i*2].content}</span>
+            {turn.streaming ? "回答中" : turn.error ? "未完成" : <ArrowRight size={16}/>}
+          </button>)}
+          <details><summary>清空当前会话</summary>
+            <p>这会同时清空所有问题、草稿和摘记。</p>
+            <button type="button" onClick={resetConversation}><Trash2 size={16}/>确认清空</button>
+          </details>
+        </div>
+      </DeskDialog>}
 
-      {drawerOpen ? (
-        <Modal title="回答证据" onClose={() => setDrawerOpen(false)}>
-          <EvidencePanel
-            key={evidenceMessage?.id ?? "empty"}
-            response={evidenceMessage?.response}
-            tools={evidenceMessage?.response ? evidenceMessage.tools : []}
-          />
-        </Modal>
-      ) : null}
       {healthCheckOpen ? (
         <HealthClaimChecker
           initialText={healthDraft ?? input}
@@ -898,7 +882,9 @@ export function MedQAWorkspace() {
             window.setTimeout(() => textareaRef.current?.focus(), 0);
           }}
           onAskEntity={(entity) => {
-            void handleSubmit(`请介绍${entity}相关的医学知识。`);
+            void handleSubmit(
+              `请介绍药品「${entity}」的基础资料、用途、常见不良反应和外包装信息。`,
+            );
           }}
         />
       ) : null}
@@ -914,7 +900,10 @@ interface AssistantMessageProps {
   onCopy: () => void;
   onOpenEvidence: () => void;
   onRetry: () => void;
-  evidenceSelected: boolean;
+  excerpts: Excerpt[];
+  onExcerpt: (item: Excerpt) => void;
+  onAsk: (text: string) => void;
+  onFollowUp: (text: string) => void;
   speechSupported: boolean;
   speechPlaying: boolean;
   speechVoices: SpeechVoiceOption[];
@@ -933,7 +922,7 @@ function AssistantMessage({
   onCopy,
   onOpenEvidence,
   onRetry,
-  evidenceSelected,
+  excerpts, onExcerpt, onAsk, onFollowUp,
   speechSupported,
   speechPlaying,
   speechVoices,
@@ -944,61 +933,42 @@ function AssistantMessage({
   onStopSpeech,
 }: AssistantMessageProps) {
   const [checklistOpen, setChecklistOpen] = useState(false);
+  const [feedback, setFeedback] = useState<"helpful" | "improve" | null>(null);
   const emergency =
     isEmergencyResponse(message.response) ||
     (message.streaming && stage?.stage === "emergency");
   const guidance = answerGuidance(message.response);
 
   return (
-    <article className="message-enter flex gap-3">
-      <div
-        className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full ${
-          emergency
-            ? "bg-[var(--danger-soft)] text-[var(--danger)]"
-            : "bg-[var(--primary-soft)] text-[var(--primary)]"
-        }`}
-      >
-        {emergency ? (
-          <CircleAlert className="size-4" aria-hidden="true" />
-        ) : (
-          <Bot className="size-4" aria-hidden="true" />
-        )}
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="text-xs font-semibold text-[var(--ink)]">MedQA</p>
-          {message.response || emergency ? (
-            <>
-              <span
-                className={`rounded-full px-2 py-0.5 text-[9px] font-semibold ${
-                  emergency ||
-                  guidance.kind === "boundary" ||
-                  guidance.kind === "error"
-                    ? "bg-[var(--danger-soft)] text-[var(--danger)]"
-                    : guidance.kind === "general"
-                      ? "bg-[var(--surface-muted)] text-[var(--ink-soft)]"
-                      : "bg-[var(--caution-soft)] text-[var(--caution)]"
-                }`}
-              >
-                {emergency ? "紧急求助" : guidance.title}
-              </span>
-              {emergency ? (
-                <span className="text-[10px] text-[var(--danger)]">
-                  请立即联系急救
-                </span>
-              ) : null}
-            </>
-          ) : null}
-        </div>
+    <article data-message-id={message.id} className="message-enter desk-answer">
+      <div className="min-w-0">
+        {emergency && message.content ? <h2 className="desk-urgent">紧急求助</h2> :
+          message.response && <div className={"desk-guidance "+guidance.kind}>
+            <strong>{guidance.title}</strong>
+            {guidance.kind !== "general" && <p>{guidance.detail}</p>}
+          </div>}
+        {message.response && !message.streaming && !emergency && message.response.domain !== "general" && guidance.kind !== "boundary" && guidance.kind !== "error" && !message.response.reliability_decision?.is_final_refusal && message.response.question ? (
+          <TopicReading
+            busy={isStreaming}
+            excerpts={excerpts}
+            onExcerpt={onExcerpt}
+            onAsk={onAsk}
+            question={message.response.question}
+            onSpeak={onSpeakText}
+            onStop={onStopSpeech}
+            speechSupported={speechSupported}
+            speaking={speechPlaying}
+          />
+        ) : null}
 
         {message.content ? (
           <>
             {!emergency ? (
-              <h2 className="mt-3 text-sm font-semibold">回答要点</h2>
+              <h2 className="desk-ai-heading">AI 回答</h2>
             ) : null}
             <div
               role={emergency ? "alert" : undefined}
-              className={`prose-medical mt-2 ${
+              className={`prose-medical mt-5 ${
                 emergency
                   ? "rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] p-3 text-[var(--danger)] "
                   : ""
@@ -1059,25 +1029,10 @@ function AssistantMessage({
           <button
             type="button"
             onClick={() => setChecklistOpen(true)}
-            className="mt-3 rounded-lg border border-[var(--line-strong)] px-3 text-sm text-[var(--primary)]"
+            className="desk-consult"
           >
             整理就医或药师沟通清单
           </button>
-        ) : null}
-        {message.response &&
-        !message.streaming &&
-        !emergency &&
-        message.response.domain !== "general" &&
-        guidance.kind !== "boundary" &&
-        guidance.kind !== "error" &&
-        message.response.question ? (
-          <TopicReading
-            question={message.response.question}
-            onSpeak={onSpeakText}
-            onStop={onStopSpeech}
-            speechSupported={speechSupported}
-            speaking={speechPlaying}
-          />
         ) : null}
         {checklistOpen ? (
           <ConsultationChecklist
@@ -1087,7 +1042,10 @@ function AssistantMessage({
         ) : null}
 
         {message.response && !message.streaming ? (
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className="desk-answer-tools mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--line)] pt-3">
+            {!emergency && message.response.domain !== "general" && message.response.safety_level !== "blocked" && message.response.reliability_decision?.reason_code !== "SAFETY_BLOCKED" && (
+              <button type="button" onClick={onOpenEvidence}><BookOpen size={16}/>查阅资料</button>
+            )}
             {speechSupported && speechVoices.length > 0 ? (
               <label
                 className="flex min-h-8 max-w-56 items-center gap-1 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2 text-[10px] text-[var(--ink-faint)]"
@@ -1147,18 +1105,30 @@ function AssistantMessage({
               )}
               {copied ? "已复制" : "复制"}
             </button>
-            {message.response?.domain !== "general" ? <button
-              type="button"
-              onClick={onOpenEvidence}
-              aria-pressed={evidenceSelected}
-              className={`flex min-h-8 items-center gap-1 rounded-md px-2 text-[10px] text-[var(--primary)] transition hover:bg-[var(--primary-soft)] ${
-                evidenceSelected ? "bg-[var(--primary-soft)]" : ""
-              }`}
-            >
-              <Database className="size-3" aria-hidden="true" />
-              查看证据
-            </button> : null}
           </div>
+        ) : null}
+
+        {message.response && !message.streaming && !emergency ? (
+          <>
+            {suggestedFollowUps(message.response).length > 0 ? (
+              <section className="desk-next" aria-label="推荐继续追问">
+                <span>接着问</span>
+                <div>
+                  {suggestedFollowUps(message.response).map((question) => (
+                    <button key={question} type="button" onClick={() => onFollowUp(question)}>
+                      {question}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            <div className="desk-feedback" aria-label="回答反馈">
+              <span>这条回答对你有帮助吗？</span>
+              <button type="button" aria-pressed={feedback === "helpful"} onClick={() => setFeedback("helpful")}>有帮助</button>
+              <button type="button" aria-pressed={feedback === "improve"} onClick={() => setFeedback("improve")}>还需要解释</button>
+              {feedback ? <small role="status">已记录在本页</small> : null}
+            </div>
+          </>
         ) : null}
 
         {isStreaming &&

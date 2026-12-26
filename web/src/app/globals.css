@@ -1,19 +1,20 @@
 @import "tailwindcss";
+@import "./reading-desk.css";
 
 :root {
-  --canvas: #f3f7f6;
+  --canvas: #f4f4ef;
   --surface: #ffffff;
   --surface-raised: #fbfdfc;
-  --surface-muted: #edf4f2;
-  --ink: #152422;
-  --ink-soft: #526663;
-  --ink-faint: #526663;
-  --line: #d8e3e0;
-  --line-strong: #bccdc9;
-  --primary: #0b726b;
-  --primary-strong: #075a55;
-  --primary-soft: #dff3ef;
-  --evidence: #087352;
+  --surface-muted: #f0f1eb;
+  --ink: #202c29;
+  --ink-soft: #596762;
+  --ink-faint: #83908a;
+  --line: #dce1d9;
+  --line-strong: #c2cbc1;
+  --primary: #176c62;
+  --primary-strong: #11554d;
+  --primary-soft: #e0eee8;
+  --evidence: #0f8a68;
   --evidence-soft: #e1f5ed;
   --caution: #9a6509;
   --caution-soft: #fff4d8;
@@ -33,11 +34,7 @@ body {
 
 body {
   margin: 0;
-  background:
-    linear-gradient(rgba(21, 36, 34, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(21, 36, 34, 0.025) 1px, transparent 1px),
-    var(--canvas);
-  background-size: 32px 32px;
+  background: var(--canvas);
   color: var(--ink);
   font-family:
     "Aptos",
@@ -69,11 +66,7 @@ summary { cursor: pointer; padding-block: 8px; }
 .app-modal::backdrop { background: rgb(12 28 25 / 48%); }
 .app-modal { width: calc(100% - 1.5rem); }
 .app-modal .thin-scrollbar { overscroll-behavior: contain; }
-@media (max-width: 639px) {
-  form textarea { width: 100%; flex-basis: 100%; }
-  form > div:first-child { flex-wrap: wrap; }
-  form > div:first-child > button:first-of-type { margin-left: auto; }
-}
+
 
 ::selection {
   background: #bfe9e1;
@@ -233,3 +226,21 @@ summary { cursor: pointer; padding-block: 8px; }
 }
 
 .reading-content { font-size: var(--reading-font-size, 16px); line-height: 1.8; overflow-wrap: anywhere; }
+
+.privacy-disclosure summary {
+  min-height: 28px;
+  padding-block: 2px;
+  color: var(--ink-faint);
+  font-size: 0.7rem;
+  line-height: 1.25rem;
+  text-align: left;
+}
+
+.privacy-disclosure {
+  width: fit-content;
+  max-width: min(42rem, 100%);
+}
+
+.privacy-disclosure[open] summary {
+  color: var(--ink-soft);
+}

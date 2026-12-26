@@ -60,7 +60,7 @@ export function answerGuidance(response?: AgentResponse): AnswerGuidance {
       nextStep: "请补充问题，查阅相关医学资料，或咨询医生、药师。",
     };
   }
-  if (["RELIABILITY_LOW_REVISE", "RELIABILITY_MEDIUM_REVISE"].includes(code ?? "")) {
+  if (["OUT_OF_KB_REVISE", "RELIABILITY_LOW_REVISE", "RELIABILITY_MEDIUM_REVISE"].includes(code ?? "")) {
     return {
       kind: "limited", title: "本次回答需进一步核查",
       detail: "处理记录提示资料存在缺口，回答仍需结合相关原文核对。",

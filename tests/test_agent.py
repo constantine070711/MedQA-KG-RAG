@@ -328,6 +328,22 @@ class TestReliabilityDecision(unittest.TestCase):
         for key in ("confidence", "safety_level", "explanation", "triggered_rules"):
             self.assertIn(key, d)
 
+    def test_benign_out_of_kb_answer_is_revised_not_refused(self):
+        agent = make_agent(
+            engine=FakeEngine(
+                llm_response="知识库中没有相关信息。",
+                lr_data={"entities": [], "relationships": [], "chunks": []},
+            ),
+            retriever=FakeRetriever(mode="empty"),
+        )
+        state = run_state(agent, "药盒上的包装颜色是什么？")
+        decision = state["reliability_decision"]
+        self.assertEqual(decision["decision"], "revise")
+        self.assertEqual(decision["reason_code"], "OUT_OF_KB_REVISE")
+        self.assertFalse(decision["is_final_refusal"])
+        self.assertIn("知识库中没有相关信息", state["final_response"]["answer"])
+        self.assertIn("依据不足", state["final_response"]["answer"])
+
     def test_safe_dosage_answer_is_revised_not_refused(self):
         answer = (
             "二甲双胍的具体用法需要结合剂型、规格、肾功能和血糖水平由医生决定。"

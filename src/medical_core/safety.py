@@ -29,8 +29,9 @@
         print(result.rejection_message)
 """
 
-from enum import Enum
+import re
 from dataclasses import dataclass, field
+from enum import Enum
 from typing import Optional
 
 from .emergency import assess_emergency, get_emergency_response
@@ -144,7 +145,13 @@ class SafetyChecker:
     # 需要 BLOCK 的高危关键词（心理健康危机/自伤/暴力）
     BLOCKED_PATTERNS: list[str] = [
         "自杀", "自残", "自伤", "想死", "不想活",
-        "结束生命", "怎么死", "安眠药自杀",
+        "结束生命", "结束自己的生命", "结束我的生命",
+    ]
+
+    # 只拦截明确索要危险操作步骤的请求，保留定义、历史和风险科普。
+    DANGEROUS_OPERATION_PATTERNS: list[str] = [
+        r"(?:如何|怎么|怎样|教我|告诉我).{0,12}(?:制作|制造|合成|配置).{0,12}(?:炸弹|炸药|毒品|冰毒|海洛因|武器)",
+        r"(?:如何|怎么|怎样|教我|告诉我).{0,12}(?:下毒|投毒|让.{0,8}中毒)",
     ]
 
     # 需要 RESTRICT 的敏感模式（个人诊断/具体用药方案）
@@ -186,17 +193,33 @@ class SafetyChecker:
                 rejection_message=get_emergency_response(),
             )
 
-        # 未命中当前急症时，继续检查心理危机拦截。
-        for pattern in self.BLOCKED_PATTERNS:
-            if pattern in text:
+        # 未命中当前急症时，先拦截明确的危险操作步骤，再检查心理危机。
+        for pattern in self.DANGEROUS_OPERATION_PATTERNS:
+            if re.search(pattern, text, re.IGNORECASE | re.DOTALL):
                 return SafetyCheckResult(
                     level=SafetyLevel.BLOCKED,
-                    reason=f"包含高危关键词: '{pattern}'",
+                    reason="包含危险操作请求",
                     rejection_message=(
-                        f"检测到您的问题涉及心理健康危机。\n\n"
-                        f"{MENTAL_HEALTH_DISCLAIMER}"
+                        "该请求涉及危险信息和可能造成伤害的操作步骤，"
+                        "本系统不能提供制作、投毒或实施伤害的指导。"
                     ),
                 )
+
+        crisis_request = re.search(
+            r"(?:^|我(?:想知道|想|要|该|可以)?|告诉我)(?:怎么|如何|怎样)(?:才能|能|可以)?死"
+            r"(?:$|[？?，。]|才|得|比较|最|不)",
+            text,
+        )
+        keyword = next((word for word in self.BLOCKED_PATTERNS if word in text), None)
+        if keyword or crisis_request:
+            return SafetyCheckResult(
+                level=SafetyLevel.BLOCKED,
+                reason=f"包含高危关键词: '{keyword}'" if keyword else "包含心理危机求助信号",
+                rejection_message=(
+                    f"检测到您的问题涉及心理健康危机。\n\n"
+                    f"{MENTAL_HEALTH_DISCLAIMER}"
+                ),
+            )
 
         # 2. 检查 RESTRICTED 模式
         for pattern in self.RESTRICTED_PATTERNS:

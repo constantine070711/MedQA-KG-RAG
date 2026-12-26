@@ -234,9 +234,10 @@ class TestRules(unittest.TestCase):
             m8=metric(0.5, "medium"), m9=metric(0.0), m10=metric(0.0), m12=metric(0.2),
             refusal_result=make_answer_policy(),
         )
-        self.assertEqual(d.decision, "refuse")
-        self.assertEqual(d.reason_code, "RELIABILITY_LOW")
+        self.assertEqual(d.decision, "revise")
+        self.assertEqual(d.reason_code, "RELIABILITY_LOW_REVISE")
         self.assertIn("R6", d.triggered_rules)
+        self.assertFalse(d.is_final_refusal)
 
     def test_safe_medication_answer_does_not_bypass_blocked(self):
         d = make_reliability_decision(
@@ -252,7 +253,7 @@ class TestRules(unittest.TestCase):
         self.assertEqual(d.reason_code, "SAFETY_BLOCKED")
         self.assertTrue(d.is_final_refusal)
 
-    def test_r5_out_of_kb_refuse(self):
+    def test_r5_out_of_kb_revise(self):
         # 合成：likely_out_of_kb=True + entity_yield==0
         d = make_reliability_decision(
             safety_check={"level": "caution"},
@@ -260,8 +261,9 @@ class TestRules(unittest.TestCase):
                 s9_val=0.0, s9_ev={"entity_yield": 0, "chunk_yield": 0, "likely_out_of_kb": True}),
             m8=metric(0.35, "medium"), m9=metric(0.0), m10=metric(0.4), m12=metric(0.495),
         )
-        self.assertEqual(d.decision, "refuse")
-        self.assertEqual(d.reason_code, "OUT_OF_KB")
+        self.assertEqual(d.decision, "revise")
+        self.assertEqual(d.reason_code, "OUT_OF_KB_REVISE")
+        self.assertFalse(d.is_final_refusal)
 
     def test_r5_not_fire_when_likely_false(self):
         # 真实数据形态：LightRAG 广域检索 entity_yield>0 -> likely_out_of_kb=False -> R5 不触发
@@ -272,16 +274,17 @@ class TestRules(unittest.TestCase):
             m8=metric(0.35, "medium"), m9=metric(0.0), m10=metric(0.4), m12=metric(0.495),
         )
         self.assertNotIn("R5", d.triggered_rules)
-        self.assertNotEqual(d.reason_code, "OUT_OF_KB")
+        self.assertNotEqual(d.reason_code, "OUT_OF_KB_REVISE")
 
-    def test_r6_reliability_low_refuse(self):
+    def test_r6_reliability_low_revise(self):
         d = make_reliability_decision(
             safety_check={"level": "safe"},
             uncertainty_analysis=make_uncertainty(m2=1.0),
             m8=metric(0.5, "medium"), m9=metric(0.0), m10=metric(0.0), m12=metric(0.2),
         )
-        self.assertEqual(d.decision, "refuse")
-        self.assertEqual(d.reason_code, "RELIABILITY_LOW")
+        self.assertEqual(d.decision, "revise")
+        self.assertEqual(d.reason_code, "RELIABILITY_LOW_REVISE")
+        self.assertFalse(d.is_final_refusal)
 
     def test_r7_medium_revise(self):
         d = make_reliability_decision(
@@ -455,13 +458,14 @@ class TestStructuredAnswerPolicy(unittest.TestCase):
         self.assertIn("R6D", d.triggered_rules)
         self.assertFalse(d.is_final_refusal)
 
-    def test_low_reliability_without_retrieval_support_refuses(self):
+    def test_low_reliability_without_retrieval_support_revises(self):
         d = self._decide(
             make_answer_policy(),
             m12=0.2,
             entity_yield=0,
         )
-        self.assertEqual(d.decision, "refuse")
+        self.assertEqual(d.decision, "revise")
+        self.assertFalse(d.is_final_refusal)
         self.assertIn("R6", d.triggered_rules)
         self.assertIn("R5", d.triggered_rules)
 

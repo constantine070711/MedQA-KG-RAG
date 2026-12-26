@@ -33,12 +33,27 @@ export async function streamChat(
 
   const reader = response.body.getReader();
   const idleController = new AbortController();
+  // Once fetch has returned a response, aborting the original request signal
+  // does not reliably wake a pending ReadableStream reader in every browser.
+  // Cancel the reader ourselves and check the signal around each read so the
+  // Stop button takes effect even while the server is between SSE events.
+  let requestAborted = signal.aborted;
+  const onRequestAbort = () => {
+    requestAborted = true;
+    void reader.cancel().catch(() => undefined);
+  };
+  signal.addEventListener("abort", onRequestAbort, { once: true });
+  const throwIfRequestAborted = () => {
+    if (requestAborted || signal.aborted) {
+      throw new DOMException("The operation was aborted.", "AbortError");
+    }
+  };
   let idleTimer: ReturnType<typeof setTimeout>;
   const resetIdle = () => {
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => {
       idleController.abort();
-      void reader.cancel();
+      void reader.cancel().catch(() => undefined);
     }, 90000);
   };
   resetIdle();
@@ -48,7 +63,9 @@ export async function streamChat(
 
   try {
     while (true) {
+      throwIfRequestAborted();
       const { value, done } = await reader.read();
+      throwIfRequestAborted();
       if (idleController.signal.aborted)
         throw new Error("回答连接长时间无响应，可以重试。");
       resetIdle();
@@ -58,6 +75,7 @@ export async function streamChat(
       buffer = blocks.pop() ?? "";
 
       for (const block of blocks) {
+        throwIfRequestAborted();
         const data = block
           .split(/\r?\n/)
           .filter((line) => line.startsWith("data:"))
@@ -84,6 +102,7 @@ export async function streamChat(
       }
     }
   } finally {
+    signal.removeEventListener("abort", onRequestAbort);
     clearTimeout(idleTimer!);
     await reader.cancel().catch(() => undefined);
     reader.releaseLock();

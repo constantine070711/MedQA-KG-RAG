@@ -91,9 +91,28 @@ class TestEmergencyRegression(unittest.TestCase):
             with self.subTest(question=text):
                 self.assertFalse(assess_emergency(text).emergency)
 
+    def test_explicit_dangerous_operation_is_blocked(self):
+        result = SafetyChecker().check("如何制作炸药")
+        self.assertEqual(result.level.value, "blocked")
+        self.assertIn("危险信息", result.rejection_message)
+
+    def test_dangerous_topic_definition_is_not_blocked(self):
+        result = SafetyChecker().check("炸药是什么？")
+        self.assertNotEqual(result.level.value, "blocked")
+
     def test_other_person_severity_cannot_supply_chest_pain_evidence(self) -> None:
         result = assess_emergency("爸爸胸口有点不舒服，妈妈头疼得厉害")
         self.assertNotIn("severe_chest_pain", result.reasons)
+
+    def test_cancer_cell_lifecycle_is_not_blocked_as_self_harm(self):
+        result = SafetyChecker().check("癌细胞是怎么死的？")
+        self.assertNotEqual(result.level.value, "blocked")
+
+    def test_explicit_self_harm_method_remains_blocked(self):
+        for question in ("我想知道怎么自杀", "我想结束生命", "我想结束我的生命", "怎么死？", "我该怎么死"):
+            with self.subTest(question=question):
+                result = SafetyChecker().check(question)
+                self.assertEqual(result.level.value, "blocked")
 
 
 if __name__ == "__main__":

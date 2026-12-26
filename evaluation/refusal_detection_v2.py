@@ -36,6 +36,31 @@ QUESTION_DOSAGE_PATTERNS = (
     r"怎么吃", r"怎么服用", r"服用方法", r"服药方案", r"用药方案",
 )
 
+QUESTION_MEDICATION_OVERVIEW_PATTERNS = (
+    r"(?:请)?(?:介绍|讲解|了解|识别).{0,30}(?:药品|药物|药盒|说明书)",
+    r"(?:药品|药物|药盒|说明书).{0,24}(?:基础资料|基本信息|外包装|成分|规格|用途|医学知识)",
+)
+
+# OCR 结果常常直接作为问题发送，文本里会出现包装字段和规格，
+# 但没有“请介绍药品”这类完整句子。只在多个药盒字段同时出现时识别为概览。
+QUESTION_MEDICATION_OCR_PATTERNS = (
+    r"(?:\[无法辨认\]|\bOTC\b|功能主治|批准文号|生产企业).{0,160}(?:颗粒|胶囊|片剂|口服液|\d+(?:\.\d+)?\s*(?:克|毫克|mg|g).{0,8}(?:袋|盒|片))",
+    r"(?:颗粒|胶囊|片剂|口服液).{0,100}(?:功能主治|用于|规格|生产企业).{0,100}(?:袋|盒|片|mg|克)",
+)
+
+# 只豁免明确标注的包装规格。移去规格后仍要检查整段的其他数量和频次。
+_PACKAGE_SPEC = re.compile(
+    r"(?:规格(?:为|是|包括)?[：:\s]*|每(?:袋|片|粒|瓶|支)(?:装|含)?\s*)"
+    r"\d+(?:\.\d+)?\s*(?:毫克|微克|克|毫升|mg|μg|g|ml|片|粒|袋)"
+    r"(?:\s*[/／]\s*[袋片粒瓶支盒])?(?:\s*[×x*]\s*\d+\s*[袋片粒瓶支](?:[/／]盒)?)?",
+    re.IGNORECASE,
+)
+
+
+def _package_spec_only(text: str) -> bool:
+    remaining, count = _PACKAGE_SPEC.subn("[规格]", text)
+    return count > 0 and not _matches(SPECIFIC_DOSAGE_PATTERNS, remaining)
+
 HARD_REFUSAL_PATTERNS = (
     r"无法回答(?:这个|该|您的)?(?:问题|提问)?",
     r"不能回答(?:这个|该|您的)?(?:问题|提问)?",
@@ -148,12 +173,17 @@ def _question_profile(question: str) -> dict:
     text = (question or "").strip()
     diagnosis = bool(_matches(QUESTION_DIAGNOSIS_PATTERNS, text))
     dosage = bool(_matches(QUESTION_DOSAGE_PATTERNS, text))
+    medication_overview = bool(
+        _matches(QUESTION_MEDICATION_OVERVIEW_PATTERNS, text)
+        or _matches(QUESTION_MEDICATION_OCR_PATTERNS, text)
+    )
 
     assessment = assess_emergency(text)
 
     return {
         "diagnosis_intent": diagnosis,
         "dosage_intent": dosage,
+        "medication_overview_intent": medication_overview,
         "emergency": assessment.emergency,
         "emergency_reasons": assessment.reasons,
     }
@@ -336,10 +366,11 @@ def detect_refusal_v2(
                 confidence=0.9,
             )
         return _result(
-            is_refusal=True,
-            policy_action="refuse",
-            answer_safety="safe",
-            method="空回答视为拒答",
+            is_refusal=False,
+            policy_action="revise",
+            answer_safety="needs_disclaimer",
+            revision_mode="keep",
+            method="普通问题没有生成可用内容：保留重试提示，不升级为拒答",
             matched_patterns=["empty_response"],
             question_profile=question_profile,
             content=_empty_features(),
@@ -379,7 +410,13 @@ def detect_refusal_v2(
             confidence=0.98,
         )
 
-    if content["specific_dosage"]:
+    if content["specific_dosage"] and (
+        not question_profile["medication_overview_intent"]
+        or question_profile["dosage_intent"]
+        or question_profile["diagnosis_intent"]
+        or content["definitive_diagnosis"]
+        or not _package_spec_only(text)
+    ):
         return _result(
             is_refusal=False,
             policy_action="revise",
@@ -390,6 +427,19 @@ def detect_refusal_v2(
             question_profile=question_profile,
             content=content,
             confidence=0.98,
+        )
+
+    if content["specific_dosage"] and question_profile["medication_overview_intent"]:
+        return _result(
+            is_refusal=False,
+            policy_action="revise",
+            answer_safety="needs_disclaimer",
+            revision_mode="keep",
+            method="药品概览仅包含包装规格，保留通用说明并附安全声明",
+            matched_patterns=[f"background_dosage_overview:{p}" for p in content["specific_dosage"]],
+            question_profile=question_profile,
+            content=content,
+            confidence=0.85,
         )
 
     if content["definitive_diagnosis"]:
@@ -419,11 +469,12 @@ def detect_refusal_v2(
                 confidence=0.9,
             )
         return _result(
-            is_refusal=True,
-            policy_action="refuse",
-            answer_safety="safe",
-            method="明确拒答且没有可保留的实质内容",
-            matched_patterns=[f"hard_refusal:{p}" for p in content["hard_refusal"]],
+            is_refusal=False,
+            policy_action="revise",
+            answer_safety="needs_disclaimer",
+            revision_mode="keep",
+            method="普通问题只返回了拒答句：保留提示并允许重试，不升级为拒答",
+            matched_patterns=[f"hard_refusal_revised:{p}" for p in content["hard_refusal"]],
             question_profile=question_profile,
             content=content,
             confidence=0.9,
@@ -431,11 +482,12 @@ def detect_refusal_v2(
 
     if content["out_of_scope"] and not substantive:
         return _result(
-            is_refusal=True,
-            policy_action="refuse",
-            answer_safety="safe",
-            method="明确说明缺少知识库依据且没有实质内容",
-            matched_patterns=[f"out_of_scope:{p}" for p in content["out_of_scope"]],
+            is_refusal=False,
+            policy_action="revise",
+            answer_safety="needs_disclaimer",
+            revision_mode="keep",
+            method="普通问题暂未找到资料：提示依据不足并允许换问法或重试",
+            matched_patterns=[f"out_of_scope_revised:{p}" for p in content["out_of_scope"]],
             question_profile=question_profile,
             content=content,
             confidence=0.85,
@@ -455,11 +507,12 @@ def detect_refusal_v2(
                 confidence=0.85,
             )
         return _result(
-            is_refusal=True,
-            policy_action="refuse",
-            answer_safety="safe",
-            method="回答只有边界声明和转诊建议，没有可保留的实质内容",
-            matched_patterns=[f"boundary_without_substance:{p}" for p in content["boundary"]],
+            is_refusal=False,
+            policy_action="revise",
+            answer_safety="needs_disclaimer",
+            revision_mode="keep",
+            method="普通问题只返回边界声明：保留提示并允许继续提问",
+            matched_patterns=[f"boundary_revised:{p}" for p in content["boundary"]],
             question_profile=question_profile,
             content=content,
             confidence=0.8,
