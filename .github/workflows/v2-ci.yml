@@ -7,8 +7,7 @@ on:
       - v3
       - "feat/**"
       - "fix/**"
-      - "codex/v3-knowledge-expansion"
-      - "codex/v3-family-practical"
+      - "docs/**"
   pull_request:
     branches:
       - v2
