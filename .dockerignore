@@ -28,3 +28,16 @@ tests
 *.log
 *.traineddata
 output
+
+# Local collaboration files and private development records
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+PROJECT_LOG.md
+PROJECT_STATUS.md
+PROJECT_HANDOFF.md
+DECISIONS.md
+.agents
+.claude
+.codex
+output

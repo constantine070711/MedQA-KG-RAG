@@ -4,3 +4,16 @@ node_modules
 *.traineddata
 tessdata
 npm-debug.log*
+
+# Local collaboration files and private development records
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+PROJECT_LOG.md
+PROJECT_STATUS.md
+PROJECT_HANDOFF.md
+DECISIONS.md
+.agents
+.claude
+.codex
+output

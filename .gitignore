@@ -105,3 +105,22 @@ output/review-arm-*.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local collaboration files and private development records
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+PROJECT_LOG.md
+PROJECT_STATUS.md
+PROJECT_HANDOFF.md
+DECISIONS.md
+/.agents/
+/.claude/
+/.codex/
+/docs/project-management.md
+/docs/v3-execution-checklist.md
+/docs/v3-local-development.md
+/docs/phase*
+.env.*
+!.env.example
+!.env.v3-knowledge.example
