@@ -51,7 +51,7 @@ pwsh -File scripts/start_v3.ps1 -Build
 
 ## 匿名专业和用户评价
 
-本地output/review-family-final-batch15/review.html包含4题8个实际回答，随机编号且映射key单独保存；不把key交评分者。当前真人0。页面不上传，评价结果下载JSON，由项目负责人本地整理。使用匿名编号，不填身份、联系方式或患者信息；专业身份自报，不自动认证。
+运行下方脚本可以生成本地匿名评价页面，随机编号与映射表分开保存，映射表不提供给评分者。当前没有真人评价结果。页面不上传，评价结果下载JSON，由项目负责人本地整理。使用匿名编号，不填身份、联系方式或患者信息；专业身份自报，不自动认证。
 
 ~~~powershell
 venv/Scripts/python.exe -m scripts.prepare_family_review --reports evaluation/v3-family-answer-comparison-batch15.json --output-dir output/review-new
