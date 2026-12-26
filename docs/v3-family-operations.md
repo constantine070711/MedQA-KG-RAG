@@ -1,6 +1,6 @@
 # V3 家庭知识维护、日常启动与匿名评价
 
-首次准备请先按[新安装说明](v3-installation.md)完成独立缓存和知识镜像，再使用下方日常命令。匿名评价及普通用户测试按用户要求暂停，以下入口仅保留，不自动启动。
+首次准备请先按[新安装说明](v3-installation.md)完成独立缓存和知识镜像，再使用下方日常命令。匿名评价及普通用户测试尚未开展，以下入口仅保留，不自动启动。
 
 对应[第十五批](v3-batch15-family.md)。首次使用需项目venv、前端依赖、模型配置、自己的医学索引及私有图密码。仅操作本项目V3，保留旧医学容器和缓存。
 
@@ -53,7 +53,7 @@ pwsh -File scripts/start_v3.ps1 -Build
 
 ## 匿名专业和用户评价
 
-本地output/review-family-final-batch15/review.html包含4题8个实际回答，随机编号且映射key单独保存；不把key交评分者。当前真人0。页面不上传，评价结果下载JSON，由项目负责人本地整理。使用匿名编号，不填身份、联系方式或患者信息；专业身份自报，不自动认证。
+运行下方脚本可以生成本地匿名评价页面，随机编号与映射表分开保存，映射表不提供给评分者。当前没有真人评价结果。页面不上传，评价结果下载JSON，由项目负责人本地整理。使用匿名编号，不填身份、联系方式或患者信息；专业身份自报，不自动认证。
 
 ~~~powershell
 venv/Scripts/python.exe -m scripts.prepare_family_review --reports evaluation/v3-family-answer-comparison-batch15.json --output-dir output/review-new

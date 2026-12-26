@@ -67,7 +67,7 @@ API 只将最近一条用户问题作为省略追问的可选参照，不使用�
 .\venv\Scripts\python.exe -B -m unittest tests.test_emergency tests.test_emergency_api tests.test_emergency_agent -v
 ```
 
-轻量 CI 加入规则与 API 检查，不需要安装模型推理栈。实际 LangGraph 检查在本地完整环境执行，未静默跳过。完整运行命令与环境沿用 [总执行清单](v3-execution-checklist.md) 中的首批基线，并加入上述三个测试模块。
+轻量 CI 加入规则与 API 检查，不需要安装模型推理栈。实际 LangGraph 检查在本地完整环境执行，未静默跳过。运行环境与范围另见[工程验收记录](v3-engineering-acceptance.md)。
 
 远端检查结果见 [v3 CI 列表](https://github.com/constantine070711/MedQA-KG-RAG/actions/workflows/v2-ci.yml?query=branch%3Av3)。
 

@@ -19,6 +19,33 @@ permissions:
   contents: read
 
 jobs:
+  repository-files:
+    name: Repository file checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked files
+        shell: python
+        run: |
+          from pathlib import PurePosixPath
+          import subprocess
+          names = subprocess.check_output(["git", "ls-files", "-z"]).decode().strip("\0").split("\0")
+          private_names = {"agents.md", "agents.local.md", "claude.md", "project_log.md", "project_status.md", "project_handoff.md", "decisions.md"}
+          private_docs = {"docs/project-management.md", "docs/v3-execution-checklist.md", "docs/v3-local-development.md"}
+          private_dirs = {"output", "venv", ".venv", "models", ".agents", ".claude", ".codex", "lightrag_cache", "lightrag_cache_v3"}
+          templates = {".env.example", ".env.v3-knowledge.example"}
+          bad = []
+          for name in names:
+              path = PurePosixPath(name)
+              lower = name.lower()
+              if (path.name.lower() in private_names or lower in private_docs
+                  or lower.startswith("docs/phase") or path.parts[0] in private_dirs
+                  or (path.name.startswith(".env") and path.name not in templates)):
+                  bad.append(name)
+          if bad:
+              raise SystemExit("Remove private files from Git tracking:\n" + "\n".join(bad))
+          print(f"Checked {len(names)} tracked files.")
+
   web:
     name: Web lint and build
     runs-on: ubuntu-latest

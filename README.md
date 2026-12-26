@@ -740,7 +740,7 @@ Invoke-WebRequest -Uri 'http://127.0.0.1:8000/api/chat/stream' -Method Post -Con
 
 ## 21. 后续规划（Future Work）
 
-以下为工程与研究方向。各项验收范围与进度见 [v3 执行清单](docs/v3-execution-checklist.md)。
+以下为工程与研究方向，现有验证范围见[工程验收记录](docs/v3-engineering-acceptance.md)。
 
 - **检索与知识扩充**　比较 top-k、Reranker 与专题排序，保留无增益和错误案例，跟踪来源更新对图事实的影响。
 - **独立评测**　扩大未参与开发的题集，按许可评估公开医疗 QA 基准，分别考察原文召回、回答支持度和安全边界。
@@ -783,6 +783,6 @@ Invoke-WebRequest -Uri 'http://127.0.0.1:8000/api/chat/stream' -Method Post -Con
 
 ## 联系方式 / 贡献
 
-欢迎提交 Issue 或 Pull Request。请用虚构示例说明复现步骤，避免附上患者信息、密钥或私有日志。开发前可查阅[本地开发说明](docs/v3-local-development.md)和[更新记录](CHANGELOG.md)。
+欢迎提交 Issue 或 Pull Request。请用虚构示例说明复现步骤，避免附上患者信息、密钥或私有日志。开发前可查阅[安装运行说明](docs/v3-installation.md)和[更新记录](CHANGELOG.md)。
 
 [返回目录](#目录)
