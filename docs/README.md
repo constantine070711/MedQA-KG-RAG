@@ -1,6 +1,6 @@
 # Documentation Index
 
-[项目首页与界面截图](../README.md) · [首次安装](v3-installation.md) · [实际评测](v3-engineering-acceptance.md) · [开发进度](v3-execution-checklist.md)
+[项目目录](../README.md#目录) · [RAG 与图谱工作流程](../README.md#6-rag--knowledge-graph-工作流程) · [Agent](../README.md#7-agent-workflow) · [实验结果](../README.md#18-evaluation--实验结果) · [首次安装](v3-installation.md) · [实际评测](v3-engineering-acceptance.md) · [开发进度](v3-execution-checklist.md)
 
 **阅读和追问**　首页直接提问、核实说法或识别图片，并说明通俗解释、原文依据和适用边界。每次只展示选中的一问，可从旧问题继续追问，也可另开新问题。专题说明可以逐句对照原文、摘记或引用追问。回答完成后提供推荐追问和本页反馈入口。摘记带出处和适用范围，仅存于当前页面，刷新或清空会话后消失。右栏固定三项检索计数，窄屏通过“查看本次依据”打开资料。回答生成期间可用“停止生成”取消当前 SSE 读取，同一次点击不会重复提交原问题。参见[开发与本地试用](v3-local-development.md)。 摘记可回到原句，未发送的草稿和所引用的说明按问题分别保留。
 

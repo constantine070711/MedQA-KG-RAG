@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2026-12-27 · Technical documentation
+
+- Restored the 23-section README, including the Agent workflow, evidence fusion, memory, monitoring and historical benchmarks. Added v3 routing, setup and evaluation details. Removed the team listing.
+
 ## Unreleased — 2026-12-27 · v3 review
 
 - Keep package specifications visible in medication overviews while checking the rest of the answer for dosage instructions and diagnoses. Restore crisis handling for explicit intent.

@@ -1,5 +1,9 @@
 # MedQA Development History
 
+## 2026-12-27 · README and branch navigation
+
+The [technical guide](../README.md) follows the 23 sections of the v2 README. It preserves the Phase 5 and Phase 10 baselines alongside separate v3 retrieval and API results. The v2 documentation update (e41213c) also fixes the architecture anchor. Application code and evaluation datasets are unchanged.
+
 ## 2026-12-27 · v3 public source review
 
 The reading view now calls out insufficient evidence for revised answers. The medication overview filter checks the text outside a package specification and retains protection for personal diagnoses and dosing. Updated browser tests cover the current controls at two widths. The [project overview](../README.md) includes three local screenshots and a bounded retrieval comparison. Private archives, runtime assets and credentials remain outside the source tree.
