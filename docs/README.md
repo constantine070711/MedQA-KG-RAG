@@ -2,7 +2,6 @@
 
 ## Start Here
 
-- [V3 current development and local trial](v3-local-development.md): capabilities, remaining engineering concerns, owner testing and deferred competition/deployment work.
 
 - [V3 first installation and operations](v3-installation.md): independent cache/config, graph build, troubleshooting and asset delivery scope.
 - [V3 product demo and architecture](v3-demo-guide.md): observed household tasks, screenshots, source lookup and limitations.
@@ -32,11 +31,7 @@
 - [v3 performance record](v3-performance-review.md) separates real model/vision timings,
   API readiness, browser OCR, controlled queue tests and unmeasured deployment scope.
 
-- [Project management](project-management.md) explains development logs, local
-  records, public reports and the update workflow required for every batch.
 - [Changelog](../CHANGELOG.md) summarizes v3 behavior changes and known limits.
-- [v3 execution checklist](v3-execution-checklist.md) tracks the upgrade tasks,
-  acceptance criteria, and actual validation progress.
 - [v3 dependency security update](v3-dependency-security.md) records the framework
   upgrade, advisory sources, and production browser validation.
 - [v3 emergency routing](v3-emergency-routing.md) records urgent-help routing,

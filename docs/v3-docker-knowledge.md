@@ -45,7 +45,7 @@ docker compose --env-file .env.v3-knowledge.local -f docker-compose.v3-knowledge
 在项目 Python 环境运行以下命令。graphml 指向已经建立的项目医疗索引。编译仅读取现有文件，导入过程无需调用模型。
 
 ~~~powershell
-python -m scripts.prepare_v3_graph_image --graphml D:/Coding/MedQA-GitHub/lightrag_cache/graph_chunk_entity_relation.graphml
+python -m scripts.prepare_v3_graph_image --graphml <workspace>/lightrag_cache/graph_chunk_entity_relation.graphml
 ~~~
 
 首次使用时创建私有 .env.v3-knowledge.local，设置 MEDQA_V3_GRAPH_PASSWORD 为独立密码，可选 MEDQA_V3_HTTP_PORT=17474 和 MEDQA_V3_BOLT_PORT=17687。然后构建启动。

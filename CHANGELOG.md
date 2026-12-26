@@ -71,8 +71,7 @@ All notable changes to MedQA are documented here.
   Cold ordinary answers remain slow; no production latency or accuracy claim.
 - Passed 505 related application +129 evaluation tests, 29 frontend tests, lint/build,
   258 synthetic browser checks and 9 real-browser assertions. Development dataset
-  2.0 passed 14/14; reserved validation remains unused. Updated public/local records
-  and ADR061–063. Overall 34/47 complete; competition material deferred.
+  2.0 passed 14/14; reserved validation remains unused.
   [Review](docs/v3-batch11-review.md).
 
 ## [Unreleased: v3 batch 10] - 2026-12-24
@@ -100,9 +99,7 @@ All notable changes to MedQA are documented here.
   tests, lint/production build and 243 browser checks passed locally.
 - Actual development model runs show variability between conflict and insufficient
   on the same overstatement. Raw attempts retained; no clinical accuracy claim.
-- Four limited-scope feature tasks completed (34/47 overall); performance and
-  comprehensive release acceptance remain in progress. Internal/public management
-  records synchronized. See [batch review](docs/v3-batch10-review.md).
+- Four limited-scope feature tasks completed. Performance and comprehensive release acceptance remained in progress. See [batch review](docs/v3-batch10-review.md).
 
 ## [Unreleased: v3] - 2026-12-23
 
@@ -112,8 +109,7 @@ The earlier v2 unreleased section is retained as historical context.
 
 ### Added
 
-- Versioned task checklist, batch acceptance reports, evaluation plan and
-  public collaboration/document-maintenance rules in AGENTS.md.
+- Batch acceptance reports and a versioned evaluation plan.
 - Early emergency routing before normal generation queue/initialization and
   versioned synthetic safety regressions shared by API and Agent.
 - Candidate claims, returned source excerpts, Unicode locations, clickable
@@ -160,11 +156,8 @@ The earlier v2 unreleased section is retained as historical context.
 - Independent clinical labels, unfamiliar-user testing, controlled architecture
   comparisons and mainstream-AI comparisons remain pending. No medical accuracy
   percentage or superiority claim is established.
-- Internal management records were brought up to v3 and remain local under the
-  existing visibility policy. Ongoing duties are documented in
-  [project management](docs/project-management.md).
 
-See the [checklist](docs/v3-execution-checklist.md),
+See the [engineering acceptance](docs/v3-engineering-acceptance.md),
 [batch 9 review](docs/v3-batch9-review.md),
 [evaluation plan](docs/v3-evaluation-plan.md), and
 [development history](docs/development-history.md) for scope and evidence.

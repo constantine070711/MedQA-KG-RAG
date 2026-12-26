@@ -16,7 +16,7 @@
 
 ## 目录
 
-当前阶段先完善开发，再由项目所有者本地持续试用、按反馈修复；比赛材料与线上部署后续再安排。39/47为综合计划记录，不是开发完成率。[当前能力、限制与本地试用](docs/v3-local-development.md)。
+当前阶段先完善开发，再由项目所有者本地持续试用、按反馈修复；比赛材料与线上部署后续再安排。39/47为综合计划记录，不是开发完成率。[当前能力、限制与本地试用](docs/v3-installation.md)。
 
 第十八批已完成产品演示和Windows本地安装交付准备，限定范围39/47；新venv安装/4条真实回答及新Docker卷恢复通过。见[首次安装](docs/v3-installation.md)、[演示材料](docs/v3-demo-guide.md)和[实际验证](docs/v3-release-readiness.md)。下方37/47为前批历史。
 
@@ -77,11 +77,11 @@ V3 开发分支支持在同一对话中提问医疗知识、家庭健康和日�
 
 | 版本 | 分支 | 技术栈 | 说明 |
 |---|---|---|---|
-| **v3（开发中）** | [v3](https://github.com/constantine070711/MedQA-KG-RAG/tree/v3) | 在 v2 架构上逐步升级 | [总执行清单](docs/v3-execution-checklist.md)、证据链和普通用户体验改进 |
+| **v3（开发中）** | [v3](https://github.com/constantine070711/MedQA-KG-RAG/tree/v3) | 在 v2 架构上逐步升级 | [总执行清单](docs/v3-engineering-acceptance.md)、证据链和普通用户体验改进 |
 | **v2（当前版本）** | [v2](https://github.com/constantine070711/MedQA-KG-RAG/tree/v2) | Next.js + TypeScript + FastAPI SSE | 证据工作台、工具轨迹、语音和图片 OCR |
 | **v1（历史版本）** | [v1](https://github.com/constantine070711/MedQA-KG-RAG/tree/v1) | Python + Streamlit | 原始知识图谱与 RAG 问答界面 |
 
-`v1.0.0` 标签保留 v1 的不可变归档，`v2.0.0` 为当前发布标签，`main` 为稳定分支。`v3` 从 `v2` 开始下一阶段升级，任务与验证进度见 [v3 总执行清单](docs/v3-execution-checklist.md)。现有 v2 功能、截图与历史评测仍按各自版本记录。可通过 GitHub 页面左上角的分支选择器查看对应代码。
+`v1.0.0` 标签保留 v1 的不可变归档，`v2.0.0` 为当前发布标签，`main` 为稳定分支。`v3` 从 `v2` 开始下一阶段升级，任务与验证进度见 [v3 总执行清单](docs/v3-engineering-acceptance.md)。现有 v2 功能、截图与历史评测仍按各自版本记录。可通过 GitHub 页面左上角的分支选择器查看对应代码。
 
 `v2` 文档目录只展示当前 Next.js 工作台；v1 的 Streamlit 界面和图谱截图随 `v1.0.0` tag 归档，不混入 v2 的当前截图。
 
@@ -89,9 +89,9 @@ V3 开发分支支持在同一对话中提问医疗知识、家庭健康和日�
 
 - [第十一批真实链路与产品打磨](docs/v3-batch11-review.md)
 
-- [v3 总执行清单](docs/v3-execution-checklist.md)
+- [v3 总执行清单](docs/v3-engineering-acceptance.md)
 - [第十批核实、阅读与性能审核](docs/v3-batch10-review.md)
-- [管理文档与持续更新约定](docs/project-management.md)
+- [管理文档与持续更新约定](docs/development-history.md)
 - [版本变更日志](CHANGELOG.md)
 - [公开文档索引](docs/README.md)
 - [真实开发时间线](docs/development-history.md)
