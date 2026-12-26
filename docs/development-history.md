@@ -1,5 +1,9 @@
 # MedQA Development History
 
+## 2026-12-27 · Historical branch maintenance
+
+Merged the v2 documentation commit e41213c into v3 history. Git merged the change without altering any files relative to df96f59. This batch adds management records and verifies branch ancestry. The application, README and knowledge assets retain their existing content.
+
 ## 2026-12-27 · README and branch navigation
 
 The [technical guide](../README.md) follows the 23 sections of the v2 README. It preserves the Phase 5 and Phase 10 baselines alongside separate v3 retrieval and API results. The v2 documentation update (e41213c) also fixes the architecture anchor. Application code and evaluation datasets are unchanged.
