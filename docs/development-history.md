@@ -1,5 +1,9 @@
 # MedQA Development History
 
+## 2026-12-27 · Development branch names
+
+Development branches follow the existing `feat/`, `fix/` and `docs/` conventions. Local and remote references, workflow filters and documentation use the updated names. Branch tips retain their existing commits. Application behavior is unchanged.
+
 ## 2026-12-27 · Historical branch maintenance
 
 Merged the v2 documentation commit e41213c into v3 history. Git merged the change without altering any files relative to df96f59. This batch adds management records and verifies branch ancestry. The application, README and knowledge assets retain their existing content.

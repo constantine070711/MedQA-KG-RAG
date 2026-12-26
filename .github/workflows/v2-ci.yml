@@ -8,10 +8,7 @@ on:
       - v3
       - "feat/**"
       - "fix/**"
-      - "codex/v3-knowledge-expansion"
-      - "codex/v3-family-practical"
-      - "codex/v3-engineering-acceptance"
-      - "codex/v3-release-readiness"
+      - "docs/**"
   pull_request:
     branches:
       - v2
